@@ -56,9 +56,11 @@ whole act, not the word of a Python script.
 1. The Lean kernel and the axioms `propext`, `Quot.sound` and `Classical.choice`.
    `tools/audit_axioms.py` rejects everything else, including `sorry` and `native_decide`.
    `--recheck` replays all modules with `leanchecker`.
-2. The data: e-Sbírka, the ingest into SQLite, and `tools/gen_lean.py`, which copies it into outlines. The
-   commands in `CzLaw/Core/Syntax.lean` turn outlines into terms. A mistake there would give theorems
-   about a wrong copy, not wrong proofs. `#print` shows the copy that the theorems are about.
+2. The data: e-Sbírka and the ingest into SQLite. `tools/gen_lean.py` copies the database into outlines and
+   the commands in `CzLaw/Core/Syntax.lean` turn outlines into terms. A mistake there would give theorems about
+   a wrong copy, not wrong proofs. `tools/audit_data.py` compares the compiled Lean terms with the
+   database (every provision, reference and catalogue entry) through a second implementation of the coding.
+   Titles, kinds of acts and dates of wordings are not compared, and no theorem uses them.
 3. The reading of the text: which words are a reference and what they point to comes from e-Sbírka or
    our program. Lean proves that the target exists, not that the author meant it.
 4. The snapshot date. "In force" is the status in the catalogue on that date.
@@ -77,6 +79,7 @@ fragment id 0. If a path contains such a step, `MissingProvision` can only becom
     python3 tools/gen_lean.py --faults-only    # only the faults, after results/faults.jsonl changed
     python3 tools/build_lean.py                # build, audit, results/build.json; --clean for a full build
     python3 tools/audit_axioms.py              # audit alone
+    python3 tools/audit_data.py                # compare the compiled Lean data with the database
     python3 -m unittest tools/tests/test_lean.py   # includes false claims the kernel must refuse
 
 ## Interface for the fault stage

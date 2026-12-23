@@ -236,6 +236,16 @@ class Generator(unittest.TestCase):
             r = tool("build_lean.py", "--root", tmp)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertEqual(json.loads(r.stdout)["audit"]["theorems_Faults"], 8)
+            audit = ["audit_data.py", "--root", tmp, "--db", os.path.join(tmp, "corpus.sqlite")]
+            r = tool(*audit)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            db = sqlite3.connect(os.path.join(tmp, "corpus.sqlite"))
+            db.execute("update prov set path = 'norma/cast_2/par_2a' where path = 'norma/cast_2/par_2'")
+            db.commit()
+            db.close()
+            r = tool(*audit)
+            self.assertNotEqual(r.returncode, 0, "changed data were not noticed")
+            self.assertIn("eli/cz/sb/2001/10", r.stdout + r.stderr)
             for word, text in {
                 "sorryAx": "theorem CzLaw.x : 1 = 2 := by\n  so" + "rry",
                 "forbidden word 'axiom'": "axiom CzLaw.y : 1 = 2",
@@ -252,12 +262,13 @@ class Notation(unittest.TestCase):
     def test_steps(self):
         for seg, text in {"par_52": "§ 52", "odst_1": "(1)", "pism_c": "c)", "bod_1.1": "1.1.", "pism_o:2": "o:2)",
                           "cast_2": "cast_2", "norma": "norma", "": "other_", "pism_(a": "pism_(a", "II": "II",
-                          "par_527a)": "§ 527a)", "priloha_0:2": "priloha_0:2", "par_": "par_"}.items():
+                          "par_527a)": "§ 527a)", "priloha_0:2": "priloha_0:2", "par_": "par_",
+                          "1a)": "other_1a)", "pism_a:3:2": "a:3:2)", "4.": "other_4."}.items():
             self.assertEqual(gen_lean.short(seg), text)
-            self.assertEqual(gen_lean.parse_step(text), gen_lean.parse_step(seg or "other_"))
+            self.assertEqual(gen_lean.parse_step(text), gen_lean.esb_step(seg))
 
     def test_reads(self):
-        p = [gen_lean.parse_step(s) for s in "norma/cast_1/par_5/odst_1".split("/")]
+        p = [gen_lean.esb_step(s) for s in "norma/cast_1/par_5/odst_1".split("/")]
         self.assertTrue(gen_lean.reads(p, p[2:]))
         self.assertTrue(gen_lean.reads(p, p[1:]))
         self.assertFalse(gen_lean.reads(p, p[3:]))

@@ -41,9 +41,9 @@ def rawKinds : List (String × Kind) :=
 
 /-- Splits off an occurrence number `:n`. -/
 def splitOccurrence (s : String) : String × Nat :=
-  match s.splitOn ":" with
-  | [l, o] => match o.toNat? with
-    | some n => (l, n)
+  match (s.splitOn ":").reverse with
+  | o :: l :: ls => match o.toNat? with
+    | some n => (":".intercalate (l :: ls).reverse, n)
     | none => (s, 0)
   | _ => (s, 0)
 
