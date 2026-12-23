@@ -8,7 +8,8 @@
 
 `lake` runs one `lean` process per module. While the build runs, the resident memory of all of them is
 summed every second (compiled modules are mapped files, shared but counted for each process, so the sum
-overstates). Above the limit the youngest processes are paused until the others have finished.
+overstates). The limit is soft: above it the youngest processes are paused until older ones have finished.
+Paused processes keep the memory they have. To be sure of less memory, lower --jobs.
 Writes results/build.json; exits non-zero if the build or the audit fails.
 """
 import argparse
@@ -79,18 +80,18 @@ def main():
                 procs = sorted(lean_processes(lake.pid), key=lambda p: -p[2])
                 total = sum(p[1] for p in procs)
                 peak = max(peak, total)
-                running = [p for p in procs if p[0] not in paused]
-                if total > limit and len(running) > 1:
-                    send(running[-1][0], signal.SIGSTOP)
-                    paused.add(running[-1][0])
+                alive = {p[0] for p in procs}
+                paused &= alive
+                running = [p[0] for p in procs if p[0] not in paused]
+                waiting = [p[0] for p in procs if p[0] in paused]
+                # The oldest process always runs, so that memory held by paused ones is released in the end.
+                if waiting and (waiting[0] == procs[0][0] or total < 0.8 * limit):
+                    send(waiting[0], signal.SIGCONT)
+                    paused.discard(waiting[0])
+                elif total > limit and len(running) > 1:
+                    send(running[-1], signal.SIGSTOP)
+                    paused.add(running[-1])
                     pauses += 1
-                elif paused and (total < 0.8 * limit or not running):
-                    pid = next((p[0] for p in procs if p[0] in paused), None)
-                    if pid is None:
-                        paused.clear()
-                    else:
-                        send(pid, signal.SIGCONT)
-                        paused.discard(pid)
                 time.sleep(0.5 if time.time() - start < 20 else 1)
         except KeyboardInterrupt:
             lake.terminate()
