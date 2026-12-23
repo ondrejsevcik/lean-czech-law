@@ -1,0 +1,10 @@
+{"act": "46/1948", "range": "all", "read_fully": true, "notes": "Celý zákon přečten, bez kandidátů. Zastaralost nezapisuji: podle § 32 odst. 1 zákona č. 229/1991 Sb. se jeho ustanovení už nepoužijí.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "181/2007", "range": "all", "read_fully": true, "notes": "Celý zákon včetně změnových částí přečten, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "162/2003", "range": "all", "read_fully": true, "notes": "Celý zákon včetně přílohy a změnových částí přečten, bez kandidátů. Drobné nepřesnosti v § 16 odst. 1 písm. c) a § 17 odst. 3 jsou z kontextu zřejmé.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "275/2012", "range": "all", "read_fully": true, "notes": "Celý zákon včetně změnových částí přečten, bez kandidátů. Odkaz § 56 odst. 1 na zrušený § 2 je už v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "311/2013", "range": "all", "read_fully": true, "notes": "Celý zákon přečten, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "45/2016", "range": "all", "read_fully": true, "notes": "Celý zákon přečten, 2 kandidáti. Odkazy na branný zákon ověřeny.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "115/2006", "range": "all", "read_fully": true, "notes": "Celý zákon včetně změnových částí přečten, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "483/1991", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten, 1 kandidát (odkaz rozbitý přečíslováním § 3 odst. 1).", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "456/2011", "range": "all", "read_fully": true, "notes": "Celý zákon přečten, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 153"}
+{"act": "353/2019", "range": "all", "read_fully": true, "notes": "Celý zákon přečten, 3 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 153"}
