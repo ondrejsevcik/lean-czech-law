@@ -1,0 +1,98 @@
+# Jak hledáme chyby
+
+Procházíme všechny české předpisy Sbírky zákonů účinné ke dni, ke kterému jsou data. Text i odkazy pocházejí z otevřených dat
+e-Sbírky. Úplné znění v e-Sbírce je informativní, závazný je text vyhlášený ve Sbírce zákonů. Každý nález cituje slova předpisu
+doslova a vede do e-Sbírky.
+
+## O co se nález opírá
+
+- **Dokázáno.** Tvrzení plyne z dat a ověřilo ho jádro systému Lean. Například: v celém předpisu není ustanovení, které by šlo takto citovat.
+- **Kontrola programem.** Tvrzení našel program, důkaz v Leanu k němu není.
+- **Dvojí čtení.** Text přečetla umělá inteligence a druhé, nezávislé čtení nález potvrdilo.
+
+Důkaz říká, že nález plyne z dat e-Sbírky. Neříká, že zákonodárce udělal chybu.
+
+## Odkazy
+
+1. e-Sbírka má většinu odkazů vyznačenou a u každého vede cílový předpis. Ten přebíráme. Číslo ustanovení ale čteme přímo z textu, protože
+   se od cíle odkazu může lišit.
+2. Odkazy, které e-Sbírka nevyznačila, čte náš program: „§ 52 odst. 1 písm. c)“, rozpětí, výčty, články, body, přílohy i „odstavec 2“ bez paragrafu.
+   Nejtěžší je poznat, o který předpis jde. Bereme jen jasné případy: číslo předpisu, „tohoto zákona“, zkratku zavedenou slovy „dále jen“, nebo
+   větu, ve které žádný jiný předpis není. Všechno ostatní jen počítáme jako nejisté a nehlásíme.
+3. Cíl hledáme v účinném znění. Když tam není, rozhoduje historie:
+   - v žádném znění nebyl: *neexistující ustanovení*;
+   - byl a zmizel: *zrušené ustanovení*;
+   - novela ho přečíslovala: *přečíslované ustanovení*. Hlásíme to i tehdy, když pod starým číslem dnes stojí něco jiného.
+4. Novelu a datum uvádíme jen tehdy, když data o konsolidaci ukazují na jediný předpis a odkazující text je starší než ona.
+5. Přečíslování hlásíme, jen když odkazující ustanovení od té doby nikdo neměnil a když text neodpovídá lépe tomu, co je pod číslem dnes.
+
+**Zrušený předpis** hlásíme jednou za předpis a uvádíme počet míst. Nehlásíme novely vyjmenované po „ve znění“, předpisy uvedené v názvu
+jiného předpisu, obecné opisy („zákon upravující …“) a názvy, které má i dnes účinný předpis.
+
+## Číslování, slova, zastaralé názvy
+
+- Dvě různá ustanovení se stejným označením; přeskočené číslo nebo písmeno, které nevysvětluje žádná novela. Písmena q, w, x a y se
+  běžně vynechávají, ta nehlásíme.
+- Zdvojená slova hlásíme jen u slov, která dvakrát za sebou stát nemohou. Ve větě „ochranné zařízení zařízení bránící vzniku úrazů“ chyba není.
+- Data, která v kalendáři nejsou, a rozpětí jdoucí pozpátku.
+- Zrušené úřady, stát a měnu hledáme podle krátkého ručně sestaveného seznamu s daty (`tools/wording.py`).
+
+## Záměrné odkazy na staré právo
+
+Přechodná ustanovení, novely, zrušovací ustanovení, „ve znění účinném do“, jednorázové a dávno splněné předpisy, nálezy, sdělení a smlouvy
+staré právo citují správně. Poznáváme je podle nadpisu, umístění a slov věty. Počítáme je zvlášť, mezi chyby nepatří. Několik desítek případů jsme takto
+zařadili až po přečtení; seznam s důvody je v `tools/reviewed.json`.
+
+**Poznámky pod čarou** nejsou závazné a zastarávají hromadně. Počítáme je, ale odděleně od samotného textu a příloh.
+
+## Jak přesné to je
+
+Vzorek vybírá program náhodně, zvlášť z každé skupiny nálezů. Každý nález posuzuje jazykový model (AI), **ne právník**. Čte
+odkazující text, cílový předpis a jeho historii. Dva vzorky posloužily k opravě pravidel. Zveřejněné číslo pochází ze třetího. Nejasné případy
+počítáme jako chybné. Verdikty s důvody jsou v `review/precision-sample.jsonl`.
+
+Posuzovatel vidí stejná data jako program, a může tak přehlédnout stejnou chybu. Stalo se to: písmeno i) vedou data často jako
+prostý text a my jsme je považovali za chybějící. Odhalila to až pozdější kontrola celého seznamu. Pravidlo jsme opravili a verdikty ve vzorcích
+změnili na chybné.
+
+<!-- numbers:begin -->
+Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je neměňte.
+
+| | |
+|---|---|
+| Zkontrolované odkazy | 950 772 |
+| z toho přečtené z textu | 1 936 |
+| Nejisté odkazy, nehlásíme | 32 514 |
+| Záměrné odkazy na staré právo | 49 656 |
+| Nálezy v textu a přílohách | 883 |
+| Všechny nálezy včetně poznámek pod čarou | 3 597 |
+| Správných ve vzorku | 205 / 215 (95,3 %; 95% interval 91,6 %–97,5 %) |
+
+| Druh | text a přílohy | celkem |
+|---|---|---|
+| Odkaz na zrušené ustanovení | 273 | 534 |
+| Odkaz na přečíslované ustanovení | 243 | 399 |
+| Odkaz na zrušený předpis | 96 | 2 253 |
+| Odkaz na neexistující ustanovení | 56 | 68 |
+| Nepřesný odkaz | 54 | 142 |
+| Úřad, který už neexistuje | 47 | 47 |
+| Dvě ustanovení se stejným označením | 37 | 46 |
+| Stát nebo společenství, které už neexistuje | 22 | 22 |
+| Zdvojené slovo | 20 | 20 |
+| Přeskočené číslo nebo písmeno | 14 | 19 |
+| Odkaz na ustanovení, které ještě neplatí | 9 | 9 |
+| Měna, která už neplatí | 5 | 5 |
+| Zrušený zákon uvedený jménem | 5 | 5 |
+| Chybné číslo předpisu | 1 | 19 |
+| Číslo předpisu, který neexistuje | 1 | 7 |
+| Odkaz na předpis, který ještě není účinný | 0 | 1 |
+| Datum, které neexistuje | 0 | 1 |
+<!-- numbers:end -->
+
+## Co neumíme
+
+- Kolik chyb nám uniklo, nevíme.
+- Odkaz na existující ustanovení považujeme za správný, i když už může obsahovat něco jiného, pokud to data nedokládají.
+- Odkazy na právo EU a na mezinárodní smlouvy nekontrolujeme, odkazy uvnitř příloh jen zčásti.
+- Některá ustanovení vedou data e-Sbírky špatně zařazená nebo bez označení. Část takových případů rozpoznáme, ale ne všechny.
+- Závažnost je náš odhad, ne právní hodnocení.
