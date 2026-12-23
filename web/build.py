@@ -484,8 +484,8 @@ def method(s):
         ("vrstvy", T("Tři vrstvy kontroly", "Three layers of checking"), f"""<ol class="layers">
 <li><h3>{T('Struktura', 'Structure')}</h3><p>{T('Každý předpis je v Leanu strom ustanovení. Kontrolujeme, že se označení neopakují a jdou po sobě a že každý odkaz vede na ustanovení, které existuje.',
    'In Lean every act is a tree of provisions. We check that labels do not repeat and follow one another, and that every reference leads to a provision that exists.')}</p></li>
-<li><h3>{T('Čtení', 'Reading')}</h3><p>{T('Smysl textu struktura nezachytí. Zákony proto postupně čte umělá inteligence a hledá rozpory, nesplnitelné podmínky a mezery. Nález zveřejníme, jen když ho potvrdí druhé čtení, které nezávisí na prvním.',
-   'Structure does not capture meaning. An AI therefore reads the statutes one by one and looks for contradictions, conditions nobody can meet and gaps. We publish a finding only if a second reading, independent of the first, confirms it.')}</p></li>
+<li><h3>{T('Čtení', 'Reading')}</h3><p>{T('Smysl textu struktura nezachytí. Zákony proto postupně čte umělá inteligence a hledá rozpory, nesplnitelné podmínky a mezery. Nález zveřejníme, jen když ho potvrdí druhé čtení, oddělené od prvního.',
+   'Structure does not capture meaning. An AI therefore reads the statutes one by one and looks for contradictions, conditions nobody can meet and gaps. We publish a finding only if a second reading, separate from the first, confirms it.')}</p></li>
 <li><h3><a href="{s.href('rules')}">{T('Pravidla', 'Rules')}</a></h3><p>{T('Vybrané části zákonů přepisujeme do spustitelných pravidel a dokazujeme o nich věty.',
    'We transcribe selected parts of the codes into executable rules and prove theorems about them.')}</p></li></ol>"""),
         *([("cteni", T("Co jsme přečetli", "What we have read"), read_html)] if read_html else []),
