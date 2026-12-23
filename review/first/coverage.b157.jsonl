@@ -1,0 +1,13 @@
+{"act": "363/1999", "range": "all", "read_fully": true, "notes": "Přečteny zbylé části třetí až sedmá, obě přílohy a poznámky; 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "90/1947", "range": "all", "read_fully": true, "notes": "Bez kandidátů. Odkazy na dekrety a nařízení SNR nebyly po jednotlivých ustanoveních ověřeny.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "195/1946", "range": "all", "read_fully": true, "notes": "Přečten zákon i celá příloha (seznam zrušovaných předpisů), bez kandidátů. Čísla a data předpisů v příloze nebyla ověřena.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "277/2013", "range": "all", "read_fully": true, "notes": "Bez kandidátů. Křížové odkazy v přestupcích (§ 20 až 22) a jejich sazby jsou úplné.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "196/2022", "range": "all", "read_fully": true, "notes": "3 kandidáti. Zákon je z velké části vyčerpaný (lhůty uplynuly). Odkazy na § 5 odst. 7 a § 7 odst. 10 zákona o státní sociální podpoře míří na znění z roku 2022.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "255/2020", "range": "all", "read_fully": true, "notes": "Bez kandidátů. Úvodní výčty novel přečteny, správnost výčtů neověřena.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "118/2000", "range": "all", "read_fully": true, "notes": "1 kandidát. Přečteny i části měnící jiné zákony.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "357/2005", "range": "all", "read_fully": true, "notes": "2 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "348/2005", "range": "all", "read_fully": true, "notes": "2 kandidáti. V § 8 odst. 8 je překlep „za zákona“ místo „ze zákona“; samostatně nezaznamenán.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "326/2009", "range": "all", "read_fully": true, "notes": "Bez kandidátů (novelizační zákon). Úvodní výčty novel přečteny, správnost výčtů neověřena.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "420/2004", "range": "all", "read_fully": true, "notes": "5 kandidátů.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "262/2011", "range": "all", "read_fully": true, "notes": "1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 157"}
+{"act": "19/1993", "range": "all", "read_fully": true, "notes": "Bez nových kandidátů; vady odkazů v § 6 odst. 2 a 3 už jsou v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 157"}
