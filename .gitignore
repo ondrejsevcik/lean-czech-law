@@ -1,0 +1,9 @@
+data/raw/
+data/work/
+.lake/
+node_modules/
+web/build/
+web/.svelte-kit/
+__pycache__/
+.DS_Store
+.env
