@@ -29,7 +29,7 @@ OUT = os.path.join(ROOT, "results")
 LAW = None
 CHECK = {"missing_target": "missing_provision", "repealed_target": "missing_provision", "moved_target": "missing_provision", "future_target": "missing_provision",
          "repealed_act": "repealed_act", "future_act": "future_act", "missing_act": "missing_act", "duplicate": "duplicate", "numbering_gap": "numbering_gap"}
-PENALTY = re.compile(r"přestup|pokut|trestn|sankc|odejm|propadn", re.I)
+PENALTY = re.compile(r"přestup|pokut|Kč, jde-li|trestn|sankc|odejm|propadn", re.I)
 HEADING = re.compile(r"^\W*[Kk]e?\s+(?:§|čl)")
 
 

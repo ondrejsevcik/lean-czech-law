@@ -51,6 +51,7 @@ class History:
                 self.last[k] = max(last or "", self.last.get(k, ""))
         self.moves = collections.defaultdict(dict)       # date -> {old key: (new key, amending act)}
         self.removed = collections.defaultdict(list)     # date -> [(key, instruction, amending act)]
+        self.lost = collections.defaultdict(set)         # date -> keys whose old text has no counterpart in the new version
         self.changed = {}                                # key -> last date its text was touched
         clash = set()
         self.touched = set()                             # every unit any amendment names
@@ -62,6 +63,8 @@ class History:
                 continue
             if a:
                 self.removed[date].append((a, instr, novel))
+                if not b:
+                    self.lost[date].add(a)
             if b and date > self.changed.get(b, ""):
                 self.changed[b] = date
             if a and b and a != b and not (src or "").rpartition("/")[2].startswith("frag") \
@@ -88,10 +91,13 @@ class History:
         return key, None
 
     def follow(self, key, after):
-        """Follow renumberings later than a date: [(date, amending act, new key), ...]."""
+        """Follow renumberings later than a date: [(date, amending act, new key), ...].
+        None when the unit was rewritten on the way and the data does not say what became of it."""
         out = []
-        for date in self.dates:
+        for date in sorted({*self.dates, *self.lost}):
             if date > after:
+                if key in self.lost[date] and key not in self.moves[date]:
+                    return None
                 new, novel = self.step(key, date)
                 if new != key:
                     out.append((date, novel, new))
@@ -146,6 +152,12 @@ class Units:
                     m = re.search(r"Příloha\s+č\.\s*(\d+[a-z]?)", re.sub("<[^>]*>", "", text or ""))
                     if m and k == (path.split("/")[-1].partition(":")[0],) and k[0] != f"priloha_{m[1]}":
                         annex[path] = f"priloha_{m[1]}"
+                if k[0].startswith("priloha_") and len(k) > 1 and k[1].startswith("cl_"):
+                    self.keys[k[1:]].append(path)        # a treaty or rules in an annex, cited by their articles
+                    self.below[k[1]].add(k[1:])
+                if kind == "priloha" and len(k) > 1:     # an annex filed by mistake under the one before it
+                    self.keys[k[-1:]].append(path)
+                    self.below[k[-1]].add(k[-1:])
                 if path.startswith("prilohy/priloha_"):
                     printed = annex.get("/".join(path.split("/")[:2]))
                     if printed:                          # e-Sbirka calls it priloha_0:3, the text "Příloha č. 3"
@@ -167,7 +179,7 @@ class Units:
             return "unnumbered", key[:-1]                # e-Sbirka nests "zk)" under "z)"
         longer = [k for k in top if len(k) == len(key) + 1 and any(k[:i] + k[i + 1:] == key for i in range(1, len(k)))]
         if longer:
-            return "skipped", min(longer, key=lambda k: (k[1:] != k, k))
+            return "skipped", sorted(longer)
         for i in range(1, len(key)):
             if key[i].startswith("odst_"):
                 n = re.sub(r"\D", "", key[i])
@@ -198,6 +210,11 @@ class Law:
                 for t in (a.title_cit, a.title_short, a.title):
                     if t:
                         self.names[stem(re.sub(r"^\W*(?:zákon|vyhláška|nařízení vlády)\s+(?:č\.\s*\S+\s+Sb\.,?\s*)?", "", t, flags=re.I))].add(a.id)
+                        first = re.match(r"((?:Zákon |zákon )?o [^,()]+?) a (?!o )", t)      # "o zbraních a střelivu", said "o zbraních"
+                        if first and a.kind == "ZAKON":
+                            self.names[stem(re.sub(r"^[Zz]ákon ", "", first[1]))].add(a.id)
+                        short = re.sub(r"\s+(?:a o změn|a o doplněn|a změn|a o některých|\().*", "", t)
+                        self.names[stem(re.sub(r"^\W*(?:zákon|vyhláška|nařízení vlády)\s+(?:č\.\s*\S+\s+Sb\.,?\s*)?", "", short, flags=re.I))].add(a.id)
                 for m in re.finditer(r"\(((?:\w+ ){0,3}\w*(?:zákon|řád|zákoník))\)", a.title or ""):
                     self.names[stem(m[1])].add(a.id)
         self.history = functools.lru_cache(400)(lambda i: History(self.db, i, self.snapshot))
@@ -226,6 +243,25 @@ class Law:
                 best.append((hit, a.id))
         best.sort(reverse=True)
         return best[0][1] if best and (len(best) == 1 or best[0][0] > best[1][0]) else None
+
+    def text(self, act_id, key):
+        """Raw text of a unit with everything below it."""
+        paths = self.units(act_id).keys.get(key)
+        if not paths:
+            return ""
+        return " ".join(r[0] or "" for r in self.db.execute("select text from prov where act_id=? and (path=? or path between ? and ?)",
+                                                            (act_id, paths[0], paths[0] + "/", paths[0] + "0")))
+
+    def printed_inside(self, act_id, key):
+        """Is the designation printed in the text of the unit above although e-Sbirka made no unit of it (tables)?"""
+        kind, _, n = key[-1].partition("_")
+        rx = {"pism": rf"(?:^|[>|\n;,:]\s*){n}\)", "odst": rf"(?:^|[>|\n“”.]\s*)\({n}\)", "bod": rf"(?:^|[>|\n]\s*){n}\.(?!\d)"}.get(kind)
+        up = key[:-1]
+        paths = self.units(act_id).keys.get(up)
+        if not rx or not paths:
+            return False
+        rows = self.db.execute("select path, kind, text from prov where act_id=? and (path=? or path between ? and ?)", (act_id, paths[0], paths[0] + "/", paths[0] + "0"))
+        return any(re.search(rx, (text or "").strip()) for path, k, text in rows if k == "frag" and History.unit(path) == History.unit(paths[0]) or path == paths[0])
 
     def reopen(self, path=DB):
         """A forked worker needs its own connection."""

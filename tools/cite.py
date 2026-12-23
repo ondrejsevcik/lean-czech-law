@@ -65,7 +65,7 @@ _WORD = {
     "bod": r"\b[Bb]od(?:u|ě|em|y|ů|ech|ům)?\b\.?\s*", "priloha": r"\b[Pp]říloh?(?:a|y|u|e|ou|ách|ami|ám|ze)\s+č\.\s*"}
 _UNIT = re.compile("|".join(f"(?P<{k}>{v})" for k, v in _WORD.items()))
 _NUM = r"\d{1,4}(?:[a-z]{1,2})?(?![\w/]|[.,]\d|\)[a-z])"
-_ITEM = {"par": re.compile(r"\d{1,4}(?:[a-z]{1,2}| [b-hjl-npqrtw-y](?=[ ,.;]|$))?(?![\w/]|[.,]\d)"), "odst": re.compile(r"\(?(\d{1,3}(?:[a-z]{1,2})?)(?![\w/]|\.\d|\)[a-z])\)?"),
+_ITEM = {"par": re.compile(r"\d{1,4}(?:[a-z]{1,2}| [b-hjl-npqrtw-y](?=[ ,.;]|$))?(?![\w/]|[.,]\d)"), "odst": re.compile(r"\((\d{1,3}[a-z]{0,2})\)|(\d{1,3}(?:[a-z]{1,2})?)(?![\w/]|\.\d|\)[a-z])"),
          "pism": re.compile(r"([a-z]{1,2})\)|([a-z])(?=\s*(?:,|a|až|nebo)\s*(?:[a-z]{1,2}\)))"),
          "bod": re.compile(rf"({_NUM})(?:[.)](?!\d))?"), "cl": re.compile(rf"{_NUM}|[IVXL]+(?!\w)"),
          "priloha": re.compile(r"\d{1,4}[a-z]?(?![\w/])")}
@@ -130,6 +130,9 @@ def parse(text):
         m = _UNIT.search(text, pos)
         if not m:
             return chains
+        if m.lastgroup == "odst" and re.search(r"\d[a-z]{0,2}\s*$", text[max(0, m.start() - 8):m.start()]):
+            pos = m.end()                              # "30e odst. 1" without the section sign
+            continue
         start, cites, ctx, end = m.start(), [], [], m.end()
         joined, sub = None, 0                      # sub: first citation of the running group
         while m:
@@ -138,7 +141,13 @@ def parse(text):
             if not items:
                 break
             lvl = LEVEL[kind]
-            if joined is False and lvl < LEVEL[ctx[0][0]] and len(items) == 1:
+            if joined is False and kind == "odst" and len(items) == 1 and ctx[0][0] in ("par", "cl") and ctx[-1][0] in ("pism", "bod") and "odst" not in [s[0] for s in ctx]:
+                for i in range(sub, len(cites)):    # "§ 19 písm. a) až d) odst. 3"
+                    c = cites[i]
+                    cites[i] = c._replace(segs=c.segs[:1] + ((kind, items[0][0]),) + c.segs[1:])
+                cites[-1] = cites[-1]._replace(end=stop)
+                ctx = list(cites[-1].segs)
+            elif joined is False and lvl < LEVEL[ctx[0][0]] and len(items) == 1:
                 head = ((kind, items[0][0]),)       # "písmene a) odstavce 1"
                 for i in range(sub, len(cites)):
                     c = cites[i]
@@ -146,6 +155,8 @@ def parse(text):
                 ctx = list(head) + ctx
             else:
                 base, first = [s for s in ctx if LEVEL[s[0]] < lvl], m.start()
+                if joined is False and kind == "pism" and ctx[-1][0] == "bod" and "pism" not in [s[0] for s in ctx]:
+                    base = list(ctx)                # "bod 1 písm. b)": the order the text gives
                 whole = re.match(r"odstav|písmen", m[0], re.I)
                 if joined and whole and (whole[0].lower() == "odstav" or "podle" in text[end:m.start()]):
                     base = []                       # "§ 21 až 24 a odstavci 3": a paragraph of the citing section

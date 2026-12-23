@@ -26,19 +26,19 @@ H_AMEND = re.compile(r"^(?:změna|změny|novela)\b.*\b(?:zákon|vyhlášk|naří
 T_AS_OF = re.compile(r"(?:ve|v) znění (?:\w+ ){0,2}(?:účinn|platn)\w+\s+(?:(?:ke?|do|před|přede|od|v|ve)\b)|v(?:e)? znění (?:účinném|platném)|účinn\w+ (?:do|před|přede) (?:dn|\d)|ve znění platném", re.I)
 T_TRANS = re.compile(
     r"\bdosavadní\w*|\bdosud\b|\bpřede?\s+(?:dnem\s+)?(?:nabytí\w*\s+)?účinnost\w*|\bpřed (?:nabytím|účinností)|\bpřede dnem\b|\b(?:do|ke|ode|od) dne nabytí účinnosti|"
-    r"\bdnem (?:nabytí )?účinnosti|\bke dni (?:nabytí )?účinnosti|\bdříve(?:jš\w+)?\b|\bpůvodní\w*|\bbývalé\w*|\bzanik\w+|\bpřecház\w+ (?:na|z)\b|\bpřešl\w+|\bpo dobu\b.{0,40}\bod účinnosti|"
+    r"\bdnem (?:nabytí )?účinnosti|\bke dni (?:nabytí )?účinnosti|\bdříve(?:jš\w+)?\b|\bpůvodní\w*|\bbývalé\w*|\bzanik\w+|\bzánik\w*|\bpřecház\w+ (?:na|z)\b|\bpřešl\w+|\bpo dobu\b.{0,40}\bod účinnosti|"
     r"\bdnem \d+\. ?\w+ \d{4}|\bpřed(?:e dnem)? \d+\. ?\w+ (?:19|20)\d\d|\bdo \d+\. ?\w+ (?:19|20)\d\d|\bdo konce roku \d{4}|\bpoprvé\b|\bnaposledy\b|\bpřed rokem\b|"
     r"\bzahájen\w+ (?:před|podle)|\bvydan\w+ (?:před|podle|na základě)|\b(?:byl|byla|bylo|byli|byly)\b[^.;]{0,60}\bpodle\b|\bpodle\b[^.;]{0,120}\b(?:byl|byla|bylo|byli|byly|vznikl\w*|nabyl\w*)\b|"
     r"\bkter\w+ (?:byl|byla|bylo|byli|byly)\b|\buzavřen\w+ podle|\bpřiznan\w+|\bschválen\w+ podle|\budělen\w+ podle|\bzřízen\w+ (?:podle|zákonem|usnesením)|\bpřípadech uvedených v dřívějších|\bpovažuj\w+ se\b", re.I)
 T_REPEAL = re.compile(r"\bzrušuj\w+|\bse ruší\b|\bruší se\b|\bpozbýv\w+ platnosti|\bpozbýv\w+ účinnosti|\bzrušen[aoy]?\b|\bnepoužij\w+|\bnepoužívá", re.I)
 T_AMEND = re.compile(r"(?:\bse (?:mění|doplňuj\w+)[^.;]{0,60}(?:takto|následovně)\s*:?\s*$)|\bse mění a doplňuje|\bmění se a doplňuje|\bse nahrazuj\w+ (?:slov|text|číslo)|\bvkládá se\b|\bse vkládá\b|\bzní:\s*$|\bse zrušuj\w+ slova", re.I)
-L_REPEAL = re.compile(r"(?:zrušuj\w+ se|se zrušuj\w+|ruší se|se ruší|pozbýv\w+ (?:platnosti|účinnosti))[^.]{0,80}:\s*$", re.I)
-T_WORDS = re.compile(r"\bslov\w*\s*„[^“]*“.{0,80}\b(?:vkláda|nahrazu|zrušu|doplňu)\w+|\b(?:vkláda|nahrazu|zrušu|doplňu)\w+.{0,60}\bslov\w*\s*„", re.S)
+L_REPEAL = re.compile(r"(?:neplatí tyto|zrušuj\w+ se|se zrušuj\w+|ruší se|se ruší|pozbýv\w+ (?:platnosti|účinnosti))[^.;]{0,300}$", re.I)
+T_WORDS = re.compile(r"\bse dosavadní\w* [^.;]{0,60}označuj|\bdosavadní\w* [^.;]{0,60}\bse označuj|\bslov\w*\s*„[^“]*“.{0,80}\b(?:vkláda|nahrazu|zrušu|doplňu)\w+|\b(?:vkláda|nahrazu|zrušu|doplňu)\w+.{0,60}\bslov\w*\s*„", re.S)
 T_PAST = re.compile(r"\bv letech (?:19|20)\d\d|\bv roce (?:19|20)\d\d|\bza rok (?:19|20)\d\d|\bpro rok (?:19|20)\d\d|\bna rok (?:19|20)\d\d|\bv obdob\w+ (?:od|let|roku|před)|\bod \d+\. ?\w+ 19\d\d|\bdo \d+\. ?\w+ 19\d\d", re.I)
 
 A_YEAR = re.compile(r"\b(?:pro|v|na|za|do|od)\s+(?:rok\w*|let\w*|období|škol\w+ rok\w*|prvním? pololetí|konce roku|kalendářní\w* rok\w*|roce)\D{0,25}((?:19|20)\d\d)|\b(?:roku|roce|let|letech|rok)\s+((?:19|20)\d\d)|(?:pololetí|čtvrtletí|období)\D{0,12}((?:19|20)\d\d)|dne \d+\. ?\w+ ((?:19|20)\d\d)", re.I)
-A_ONCE = re.compile(r"rehabilitac|odčinění|restituc|zmírnění (?:následků|některých)|odškodn|úpravě vlastnických vztahů k|transformac|privatizac|převodu? majetku státu|o podmínkách převodu|mimořádn\w+ odměn|převedení specializac|státní\w* rozpočt\w* (?:republiky |české )?.{0,60}(?:19|20)\d\d|dluhopisov\w+ program|vyhlášen\w* voleb|o vyhlášení|o prodloužení|o zrušení\b|kter\w+ se (?:zrušuj|ruší)\w*|o některých opatřeních souvisejících se zrušením|"
-                    r"o jednorázov|o přechodu |o převodu |o zániku |o rozdělení|o nabytí účinnosti|o přechodn|o zvýšení (?:důchod|starob|invalid|příplat|částek)|o úpravě náhrady za ztrátu|o změn|o opatřeních souvisejících|poskytnutí (?:jednorázov|mimořádn)|povodn", re.I)
+A_ONCE = re.compile(r"rehabilitac|odčinění|restituc|zmírnění (?:následků|některých)|odškodn|úpravě vlastnických vztahů k|transformac|privatizac|převodu? majetku státu|o podmínkách převodu|mimořádn\w+ odměn|převedení specializac|státní\w* rozpočt\w* (?:republiky |české )?.{0,60}(?:19|20)\d\d|dluhopisov\w+ program|vyhlášen\w* voleb|o prodloužení|(?<! a )o zrušení\b|kter\w+ se (?:zrušuj|ruší)\w*|o některých opatřeních souvisejících se zrušením|"
+                    r"(?<! a )(?:o jednorázov|o přechodu |o převodu |o zániku |o rozdělení)|o nabytí účinnosti|o přechodn|o zvýšení (?:důchod|starob|invalid|příplat|částek)|o úpravě náhrady za ztrátu|(?<! a )(?<!, )o změn|(?<! a )o opatřeních souvisejících|poskytnutí (?:jednorázov|mimořádn)|povodní|povodněmi", re.I)
 
 
 def act_is_historical(a, snapshot):
@@ -81,7 +81,7 @@ def contexts(a, rows, snapshot):
             c = "amending"
         elif r.ftype == "Block_Ucinnostni_Ustanoveni":
             c = "transitional"
-        elif c in ("operative", "annex") and len(text) < 1500 and (r.kind != "frag" and T_AMEND.search(text[-400:]) or L_REPEAL.search(text[-200:])):
+        elif c in ("operative", "annex") and len(text) < 1500 and (r.kind != "frag" and T_AMEND.search(text[-400:]) or L_REPEAL.search(text[-420:])):
             c = "amending"
         ctx[r.id] = c
     if past:
@@ -126,6 +126,17 @@ def in_chain(before):
     rest = m[1]
     # only act names may stand between "ve znění" and the reference
     return not re.search(r"\b(?:podle|podl|se|je|jsou|nebo|v souladu|jde|§)\b", rest) and "§" not in rest
+
+
+def is_name_of(key, act):
+    """Do the words name this act in full: its title, or the short title in brackets? Links sometimes cover only
+    the beginning of a name ("zákon o správě" + "voleb")."""
+    names = [act.title_cit or "", act.title_short or "", *re.findall(r"\(([^()]+)\)", act.title or "")]
+    for n in names:
+        k = cite.stem(re.sub(r"\s+(?:a o změně|a o změnách|a o doplnění)\b.*", "", n))
+        if k and (key == k or key[1:] == k or key == k[1:]):
+            return True
+    return False
 
 
 def same_name(law, text, target, but=None):
@@ -220,7 +231,8 @@ def scan(law, act_id):
         s.unit(r)
     s.finish()
     if a.role != "other":
-        wording.scan(law, a, rows, ctx, links_of, out, count, past)
+        codes = {law.acts[f["target_act"]].citation for f in out if f["kind"] == "repealed_act" and f["context"] != "footnote"}
+        wording.scan(law, a, rows, ctx, links_of, out, count, past, codes)
         numbering(law, a, rows, ctx, out, count)
     return dict(act=own, faults=out, refs=text_refs, count=count, past=past)
 
@@ -391,7 +403,7 @@ class Refs:
             if tgt is None:
                 self.count["text: act not certain"] += 1
                 continue
-            self.unlinked(r, ctx, text, c, tgt, what)
+            self.unlinked(r, ctx, text, c, tgt, what, problems)
 
     # -- a citation that e-Sbirka linked
 
@@ -454,8 +466,22 @@ class Refs:
             if new == full:
                 continue
             path = h.follow(full, prev(date))
-            if (path[-1][2] == r0 and now) or (not now and r0 in [p[2] for p in path]):
-                return self.moved(r, ctx, text, c, t, full, path, problems)
+            # the same must follow from the day the citing words were written, else the link itself was set too late
+            written = max(self.source_dates(r))
+            since = h.follow(full, written) if written >= date else path
+            if since is not None and written >= date and (not since or since[-1][2] != r0):
+                self.count["skip:link and history disagree"] += 1
+                if full not in units:
+                    self.missing(r, ctx, text, c, t, full, None, problems)
+                return
+            begin = h.follow(full, self.source_dates(r)[0])
+            if begin is not None and (not begin or begin[-1][2] != r0):
+                self.count["skip:link and history disagree"] += 1
+                if full not in units:
+                    self.missing(r, ctx, text, c, t, full, None, problems)
+                return
+            if path and (path[-1][2] == r0 if now else r0 in [p[2] for p in path]):
+                return self.moved(r, ctx, text, c, t, full, path, problems, tracked=now)
         if full not in units and row is None:
             return self.missing(r, ctx, text, c, t, full, None, problems)
         self.count["skip:link and text differ, no renumbering found"] += 1
@@ -478,7 +504,7 @@ class Refs:
         first = h.first.get(k) or self.a.valid_from or ""
         return max(first, ""), h.last_change(k) if k else ""
 
-    def moved(self, r, ctx, text, c, t, key, path, problems):
+    def moved(self, r, ctx, text, c, t, key, path, problems, tracked=False):
         date, novel, _ = path[0]
         first, changed = self.source_dates(r)
         if first >= date:
@@ -489,6 +515,11 @@ class Refs:
             return
         new = path[-1][2]
         units = self.law.units(t.id)
+        a, b = cite.clause(text, c.start, c.end)
+        here, there = fit(text[a:b], self.law.text(t.id, key)), fit(text[a:b], self.law.text(t.id, new))
+        if key in units and here > there + (tracked and 1 or 0):
+            self.count["skip:renumbered, but the text fits the unit now under that number"] += 1
+            return
         if new not in units or new in units.dead:
             return self.missing(r, ctx, text, c, t, key, None, problems) if key not in units else None
         self.problem(r, ctx, text, c, t, key, "moved_target", problems, new_key=new, broken_by=novel, broken_on=date,
@@ -512,7 +543,18 @@ class Refs:
                     and ("par_" + key[1][5:],) in units:
                 self.count["skip:list may continue with sections"] += 1       # "§ 11 odst. 4 a 15"
                 return
+            if key[0].startswith("priloha_") and not any(k.startswith("priloha_") for k in units.below):
+                self.count["skip:the act has no annexes in the data"] += 1       # published separately
+                return
+            if t.role == "other" or t.coll != "sb":
+                self.count["skip:target is a treaty or a notice"] += 1
+                return
+            if any(law.printed_inside(t.id, key[:n]) for n in range(2, len(key) + 1) if key[:n] not in units and key[:n - 1] in units):
+                self.count["skip:designation printed inside a table"] += 1
+                return
             near, other = units.near(key)
+            if near == "skipped":
+                choices, other = other, other[0]
             if near == "unnumbered":
                 self.count["skip:paragraph without a number"] += 1
                 return
@@ -520,17 +562,19 @@ class Refs:
                 # "§ 5 písm. a)" where the letter is in § 5 odst. 1
                 if key in h.last and near == "skipped":
                     date, novel = h.remover(key)
-                    return self.problem(r, ctx, text, c, t, key, "incomplete_citation", problems, new_key=other, broken_by=novel, broken_on=date, near=near)
-                return self.problem(r, ctx, text, c, t, key, "incomplete_citation", problems, new_key=other, near=near)
+                    return self.problem(r, ctx, text, c, t, key, "incomplete_citation", problems, new_key=other, broken_by=novel, broken_on=date, near=near, choices=choices)
+                return self.problem(r, ctx, text, c, t, key, "incomplete_citation", problems, new_key=other, near=near, choices=choices if near == "skipped" else None)
             if any(key[:len(k)] == k for k in units.dead):
                 key = next(k for k in units.dead if key[:len(k)] == k)
                 why = "placeholder"
         first, _ = self.source_dates(r)
         if key in h.last or why == "placeholder":
             date, novel = h.remover(key)
-            path = h.follow(key, prev(prev(h.last[key]) or "")) if key in h.last and h.last[key] else []
+            path = h.follow(key, prev(prev(h.last[key]) or "")) or [] if key in h.last and h.last[key] else []
             path = [p for p in path if p[0] >= (date or "9")][:]
-            if path and path[0][0] == date and path[-1][2] in units and path[-1][2] not in units.dead and why != "placeholder":
+            a, b = cite.clause(text, c.start, c.end)
+            if path and path[0][0] == date and path[-1][2] in units and path[-1][2] not in units.dead and why != "placeholder" \
+                    and (len(set(content_words(text[a:b]))) < 5 or fit(text[a:b], law.text(t.id, path[-1][2])) > 0):
                 kw = dict(new_key=path[-1][2], broken_by=path[0][1], broken_on=date)
                 if first >= date:
                     kw.update(broken_by=None, broken_on=None, gone_on=date)
@@ -550,9 +594,15 @@ class Refs:
     def problem(self, r, ctx, text, c, t, key, kind, problems, proved=False, **kw):
         a, b = cite.clause(text, c.start, c.end)
         local = local_context(ctx, text[a:b])
+        gone = kw.get("broken_on") or kw.get("gone_on")
+        if "formulářov" in (self.a.title or "") and gone and gone > (self.a.valid_from or "9"):
+            local = "transitional"                      # tax forms for a past period follow the law of that period
         self.count["problem:" + local] += 1
         if local not in ("operative", "annex", "footnote"):
             self.count["deliberate:" + local] += 1
+            return
+        if f"{self.a.citation} -> {t.citation} {key[0]}" in REVIEWED["provisions_cited_on_purpose"]:
+            self.count["deliberate:transitional"] += 1
             return
         k = (t.id, key[:1], kind)
         if k in problems:
@@ -563,7 +613,7 @@ class Refs:
             return
         path = "/".join(key)
         problems[k] = dict(family="reference", kind=kind, src=r.id, path=r.path, anchor=r.anchor, label=self.label(r), quote=text,
-                           highlight=text[c.start:c.end], hl=c.start, context=local, target_act=t.id, target_path=path, keys=[key],
+                           context=local, **spot(text, c.start, c.end), target_act=t.id, target_path=path, keys=[key],
                            news=[kw.pop("new_key", None)], proved=proved, **kw)
 
     def unparsed(self, r, ctx, text, links, by_link, x, problems):
@@ -579,7 +629,7 @@ class Refs:
 
     # -- a citation without a link
 
-    def unlinked(self, r, ctx, text, c, tgt, what):
+    def unlinked(self, r, ctx, text, c, tgt, what, problems):
         law, t = self.law, self.law.acts[tgt]
         if t.status != "in_force" or t.territory == "SR":
             self.count["text: target act not in force"] += 1
@@ -601,7 +651,10 @@ class Refs:
         if key in units and key not in units.dead:
             paths = units.keys[key]
             inn = [p for p in paths if p.split("/")[0] == "norma"] or paths
-            if len(inn) == 1:
+            a, b = cite.clause(text, c.start, c.end)
+            if self.a.role == "other" and what != "act" or local_context(ctx, text[a:b]) == "amending" or T_WORDS.search(text[a:b]):
+                self.count["text: rulings, notices and amending words are not loaded"] += 1
+            elif len(inn) == 1:
                 self.count["text: valid"] += 1
                 self.text_refs.append((r.id, self.a.id, t.id, inn[0], text[c.start:c.end]))
             else:
@@ -614,11 +667,10 @@ class Refs:
             if what is None and any(key in law.units(i) for i in set(self.abbr.values()) if i != t.id and law.acts[i].status == "in_force"):
                 self.count["text: may mean the implemented act"] += 1
                 return
-            problems = {}
+            before = set(problems)
             self.missing(r, ctx, text, c, t, key, None, problems)
-            for p in problems.values():
-                p["origin"] = "text"
-                self.out.append(p)
+            for k in set(problems) - before:
+                problems[k]["origin"] = "text"
         else:
             self.count["text: not found, act not certain"] += 1
 
@@ -650,11 +702,15 @@ class Refs:
             if GENERIC.search(name) or key in BARE or len(key) < 2:
                 self.count["old act: general words"] += 1
                 return
+            if not re.search(cite.ACT_WORD, name, re.I) and (
+                    not re.search(r"(?:zákon|vyhlášk|vyhlášc|nařízení\w* vlád)\w*\s*$", before, re.I) or re.search(r"\b(?:tohoto|této|tomto|tento|tato)\s+\w+\s*$", before, re.I)) \
+                    or re.match(r"\s+(?:o|ve|při|pro)\s+(?!znění)[a-zá-ž]", text[link.end:]):
+                self.count["old act: name not certain"] += 1
+                return
             if same_name(self.law, name, t) or t.citation == "140/1961 Sb.":     # "trestní zákon" is a term defined in 40/2009
                 self.count["old act: an act in force has the same name"] += 1
                 return
-            if not re.match(cite.ACT_WORD + r"\b|(?:\w+ ){1,3}(?:zákon|zákoník|(?:soudní|trestní|správní) řád)\w*$|(?:trestní|správní)\w* řád", name, re.I) \
-                    or not set(key) - {"zákon", "vyhlášk", "nařízen", "vlád"} <= set(cite.stem((t.title or "") + " zákoník zákon")):
+            if not is_name_of(key, t):
                 self.count["old act: name not certain"] += 1
                 return
         a, b = cite.clause(text, link.start, link.end)
@@ -694,7 +750,7 @@ class Refs:
                 continue
             t = self.law.acts[tgt]
             if not linked:
-                if t.status == "in_force" and ctx != "amending":
+                if t.status == "in_force" and ctx != "amending" and m[3]:
                     self.text_refs.append((r.id, self.a.id, tgt, "", text[m.start():m.end()]))
                     self.count["text: whole act"] += 1
             title = re.match(r",?\s+(o\s+[^,;.()\[]{12,160})", text[m.end():])
@@ -728,8 +784,28 @@ STOP = {"zákon", "kter", "změn", "někter", "dalš", "souvisejíc", "předpis"
         "pozdějš", "vyhlášk", "nařízen", "mění", "doplňuj", "provádějí", "ustanoven", "souvislost", "národn", "rad", "federáln", "podrobnost", "sbírk", "úprav", "opatřen", "oblast"}
 
 
+def fit(sentence, target):
+    """How many content words of the citing sentence occur in a unit."""
+    return len(set(content_words(re.sub(r"<[^>]*>", " ", sentence))) & set(content_words(re.sub(r"<[^>]*>", " ", target[:900])[:500])))
+
+
 def content_words(s):
     return [w[:5] for w in cite.stem(s) if len(w) > 3 and w not in STOP]
+
+
+def spot(text, a, b):
+    """The faulty words, widened until they are the first such words in the text."""
+    m = None
+    for m in cite._UNIT.finditer(text, max(0, a - 90), b):       # "2" in "§ 32 odst. 1 a 2" -> "odst. 1 a 2"
+        if m.start() <= a:
+            last = m.start()
+    if re.match(r"[\d(]|[a-z]{1,2}\)", text[a:b]) and m:
+        a = min(a, last) if "last" in locals() else a
+    while a > 0 and text.find(text[a:b]) != a and b - a < 200:
+        a -= 1
+        while a > 0 and not text[a - 1].isspace():
+            a -= 1
+    return dict(highlight=text[a:b], hl=a)
 
 
 def prev(date):
@@ -750,7 +826,8 @@ def unit_label(r, byid):
         return f"pozn. pod čarou č. {m[1]}" if m else "poznámka pod čarou"
     if r.section == "prefix":
         return "úvodní ustanovení"
-    return re.sub(r"\s+", " ", lab).strip() if lab else None
+    lab = re.sub(r"\s+", " ", lab).strip() if lab else None
+    return re.sub(r"^§ \S+ (?=§ )", "", lab) if lab else None      # malformed source path "§ 41b § 43"
 
 
 # ---------------------------------------------------------------- numbering
@@ -816,6 +893,11 @@ def numbering(law, a, rows, ctx, out, count):
             r = group[i - 1][1]
             for g in gone:
                 key = cite_key(f"{head}/{kind}_{g}")
+                if law.printed_inside(a.id, key):
+                    count["skip:designation printed, but not a unit in the data"] += 1
+                    continue
+                if law.db.execute("select 1 from future_prov where act_id=? and path=?", (a.id, f"{head}/{kind}_{g}")).fetchone():
+                    continue
                 if key in hist.first or key in hist.last or key in hist.touched:
                     count["gap explained by history"] += 1
                     continue

@@ -79,6 +79,29 @@ def en(key):
     return s
 
 
+def short_list(keys, name, word):
+    """'§ 2 odst. 2 písm. c), f) a g)' instead of repeating the common part."""
+    groups = []
+    for k in keys:
+        if groups and len(k) > 1 and groups[-1][0][:-1] == k[:-1] and groups[-1][0][-1].partition("_")[0] == k[-1].partition("_")[0]:
+            groups[-1].append(k)
+        else:
+            groups.append([k])
+    out = []
+    for g in groups:
+        rest = [re.sub(r":\d+$", "", k[-1].partition("_")[2]) + (")" if k[-1].startswith("pism_") else "") for k in g[1:]]
+        if name is en and rest:
+            if len(g[0]) > 1 and g[0][-1].startswith(("pism_", "odst_")) and "point" not in en(g[0]):
+                rest = ["(" + x.rstrip(")") + ")" for x in rest]
+        first = name(g[0]) if name is en else cs(g[0], "acc" if name is not cs else "nom")
+        out.append(first if not rest else ", ".join([first, *rest[:-1]]) + f" {word} " + rest[-1])
+    return listed(out, word)
+
+
+def acc(key):
+    return cs(key, "acc")
+
+
 def listed(items, word):
     items = list(dict.fromkeys(items))
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {word} " + items[-1]
@@ -117,8 +140,8 @@ def reference(f, acts):
         in_cs = names(tgt)[4] if own else {"zákon": "v zákoně", "vyhláška": "ve vyhlášce", "nařízení vlády": "v nařízení vlády", "dekret": "v dekretu", "ústavní zákon": "v ústavním zákoně"}.get(
             names(tgt)[0], "v předpise") + f" č. {tgt.citation}"
     if keys:
-        what_cs = listed([cs(k, "acc") for k in keys], "a")
-        what_en = listed([en(k) for k in keys], "and")
+        what_cs = short_list(keys, acc, "a")
+        what_en = short_list(keys, en, "and")
         many = len(keys) > 1
         head_cs = f"Text odkazuje na {what_cs} {of_cs}."
         head_en = f"The text refers to {what_en} {of_en}."
@@ -143,7 +166,7 @@ def reference(f, acts):
         w = "tato ustanovení nejsou" if many else "toto ustanovení není"
         if by and on:
             return (f"{head_cs} Od {day(on, 'cs')} tam {w}: odstranila {'je' if many else 'ho'} novela č. {by.citation}. Odkaz v textu zůstal.",
-                    f"{head_en} {'They have' if many else 'It has'} been gone since {day(on, 'en')}, removed by the amendment No. {by.citation}. The reference stayed in the text.")
+                    f"{head_en} {'They have' if many else 'It has'} been gone since {day(on, 'en')}, removed by amendment No. {by.citation}. The reference stayed in the text.")
         gone = f.get("gone_on")
         if gone:
             return (f"{head_cs} Od {day(gone, 'cs')} tam {w}, odkaz v textu přesto je.",
@@ -151,7 +174,7 @@ def reference(f, acts):
         return f"{head_cs} V účinném znění tam {w}.", f"{head_en} {'They are' if many else 'It is'} not in the text in force."
     if kind == "moved_target":
         news = [k for k in f.get("news") or [] if k]
-        to_cs, to_en = listed([cs(k) for k in news], "a"), listed([en(k) for k in news], "and")
+        to_cs, to_en = short_list(news, cs, "a"), short_list(news, en, "and")
         if f["proved"]:
             rest_cs, rest_en = "Pod číslem uvedeným v textu už žádné ustanovení není.", "Nothing is left under the number given in the text."
         else:
@@ -159,13 +182,15 @@ def reference(f, acts):
         gone = on or f.get("gone_on")
         if by and on:
             return (f"{head_cs} Novela č. {by.citation} ale ustanovení od {day(on, 'cs')} přečíslovala a tento obsah má dnes označení {to_cs}. {rest_cs}",
-                    f"{head_en} The amendment No. {by.citation} renumbered the provisions from {day(on, 'en')}, and this content is now {to_en}. {rest_en}")
+                    f"{head_en} Amendment No. {by.citation} renumbered the provisions from {day(on, 'en')}, and this content is now {to_en}. {rest_en}")
         since_cs = f" (od {day(gone, 'cs')})" if gone else ""
         since_en = f" (since {day(gone, 'en')})" if gone else ""
         return (f"{head_cs} Ustanovení však bylo přečíslováno a dnes má označení {to_cs}{since_cs}. {rest_cs}",
                 f"{head_en} The provision has been renumbered and is now {to_en}{since_en}. {rest_en}")
     if kind == "future_target":
         d = f["starts"]
+        if d > "2900":                                   # e-Sbírka's way to say that the day is not known yet
+            return (f"{head_cs} Toto ustanovení ještě neplatí a den, od kterého platit začne, zatím není stanoven.", f"{head_en} That provision is not in effect yet, and no date has been set for it.")
         return f"{head_cs} Toto ustanovení začne platit až {day(d, 'cs')}.", f"{head_en} That provision takes effect only on {day(d, 'en')}."
     if kind == "incomplete_citation":
         news = [k for k in f.get("news") or [] if k]
@@ -173,9 +198,13 @@ def reference(f, acts):
             up = cs([s for s in keys[0]][:next(i for i, s in enumerate(keys[0]) if s.startswith("odst_"))])
             return (f"{head_cs} {up[0].upper() + up[1:]} se ale na číslované odstavce nedělí. Čtenář ho najde, označení však nesedí.",
                     f"{head_en} But {en(up)} has no numbered paragraphs. A reader can find it, yet the citation does not fit.")
-        to_cs, to_en = listed([cs(k) for k in news], "a"), listed([en(k) for k in news], "and")
+        to_cs, to_en = short_list(news, cs, "a"), short_list(news, en, "and")
+        choices = f.get("choices") or []
+        if len(choices) > 1 and not many:
+            return (f"{head_cs} Přesně takto označené ustanovení tam není; v odkazu chybí jeden stupeň. Stejné označení se přitom opakuje na více místech ({short_list(choices[:6], cs, 'a')}), takže není zřejmé, které je míněno.",
+                    f"{head_en} Nothing there has exactly this designation; one level is missing from the citation. The same designation occurs in several places ({short_list(choices[:6], en, 'and')}), so it is not clear which one is meant.")
         why_cs = f" Odstavce {in_cs} přidala novela č. {by.citation} s účinností od {day(on, 'cs')}." if by and on else ""
-        why_en = f" The paragraphs were introduced by the amendment No. {by.citation} from {day(on, 'en')}." if by and on else ""
+        why_en = f" The paragraphs were introduced by amendment No. {by.citation} from {day(on, 'en')}." if by and on else ""
         return (f"{head_cs} Přesně takto označené ustanovení tam není; v odkazu chybí jeden stupeň. Nejbližší je {to_cs}.{why_cs}",
                 f"{head_en} Nothing there has exactly this designation; one level is missing from the citation. The closest is {to_en}.{why_en}")
     if kind in ("repealed_act", "future_act"):

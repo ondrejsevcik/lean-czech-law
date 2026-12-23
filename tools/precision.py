@@ -123,21 +123,22 @@ def main():
         law = lawdb.Law()
         chosen, sizes, earlier = draw(args.round, args.seed, args.size)
         for f in chosen:
-            print(evidence(law, f))
+            print(evidence(law, f) if f["id"] not in earlier else f"[{f['id']}] {f['kind']} {f['context']} {f['severity']} | {f['act']} {f['label']} | (judged before)")
         return
     r = score(args.round)
-    first = score("first") if args.round != "first" else None
+    tuning = [(x, score(x)) for x in ("first", "second") if x != args.round]
     n, k = r["sampled"], r["correct"]
     out = dict(seed=r["seed"], sampled=n, correct=k, unclear=r["unclear"], interval=wilson(k, n), weighted_estimate=r["weighted"],
                judge="AI model (Claude), not a lawyer",
-               method_cs=f"Náhodný vzorek {n} nálezů, vrstvený podle druhu, podkladu a místa v předpise. Vybral ho program až po poslední úpravě pravidel (semeno {r['seed']}). Každý nález posoudil jazykový model (AI), nikoli právník: přečetl "
-                         "odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
-               method_en=f"A random sample of {n} findings, stratified by family, basis and place in the act, drawn by a program after the last change of the rules (seed {r['seed']}). Each finding was judged by a language model (AI), not a lawyer, "
-                         "who read the citing text, the target act and its history. Unclear cases count as wrong. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
+               method_cs=f"Náhodný vzorek {n} nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno {r['seed']}). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli "
+                         "právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává "
+                         "takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
+               method_en=f"A random sample of {n} findings, stratified by family, basis and place in the act (seed {r['seed']}), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model "
+                         "(AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays "
+                         "as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
                strata=r["rows"], by_kind=r["by_kind"])
-    if first:
-        out["tuning_sample"] = dict(seed=first["seed"], sampled=first["sampled"], correct=first["correct"], unclear=first["unclear"], interval=wilson(first["correct"], first["sampled"]),
-                                    strata=first["rows"], by_kind=first["by_kind"], note="drawn first and used to improve the rules; not a measure of the published list")
+    out["tuning_samples"] = [dict(round=x, seed=t["seed"], sampled=t["sampled"], correct=t["correct"], unclear=t["unclear"], interval=wilson(t["correct"], t["sampled"]), by_kind=t["by_kind"],
+                                  note="used to improve the rules; not a measure of the published list") for x, t in tuning if t["sampled"]]
     with open(os.path.join(ROOT, "results/precision.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
         fh.write("\n")

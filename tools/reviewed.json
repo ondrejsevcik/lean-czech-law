@@ -1,5 +1,5 @@
 {
- "note": "Decisions made by reading single cases (AI model, not a lawyer). They only take findings away. one_off_acts: acts in force on paper whose task ended long ago or that settle past wrongs; old law and old names are meant there. old_acts_cited_on_purpose: 'citing act -> repealed act' where the text names the old act deliberately. old_names_used_on_purpose: 'act: name id' likewise for names of bodies and currencies.",
+ "note": "Decisions made by reading single cases (AI model, not a lawyer). They only take findings away. one_off_acts: acts in force on paper whose task ended long ago or that settle past wrongs; old law and old names are meant there. old_acts_cited_on_purpose: 'citing act -> repealed act' where the text names the old act deliberately. old_names_used_on_purpose: 'act: name id' likewise for names of bodies and currencies. provisions_cited_on_purpose: 'citing act -> cited act section'. It also holds cases where another act is meant.",
  "one_off_acts": {
   "107/1991 Sb.": "settlement of 1990 exchange-rate differences",
   "427/1990 Sb.": "small privatisation, auctions ended 1993",
@@ -20,7 +20,9 @@
   "142/1990 Sb.": "issue of coins in 1990",
   "185/2009 Sb.": "conversion of old medical specialisations",
   "31/2010 Sb.": "conversion of old specialisations",
-  "288/1990 Sb.": "reorganisation of ministries in 1990"
+  "288/1990 Sb.": "reorganisation of ministries in 1990",
+  "428/2012 Sb.": "settlement of church property",
+  "15/1993 Sb.": "takeover of federal bodies in 1993"
  },
  "old_acts_cited_on_purpose": {
   "565/1990 Sb. -> 72/1994 Sb.": "units created under the old act still exist, the old act is meant (see § 3063 of the Civil Code)",
@@ -55,11 +57,33 @@
   "107/2025 Sb. -> 65/2025 Sb.": "costs of a closed period",
   "451/2025 Sb. -> 61/2007 Sb.": "the number is a misprint, reported as such",
   "66/1988 Sb. -> 25/1956 Ú. l.": "issue number of the Official Gazette, not an act",
-  "277/1993 Sb. -> 126/1993 Sb.": "the act itself is an amendment"
+  "277/1993 Sb. -> 126/1993 Sb.": "the act itself is an amendment",
+  "334/2013 Sb. -> 149/2006 Sb.": "describes the control stamps of the old pattern",
+  "386/2025 Sb. -> 301/2025 Sb.": "decree issued anew every year",
+  "75/2007 Sb. -> 241/2004 Sb.": "earlier programme",
+  "36/1993 Sb. -> 35/1965 Sb.": "amendment of the Copyright Act of 1965"
  },
  "old_names_used_on_purpose": {
   "155/1995 Sb.: fed": "list of functions held before 1990",
   "96/2019 Sb.: kcs": "inscription on a coin",
-  "500/1990 Sb.: kcs": "budget settlement of the privatisation years"
+  "500/1990 Sb.: kcs": "budget settlement of the privatisation years",
+  "126/1992 Sb.: ovu": "list of property owners as of 1992",
+  "2/1993 Sb.: ecb": "preamble of the Charter as adopted in 1991",
+  "503/2012 Sb.: pf": "consents given in the past",
+  "181/2007 Sb.: fed": "archive of the former security forces",
+  "499/2004 Sb.: nv": "origin of archive records",
+  "35/2004 Sb.: minf": "title of a published guideline",
+  "634/2004 Sb.: ecb": "part of the title of Act 451/1991",
+  "155/1995 Sb.: nv": "list of functions held before 1990",
+  "140/1996 Sb.: fed": "archive of the former security forces",
+  "238/2014 Sb.: ecb": "picture on a coin",
+  "23/1991 Sb.: ecb": "constitutional act of 1991, wording may be kept on purpose"
+ },
+ "provisions_cited_on_purpose": {
+  "386/2025 Sb. -> 586/1992 Sb. par_30b": "depreciation begun under the old section",
+  "38/1994 Sb. -> 38/1994 Sb. par_15": "the present paragraph 5 is the one that fits",
+  "79/2007 Sb. -> 252/1997 Sb. par_86": "the quoted question means Act 326/2004",
+  "31/2001 Sb. -> 31/2001 Sb. priloha_10": "Annex 10 of the Geneva Convention is meant",
+  "31/2001 Sb. -> 31/2001 Sb. priloha_9": "annex of the Convention is meant"
  }
 }

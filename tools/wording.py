@@ -28,11 +28,11 @@ OUTDATED = [
     ("celr", r"\bcelní(?:ho|mu|m)? ředitelstv\w*", r"[Gg]enerální", "2012-12-31", "celní úřady a Generální ředitelství cel", "customs offices and the General Directorate of Customs", "celní ředitelství", "customs directorates", "17/2012 Sb."),
     ("finr", r"\bfinanční(?:ho|mu|m|ch)? ředitelstv\w*", r"[Gg]enerální|[Oo]dvolací", "2012-12-31", "Odvolací finanční ředitelství a finanční úřady", "the Appellate Financial Directorate and tax offices", "finanční ředitelství", "regional financial directorates", "456/2011 Sb."),
     ("ossz", r"\b[Oo]kresní\w* správ\w+ sociálního zabezpečení", r"\bbyl[aiy]?\b", "2023-12-31", "územní správy sociálního zabezpečení", "territorial social security administrations", "okresní správy sociálního zabezpečení", "district social security administrations", "412/2023 Sb."),
-    ("fed", r"\b[Ff]ederální(?:ho|mu|m)? (?:ministerstv\w+|statistick\w+ úřad\w*|úřad\w*)(?: [a-zá-ž]+){0,3}", r"výnos|\bbyl[aiy]?\b|vyhlášk\w+ [Ff]eder", "1992-12-31", "české orgány", "Czech authorities", "federální ministerstva a úřady", "federal ministries and offices", "542/1992 Sb."),
+    ("fed", r"\b[Ff]ederální(?:ho|mu|m)? (?:ministerstv\w+|statistick\w+ úřad\w*|úřad\w*)(?: [a-zá-ž]+){0,3}", r"výnos|\bbyl[aiy]?\b|vyhlášk\w+ [Ff]eder|příslušník|zařazen|působící", "1992-12-31", "české orgány", "Czech authorities", "federální ministerstva a úřady", "federal ministries and offices", "542/1992 Sb."),
     ("nv", r"\b(?:místní|městsk|okresní|krajsk|obvodní)\w* národní\w* výbor\w*|\bnárodní(?:ho|mu|m|ch|mi)? výbor(?:u|ů|em|y|ům)?\b", r"zemské národní|předsed|Vlastník|zánik|býval|v období", "1990-11-24", "obecní úřady a další správní úřady", "municipal and other administrative authorities", "národní výbory", "national committees", "294/1990 Sb."),
     ("ecb", r"\b(?:Česk\w+ a Slovensk\w+ Federativní\w* [Rr]epubli\w+|ČSFR)\b", r"zákon\w* (?:č|České a)|Vlastník|\bbyl[aiy]?\b|Ústavního soudu|Kancelář|vyhlášk|nařízení|Řád|vláda ČSFR", "1992-12-31", "Česká republika", "the Czech Republic", "Česká a Slovenská Federativní Republika", "the Czech and Slovak Federative Republic", "542/1992 Sb."),
     ("kcs", r"\bKčs\b|\bkorun\w* českosloven\w+", r"\bbyl[aiy]?\b|účet|kurs", "1993-02-07", "koruna česká", "the Czech koruna", "koruna československá (Kčs)", "the Czechoslovak koruna (Kčs)", "60/1993 Sb."),
-    ("es", r"(?:člensk\w+ stát\w*|států|rozpočt\w+|fond\w*|území|program\w*) Evropsk(?:ých|ého) společenství|\bv Evropském společenství", r"[Ss]mlouv|č\. ?\d|klasifikac|bývalé", "2009-11-30", "Evropská unie", "the European Union", "Evropská společenství", "the European Communities", None),
+    ("es", r"(?:člensk\w+ stát\w*|států|rozpočt\w+|fond\w*|území|program\w*) Evropsk(?:ých|ého) společenství|\bv Evropském společenství", r"[Ss]mlouv|č\. ?\d|klasifikac|bývalé|rezident|infrastruktur|usazení", "2009-11-30", "Evropská unie", "the European Union", "Evropská společenství", "the European Communities", None),
     ("obz", r"\bobchodní\w* zákoník\w*", r"č\. ?\d|\bbyl[aiy]?\b|vzniklá", "2013-12-31", "občanský zákoník a zákon o obchodních korporacích", "the Civil Code and the Business Corporations Act", "obchodní zákoník", "the Commercial Code", "513/1991 Sb."),
     ("prest", r"\bzákon\w* o přestupcích\b", r"č\. ?\d|některých", "2017-06-30", "zákon o odpovědnosti za přestupky a řízení o nich", "the Act on Liability for Offences", "zákon o přestupcích", "the Offences Act", "200/1990 Sb."),
 ]
@@ -40,7 +40,7 @@ OUTDATED = [(k, re.compile(rx), re.compile(no) if no else None, *rest) for k, rx
 SELF_SOURCE = {"272/1996 Sb.", "320/2002 Sb.", "298/1990 Sb.", "288/1990 Sb."}   # acts about these very bodies
 
 
-def scan(law, a, rows, ctx, links_of, out, count, past):
+def scan(law, a, rows, ctx, links_of, out, count, past, codes=()):
     from fault_scan import REVIEWED, local_context, unit_label
     byid = {r.id: r for r in rows}
     named = {}
@@ -75,7 +75,9 @@ def scan(law, a, rows, ctx, links_of, out, count, past):
         if a.role != "normative" or past or context not in ("operative", "annex") or r.section not in ("norma", "prilohy") or a.citation in SELF_SOURCE:
             continue
         plain = plain if plain is not None else links_of(r)[0]
-        for key, rx, no, last, *_ in OUTDATED:
+        for key, rx, no, last, *rest in OUTDATED:
+            if rest[-1] in codes:
+                continue                                  # already reported as a reference to that act
             for m in rx.finditer(plain):
                 x, y = cite.clause(plain, m.start(), m.end())
                 part = plain[x:y]

@@ -1,0 +1,134 @@
+"""Fault stage: citation parser, act resolution, renumbering, wording checks, sampling. No corpus needed."""
+import collections
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import cite  # noqa: E402
+import explain  # noqa: E402
+import fault_scan  # noqa: E402
+import lawdb  # noqa: E402
+import precision  # noqa: E402
+import wording  # noqa: E402
+
+
+def read(text):
+    return [cite.label(cite.segs_key(c.segs)) for ch in cite.parse(text) for c in ch.cites]
+
+
+class Parser(unittest.TestCase):
+    CASES = {
+        "podle § 52 odst. 1 písm. c) zákona": ["§ 52 odst. 1 písm. c)"],
+        "§ 5 až 9 a § 12": ["§ 5", "§ 9", "§ 12"],
+        "odst. 2 a 3": ["odst. 2", "odst. 3"],
+        "§ 5 odst. 1 písm. a) až c) a e)": ["§ 5 odst. 1 písm. a)", "§ 5 odst. 1 písm. c)", "§ 5 odst. 1 písm. e)"],
+        "písmene a) odstavce 1": ["odst. 1 písm. a)"],
+        "§ 21 až 24 a odstavci 3": ["§ 21", "§ 24", "odst. 3"],
+        "§ 19 písm. a) až d) odst. 3": ["§ 19 odst. 3 písm. a)", "§ 19 odst. 3 písm. d)"],
+        "§ 28 odst. 6, 30e odst. 1": ["§ 28 odst. 6"],
+        "čl. III odst. 2": ["čl. 3 odst. 2"],
+        "ve lhůtě podle § 5 a 3 dny": ["§ 5"],
+        "v bodě 16, 60 000 Kč": ["bod 16"],
+        "§ 11 odst. 1, 4 a § 13 a 14": ["§ 11 odst. 1", "§ 11 odst. 4", "§ 13", "§ 14"],
+        "přílohy č. 3 k této vyhlášce": ["příloha č. 3"],
+    }
+
+    def test_units(self):
+        for text, want in self.CASES.items():
+            self.assertEqual(read(text), want, text)
+
+    def test_which_act(self):
+        abbr = {cite.stem("vodního zákona"): 7}
+
+        def q(text):
+            ch = cite.parse(text)[0]
+            return cite.qualifier(text, ch.end, abbr)
+        self.assertEqual(q("§ 5 zákona č. 262/2006 Sb., zákoník práce"), ("act", "262/2006 Sb."))
+        self.assertEqual(q("§ 8 vodního zákona"), ("abbr", 7))
+        self.assertEqual(q("§ 8 tohoto zákona")[0], "self")
+        self.assertEqual(q("§ 8 téhož zákona")[0], "same")
+        self.assertEqual(q("čl. 4 nařízení Rady (ES) č. 40/1994")[0], "other")
+        self.assertEqual(q("§ 43a exekučního řádu")[0], "other")
+        self.assertEqual(q("§ 8, pokud")[0], None)
+
+    def test_links_keep_their_place(self):
+        text, links = cite.render('<var>a)</var> podle <a data-odkaz-id="5" href="#">§ 2 odst. 1</a>, <a data-odkaz-id="6"><sup>1</sup>)</a> konec')
+        self.assertEqual([(l.odkaz, text[l.start:l.end]) for l in links][0], (5, "§ 2 odst. 1"))
+
+
+class Renumbering(unittest.TestCase):
+    def history(self, moves, lost=()):
+        h = lawdb.History.__new__(lawdb.History)
+        h.moves, h.lost = collections.defaultdict(dict), collections.defaultdict(set)
+        for date, a, b in moves:
+            h.moves[date][a] = (b, 1)
+        for date, a in lost:
+            h.lost[date].add(a)
+        h.dates = sorted(h.moves)
+        return h
+
+    def test_follow(self):
+        h = self.history([("2010-01-01", ("par_5", "odst_2"), ("par_5", "odst_3")), ("2012-01-01", ("par_5",), ("par_6",))])
+        self.assertEqual(h.follow(("par_5", "odst_2"), "2009")[-1][2], ("par_6", "odst_3"))
+        self.assertEqual(h.follow(("par_5", "odst_2"), "2011")[-1][2], ("par_6", "odst_2"))
+        self.assertEqual(h.follow(("par_9",), "2009"), [])
+
+    def test_rewritten_unit_is_not_followed(self):
+        h = self.history([("2012-01-01", ("par_5",), ("par_6",))], [("2011-01-01", ("par_5",))])
+        self.assertIsNone(h.follow(("par_5",), "2009"))
+
+
+class Context(unittest.TestCase):
+    def test_deliberate_uses_of_old_law(self):
+        f = fault_scan.local_context
+        self.assertEqual(f("operative", "podle § 5 zákona č. 1/1990 Sb., ve znění účinném do 31. prosince 2005"), "as_of")
+        self.assertEqual(f("operative", "řízení zahájená podle dosavadních předpisů"), "transitional")
+        self.assertEqual(f("operative", "Zrušuje se vyhláška č. 5/1990 Sb."), "amending")
+        self.assertEqual(f("operative", "Žadatel postupuje podle § 5."), "operative")
+
+    def test_amendment_chain(self):
+        self.assertTrue(fault_scan.in_chain("zákona č. 1/1990 Sb., ve znění zákona č. 2/1991 Sb. a "))
+        self.assertFalse(fault_scan.in_chain("ve znění pozdějších předpisů, nebo podle "))
+
+
+class Wording(unittest.TestCase):
+    def twice(self, text):
+        m = wording.TWICE.search(text)
+        return bool(m) and (m[1].lower() in wording.FUNCTION or bool(wording.ADJECTIVE.match(m[1].lower())))
+
+    def test_doubled_words(self):
+        self.assertTrue(self.twice("postupuje podle podle § 5"))
+        self.assertTrue(self.twice("vydaných standardním standardním fondem"))
+        self.assertFalse(self.twice("ochranné zařízení zařízení bránící vzniku úrazů"))
+        self.assertFalse(self.twice("nedohodnou-li se se zaměstnavatelem"))
+
+    def test_months(self):
+        self.assertEqual(wording.DAYS["června"], 30)
+
+
+class Texts(unittest.TestCase):
+    def test_labels(self):
+        self.assertEqual(explain.en(("par_5", "odst_1", "pism_f")), "Section 5(1)(f)")
+        keys = [("par_2", "odst_2", "pism_c"), ("par_2", "odst_2", "pism_f"), ("par_2", "odst_2", "pism_g")]
+        self.assertEqual(explain.short_list(keys, explain.acc, "a"), "§ 2 odst. 2 písm. c), f) a g)")
+        self.assertEqual(explain.day("2026-01-01", "cs"), "1. ledna 2026")
+
+    def test_every_kind_has_names(self):
+        self.assertTrue(all(len(v) == 2 and all(v) for v in explain.KINDS.values()))
+
+
+class Sampling(unittest.TestCase):
+    def test_allocation(self):
+        sizes = {("a", "b", "operative"): 1000, ("a", "b", "footnote"): 3, ("a", "c", "annex"): 50}
+        n = precision.allocate(sizes, 60)
+        self.assertEqual(sum(n.values()), 60)
+        self.assertEqual(n["a", "b", "footnote"], 3)
+
+    def test_wilson(self):
+        lo, hi = precision.wilson(95, 100)
+        self.assertTrue(0.88 < lo < 0.95 < hi < 0.99)
+
+
+if __name__ == "__main__":
+    unittest.main()
