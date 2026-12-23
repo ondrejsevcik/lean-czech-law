@@ -51,6 +51,23 @@ Files are pretty-printed JSON `{"položky":[ {...}, ... ]}` with one key per lin
           src_path TEXT, tgt_act INT, tgt_path TEXT)
       old_prov(act_id INT, path TEXT, first_seen TEXT, last_seen TEXT) -- structural provisions of earlier versions
 
+  Additions made by the ingest (details: `docs/data-notes.md`):
+
+      act       + coll (sb|sm|ul0|ul1), class (PRAVPRED|DALSIAKT|MEZINAKT), title_cit, title_short, repealed_on,
+                  never_effective, version_from, version_to, gap (why there is no usable text; NULL = fine),
+                  nature (NOPRAKT new | CISTNOV pure amendment | SMISNOV mixed)
+      prov      + num (bare number), eff_from (own effective date); section also has: ppc (footnotes), zaver, other
+      ref       + odkaz_id (= data-odkaz-id in the text; several rows for a range), tgt_eli (act + version cited),
+                  how (path | anchor | ancestor; NULL iff tgt_prov is NULL), needs_review, url
+      amend     + vazba_id; tgt_act comes from src_path when a repeal has no target
+      old_prov  + anchor; also holds groups (cast, hlava, dil, oddil), pol, ppc, and acts that are only referred to
+      version(doc_id, act_id, eli, valid_from, valid_to, state) -- current|old|future|declared|withdrawn:*
+      future_prov(act_id, path, first_seen, anchor)             -- units of versions not yet in force
+
+  `path` omits the leading `dokument/`; `''` is the whole act. `anchor` is the e-Sbírka form `par_52-pism_c`, not unique.
+  `prov` covers Czech acts in force in all collections; filter `coll='sb'` for the Collection of Laws.
+  `tools/esb.py: clean()` strips markup from `prov.text`.
+
   `tools/show_act.py 262/2006 [§]` prints clean readable text of an act with provision labels.
 
 ## Layout and ownership

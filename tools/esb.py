@@ -4,6 +4,7 @@ Every dump is one JSON object {"položky":[ {...}, ... ]} printed one key per li
 line "{" and ends with a line "}," (or "}"), both at column 0. Splitting on that separator and reading
 single lines is much faster than a JSON parser.
 """
+import html
 import json
 import mmap
 import os
@@ -108,3 +109,40 @@ def field(name):
 
 def get(rec, key):
     return decode(raw_value(rec, key))
+
+
+# ---------------------------------------------------------------- text
+
+_FOOTNOTE = re.compile(r"(?:<a\b[^>]*>)?\s*<sup>\s*(\d+[a-z]*|\*+)\s*(?:</sup>\s*\)|\)\s*</sup>)\s*(?:</a>)?")
+_STEPS = [
+    (re.compile(r"<!--.*?-->", re.S), ""),
+    (re.compile(r"<img\b[^>]*?\balt=\"([^\"]*)\"[^>]*>"), r"[obrázek \1]"),
+    (re.compile(r"<img\b[^>]*>"), "[obrázek]"),
+    (re.compile(r"<sup>\s*(.*?)\s*</sup>", re.S), r"^\1"),
+    (re.compile(r"<sub>\s*(.*?)\s*</sub>", re.S), r"_\1"),
+    (re.compile(r"<br\s*/?>|</(?:p|div|tr|table)>"), "\n"),
+    (re.compile(r"</t[dh]>\s*(?=<t[dh]\b)"), " | "),
+    (re.compile(r"</?[A-Za-z][^>]*>"), ""),
+]
+
+
+def clean(text, footnotes=True):
+    """Readable text without markup. Footnote markers become '[pozn. 5]', or vanish with footnotes=False.
+
+    Table cells are joined with ' | ', rows and line breaks become newlines, x<sup>2</sup> becomes x^2.
+    """
+    if not text:
+        return ""
+    if text.startswith("<var><sup>"):       # the footnote itself: '<var><sup>26</sup>)</var> text'
+        head, _, rest = text.partition("</var>")
+        return f"{re.sub('<[^>]*>', '', head)} {clean(rest, footnotes)}".strip()
+    if "<sup>" in text:
+        text = _FOOTNOTE.sub(r" [pozn. \1]" if footnotes else "", text)
+    if "<" in text:
+        for pattern, new in _STEPS:
+            text = pattern.sub(new, text)
+    if "&" in text:
+        text = html.unescape(text)
+    text = text.replace("\xa0", " ").replace("\xad", "").replace("\u200b", "")
+    text = re.sub(r"[ \t]+", " ", text)
+    return re.sub(r" ?\n\s*", "\n", text).strip()

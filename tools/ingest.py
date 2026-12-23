@@ -38,7 +38,7 @@ CREATE TABLE act(id INTEGER PRIMARY KEY, eli TEXT, citation TEXT, year INT, numb
     kind TEXT, subtype TEXT, territory TEXT, valid_from TEXT, valid_to TEXT, status TEXT, role TEXT,
     version_eli TEXT, doc_id INT,
     coll TEXT, class TEXT, title_cit TEXT, title_short TEXT, repealed_on TEXT, never_effective INT,
-    version_from TEXT, version_to TEXT, gap TEXT);
+    version_from TEXT, version_to TEXT, gap TEXT, nature TEXT);
 CREATE TABLE version(doc_id INTEGER PRIMARY KEY, act_id INT, eli TEXT, valid_from TEXT, valid_to TEXT,
     state TEXT);
 CREATE TABLE prov(id INTEGER PRIMARY KEY, act_id INT, parent_id INT, ord INT, path TEXT, anchor TEXT,
@@ -89,7 +89,7 @@ def kind_of(segment):
     """'par_52a:2' -> 'par', 'prilohy:2' -> 'prilohy'; '' for the malformed segments such as '1a)'."""
     name = segment.partition(":")[0]
     head, sep, _ = name.partition("_")
-    return head if sep or len(head) > 2 else ""
+    return head if sep or (head.isalpha() and len(head) > 3) else ""
 
 
 def section_of(path):
@@ -145,6 +145,7 @@ SRC = '\n  "znění-fragment-zdroj" : '.encode()
 TGT = '\n  "znění-fragment-cíl" : '.encode()
 NOVEL = '\n  "znění-fragment-novela" : '.encode()
 TARGET_IRI = re.compile(rb'"iri" : "([^"]*)"')
+NATURE = re.compile("cis-esb-druh-právního-aktu/položka/(\\w+)".encode())
 CTX = {}
 
 
@@ -156,7 +157,11 @@ def init_worker(context):
 def scan_versions(job):
     path, lo, hi = job
     keys = ("v_eli", "v_doc", "v_from", "v_to", "v_ends", "v_never", "v_state", "v_meta")
-    return [tuple(esb.get(r, F[k]) for k in keys) for r in esb.records(path, lo, hi)]
+    out = []
+    for r in esb.records(path, lo, hi):
+        nature = NATURE.search(r)
+        out.append((*(esb.get(r, F[k]) for k in keys), nature and nature[1].decode()))
+    return out
 
 
 def scan_fragments(job):
@@ -273,15 +278,37 @@ def choose_versions(versions, metadata, snapshot):
     return "in_force", declared[-1], m, None
 
 
-AMENDING_TITLE = re.compile(
-    r"\b(mění|měn[ií]|doplňuj[eí]|změně|změnách|změny|doplnění|novelizuj\w+|zrušuj[eí]|zrušení|ruší)\b", re.I)
+PLACEHOLDER = "právě digitalizujeme"      # stands in for the text of acts promulgated days ago
+LAW = r"(ústavn|zákon|vyhlášk|nařízen|vládn|dekret|předpis|směrnic|příloh|ustanoven|někter|část|§|nariaden|niektor|ustanoven)"
+# The title opens with an amendment of legislation ("Zákon, kterým se mění zákon č. ..."), Czech or Slovak.
+AMENDING_LEAD = re.compile(
+    r"^[^,]*(,\s*|\s)(kter\w+|jím\w*|jíž|ktor\w+) (se|sa) (částečně |čiastočne |dále )?"
+    r"(mění|doplňuj\w*|zrušuj\w*|ruší|pozměňuj\w*|mení|menia|dopĺňa\w*)"
+    r"( a (doplňuj\w*|mění|zrušuj\w*|dopĺňa\w*))? \W*(\S+ ){0,2}?" + LAW, re.I)
+AMENDING_WORD = re.compile(
+    r"\b(mění|změn\w*|pozměňuj\w*|doplňuj\w*|doplněn\w*|zrušuj\w*|zrušen\w*|ruší|mení|menia|zmen\w*|dopĺňa\w*|zruš\w*)\b", re.I)
+AMENDING_TEXT = re.compile(
+    r"(se|sa) (dále )?(mění|doplňuj|zrušuj|ruší|vkládá|nahrazuj|vypouští|mení|dopĺňa)|(zrušuj|mění|doplňuj|vypouští)\w* se|"
+    r"pozbýv|zní:|znějí:|prodlužuje se", re.I)
 
 
-def role_of(act, sections, body_units):
-    """normative | amending | other, from the act class and the document structure (see docs/data-notes.md)."""
-    if act["class"] != "PRAVPRED" or act["subtype"] in ("ZNENIUPL", "OZNREDAK", "NALEZ", "SDELENI", "SDELENIUS"):
+def role_of(act, sections, units, amending_units):
+    """normative | amending | other, from the act class, title and structure (see docs/data-notes.md).
+
+    units: numbered §/articles; amending_units: those whose subtree contains amending language.
+    """
+    if act["class"] != "PRAVPRED":
         return "other"
-    if "novela" in sections and "norma" not in sections:
+    title = act["title"] or ""
+    if not sections & {"norma", "novela"}:      # provisions not loaded, or no body in the version in force
+        return "amending" if act["nature"] == "CISTNOV" or AMENDING_LEAD.search(title) else "normative"
+    if act["nature"] == "CISTNOV" or "norma" not in sections:
+        # e-Sbirka files a few self-standing acts under "novela" (e.g. 260/2016, 565/2004).
+        if AMENDING_WORD.search(title) or 2 * amending_units >= units:
+            return "amending"
+        return "normative"
+    # Older amendments, and transitional articles of newer ones, are filed under "norma".
+    if AMENDING_LEAD.search(title) and amending_units:
         return "amending"
     return "normative"
 
@@ -294,11 +321,11 @@ def build_acts(workers, snapshot, log):
     by_act, states = collections.defaultdict(list), collections.Counter()
     unlisted = []
     for part in scan(workers, scan_versions, "001"):
-        for eli, doc, start, end, ends, never, state, meta in part:
+        for eli, doc, start, end, ends, never, state, meta, nature in part:
             states[state] += 1
             act, date, _ = split_iri(eli + "/dokument")
             v = {"doc": doc, "eli": eli.lstrip("/"), "date": date, "start": start, "end": end,
-                 "never": never, "meta": meta, "state": state}
+                 "never": never, "meta": meta, "state": state, "nature": nature}
             # 002 lists only the valid document of each version; 001 also keeps superseded and withdrawn ones.
             if doc in listed:
                 by_act[act].append(v)
@@ -321,6 +348,7 @@ def build_acts(workers, snapshot, log):
             "repealed_on": m["metadata-datum-zrušení"],
             "never_effective": int(any(v["never"] for v in by_act[eli])),
             "version_from": version and version["start"], "version_to": version and version["end"],
+            "nature": next((v["nature"] for v in by_act[eli] if v["nature"]), None),
             "gap": gap, "versions": by_act[eli]})
     number_key = lambda s: (int(re.search(r"\d+", s)[0]), s)
     acts.sort(key=lambda a: (["sb", "sm", "ul0", "ul1"].index(a["coll"]), a["year"], number_key(a["number"])))
@@ -361,7 +389,8 @@ class Builder:
         finally:
             if os.path.exists(tmp):
                 os.unlink(tmp)
-        self.log(f"written {out} ({os.path.getsize(out) / 2**20:.0f} MB)")
+        child = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 2**30
+        self.log(f"written {out} ({os.path.getsize(out) / 2**20:.0f} MB); largest worker {child:.1f}G")
 
     def build(self):
         args, snapshot = self.args, self.args.snapshot
@@ -406,7 +435,10 @@ class Builder:
                     continue
                 if state == "future":
                     self.future[v["doc"]] = (a["id"], v["start"])
-                elif v["date"] != "0000-00-00" or not has_dates:
+                elif state == "declared" and has_dates:
+                    # Counts as history of its first day only: catches units dropped before taking effect.
+                    self.old[v["doc"]] = (a["id"], v["start"], v["start"])
+                else:
                     # Acts without loaded provisions (repealed, Slovak, pending): all versions are history.
                     end = v["end"] or (a["valid_to"] if a["status"] == "repealed" else None)
                     self.old[v["doc"]] = (a["id"], v["start"], end or "9999-12-31")
@@ -468,7 +500,7 @@ class Builder:
         rows.sort(key=lambda r: r[1])
         by_path, seen_anchor, out = {}, {}, []
         stack = []      # (hierarchy such as '/2/1/', id, path)
-        sections, body = set(), 0
+        sections, unit, units, amending = set(), None, set(), set()
         for _, _, path, frag, label, num, eff, tree in rows:
             if path == "":
                 continue
@@ -489,16 +521,24 @@ class Builder:
             if anchor:
                 seen_anchor[anchor] = None if anchor in seen_anchor else next_id
             sections.add(section)
-            body += section == "norma" and "/" in path
-            out.append((next_id, act["id"], parent and parent[1], len(out) + 1, path, anchor,
-                        kind_of(path.rpartition("/")[2]) or "other", label, text, frag, ftype, section, num, eff))
+            kind = kind_of(path.rpartition("/")[2]) or "other"
+            if section in ("norma", "novela"):
+                if kind in ("par", "cl"):
+                    unit = path
+                    units.add(unit)
+                if text and AMENDING_TEXT.search(text):
+                    amending.add(unit)
+            out.append((next_id, act["id"], parent and parent[1], len(out) + 1, path, anchor, kind, label,
+                        text, frag, ftype, section, num, eff))
             stack.append((tree, next_id, path))
             next_id += 1
         self.paths[act["id"]] = by_path
         self.anchors[act["id"]] = seen_anchor
-        act["role"] = role_of(act, sections, body)
+        act["role"] = role_of(act, sections, len(units), len(amending))
         if not out:
             act["gap"] = "the version has no fragments in dump 003"
+        elif any(r[8] and PLACEHOLDER in r[8] for r in out[:6]):
+            act["gap"] = "text not digitised yet, e-Sbirka shows a placeholder"
         return out, next_id
 
     def resolve(self, act_id, path):
@@ -556,7 +596,7 @@ class Builder:
     def save_acts(self):
         columns = [r[1] for r in self.db.execute("PRAGMA table_info(act)")]
         for a in self.acts:
-            a["role"] = a["role"] or role_of(a, set(), 0)
+            a["role"] = a["role"] or role_of(a, set(), 0, 0)
         self.db.executemany(f"INSERT INTO act VALUES({','.join('?' * len(columns))})",
                             ([a[c] for c in columns] for a in self.acts))
 
