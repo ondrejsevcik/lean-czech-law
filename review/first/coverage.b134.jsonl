@@ -1,0 +1,4 @@
+{"act": "91/2012", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten v pořadí, 4 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 134"}
+{"act": "441/2003", "range": "all", "read_fully": true, "notes": "Celý zákon včetně příloh a poznámek přečten v pořadí, bez kandidátů. Pozn. 11e je už v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 134"}
+{"act": "104/2008", "range": "all", "read_fully": true, "notes": "Celý zákon včetně novelizačních částí a poznámek přečten v pořadí, 4 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 134"}
+{"act": "42/1994", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten v pořadí, bez kandidátů. Zastaralost pojmu penzijní fond nezaznamenána: řeší ji § 171 až 193 zákona č. 427/2011 Sb. Odkazy v § 36 odst. 1 a § 3 odst. 2 jsou už v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 134"}
