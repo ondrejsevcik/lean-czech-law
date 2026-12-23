@@ -1,0 +1,712 @@
+{
+ "seed": 7411,
+ "sampled": 215,
+ "correct": 205,
+ "unclear": 1,
+ "interval": [
+  0.9165,
+  0.9745
+ ],
+ "weighted_estimate": 0.9838,
+ "judge": "AI model (Claude), not a lawyer",
+ "method_cs": "Náhodný vzorek 215 nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno 7411). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
+ "method_en": "A random sample of 215 findings, stratified by family, basis and place in the act (seed 7411), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model (AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
+ "strata": [
+  {
+   "family": "numbering",
+   "basis": "proved",
+   "context": "amending",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ],
+   "population": 1
+  },
+  {
+   "family": "numbering",
+   "basis": "proved",
+   "context": "historical",
+   "sampled": 6,
+   "correct": 5,
+   "unclear": 0,
+   "interval": [
+    0.4365,
+    0.9699
+   ],
+   "population": 12
+  },
+  {
+   "family": "numbering",
+   "basis": "proved",
+   "context": "operative",
+   "sampled": 17,
+   "correct": 16,
+   "unclear": 0,
+   "interval": [
+    0.7302,
+    0.9895
+   ],
+   "population": 51
+  },
+  {
+   "family": "numbering",
+   "basis": "proved",
+   "context": "transitional",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ],
+   "population": 1
+  },
+  {
+   "family": "outdated",
+   "basis": "mechanical",
+   "context": "annex",
+   "sampled": 6,
+   "correct": 6,
+   "unclear": 0,
+   "interval": [
+    0.6097,
+    1
+   ],
+   "population": 9
+  },
+  {
+   "family": "outdated",
+   "basis": "mechanical",
+   "context": "operative",
+   "sampled": 20,
+   "correct": 16,
+   "unclear": 1,
+   "interval": [
+    0.584,
+    0.9193
+   ],
+   "population": 70
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "amending",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ],
+   "population": 1
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "annex",
+   "sampled": 7,
+   "correct": 7,
+   "unclear": 0,
+   "interval": [
+    0.6457,
+    1
+   ],
+   "population": 46
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "footnote",
+   "sampled": 11,
+   "correct": 11,
+   "unclear": 0,
+   "interval": [
+    0.7412,
+    1
+   ],
+   "population": 231
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "historical",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ],
+   "population": 1
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "operative",
+   "sampled": 31,
+   "correct": 31,
+   "unclear": 0,
+   "interval": [
+    0.8897,
+    1.0
+   ],
+   "population": 173
+  },
+  {
+   "family": "reference",
+   "basis": "mechanical",
+   "context": "transitional",
+   "sampled": 2,
+   "correct": 2,
+   "unclear": 0,
+   "interval": [
+    0.3424,
+    1
+   ],
+   "population": 2
+  },
+  {
+   "family": "reference",
+   "basis": "proved",
+   "context": "annex",
+   "sampled": 15,
+   "correct": 13,
+   "unclear": 0,
+   "interval": [
+    0.6212,
+    0.9626
+   ],
+   "population": 175
+  },
+  {
+   "family": "reference",
+   "basis": "proved",
+   "context": "footnote",
+   "sampled": 38,
+   "correct": 38,
+   "unclear": 0,
+   "interval": [
+    0.9082,
+    1
+   ],
+   "population": 2464
+  },
+  {
+   "family": "reference",
+   "basis": "proved",
+   "context": "operative",
+   "sampled": 43,
+   "correct": 41,
+   "unclear": 0,
+   "interval": [
+    0.8454,
+    0.9872
+   ],
+   "population": 339
+  },
+  {
+   "family": "wording",
+   "basis": "mechanical",
+   "context": "annex",
+   "sampled": 6,
+   "correct": 6,
+   "unclear": 0,
+   "interval": [
+    0.6097,
+    1
+   ],
+   "population": 6
+  },
+  {
+   "family": "wording",
+   "basis": "mechanical",
+   "context": "footnote",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ],
+   "population": 1
+  },
+  {
+   "family": "wording",
+   "basis": "mechanical",
+   "context": "operative",
+   "sampled": 8,
+   "correct": 8,
+   "unclear": 0,
+   "interval": [
+    0.6756,
+    1
+   ],
+   "population": 14
+  }
+ ],
+ "by_kind": [
+  {
+   "kind": "abolished_authority",
+   "sampled": 11,
+   "correct": 9,
+   "unclear": 0,
+   "interval": [
+    0.523,
+    0.9486
+   ]
+  },
+  {
+   "kind": "abolished_currency",
+   "sampled": 2,
+   "correct": 2,
+   "unclear": 0,
+   "interval": [
+    0.3424,
+    1
+   ]
+  },
+  {
+   "kind": "abolished_state",
+   "sampled": 11,
+   "correct": 9,
+   "unclear": 1,
+   "interval": [
+    0.523,
+    0.9486
+   ]
+  },
+  {
+   "kind": "doubled_word",
+   "sampled": 14,
+   "correct": 14,
+   "unclear": 0,
+   "interval": [
+    0.7847,
+    1
+   ]
+  },
+  {
+   "kind": "duplicate",
+   "sampled": 16,
+   "correct": 16,
+   "unclear": 0,
+   "interval": [
+    0.8064,
+    1
+   ]
+  },
+  {
+   "kind": "future_target",
+   "sampled": 2,
+   "correct": 2,
+   "unclear": 0,
+   "interval": [
+    0.3424,
+    1
+   ]
+  },
+  {
+   "kind": "impossible_date",
+   "sampled": 1,
+   "correct": 1,
+   "unclear": 0,
+   "interval": [
+    0.2065,
+    1
+   ]
+  },
+  {
+   "kind": "incomplete_citation",
+   "sampled": 15,
+   "correct": 15,
+   "unclear": 0,
+   "interval": [
+    0.7961,
+    1
+   ]
+  },
+  {
+   "kind": "missing_target",
+   "sampled": 6,
+   "correct": 4,
+   "unclear": 0,
+   "interval": [
+    0.3,
+    0.9032
+   ]
+  },
+  {
+   "kind": "moved_target",
+   "sampled": 42,
+   "correct": 42,
+   "unclear": 0,
+   "interval": [
+    0.9162,
+    1
+   ]
+  },
+  {
+   "kind": "numbering_gap",
+   "sampled": 9,
+   "correct": 7,
+   "unclear": 0,
+   "interval": [
+    0.4526,
+    0.9368
+   ]
+  },
+  {
+   "kind": "repealed_act",
+   "sampled": 42,
+   "correct": 42,
+   "unclear": 0,
+   "interval": [
+    0.9162,
+    1
+   ]
+  },
+  {
+   "kind": "repealed_code_name",
+   "sampled": 2,
+   "correct": 2,
+   "unclear": 0,
+   "interval": [
+    0.3424,
+    1
+   ]
+  },
+  {
+   "kind": "repealed_target",
+   "sampled": 37,
+   "correct": 35,
+   "unclear": 0,
+   "interval": [
+    0.823,
+    0.985
+   ]
+  },
+  {
+   "kind": "wrong_act_number",
+   "sampled": 5,
+   "correct": 5,
+   "unclear": 0,
+   "interval": [
+    0.5655,
+    1
+   ]
+  }
+ ],
+ "tuning_samples": [
+  {
+   "round": "first",
+   "seed": 11,
+   "sampled": 210,
+   "correct": 190,
+   "unclear": 4,
+   "interval": [
+    0.8575,
+    0.9375
+   ],
+   "by_kind": [
+    {
+     "kind": "abolished_authority",
+     "sampled": 15,
+     "correct": 12,
+     "unclear": 0,
+     "interval": [
+      0.5481,
+      0.9295
+     ]
+    },
+    {
+     "kind": "abolished_currency",
+     "sampled": 3,
+     "correct": 3,
+     "unclear": 0,
+     "interval": [
+      0.4385,
+      1
+     ]
+    },
+    {
+     "kind": "abolished_state",
+     "sampled": 5,
+     "correct": 5,
+     "unclear": 0,
+     "interval": [
+      0.5655,
+      1
+     ]
+    },
+    {
+     "kind": "doubled_word",
+     "sampled": 14,
+     "correct": 14,
+     "unclear": 0,
+     "interval": [
+      0.7847,
+      1
+     ]
+    },
+    {
+     "kind": "duplicate",
+     "sampled": 13,
+     "correct": 13,
+     "unclear": 0,
+     "interval": [
+      0.7719,
+      1
+     ]
+    },
+    {
+     "kind": "incomplete_citation",
+     "sampled": 12,
+     "correct": 11,
+     "unclear": 1,
+     "interval": [
+      0.6461,
+      0.9851
+     ]
+    },
+    {
+     "kind": "missing_target",
+     "sampled": 11,
+     "correct": 9,
+     "unclear": 0,
+     "interval": [
+      0.523,
+      0.9486
+     ]
+    },
+    {
+     "kind": "moved_target",
+     "sampled": 51,
+     "correct": 45,
+     "unclear": 3,
+     "interval": [
+      0.7662,
+      0.945
+     ]
+    },
+    {
+     "kind": "numbering_gap",
+     "sampled": 10,
+     "correct": 8,
+     "unclear": 0,
+     "interval": [
+      0.4902,
+      0.9433
+     ]
+    },
+    {
+     "kind": "repealed_act",
+     "sampled": 39,
+     "correct": 37,
+     "unclear": 0,
+     "interval": [
+      0.8311,
+      0.9858
+     ]
+    },
+    {
+     "kind": "repealed_code_name",
+     "sampled": 5,
+     "correct": 5,
+     "unclear": 0,
+     "interval": [
+      0.5655,
+      1
+     ]
+    },
+    {
+     "kind": "repealed_target",
+     "sampled": 29,
+     "correct": 25,
+     "unclear": 0,
+     "interval": [
+      0.6944,
+      0.945
+     ]
+    },
+    {
+     "kind": "wrong_act_number",
+     "sampled": 3,
+     "correct": 3,
+     "unclear": 0,
+     "interval": [
+      0.4385,
+      1
+     ]
+    }
+   ],
+   "note": "used to improve the rules; not a measure of the published list"
+  },
+  {
+   "round": "second",
+   "seed": 20261223,
+   "sampled": 215,
+   "correct": 205,
+   "unclear": 1,
+   "interval": [
+    0.9165,
+    0.9745
+   ],
+   "by_kind": [
+    {
+     "kind": "abolished_authority",
+     "sampled": 14,
+     "correct": 13,
+     "unclear": 0,
+     "interval": [
+      0.6853,
+      0.9873
+     ]
+    },
+    {
+     "kind": "abolished_currency",
+     "sampled": 2,
+     "correct": 2,
+     "unclear": 0,
+     "interval": [
+      0.3424,
+      1
+     ]
+    },
+    {
+     "kind": "abolished_state",
+     "sampled": 8,
+     "correct": 7,
+     "unclear": 0,
+     "interval": [
+      0.5291,
+      0.9776
+     ]
+    },
+    {
+     "kind": "doubled_word",
+     "sampled": 14,
+     "correct": 14,
+     "unclear": 0,
+     "interval": [
+      0.7847,
+      1
+     ]
+    },
+    {
+     "kind": "duplicate",
+     "sampled": 17,
+     "correct": 17,
+     "unclear": 0,
+     "interval": [
+      0.8157,
+      1
+     ]
+    },
+    {
+     "kind": "future_target",
+     "sampled": 3,
+     "correct": 3,
+     "unclear": 0,
+     "interval": [
+      0.4385,
+      1
+     ]
+    },
+    {
+     "kind": "impossible_date",
+     "sampled": 1,
+     "correct": 1,
+     "unclear": 0,
+     "interval": [
+      0.2065,
+      1
+     ]
+    },
+    {
+     "kind": "incomplete_citation",
+     "sampled": 18,
+     "correct": 18,
+     "unclear": 0,
+     "interval": [
+      0.8241,
+      1
+     ]
+    },
+    {
+     "kind": "missing_target",
+     "sampled": 12,
+     "correct": 10,
+     "unclear": 0,
+     "interval": [
+      0.552,
+      0.953
+     ]
+    },
+    {
+     "kind": "moved_target",
+     "sampled": 34,
+     "correct": 32,
+     "unclear": 1,
+     "interval": [
+      0.8091,
+      0.9837
+     ]
+    },
+    {
+     "kind": "numbering_gap",
+     "sampled": 8,
+     "correct": 6,
+     "unclear": 0,
+     "interval": [
+      0.4093,
+      0.9285
+     ]
+    },
+    {
+     "kind": "repealed_act",
+     "sampled": 48,
+     "correct": 48,
+     "unclear": 0,
+     "interval": [
+      0.9259,
+      1.0
+     ]
+    },
+    {
+     "kind": "repealed_code_name",
+     "sampled": 2,
+     "correct": 2,
+     "unclear": 0,
+     "interval": [
+      0.3424,
+      1
+     ]
+    },
+    {
+     "kind": "repealed_target",
+     "sampled": 30,
+     "correct": 28,
+     "unclear": 0,
+     "interval": [
+      0.7868,
+      0.9815
+     ]
+    },
+    {
+     "kind": "wrong_act_number",
+     "sampled": 4,
+     "correct": 4,
+     "unclear": 0,
+     "interval": [
+      0.5101,
+      1
+     ]
+    }
+   ],
+   "note": "used to improve the rules; not a measure of the published list"
+  }
+ ]
+}

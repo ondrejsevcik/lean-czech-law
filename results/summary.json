@@ -1,0 +1,214 @@
+{
+ "snapshot_date": "2026-12-23",
+ "acts": {
+  "in_force": 8351,
+  "total": 17277
+ },
+ "references": {
+  "total": 1056977,
+  "checked": 950772,
+  "from_text": 1936,
+  "not_certain": 32514,
+  "unused_footnotes": 851,
+  "deliberate": {
+   "transitional": 1905,
+   "amending": 3607,
+   "as_of": 8,
+   "historical": 44136
+  }
+ },
+ "faults": {
+  "total": 3597,
+  "by_family": {
+   "reference": 3432,
+   "outdated": 79,
+   "numbering": 65,
+   "wording": 21
+  },
+  "by_basis": {
+   "proved": 3043,
+   "mechanical": 554
+  },
+  "by_severity": {
+   "low": 3104,
+   "medium": 453,
+   "high": 40
+  },
+  "by_context": {
+   "footnote": 2696,
+   "operative": 647,
+   "annex": 236,
+   "historical": 13,
+   "transitional": 3,
+   "amending": 2
+  },
+  "by_kind": {
+   "repealed_act": 2253,
+   "repealed_target": 534,
+   "moved_target": 399,
+   "incomplete_citation": 142,
+   "missing_target": 68,
+   "abolished_authority": 47,
+   "duplicate": 46,
+   "abolished_state": 22,
+   "doubled_word": 20,
+   "numbering_gap": 19,
+   "wrong_act_number": 19,
+   "future_target": 9,
+   "missing_act": 7,
+   "abolished_currency": 5,
+   "repealed_code_name": 5,
+   "future_act": 1,
+   "impossible_date": 1
+  },
+  "core": {
+   "total": 883,
+   "acts": 409,
+   "by_family": {
+    "reference": 733,
+    "outdated": 79,
+    "numbering": 51,
+    "wording": 20
+   },
+   "by_kind": {
+    "repealed_target": 273,
+    "moved_target": 243,
+    "repealed_act": 96,
+    "missing_target": 56,
+    "incomplete_citation": 54,
+    "abolished_authority": 47,
+    "duplicate": 37,
+    "abolished_state": 22,
+    "doubled_word": 20,
+    "numbering_gap": 14,
+    "future_target": 9,
+    "abolished_currency": 5,
+    "repealed_code_name": 5,
+    "missing_act": 1,
+    "wrong_act_number": 1
+   },
+   "by_severity": {
+    "medium": 453,
+    "low": 390,
+    "high": 40
+   }
+  },
+  "acts": 1034,
+  "with_known_cause": 702,
+  "read_from_text": 82
+ },
+ "readings": {
+  "candidates": 47,
+  "waiting for the second reading": 47
+ },
+ "doubtful": 0,
+ "kinds": {
+  "missing_target": {
+   "cs": "Odkaz na neexistující ustanovení",
+   "en": "Reference to a provision that does not exist"
+  },
+  "repealed_target": {
+   "cs": "Odkaz na zrušené ustanovení",
+   "en": "Reference to a provision that is gone"
+  },
+  "moved_target": {
+   "cs": "Odkaz na přečíslované ustanovení",
+   "en": "Reference to a renumbered provision"
+  },
+  "future_target": {
+   "cs": "Odkaz na ustanovení, které ještě neplatí",
+   "en": "Reference to a provision not yet in effect"
+  },
+  "incomplete_citation": {
+   "cs": "Nepřesný odkaz",
+   "en": "Imprecise reference"
+  },
+  "repealed_act": {
+   "cs": "Odkaz na zrušený předpis",
+   "en": "Reference to a repealed act"
+  },
+  "future_act": {
+   "cs": "Odkaz na předpis, který ještě není účinný",
+   "en": "Reference to an act not yet in force"
+  },
+  "missing_act": {
+   "cs": "Číslo předpisu, který neexistuje",
+   "en": "Number of an act that does not exist"
+  },
+  "wrong_act_number": {
+   "cs": "Chybné číslo předpisu",
+   "en": "Wrong act number"
+  },
+  "duplicate": {
+   "cs": "Dvě ustanovení se stejným označením",
+   "en": "Two provisions with the same designation"
+  },
+  "numbering_gap": {
+   "cs": "Přeskočené číslo nebo písmeno",
+   "en": "Skipped number or letter"
+  },
+  "doubled_word": {
+   "cs": "Zdvojené slovo",
+   "en": "Doubled word"
+  },
+  "impossible_date": {
+   "cs": "Datum, které neexistuje",
+   "en": "Date that does not exist"
+  },
+  "abolished_authority": {
+   "cs": "Úřad, který už neexistuje",
+   "en": "Authority that no longer exists"
+  },
+  "abolished_state": {
+   "cs": "Stát nebo společenství, které už neexistuje",
+   "en": "State or community that no longer exists"
+  },
+  "abolished_currency": {
+   "cs": "Měna, která už neplatí",
+   "en": "Currency no longer in use"
+  },
+  "repealed_code_name": {
+   "cs": "Zrušený zákon uvedený jménem",
+   "en": "Repealed code cited by name"
+  }
+ },
+ "featured": [
+  "ref-2012-275-62c3957",
+  "ref-2021-94-0762d9a",
+  "ref-2008-273-d06b6fa",
+  "ref-2015-206-cd01d3e",
+  "out-1950-191-04c745c",
+  "ref-2015-340-317c7f5",
+  "out-1992-395-c54b543",
+  "ref-2006-262-f3b1475",
+  "ref-2001-247-aff1891",
+  "ref-2025-408-ab86ad8",
+  "wor-2001-320-c52d1dd"
+ ],
+ "gaps": [
+  {
+   "cs": "U 32 514 odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
+   "en": "For 32,514 citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."
+  },
+  {
+   "cs": "Odkazy na předpisy Evropské unie a na mezinárodní smlouvy nekontrolujeme, jejich texty v datech nejsou nebo mají jiné členění.",
+   "en": "References to EU legislation and to treaties are not checked; their texts are not in the data or are structured differently."
+  },
+  {
+   "cs": "Odkazy uvnitř příloh (body, písmena, tabulky) kontrolujeme jen zčásti. Číslování příloh je v datech nejednotné.",
+   "en": "References inside annexes (points, letters, tables) are checked only in part. The numbering of annexes is inconsistent in the data."
+  },
+  {
+   "cs": "U odkazu na ustanovení, které existuje, většinou nevíme, zda ještě obsahuje to, co měl autor na mysli. Hlásíme jen případy, kde přečíslování dokládají data e-Sbírky.",
+   "en": "When the cited provision exists, we mostly cannot tell whether it still says what the author meant. We report only cases where e-Sbírka's own data show the renumbering."
+  },
+  {
+   "cs": "Poznámky pod čarou nejsou závazné. Zastaralé odkazy v nich počítáme zvlášť.",
+   "en": "Footnotes are not binding. Outdated references in them are counted separately."
+  },
+  {
+   "cs": "Několik desítek případů jsme vyřadili po přečtení, protože text staré právo nebo starý název uvádí záměrně. Seznam s důvody je v souboru tools/reviewed.json.",
+   "en": "Several dozen cases were dropped after reading, because the text names old law or an old body on purpose. The list with reasons is in tools/reviewed.json."
+  }
+ ]
+}
