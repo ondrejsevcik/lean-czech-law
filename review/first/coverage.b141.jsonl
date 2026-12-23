@@ -1,0 +1,6 @@
+{"act": "159/1999", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten v pořadí, 4 kandidáti. Odkaz na § 2549a občanského zákoníku v § 9b už je v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 141"}
+{"act": "360/1992", "range": "all", "read_fully": true, "notes": "Celý zákon včetně přílohy a poznámek přečten v pořadí, 4 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 141"}
+{"act": "229/1991", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten v pořadí, 3 kandidáti. Zmínky o pozemkovém fondu nezaznamenány: nástupnictví upravuje § 22 zákona č. 503/2012 Sb.", "reader": "claude-opus-5-6, first reader, batch 141"}
+{"act": "226/2013", "range": "all", "read_fully": true, "notes": "Celý zákon včetně přílohy a poznámek přečten v pořadí, bez kandidátů.", "reader": "claude-opus-5-6, first reader, batch 141"}
+{"act": "312/2006", "range": "all", "read_fully": true, "notes": "Celý zákon včetně poznámek přečten v pořadí, 5 kandidátů.", "reader": "claude-opus-5-6, first reader, batch 141"}
+{"act": "179/2018", "range": "all", "read_fully": true, "notes": "Celý zákon (dva paragrafy) přečten, bez kandidátů.", "reader": "claude-opus-5-6, first reader, batch 141"}
