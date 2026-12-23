@@ -1,6 +1,7 @@
 import CzLaw.Data.Sb1963_01
 import CzLaw.Data.Sb1977_01
 import CzLaw.Data.Sb1982_01
+import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1990_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
@@ -52,24 +53,6 @@ import CzLaw.Data.Sb2025_04
 namespace CzLaw
 
 namespace Faults
-
-/-- 45/2007 Sb., § 2 odst. 1 písm. a) Nařízení vlády o stanovení některých podmínek poskytování oddělené platby za cukr pěstitelům cukrové řepy.
-„a) obhospodařuje zemědělskou půdu evidovanou na žadatele v evidenci využití zemědělské půdy podle uživatelských vztahů (§ 3a a 3b zákona),“
--> 252/1997 Sb. par_3b
-https://e-sbirka.gov.cz/sb/2007/45/2017-03-01#par_2-odst_1-pism_a -/
-theorem fault_ref_2007_45_838d0e8 :
-    MissingProvision a2007_45 (path% "norma/§ 2/(1)/a)")
-      a1997_252 (path% "§ 3b") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 45/2018 Sb., § 18 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
-„(K § 39 odst. 2, § 42 odst. 5, § 45c odst. 1 a § 47 odst. 3 zákona)“
--> 114/1992 Sb. par_42/odst_5
-https://e-sbirka.gov.cz/sb/2018/45/2018-05-01 -/
-theorem fault_ref_2018_45_0384c27 :
-    MissingProvision a2018_45 (path% "norma/§ 18")
-      a1992_114 (path% "§ 42/(5)") :=
-  missingProvision_of_check a1992_114.wellFormed kernel_true
 
 /-- 45/2018 Sb., pozn. pod čarou č. 1 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
 „1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
@@ -1851,6 +1834,24 @@ https://e-sbirka.gov.cz/sb/2002/508/2002-12-05#ppc_3 -/
 theorem fault_ref_2002_508_1a96fd8 :
     RepealedAct catalogue a2002_508 (path% "poznamkypodcarou/ppc_3")
       "sb/1998/157" 20040501 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 508/2002 Sb., pozn. pod čarou č. 1 Nařízení vlády, kterým se vyhlašuje Chráněná krajinná oblast Český ráj.
+„1) § 27 a bod 3 přílohy vyhlášky č. 190/1996 Sb., kterou se provádí zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění zákona č. 210/1993 Sb. a zákona č. 90/1996 Sb., a zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb., ve znění vyhlášky č. 113/2000 Sb.“
+-> 190/1996 Sb.
+https://e-sbirka.gov.cz/sb/2002/508/2002-12-05#ppc_1 -/
+theorem fault_ref_2002_508_6a4ea7e :
+    RepealedAct catalogue a2002_508 (path% "poznamkypodcarou/ppc_1")
+      "sb/1996/190" 20070301 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 53 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„53) Nařízení vlády č. 11/2002 Sb., kterým se stanoví vzhled a umístění bezpečnostních značek a zavedení signálů, ve znění nařízení vlády č. 405/2004 Sb.“
+-> 11/2002 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_53 -/
+theorem fault_ref_1989_51_077e424 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_53")
+      "sb/2002/11" 20171128 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

@@ -60,8 +60,8 @@ BASIS_LONG = {
                "The Lean kernel checked a theorem that the finding follows from the e-Sbírka data. It does not follow that the legislator erred."),
     "mechanical": ("Nález vyhledal program podle pevného pravidla. Formální důkaz k němu není.",
                    "A program found it by a fixed rule. There is no formal proof."),
-    "reading": ("Text přečetla umělá inteligence a nález potvrdilo druhé, nezávislé čtení. Je to názor na smysl textu, ne důkaz.",
-                "An AI read the text and a second, independent reading confirmed the finding. It is a view on what the text means, not a proof."),
+    "reading": ("Text přečetla umělá inteligence a nález potvrdilo druhé, oddělené čtení týmž druhem modelu. Je to názor na smysl textu, ne důkaz.",
+                "An AI read the text and a second, separate reading by the same kind of model confirmed the finding. It is a view on what the text means, not a proof."),
 }
 SEVERITY = {"high": ("Vysoká", "High"), "medium": ("Střední", "Medium"), "low": ("Nízká", "Low")}
 SEVERITY_FULL = {"high": ("vysoká závažnost", "high severity"), "medium": ("střední závažnost", "medium severity"),

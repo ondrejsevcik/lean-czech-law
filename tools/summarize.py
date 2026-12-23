@@ -67,8 +67,9 @@ def table(summary, lang):
         out.append(f"| {'Správných ve vzorku' if cs else 'Correct in the sample'} | {p['correct']} / {p['sampled']} ({pct(p['correct'] / p['sampled'])}; 95% {'interval' if cs else 'interval'} {pct(lo)}–{pct(hi)}) |")
     q = p.get("readings")
     if q:
-        lo, hi = q["interval"]
-        out.append(f"| {'Správných ve vzorku dvojího čtení' if cs else 'Correct in the sample of the double reading'} | {q['correct']} / {q['sampled']} ({pct(q['correct'] / q['sampled'])}; 95% interval {pct(lo)}–{pct(hi)}) |")
+        x = q["control"]["rejected"]
+        out.append(f"| {'Dvojí čtení: třetí model souhlasil (není to přesnost)' if cs else 'Double reading: a third model agreed (not a precision figure)'} | {q['agreed']} / {q['sampled']} |")
+        out.append(f"| {'Kontrola: týž postup schválil i dříve zamítnutá tvrzení' if cs else 'Control: the same procedure also approved claims rejected earlier'} | {x['agreed']} / {x['sampled']} |")
     out += ["", f"| {'Druh' if cs else 'Kind'} | {'text a přílohy' if cs else 'text and annexes'} | {'celkem' if cs else 'total'} |", "|---|---|---|"]
     out += [f"| {summary['kinds'][k][lang]} | {n(f['core']['by_kind'].get(k, 0))} | {n(f['by_kind'][k])} |" for k in kinds]
     return "\n".join(out)

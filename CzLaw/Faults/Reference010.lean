@@ -38,7 +38,6 @@ import CzLaw.Data.Sb2020_02
 import CzLaw.Data.Sb2021_02
 import CzLaw.Data.Sb2022_01
 import CzLaw.Data.Sb2022_02
-import CzLaw.Data.Sb2023_04
 import CzLaw.Data.Sb2024_02
 import CzLaw.Data.Sb2025_03
 
@@ -47,24 +46,6 @@ import CzLaw.Data.Sb2025_03
 namespace CzLaw
 
 namespace Faults
-
-/-- 360/2004 Sb., pozn. pod čarou č. 9 Zákon o Evropském hospodářském zájmovém sdružení (EHZS) a o změně zákona č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů, a zákona č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů, (zákon o evropském hospodářském zájmovém sdružení).
-„9) Nařízení vlády č. 503/2000 Sb., o Obchodním věstníku, ve znění pozdějších předpisů.“
--> 503/2000 Sb.
-https://e-sbirka.gov.cz/sb/2004/360/2014-01-01#ppc_9 -/
-theorem fault_ref_2004_360_e901358 :
-    RepealedAct catalogue a2004_360 (path% "poznamkypodcarou/ppc_9")
-      "sb/2000/503" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 360/2023 Sb., pozn. pod čarou č. 1 Vyhláška o dlouhodobém řízení informačních systémů veřejné správy.
-„1) Například zákon č. 181/2014 Sb., o kybernetické bezpečnosti a o změně souvisejících zákonů, zákon č. 106/1999 Sb.,^o svobodném přístupu k informacím, zákon č. 412/2005 Sb., o ochraně utajovaných informací a o bezpečnostní způsobilosti.“
--> 181/2014 Sb.
-https://e-sbirka.gov.cz/sb/2023/360/2024-07-01#ppc_1 -/
-theorem fault_ref_2023_360_97d5738 :
-    RepealedAct catalogue a2023_360 (path% "poznamkypodcarou/ppc_1")
-      "sb/2014/181" 20251101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 361/2000 Sb., pozn. pod čarou č. 31 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „31) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
@@ -1847,6 +1828,24 @@ theorem fault_ref_2009_397_5310cec :
     RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_2")
       "sb/1991/513" 20140101 :=
   repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 397/2009 Sb., pozn. pod čarou č. 9 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
+„9) § 2 písm. b) a c) a § 3 zákona č. 227/2000 Sb., o elektronickém podpisu a o změně některých dalších zákonů (zákon o elektronickém podpisu), ve znění zákona č. 440/2004 Sb. Zákon č. 300/2008 Sb., o elektronických úkonech a autorizované konverzi dokumentů, ve znění zákona č. 190/2009 Sb.“
+-> 227/2000 Sb.
+https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_9 -/
+theorem fault_ref_2009_397_83da39e :
+    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_9")
+      "sb/2000/227" 20160919 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 397/2009 Sb., pozn. pod čarou č. 1 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
+„1) § 35 odst. 2 písm. h) zákona č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění zákona č. 110/2009 Sb. § 2 písm. c) a § 3 odst. 2 zákona č. 365/2000 Sb., o informačních systémech veřejné správy a o změně některých dalších zákonů, ve znění zákona č. 81/2006 Sb.“
+-> 365/2000 Sb. par_3/odst_2
+https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_1 -/
+theorem fault_ref_2009_397_b8cd1af :
+    MissingProvision a2009_397 (path% "poznamkypodcarou/ppc_1")
+      a2000_365 (path% "§ 3/(2)") :=
+  missingProvision_of_check a2000_365.wellFormed kernel_true
 
 end Faults
 

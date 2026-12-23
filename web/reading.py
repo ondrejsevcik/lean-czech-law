@@ -1,6 +1,7 @@
 """How much of the statutes has been read, computed from review/. Used by the website and by README.
 
-A batch part counts as read when its coverage line says read_fully. The second reader does not read the whole text;
+A batch part counts as read when its coverage line says read_fully, or unread_images_only (forms and specimens that the
+data hold only as pictures). The second reader does not read the whole text;
 an act counts as judged when every candidate of the first reader has a verdict.
 """
 import collections
@@ -55,7 +56,7 @@ def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
     def act(cit, title=""):
         return acts.setdefault(cit, dict(title=title, parts=[], candidates=0, waiting=0))
     for b in batches:
-        done = {_cit(x["act"]) for x in _lines(review / f"first/coverage.b{b['batch']}.jsonl") if x.get("read_fully") is True}
+        done = {_cit(x["act"]) for x in _lines(review / f"first/coverage.b{b['batch']}.jsonl") if x.get("read_fully") is True or x.get("unread_images_only") is True}
         for u in b["acts"]:
             m = re.match(r"§ (\w+)", u["range"])
             act(_cit(u["act"]), u.get("title", ""))["parts"].append([m[1] if m else None, _cit(u["act"]) in done])
@@ -86,6 +87,7 @@ def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
         total.update(acts=1, chars=a["chars"], read_chars=a["read_chars"], candidates=a["candidates"], waiting=a["waiting"],
                      read=a["state"] == "all", part=a["state"] == "part", judged=judged, judged_chars=a["chars"] if judged else 0)
     db.close()
+    total["images"] = sum(x.get("unread_images_only") is True for p in (review / "first").glob("coverage*.jsonl") for x in _lines(p))
     return dict(total=dict(total), acts=acts)
 
 

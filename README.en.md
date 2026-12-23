@@ -17,17 +17,18 @@ As of 23 December 2026. Filled in by `tools/update_readme.py`.
 |---|---:|
 | Acts in force | 8,351 |
 | References checked | 950,772 |
-| **Faults in operative text** | **1,311** |
-| of them of high severity | 62 |
-| in operative text: proved / mechanical check / double AI reading | 390 / 257 / 664 |
-| All faults, with annexes and footnotes | 4,307 |
-| Doubtful places, not counted as faults | 49 |
+| **Faults in operative text** | **2,368** |
+| of them of high severity | 63 |
+| in operative text: proved / mechanical check / double AI reading | 388 / 257 / 1,723 |
+| All faults, with annexes and footnotes | 5,440 |
+| Doubtful places, not counted as faults | 153 |
 | Correct faults in a random sample (without double reading) | 205 / 215 (95.3%, 95% interval 91.7% – 97.5%) |
-| Statutes read by an AI | 102 / 815 (36.3% of the text) |
+| Precision of the double AI reading | not measured, see [methodology](docs/methodology.en.md) |
+| Statutes read by an AI | 814 / 815 (100.0% of the text) |
 | Codes with executable rules | 4 |
-| Theorems checked by the Lean kernel | 59,692 |
+| Theorems checked by the Lean kernel | 59,690 |
 
-The reading of statutes is still under way, so the counts will change.
+The statute not read, No. 220/2026, has no text in e-Sbírka. In 9 statutes, annexes that the data hold only as images were not read.
 <!-- numbers:end -->
 
 Footnotes are not binding and go out of date in bulk, so we count them separately.
@@ -66,7 +67,7 @@ The text refers to Section 2(2)(c), (f), (g), (o), (p), (q), (s) and (t) of this
 
 - **Proved.** The Lean kernel has checked that the fault follows from the e-Sbírka data, for example that the act has no such provision as the one cited.
 - **Mechanical check.** A program found the fault by a fixed rule; there is no proof.
-- **Double AI reading.** An AI read the statute and a second, independent reading tried to refute the fault and failed. It is a view on what the text means, not a proof.
+- **Double AI reading.** An AI read the statute and a second reading, separate but by the same kind of model, tried to refute the fault and failed. It is a view on what the text means, not a proof.
 
 It is not proved that the legislator erred, that a provision is void, or that we have found everything. The e-Sbírka data may itself
 contain a mistake. For the executable rules, Lean checks theorems about our transcription, not that the transcription matches the act.

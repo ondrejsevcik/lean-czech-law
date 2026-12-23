@@ -1,5 +1,5 @@
 {"act": "87/1991", "range": "all", "read_fully": true, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 3.", "reader": "claude-opus-5-6, first reader, batch 154"}
-{"act": "360/2022", "range": "all", "read_fully": false, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 0. Přílohy č. 2 a 3 (formuláře) jsou v e-Sbírce jen jako obrázky a přečteny nebyly.", "reader": "claude-opus-5-6, first reader, batch 154"}
+{"act": "360/2022", "range": "all", "read_fully": false, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 0. Přílohy č. 2 a 3 (formuláře) jsou v e-Sbírce jen jako obrázky a přečteny nebyly.", "reader": "claude-opus-5-6, first reader, batch 154", "unread_images_only": true}
 {"act": "484/1991", "range": "all", "read_fully": true, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 2.", "reader": "claude-opus-5-6, first reader, batch 154"}
 {"act": "297/2016", "range": "all", "read_fully": true, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 2.", "reader": "claude-opus-5-6, first reader, batch 154"}
 {"act": "148/2003", "range": "all", "read_fully": true, "notes": "Celý text zákona včetně poznámek pod čarou přečten v pořadí, kandidátů: 1.", "reader": "claude-opus-5-6, first reader, batch 154"}

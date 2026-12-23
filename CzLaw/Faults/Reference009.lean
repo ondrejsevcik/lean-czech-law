@@ -40,6 +40,7 @@ import CzLaw.Data.Sb2019_02
 import CzLaw.Data.Sb2020_01
 import CzLaw.Data.Sb2020_02
 import CzLaw.Data.Sb2021_02
+import CzLaw.Data.Sb2023_04
 import CzLaw.Data.Sb2024_02
 import CzLaw.Data.Sb2025_01
 
@@ -48,24 +49,6 @@ import CzLaw.Data.Sb2025_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 320/2011 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Polabská černava a stanovení jejích bližších ochranných podmínek.
-„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb. a zákona č. 120/2000 Sb.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_2 -/
-theorem fault_ref_2011_320_92d6708 :
-    RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_2")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 320/2011 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Polabská černava a stanovení jejích bližších ochranných podmínek.
-„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_1 -/
-theorem fault_ref_2011_320_d09e5bd :
-    RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_1")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 321/2004 Sb., pozn. pod čarou č. 131 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
 „131) Čl. 80 odst. 5 nařízení Evropského parlamentu a Rady (EU) č. 1308/2013. Čl. 11 nařízení Evropského parlamentu a Rady (EU) č. 882/2004 ze dne 29. dubna 2004 o úředních kontrolách za účelem ověření dodržování právních předpisů týkajících se krmiv a potravin a pravidel o zdraví zvířat a dobrých životních podmínkách zvířat, v platném znění. Čl. 15 odst. 2 nařízení Komise (ES) č. 606/2009. Vyhláška č. 211/2004 Sb., o metodách zkoušení a způsobu odběru a přípravy vzorků, ve znění pozdějších předpisů.“
@@ -1847,6 +1830,24 @@ https://e-sbirka.gov.cz/sb/2004/360/2014-01-01#ppc_5 -/
 theorem fault_ref_2004_360_cc83063 :
     RepealedAct catalogue a2004_360 (path% "poznamkypodcarou/ppc_5")
       "sb/1985/116" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 360/2004 Sb., pozn. pod čarou č. 9 Zákon o Evropském hospodářském zájmovém sdružení (EHZS) a o změně zákona č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů, a zákona č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů, (zákon o evropském hospodářském zájmovém sdružení).
+„9) Nařízení vlády č. 503/2000 Sb., o Obchodním věstníku, ve znění pozdějších předpisů.“
+-> 503/2000 Sb.
+https://e-sbirka.gov.cz/sb/2004/360/2014-01-01#ppc_9 -/
+theorem fault_ref_2004_360_e901358 :
+    RepealedAct catalogue a2004_360 (path% "poznamkypodcarou/ppc_9")
+      "sb/2000/503" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 360/2023 Sb., pozn. pod čarou č. 1 Vyhláška o dlouhodobém řízení informačních systémů veřejné správy.
+„1) Například zákon č. 181/2014 Sb., o kybernetické bezpečnosti a o změně souvisejících zákonů, zákon č. 106/1999 Sb.,^o svobodném přístupu k informacím, zákon č. 412/2005 Sb., o ochraně utajovaných informací a o bezpečnostní způsobilosti.“
+-> 181/2014 Sb.
+https://e-sbirka.gov.cz/sb/2023/360/2024-07-01#ppc_1 -/
+theorem fault_ref_2023_360_97d5738 :
+    RepealedAct catalogue a2023_360 (path% "poznamkypodcarou/ppc_1")
+      "sb/2014/181" 20251101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

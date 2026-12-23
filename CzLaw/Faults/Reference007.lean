@@ -73,15 +73,6 @@ theorem fault_ref_2005_251_98aa4b0 :
       "sb/2000/101" 20190424 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 251/2005 Sb., § 20 odst. 2 písm. a) Zákon o inspekci práce.
-„a) písm. c) lze uložit pokutu až do výše 1 000 000 Kč,“
--> 251/2005 Sb. par_20/odst_2/pism_c
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#par_20-odst_2-pism_a -/
-theorem fault_ref_2005_251_b12914b :
-    MissingProvision a2005_251 (path% "norma/cast_4/hlava_1/§ 20/(2)/a)")
-      a2005_251 (path% "§ 20/(2)/c)") :=
-  missingProvision_of_check a2005_251.wellFormed kernel_true
-
 /-- 251/2005 Sb., pozn. pod čarou č. 14 Zákon o inspekci práce.
 „14) Například nařízení vlády č. 11/2002 Sb., kterým se stanoví vzhled a umístění bezpečnostních značek a zavedení signálů.“
 -> 11/2002 Sb.
@@ -90,15 +81,6 @@ theorem fault_ref_2005_251_b551449 :
     RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_14")
       "sb/2002/11" 20171128 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 251/2005 Sb., § 33 odst. 2 písm. a) Zákon o inspekci práce.
-„a) písm. c) a d) lze uložit pokutu až do výše 1 000 000 Kč,“
--> 251/2005 Sb. par_33/odst_2/pism_c
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#par_33-odst_2-pism_a -/
-theorem fault_ref_2005_251_b5d482b :
-    MissingProvision a2005_251 (path% "norma/cast_4/hlava_2/§ 33/(2)/a)")
-      a2005_251 (path% "§ 33/(2)/c)") :=
-  missingProvision_of_check a2005_251.wellFormed kernel_true
 
 /-- 252/1997 Sb., pozn. pod čarou č. 19 Zákon o zemědělství.
 „19) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
@@ -1844,6 +1826,24 @@ https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_3 -/
 theorem fault_ref_2005_28_5837c43 :
     RepealedAct catalogue a2005_28 (path% "poznamkypodcarou/ppc_3")
       "sb/1976/50" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 28/2005 Sb., pozn. pod čarou č. 2 Nařízení vlády, kterým se vymezuje Ptačí oblast Východní Krušné hory.
+„2) § 77a odst. 3 písm. v) a § 78 odst. 2 zákona č. 114/1992 Sb., ve znění zákona č. 218/2004 Sb.“
+-> 114/1992 Sb. par_77a/odst_3/pism_v
+https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_2 -/
+theorem fault_ref_2005_28_88241b9 :
+    MissingProvision a2005_28 (path% "poznamkypodcarou/ppc_2")
+      a1992_114 (path% "§ 77a/(3)/v)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
+
+/-- 28/2005 Sb., pozn. pod čarou č. 4 Nařízení vlády, kterým se vymezuje Ptačí oblast Východní Krušné hory.
+„4) § 32 odst. 1 zákona č. 50/1976 Sb. § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb. a zákona č. 120/2000 Sb.“
+-> 344/1992 Sb.
+https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_4 -/
+theorem fault_ref_2005_28_93ef37c :
+    RepealedAct catalogue a2005_28 (path% "poznamkypodcarou/ppc_4")
+      "sb/1992/344" 20140101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

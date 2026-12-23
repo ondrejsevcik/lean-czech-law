@@ -7,7 +7,7 @@
   0.9165,
   0.9745
  ],
- "weighted_estimate": 0.9838,
+ "weighted_estimate": 0.9839,
  "judge": "AI model (Claude), not a lawyer",
  "method_cs": "Náhodný vzorek 215 nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno 7411). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
  "method_en": "A random sample of 215 findings, stratified by family, basis and place in the act (seed 7411), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model (AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
@@ -205,7 +205,7 @@
     0.8454,
     0.9872
    ],
-   "population": 339
+   "population": 337
   },
   {
    "family": "wording",
@@ -399,16 +399,47 @@
    ]
   }
  ],
+ "readings": {
+  "sampled": 120,
+  "agreed": 119,
+  "unclear": 1,
+  "disagreed": 0,
+  "seed": 20261224,
+  "population": 1846,
+  "control": {
+   "confirmed": {
+    "sampled": 10,
+    "agreed": 10,
+    "unclear": 0,
+    "disagreed": 0
+   },
+   "doubtful": {
+    "sampled": 12,
+    "agreed": 10,
+    "unclear": 2,
+    "disagreed": 0
+   },
+   "rejected": {
+    "sampled": 18,
+    "agreed": 13,
+    "unclear": 4,
+    "disagreed": 1
+   }
+  },
+  "judge": "AI model (Claude), not a lawyer",
+  "method_cs": "Náhodný vzorek 120 z 1846 nálezů dvojího čtení (semeno 20261224) posoudil třetí jazykový model (AI), nikoli právník, který neviděl předchozí hodnocení. Souhlasil s 119. Není to ale míra přesnosti: při kontrole tentýž postup schválil i 13 z 18 tvrzení, která druhý čtenář zamítl. Model tedy souhlasí příliš snadno. Skutečnou přesnost nálezů z dvojího čtení neznáme a měl by ji změřit právník.",
+  "method_en": "A random sample of 120 of the 1846 findings of the double reading (seed 20261224) was judged by a third language model (AI), not a lawyer, which did not see the earlier verdicts. It agreed with 119. This is not a measure of precision: in a control, the same procedure also approved 13 of 18 claims that the second reader had rejected. The model agrees too easily. The true precision of the double reading is unknown and should be measured by a lawyer."
+ },
  "tuning_samples": [
   {
    "round": "first",
    "seed": 11,
    "sampled": 210,
-   "correct": 190,
+   "correct": 189,
    "unclear": 4,
    "interval": [
-    0.8575,
-    0.9375
+    0.852,
+    0.9337
    ],
    "by_kind": [
     {
@@ -524,11 +555,11 @@
     {
      "kind": "repealed_target",
      "sampled": 29,
-     "correct": 25,
+     "correct": 24,
      "unclear": 0,
      "interval": [
-      0.6944,
-      0.945
+      0.6545,
+      0.924
      ]
     },
     {

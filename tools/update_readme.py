@@ -41,8 +41,7 @@ def numbers(lang, summary, faults, read):
         (t("Sporná místa, mezi nálezy je nepočítáme", "Doubtful places, not counted as faults"), n(summary.get("doubtful", 0))),
         (t("Správné nálezy v náhodném vzorku (bez dvojího čtení)", "Correct faults in a random sample (without double reading)"),
          f"{n(p['correct'])} / {n(p['sampled'])} ({pct(p['correct'] / p['sampled'], lang)}, {t('95% interval', '95% interval')} {pct(lo, lang)} – {pct(hi, lang)})"),
-        *([(t("Správné nálezy v náhodném vzorku dvojího čtení", "Correct faults in a random sample of the double reading"),
-            f"{n(q['correct'])} / {n(q['sampled'])} ({pct(q['correct'] / q['sampled'], lang)}, 95% interval {pct(q['interval'][0], lang)} – {pct(q['interval'][1], lang)})")] if (q := p.get("readings")) else []),
+        (t("Přesnost nálezů z dvojího čtení AI", "Precision of the double AI reading"), t("nezměřena, viz [metodika](docs/methodology.cs.md)", "not measured, see [methodology](docs/methodology.en.md)")),
         (t("Zákony přečtené umělou inteligencí", "Statutes read by an AI"),
          f"{n(r['read'])} / {n(r['acts'])} ({pct(r['read_chars'] / r['chars'], lang)} {t('textu', 'of the text')})"),
         (t("Zákony se spustitelnými pravidly", "Codes with executable rules"), n(len(rules))),
@@ -51,7 +50,8 @@ def numbers(lang, summary, faults, read):
     return [t(f"Stav k {date(summary['snapshot_date'])}. ", f"As of {date(summary['snapshot_date'], 'en')}. ")
             + t("Čísla doplňuje `tools/update_readme.py`.", "Filled in by `tools/update_readme.py`."), "",
             "| | |", "|---|---:|", *(f"| {a} | {b} |" for a, b in rows),
-            *(["", t("Čtení zákonů ještě pokračuje, počty se budou měnit.", "The reading of statutes is still under way, so the counts will change.")] if r["judged"] < r["acts"] else [])]
+            "", t(f"Nepřečtený zákon č. 220/2026 Sb. nemá v e-Sbírce text. V {n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky.",
+                  f"The statute not read, No. 220/2026, has no text in e-Sbírka. In {n(r['images'])} statutes, annexes that the data hold only as images were not read.")]
 
 
 def examples(lang, summary, faults):

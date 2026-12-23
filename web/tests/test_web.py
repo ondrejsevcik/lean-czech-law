@@ -112,7 +112,7 @@ class Reading(unittest.TestCase):
         self.assertEqual({k: (a["state"], a["judged"], a["read_chars"]) for k, a in got["acts"].items()}, {
             "1/2000": ("all", True, 10), "2/2000": ("all", False, 10), "3/2000": ("part", False, 5),
             "4/2000": ("none", False, 0), "5/2000": ("all", True, 10)})
-        self.assertEqual(got["total"], dict(acts=5, chars=50, read_chars=35, candidates=3, waiting=1, read=3, part=1, judged=2, judged_chars=20))
+        self.assertEqual(got["total"], dict(acts=5, chars=50, read_chars=35, candidates=3, waiting=1, read=3, part=1, judged=2, judged_chars=20, images=0))
 
     def test_language_of_the_note(self):
         self.assertEqual(B.reader_lang("Ověřeno, že odkaz míří jinam."), "cs")

@@ -12,6 +12,7 @@ import CzLaw.Data.Sb1994_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1997_01
+import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1999_03
 import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2000_02
@@ -27,6 +28,7 @@ import CzLaw.Data.Sb2005_03
 import CzLaw.Data.Sb2006_01
 import CzLaw.Data.Sb2006_02
 import CzLaw.Data.Sb2006_04
+import CzLaw.Data.Sb2007_01
 import CzLaw.Data.Sb2007_02
 import CzLaw.Data.Sb2008_03
 import CzLaw.Data.Sb2008_04
@@ -41,6 +43,7 @@ import CzLaw.Data.Sb2015_03
 import CzLaw.Data.Sb2016_01
 import CzLaw.Data.Sb2016_04
 import CzLaw.Data.Sb2017_01
+import CzLaw.Data.Sb2018_01
 import CzLaw.Data.Sb2020_02
 import CzLaw.Data.Sb2021_03
 import CzLaw.Data.Sb2023_04
@@ -52,24 +55,6 @@ import CzLaw.Data.Sb2025_03
 namespace CzLaw
 
 namespace Faults
-
-/-- 397/2009 Sb., pozn. pod čarou č. 9 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„9) § 2 písm. b) a c) a § 3 zákona č. 227/2000 Sb., o elektronickém podpisu a o změně některých dalších zákonů (zákon o elektronickém podpisu), ve znění zákona č. 440/2004 Sb. Zákon č. 300/2008 Sb., o elektronických úkonech a autorizované konverzi dokumentů, ve znění zákona č. 190/2009 Sb.“
--> 227/2000 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_9 -/
-theorem fault_ref_2009_397_83da39e :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_9")
-      "sb/2000/227" 20160919 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 1 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„1) § 35 odst. 2 písm. h) zákona č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění zákona č. 110/2009 Sb. § 2 písm. c) a § 3 odst. 2 zákona č. 365/2000 Sb., o informačních systémech veřejné správy a o změně některých dalších zákonů, ve znění zákona č. 81/2006 Sb.“
--> 365/2000 Sb. par_3/odst_2
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_1 -/
-theorem fault_ref_2009_397_b8cd1af :
-    MissingProvision a2009_397 (path% "poznamkypodcarou/ppc_1")
-      a2000_365 (path% "§ 3/(2)") :=
-  missingProvision_of_check a2000_365.wellFormed kernel_true
 
 /-- 397/2009 Sb., pozn. pod čarou č. 11 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
 „11) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
@@ -1852,6 +1837,24 @@ theorem fault_ref_2013_449_d335c37 :
     RepealedAct catalogue a2013_449 (path% "poznamkypodcarou/ppc_1")
       "sb/2006/430" 20230701 :=
   repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 45/2007 Sb., § 2 odst. 1 písm. a) Nařízení vlády o stanovení některých podmínek poskytování oddělené platby za cukr pěstitelům cukrové řepy.
+„a) obhospodařuje zemědělskou půdu evidovanou na žadatele v evidenci využití zemědělské půdy podle uživatelských vztahů (§ 3a a 3b zákona),“
+-> 252/1997 Sb. par_3b
+https://e-sbirka.gov.cz/sb/2007/45/2017-03-01#par_2-odst_1-pism_a -/
+theorem fault_ref_2007_45_838d0e8 :
+    MissingProvision a2007_45 (path% "norma/§ 2/(1)/a)")
+      a1997_252 (path% "§ 3b") :=
+  missingProvision_of_check a1997_252.wellFormed kernel_true
+
+/-- 45/2018 Sb., § 18 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
+„(K § 39 odst. 2, § 42 odst. 5, § 45c odst. 1 a § 47 odst. 3 zákona)“
+-> 114/1992 Sb. par_42/odst_5
+https://e-sbirka.gov.cz/sb/2018/45/2018-05-01 -/
+theorem fault_ref_2018_45_0384c27 :
+    MissingProvision a2018_45 (path% "norma/§ 18")
+      a1992_114 (path% "§ 42/(5)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
 
 end Faults
 

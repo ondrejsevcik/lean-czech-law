@@ -2,7 +2,6 @@ import CzLaw.Data.Sb1961_01
 import CzLaw.Data.Sb1977_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
-import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1993_02
@@ -21,7 +20,6 @@ import CzLaw.Data.Sb2002_02
 import CzLaw.Data.Sb2003_01
 import CzLaw.Data.Sb2004_01
 import CzLaw.Data.Sb2004_03
-import CzLaw.Data.Sb2005_01
 import CzLaw.Data.Sb2005_02
 import CzLaw.Data.Sb2006_03
 import CzLaw.Data.Sb2007_01
@@ -53,24 +51,6 @@ import CzLaw.Data.Sb2025_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 28/2005 Sb., pozn. pod čarou č. 2 Nařízení vlády, kterým se vymezuje Ptačí oblast Východní Krušné hory.
-„2) § 77a odst. 3 písm. v) a § 78 odst. 2 zákona č. 114/1992 Sb., ve znění zákona č. 218/2004 Sb.“
--> 114/1992 Sb. par_77a/odst_3/pism_v
-https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_2 -/
-theorem fault_ref_2005_28_88241b9 :
-    MissingProvision a2005_28 (path% "poznamkypodcarou/ppc_2")
-      a1992_114 (path% "§ 77a/(3)/v)") :=
-  missingProvision_of_check a1992_114.wellFormed kernel_true
-
-/-- 28/2005 Sb., pozn. pod čarou č. 4 Nařízení vlády, kterým se vymezuje Ptačí oblast Východní Krušné hory.
-„4) § 32 odst. 1 zákona č. 50/1976 Sb. § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb. a zákona č. 120/2000 Sb.“
--> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_4 -/
-theorem fault_ref_2005_28_93ef37c :
-    RepealedAct catalogue a2005_28 (path% "poznamkypodcarou/ppc_4")
-      "sb/1992/344" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 28/2009 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
 „2) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
@@ -1852,6 +1832,24 @@ https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_2 -/
 theorem fault_ref_2011_320_1b9e8f9 :
     RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_2")
       "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 320/2011 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Polabská černava a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb. a zákona č. 120/2000 Sb.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_2 -/
+theorem fault_ref_2011_320_92d6708 :
+    RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 320/2011 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Polabská černava a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_1 -/
+theorem fault_ref_2011_320_d09e5bd :
+    RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

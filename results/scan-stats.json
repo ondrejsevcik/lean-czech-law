@@ -9,11 +9,11 @@
  },
  "text_references_loaded": 1936,
  "readings": {
-  "candidates": 801,
-  "confirmed": 715,
-  "rejected": 37,
-  "doubtful": 49,
-  "already found by program": 5
+  "candidates": 2080,
+  "confirmed": 1852,
+  "doubtful": 153,
+  "rejected": 75,
+  "already found by program": 7
  },
  "counters": {
   "checked": 948836,
@@ -50,20 +50,21 @@
   "problem:as_of": 8,
   "problem:footnote": 3158,
   "problem:historical": 43423,
-  "problem:operative": 653,
+  "problem:operative": 651,
   "problem:transitional": 1874,
   "problem:unused": 850,
   "same path, other number printed": 12,
   "skip:amended after the renumbering": 30,
   "skip:another act in force has the same name": 2945,
   "skip:cited after the renumbering": 97,
+  "skip:continues the citation in the line above": 112,
   "skip:dead link the parser cannot read": 58,
   "skip:designation printed inside a table": 39,
   "skip:designation printed, but not a unit in the data": 12,
   "skip:inside an annex": 3365,
-  "skip:link and history disagree": 2743,
-  "skip:link and text differ": 13987,
-  "skip:link and text differ, no renumbering found": 17584,
+  "skip:link and history disagree": 2740,
+  "skip:link and text differ": 13986,
+  "skip:link and text differ, no renumbering found": 17569,
   "skip:link and text name different acts": 5762,
   "skip:link without a target": 2877,
   "skip:list may continue with sections": 414,
@@ -75,8 +76,8 @@
   "skip:title does not fit, intended act not found": 11,
   "skip:unit not yet effective": 131,
   "skip:very long table": 209,
-  "text citations": 35532,
-  "text: act not certain": 29938,
+  "text citations": 35508,
+  "text: act not certain": 29914,
   "text: act not in the catalogue": 105,
   "text: annex numbering not certain": 17,
   "text: base of a relative citation not certain": 520,
@@ -88,6 +89,6 @@
   "text: target act not in force": 192,
   "text: valid": 1479,
   "text: whole act": 589,
-  "valid": 363501
+  "valid": 363241
  }
 }

@@ -17,17 +17,18 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/update_readme.py`.
 |---|---:|
 | Účinné předpisy | 8 351 |
 | Zkontrolované odkazy | 950 772 |
-| **Nálezy ve vlastním textu předpisů** | **1 311** |
-| z toho s vysokou závažností | 62 |
-| ve vlastním textu: dokázané / strojová kontrola / dvojí čtení AI | 390 / 257 / 664 |
-| Všechny nálezy, i v přílohách a poznámkách pod čarou | 4 307 |
-| Sporná místa, mezi nálezy je nepočítáme | 49 |
+| **Nálezy ve vlastním textu předpisů** | **2 368** |
+| z toho s vysokou závažností | 63 |
+| ve vlastním textu: dokázané / strojová kontrola / dvojí čtení AI | 388 / 257 / 1 723 |
+| Všechny nálezy, i v přílohách a poznámkách pod čarou | 5 440 |
+| Sporná místa, mezi nálezy je nepočítáme | 153 |
 | Správné nálezy v náhodném vzorku (bez dvojího čtení) | 205 / 215 (95,3 %, 95% interval 91,7 % – 97,5 %) |
-| Zákony přečtené umělou inteligencí | 102 / 815 (36,3 % textu) |
+| Přesnost nálezů z dvojího čtení AI | nezměřena, viz [metodika](docs/methodology.cs.md) |
+| Zákony přečtené umělou inteligencí | 814 / 815 (100,0 % textu) |
 | Zákony se spustitelnými pravidly | 4 |
-| Věty ověřené jádrem Leanu | 59 692 |
+| Věty ověřené jádrem Leanu | 59 690 |
 
-Čtení zákonů ještě pokračuje, počty se budou měnit.
+Nepřečtený zákon č. 220/2026 Sb. nemá v e-Sbírce text. V 9 zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky.
 <!-- numbers:end -->
 
 Poznámky pod čarou nejsou závazné a zastarávají hromadně, proto je počítáme zvlášť.
@@ -64,7 +65,7 @@ Text odkazuje na § 2 odst. 2 písm. c), f), g), o), p), q), s) a t) tohoto zák
 
 - **Dokázáno.** Jádro Leanu ověřilo, že nález plyne z dat e-Sbírky, například že předpis citované ustanovení nemá.
 - **Strojová kontrola.** Nález našel program podle pevného pravidla, důkaz k němu není.
-- **Dvojí čtení AI.** Zákon přečetla umělá inteligence a druhé, nezávislé čtení se nález neúspěšně pokusilo vyvrátit. Je to názor na smysl textu, ne důkaz.
+- **Dvojí čtení AI.** Zákon přečetla umělá inteligence a druhé čtení, oddělené, ale týmž druhem modelu, se nález neúspěšně pokusilo vyvrátit. Je to názor na smysl textu, ne důkaz.
 
 Dokázané není, že zákonodárce chyboval, že je ustanovení neplatné ani že jsme našli všechno. Data e-Sbírky mohou sama obsahovat
 chybu. U spustitelných pravidel Lean ověřuje věty o našem přepisu, ne to, že přepis odpovídá zákonu. Nálezy neposuzoval

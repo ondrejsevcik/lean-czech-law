@@ -8,7 +8,7 @@ doslova a vede do e-Sbírky.
 
 - **Dokázáno.** Tvrzení plyne z dat a ověřilo ho jádro systému Lean. Například: v celém předpisu není ustanovení, které by šlo takto citovat.
 - **Kontrola programem.** Tvrzení našel program, důkaz v Leanu k němu není.
-- **Dvojí čtení.** Text přečetla umělá inteligence a druhé, nezávislé čtení nález potvrdilo.
+- **Dvojí čtení.** Text přečetla umělá inteligence a druhé čtení, oddělené, ale týmž druhem modelu, nález potvrdilo.
 
 Důkaz říká, že nález plyne z dat e-Sbírky. Neříká, že zákonodárce udělal chybu.
 
@@ -55,6 +55,10 @@ Posuzovatel vidí stejná data jako program, a může tak přehlédnout stejnou 
 prostý text a my jsme je považovali za chybějící. Odhalila to až pozdější kontrola celého seznamu. Pravidlo jsme opravili a verdikty ve vzorcích
 změnili na chybné.
 
+**Nálezy z dvojího čtení** takto změřené nemáme. Třetí model sice souhlasil téměř se vším ve vzorku, při kontrole ale schválil i většinu tvrzení,
+která druhý čtenář zamítl. Jeho souhlas proto nevydáváme za přesnost. Verdikty jsou v `review/precision-readings.jsonl`. Tyto nálezy berte jako
+podněty, které má ověřit právník.
+
 <!-- numbers:begin -->
 Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je neměňte.
 
@@ -62,39 +66,41 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je nem
 |---|---|
 | Zkontrolované odkazy | 950 772 |
 | z toho přečtené z textu | 1 936 |
-| Nejisté odkazy, nehlásíme | 32 514 |
+| Nejisté odkazy, nehlásíme | 32 490 |
 | Záměrné odkazy na staré právo | 49 656 |
-| Nálezy v textu a přílohách | 1 581 |
-| Všechny nálezy včetně poznámek pod čarou | 4 307 |
+| Nálezy v textu a přílohách | 2 683 |
+| Všechny nálezy včetně poznámek pod čarou | 5 440 |
 | Správných ve vzorku | 205 / 215 (95,3 %; 95% interval 91,6 %–97,5 %) |
+| Dvojí čtení: třetí model souhlasil (není to přesnost) | 119 / 120 |
+| Kontrola: týž postup schválil i dříve zamítnutá tvrzení | 13 / 18 |
 
 | Druh | text a přílohy | celkem |
 |---|---|---|
-| Odkaz na zrušené ustanovení | 273 | 534 |
-| Odkaz na nesprávné ustanovení | 255 | 259 |
+| Odkaz na nesprávné ustanovení | 646 | 664 |
+| Chyba ve formulaci | 555 | 557 |
+| Odkaz na zrušené ustanovení | 271 | 532 |
 | Odkaz na přečíslované ustanovení | 243 | 399 |
-| Chyba ve formulaci | 237 | 239 |
+| Zastaralé ustanovení | 182 | 200 |
+| Mezera v pravidlech | 128 | 129 |
+| Pravidlo, které nelze použít | 98 | 101 |
 | Odkaz na zrušený předpis | 96 | 2 253 |
-| Zastaralé ustanovení | 66 | 70 |
+| Rozpor dvou pravidel | 80 | 81 |
+| Text říká opak zamýšleného | 68 | 68 |
 | Odkaz na neexistující ustanovení | 56 | 68 |
 | Nepřesný odkaz | 54 | 142 |
 | Úřad, který už neexistuje | 47 | 47 |
-| Mezera v pravidlech | 39 | 40 |
 | Dvě ustanovení se stejným označením | 37 | 46 |
-| Rozpor dvou pravidel | 35 | 36 |
-| Pravidlo, které nelze použít | 29 | 29 |
-| Text říká opak zamýšleného | 27 | 27 |
+| Pojem vymezený dvakrát různě | 29 | 29 |
 | Stát nebo společenství, které už neexistuje | 22 | 22 |
 | Zdvojené slovo | 20 | 20 |
 | Přeskočené číslo nebo písmeno | 14 | 19 |
 | Odkaz na ustanovení, které ještě neplatí | 9 | 9 |
-| Pojem vymezený dvakrát různě | 6 | 6 |
+| Chyba ve výpočtu nebo počtu | 8 | 8 |
+| Definice kruhem | 8 | 8 |
 | Měna, která už neplatí | 5 | 5 |
 | Zrušený zákon uvedený jménem | 5 | 5 |
-| Definice kruhem | 3 | 3 |
 | Chybné číslo předpisu | 1 | 19 |
 | Číslo předpisu, který neexistuje | 1 | 7 |
-| Chyba ve výpočtu nebo počtu | 1 | 1 |
 | Odkaz na předpis, který ještě není účinný | 0 | 1 |
 | Datum, které neexistuje | 0 | 1 |
 <!-- numbers:end -->

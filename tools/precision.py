@@ -135,23 +135,24 @@ def draw_readings(seed, size, out, parts):
 
 
 def score_readings():
-    """Third judgement of the double reading; None until it has been made."""
+    """Third judgement of the double reading, with a control: how many claims the second reader had turned down does the same judge approve?"""
     if not os.path.exists(READINGS):
         return None
     rows = load(READINGS)
 
     def tally(some):
         c = collections.Counter(r["verdict"] for r in some)
-        n = sum(c.values())
-        return dict(sampled=n, correct=c["correct"], unclear=c["unclear"], wrong=c["wrong"], interval=wilson(c["correct"], n))
-    drawn = [r for r in rows if r["drawn"]]
-    n = len(drawn)
-    return dict(tally(drawn), seed=rows[0]["seed"], population=rows[0]["population"], high=tally([r for r in rows if r["severity"] == "high"]),
-                by_severity=[dict(severity=x, **tally([r for r in drawn if r["severity"] == x])) for x in ("high", "medium", "low")], judge="AI model (Claude), not a lawyer",
-                method_cs=f"Náhodný vzorek {n} z {rows[0]['population']} nálezů dvojího čtení (semeno {rows[0]['seed']}). Posoudil je třetí jazykový model (AI), nikoli právník. Neviděl předchozí hodnocení ani určenou závažnost. "
-                          "Nejasné případy počítáme jako chybné. Je to stejný druh modelu jako u obou čtenářů, může tedy přehlédnout totéž co oni. Judikaturu neprohledával.",
-                method_en=f"A random sample of {n} of the {rows[0]['population']} findings of the double reading (seed {rows[0]['seed']}). They were judged by a third language model (AI), not a lawyer, which saw neither the earlier verdicts nor the "
-                          "severity given. Unclear cases count as wrong. It is the same kind of model as both readers, so it can miss what they missed. It did not search case law.")
+        return dict(sampled=sum(c.values()), agreed=c["correct"], unclear=c["unclear"], disagreed=c["wrong"])
+    drawn = [r for r in rows if r["group"] == "sample"]
+    control = {k: tally([r for r in rows if r["group"] == "control" and r["second_reading"] == k]) for k in ("confirmed", "doubtful", "rejected")}
+    d, x = tally(drawn), control["rejected"]
+    seed, size = drawn[0]["seed"], drawn[0]["population"]
+    return dict(d, seed=seed, population=size, control=control, judge="AI model (Claude), not a lawyer",
+                method_cs=f"Náhodný vzorek {d['sampled']} z {size} nálezů dvojího čtení (semeno {seed}) posoudil třetí jazykový model (AI), nikoli právník, který neviděl předchozí hodnocení. Souhlasil s {d['agreed']}. Není to ale míra přesnosti: "
+                          f"při kontrole tentýž postup schválil i {x['agreed']} z {x['sampled']} tvrzení, která druhý čtenář zamítl. Model tedy souhlasí příliš snadno. Skutečnou přesnost nálezů z dvojího čtení neznáme a měl by ji změřit právník.",
+                method_en=f"A random sample of {d['sampled']} of the {size} findings of the double reading (seed {seed}) was judged by a third language model (AI), not a lawyer, which did not see the earlier verdicts. It agreed with {d['agreed']}. This is not a "
+                          f"measure of precision: in a control, the same procedure also approved {x['agreed']} of {x['sampled']} claims that the second reader had rejected. The model agrees too easily. The true precision of the double reading is unknown "
+                          "and should be measured by a lawyer.")
 
 
 def main():

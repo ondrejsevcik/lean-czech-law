@@ -8,7 +8,7 @@
   "total": 1056977,
   "checked": 950772,
   "from_text": 1936,
-  "not_certain": 32514,
+  "not_certain": 32490,
   "unused_footnotes": 851,
   "deliberate": {
    "transitional": 1905,
@@ -18,116 +18,116 @@
   }
  },
  "faults": {
-  "total": 4307,
+  "total": 5440,
   "by_family": {
-   "reference": 3691,
-   "wording": 260,
-   "outdated": 149,
-   "logic": 142,
+   "reference": 4094,
+   "wording": 578,
+   "logic": 424,
+   "outdated": 279,
    "numbering": 65
   },
   "by_basis": {
-   "proved": 3043,
-   "reading": 710,
+   "proved": 3041,
+   "reading": 1845,
    "mechanical": 554
   },
   "by_severity": {
-   "low": 3535,
-   "medium": 710,
-   "high": 62
+   "low": 4230,
+   "medium": 1147,
+   "high": 63
   },
   "by_context": {
-   "footnote": 2704,
-   "operative": 1311,
-   "annex": 270,
+   "footnote": 2730,
+   "operative": 2368,
+   "annex": 315,
    "historical": 13,
-   "amending": 6,
+   "amending": 11,
    "transitional": 3
   },
   "by_kind": {
    "repealed_act": 2253,
-   "repealed_target": 534,
+   "wrong_reference": 664,
+   "wording": 557,
+   "repealed_target": 532,
    "moved_target": 399,
-   "wrong_reference": 259,
-   "wording": 239,
+   "outdated": 200,
    "incomplete_citation": 142,
-   "outdated": 70,
+   "gap": 129,
+   "dead_rule": 101,
+   "contradiction": 81,
    "missing_target": 68,
+   "opposite_meaning": 68,
    "abolished_authority": 47,
    "duplicate": 46,
-   "gap": 40,
-   "contradiction": 36,
-   "dead_rule": 29,
-   "opposite_meaning": 27,
+   "term_conflict": 29,
    "abolished_state": 22,
    "doubled_word": 20,
    "numbering_gap": 19,
    "wrong_act_number": 19,
    "future_target": 9,
+   "arithmetic": 8,
+   "circular_definition": 8,
    "missing_act": 7,
-   "term_conflict": 6,
    "abolished_currency": 5,
    "repealed_code_name": 5,
-   "circular_definition": 3,
    "future_act": 1,
-   "impossible_date": 1,
-   "arithmetic": 1
+   "impossible_date": 1
   },
   "core": {
-   "total": 1581,
-   "acts": 450,
+   "total": 2683,
+   "acts": 680,
    "by_family": {
-    "reference": 988,
-    "wording": 257,
-    "outdated": 145,
-    "logic": 140,
+    "reference": 1377,
+    "wording": 575,
+    "logic": 419,
+    "outdated": 261,
     "numbering": 51
    },
    "by_kind": {
-    "repealed_target": 273,
-    "wrong_reference": 255,
+    "wrong_reference": 646,
+    "wording": 555,
+    "repealed_target": 271,
     "moved_target": 243,
-    "wording": 237,
+    "outdated": 182,
+    "gap": 128,
+    "dead_rule": 98,
     "repealed_act": 96,
-    "outdated": 66,
+    "contradiction": 80,
+    "opposite_meaning": 68,
     "missing_target": 56,
     "incomplete_citation": 54,
     "abolished_authority": 47,
-    "gap": 39,
     "duplicate": 37,
-    "contradiction": 35,
-    "dead_rule": 29,
-    "opposite_meaning": 27,
+    "term_conflict": 29,
     "abolished_state": 22,
     "doubled_word": 20,
     "numbering_gap": 14,
     "future_target": 9,
-    "term_conflict": 6,
+    "arithmetic": 8,
+    "circular_definition": 8,
     "abolished_currency": 5,
     "repealed_code_name": 5,
-    "circular_definition": 3,
     "missing_act": 1,
-    "wrong_act_number": 1,
-    "arithmetic": 1
+    "wrong_act_number": 1
    },
    "by_severity": {
-    "low": 811,
-    "medium": 708,
-    "high": 62
+    "low": 1475,
+    "medium": 1145,
+    "high": 63
    }
   },
-  "acts": 1053,
-  "with_known_cause": 702,
+  "acts": 1178,
+  "with_known_cause": 700,
   "read_from_text": 82
  },
  "readings": {
-  "candidates": 801,
-  "confirmed": 715,
-  "rejected": 37,
-  "doubtful": 49,
-  "already found by program": 5
+  "candidates": 2080,
+  "confirmed": 1852,
+  "doubtful": 153,
+  "rejected": 75,
+  "already found by program": 7
  },
- "doubtful": 49,
+ "doubtful": 153,
  "kinds": {
   "missing_target": {
    "cs": "Odkaz na neexistující ustanovení",
@@ -253,8 +253,8 @@
  ],
  "gaps": [
   {
-   "cs": "U 32 514 odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
-   "en": "For 32,514 citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."
+   "cs": "U 32 490 odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
+   "en": "For 32,490 citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."
   },
   {
    "cs": "Odkazy na předpisy Evropské unie a na mezinárodní smlouvy nekontrolujeme, jejich texty v datech nejsou nebo mají jiné členění.",

@@ -40,24 +40,6 @@ namespace CzLaw
 
 namespace Faults
 
-/-- 508/2002 Sb., pozn. pod čarou č. 1 Nařízení vlády, kterým se vyhlašuje Chráněná krajinná oblast Český ráj.
-„1) § 27 a bod 3 přílohy vyhlášky č. 190/1996 Sb., kterou se provádí zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění zákona č. 210/1993 Sb. a zákona č. 90/1996 Sb., a zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb., ve znění vyhlášky č. 113/2000 Sb.“
--> 190/1996 Sb.
-https://e-sbirka.gov.cz/sb/2002/508/2002-12-05#ppc_1 -/
-theorem fault_ref_2002_508_6a4ea7e :
-    RepealedAct catalogue a2002_508 (path% "poznamkypodcarou/ppc_1")
-      "sb/1996/190" 20070301 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 53 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„53) Nařízení vlády č. 11/2002 Sb., kterým se stanoví vzhled a umístění bezpečnostních značek a zavedení signálů, ve znění nařízení vlády č. 405/2004 Sb.“
--> 11/2002 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_53 -/
-theorem fault_ref_1989_51_077e424 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_53")
-      "sb/2002/11" 20171128 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
 /-- 51/1989 Sb., pozn. pod čarou č. 11 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
 „11) § 6 odst. 3 písm. b) až d) zákona č. 61/1988 Sb. Vyhláška č. 447/2002 Sb., o hlášení závažných událostí a nebezpečných stavů, závažných provozních nehod (havárií), závažných pracovních úrazů a poruch technických zařízení. § 105 odst. 2 zákoníku práce. Nařízení vlády č. 201/2010 Sb., o způsobu evidence úrazů, hlášení a zasílání záznamu o úrazu.“
 -> 201/2010 Sb.
@@ -1837,6 +1819,24 @@ theorem fault_ref_1991_6_c791eda :
 https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#pril_1-cl_2-pism_e -/
 theorem fault_ref_1991_6_d1a4e08 :
     MissingProvision a1991_6 (path% "prilohy/priloha_1/cl_2/e)")
+      a1977_96 (path% "§ 21/(1)") :=
+  missingProvision_of_check a1977_96.wellFormed kernel_true
+
+/-- 6/1991 Sb., Příloha č. 10 Čl. 2 písm. d) Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
+„d) používání chemických prostředků jen pro lokální ochranu porostů proti poškození zvěří s výjimkou mimořádných okolností, kdy se ve spolupráci s okresním orgánem státní ochrany přírody postupuje podle § 21 odst. 1 zákona ČNR č. 96/1977 Sb.;“
+-> 96/1977 Sb. par_21/odst_1
+https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#pril_10-cl_2-pism_d -/
+theorem fault_ref_1991_6_e2f4d29 :
+    MissingProvision a1991_6 (path% "prilohy/priloha_10/cl_2/d)")
+      a1977_96 (path% "§ 21/(1)") :=
+  missingProvision_of_check a1977_96.wellFormed kernel_true
+
+/-- 6/1991 Sb., Příloha č. 1 Čl. 4 bod 6 Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
+„6. letecky aplikovat prostředky chemické ochrany rostlin s výjimkou mimořádných okolností, kdy se ve spolupráci s okresním orgánem státní ochrany přírody postupuje podle § 21 odst. 1 zákona ČNR č. 96/1977 Sb.;“
+-> 96/1977 Sb. par_21/odst_1
+https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#pril_1-cl_4-bod_6 -/
+theorem fault_ref_1991_6_f1862e4 :
+    MissingProvision a1991_6 (path% "prilohy/priloha_1/cl_4/6.")
       a1977_96 (path% "§ 21/(1)") :=
   missingProvision_of_check a1977_96.wellFormed kernel_true
 

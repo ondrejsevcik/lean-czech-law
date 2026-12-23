@@ -139,7 +139,8 @@ class Site:
     @property
     def unread(self):
         r = self.f["reading"]
-        return bool(r) and r["judged"] < r["acts"]
+        # a few acts have no text in the source; a gap of that size is said in words, not called unfinished work
+        return bool(r) and (r["waiting"] > 0 or r["part"] > 0 or r["read_chars"] < 0.999 * r["chars"])
 
     def reading_text(self):
         r = self.f["reading"]
@@ -147,8 +148,10 @@ class Site:
             return ""
         share = pct(r["read_chars"] / r["chars"], self.lang)
         if not self.unread:
-            return self.t("Umělá inteligence přečetla všechny účinné zákony kromě novel a její podněty posoudilo druhé, nezávislé čtení. Vyhlášky a nařízení vlády zkontroloval jen program.",
-                          "An AI has read all statutes in force except amending acts, and a second, independent reading has judged what it found. Decrees and government regulations were checked by a program only.")
+            return self.t(f"Umělá inteligence přečetla {self.n(r['read'])} z {self.n(r['acts'])} účinných zákonů. Novely a zákony o státním rozpočtu nečetla. Zbývající zákon č. 220/2026 Sb. nemá v e-Sbírce text. V {self.n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky. "
+                          "Podněty posoudilo druhé čtení. Vyhlášky a nařízení vlády zkontroloval jen program.",
+                          f"An AI has read {self.n(r['read'])} of {self.n(r['acts'])} statutes in force, leaving out amending acts and state budget acts. The remaining one, Act No. 220/2026, has no text in e-Sbírka. In {self.n(r['images'])} statutes, annexes that the data hold only as images were not read. "
+                          "A second reading judged what the first one found. Decrees and government regulations were checked by a program only.")
         return self.t(f"Umělá inteligence zatím přečetla {self.count(r['read'], 'statute')} z celkových {self.n(r['acts'])}, tedy {share} jejich textu; začala nejdelšími. "
                       "Ostatní zákony, vyhlášky a nařízení vlády zkontroloval jen program. Rozpory a mezery v pravidlech program nepozná, proto jich zatím ukazujeme méně, než jich v zákonech nejspíš je.",
                       f"An AI has so far read {self.n(r['read'])} of {self.n(r['acts'])} statutes, or {share} of their text, starting with the longest. "
@@ -426,13 +429,7 @@ def method(s):
 <div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{rows}</tbody></table></div>"""
         q = p.get("readings")
         if q:
-            sev = {"high": T("vysoká závažnost", "high severity"), "medium": T("střední závažnost", "medium severity"), "low": T("nízká závažnost", "low severity")}
-            body = "".join(f'<tr><th scope="row">{a}</th><td data-label="{T("Vzorek", "Sample")}">{s.n(x["sampled"])}</td><td data-label="{T("Správně", "Correct")}">{s.n(x["correct"])}</td>'
-                           f'<td data-label="{T("Nejasné", "Unclear")}">{s.n(x["unclear"])}</td><td data-label="{T("Přesnost", "Precision")}">{pct(x["correct"] / x["sampled"], s.lang)}</td>'
-                           f'<td data-label="{T("95% interval", "95% interval")}">{pct(x["interval"][0], s.lang)} – {pct(x["interval"][1], s.lang)}</td></tr>'
-                           for a, x in [(f'<strong>{T("Celý vzorek", "Whole sample")}</strong>', q)] + [(sev[x["severity"]], x) for x in q["by_severity"]] if x["sampled"])
-            precision += f"""<h3>{T('Nálezy z dvojího čtení', 'Findings of the double reading')}</h3><p>{esc(typo(q[f'method_{s.lang}'], s.lang))}</p>
-<div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{body}</tbody></table></div>"""
+            precision += f"""<h3>{T('Nálezy z dvojího čtení', 'Findings of the double reading')}</h3><p>{esc(typo(q[f'method_{s.lang}'], s.lang))}</p>"""
     else:
         precision = f'<p class="note">{T("Přesnost jsme zatím nezměřili. Dokud tu čísla nejsou, berte nálezy jako podněty k ověření.", "We have not measured precision yet. Until the figures are here, treat the faults as leads to verify.")}</p>'
 

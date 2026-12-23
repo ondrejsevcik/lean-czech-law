@@ -1,4 +1,3 @@
-import CzLaw.Data.Sb1977_01
 import CzLaw.Data.Sb1983_01
 import CzLaw.Data.Sb1986_01
 import CzLaw.Data.Sb1988_01
@@ -29,6 +28,7 @@ import CzLaw.Data.Sb2012_01
 import CzLaw.Data.Sb2012_02
 import CzLaw.Data.Sb2014_01
 import CzLaw.Data.Sb2015_01
+import CzLaw.Data.Sb2021_02
 import CzLaw.Data.Sb2023_01
 import CzLaw.Data.Sb2023_04
 import CzLaw.Data.Sb2026_01
@@ -38,24 +38,6 @@ import CzLaw.Data.Sb2026_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 6/1991 Sb., Příloha č. 10 Čl. 2 písm. d) Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
-„d) používání chemických prostředků jen pro lokální ochranu porostů proti poškození zvěří s výjimkou mimořádných okolností, kdy se ve spolupráci s okresním orgánem státní ochrany přírody postupuje podle § 21 odst. 1 zákona ČNR č. 96/1977 Sb.;“
--> 96/1977 Sb. par_21/odst_1
-https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#pril_10-cl_2-pism_d -/
-theorem fault_ref_1991_6_e2f4d29 :
-    MissingProvision a1991_6 (path% "prilohy/priloha_10/cl_2/d)")
-      a1977_96 (path% "§ 21/(1)") :=
-  missingProvision_of_check a1977_96.wellFormed kernel_true
-
-/-- 6/1991 Sb., Příloha č. 1 Čl. 4 bod 6 Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
-„6. letecky aplikovat prostředky chemické ochrany rostlin s výjimkou mimořádných okolností, kdy se ve spolupráci s okresním orgánem státní ochrany přírody postupuje podle § 21 odst. 1 zákona ČNR č. 96/1977 Sb.;“
--> 96/1977 Sb. par_21/odst_1
-https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#pril_1-cl_4-bod_6 -/
-theorem fault_ref_1991_6_f1862e4 :
-    MissingProvision a1991_6 (path% "prilohy/priloha_1/cl_4/6.")
-      a1977_96 (path% "§ 21/(1)") :=
-  missingProvision_of_check a1977_96.wellFormed kernel_true
 
 /-- 6/1991 Sb., pozn. pod čarou č. 4 Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
 „4) § 11 odst. 1 zákona č. 40/1956 Sb., o státní ochraně přírody.“
@@ -1838,6 +1820,24 @@ theorem fault_ref_2023_73_df01af9 :
     MissingProvision a2023_73 (path% "prilohy/priloha_6")
       a2001_254 (path% "§ 39/(4)/c)") :=
   missingProvision_of_check a2001_254.wellFormed kernel_true
+
+/-- 73/2026 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení národní přírodní památky Trkmanské louky a stanovení jejích bližších ochranných podmínek.
+„2) Například § 213 a 214 zákona č. 283/2021 Sb., stavební zákon, ve znění pozdějších předpisů, § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon), ve znění pozdějších předpisů, § 10 vyhlášky č. 357/2013 Sb., o katastru nemovitostí (katastrální vyhláška), ve znění pozdějších předpisů.“
+-> 283/2021 Sb. par_214
+https://e-sbirka.gov.cz/sb/2026/73/2026-07-01#ppc_2 -/
+theorem fault_ref_2026_73_adce82e :
+    MissingProvision a2026_73 (path% "poznamkypodcarou/ppc_2")
+      a2021_283 (path% "§ 214") :=
+  missingProvision_of_check a2021_283.wellFormed kernel_true
+
+/-- 74/2008 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Hádecká planinka a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_2 -/
+theorem fault_ref_2008_74_5441e88 :
+    RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults
 
