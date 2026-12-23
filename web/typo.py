@@ -63,14 +63,15 @@ def date(iso, lang="cs"):
 
 
 _SEG = {"par": "§ {}", "cl": "čl. {}", "odst": "odst. {}", "pism": "písm. {})", "bod": "bod {}",
-        "priloha": "příloha č. {}", "cast": "část {}", "hlava": "hlava {}", "dil": "díl {}", "oddil": "oddíl {}"}
+        "priloha": "příloha č. {}", "cast": "část {}", "hlava": "hlava {}", "dil": "díl {}", "oddil": "oddíl {}",
+        "pol": "položka {}", "ppc": "pozn. pod čarou č. {}"}
 
 
 def path_label(path):
     """'…/cast_4/par_20/odst_1/pism_a' -> '§ 20 odst. 1 písm. a)'. Unknown segments are ignored."""
     segs = [s.split("_", 1) for s in (path or "").split("/") if "_" in s]
-    segs = [(k, v.replace("_", " ")) for k, v in segs if k in _SEG]
+    segs = [(k, v.split(":")[0].replace("_", " ")) for k, v in segs if k in _SEG]
     if any(k in ("par", "cl") for k, _ in segs):
         i = next(i for i, (k, _) in enumerate(segs) if k in ("par", "cl"))
         segs = [s for s in segs[:i] if s[0] == "priloha"] + segs[i:]
-    return typo(" ".join(_SEG[k].format(v) for k, v in segs))
+    return typo(" ".join("příloha" if (k, v) == ("priloha", "0") else _SEG[k].format(v) for k, v in segs))

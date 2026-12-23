@@ -64,16 +64,23 @@ function syncLang() {
 const basisMark = b => `<span class="basis"><i class="b-${b}" aria-hidden="true"></i>${esc(S.basis[b])}</span>`;
 
 function faultItem(r, own) {
-  const [id, label, q, explain, kind, by, family, basis, severity, context, on, cit, title, act] = r;
+  const [id, label, q, explain, kind, by, family, basis, severity, context, on, cit, title, act, noCaseLaw] = r;
   const bits = [basisMark(basis), `<span${severity === 'high' ? ' class="strong"' : ''}>${esc(S.severity_full[severity])}</span>`];
   if (context !== 'operative') bits.push(`<span>${esc(S.context[context].toLowerCase())}</span>`);
   if (by) bits.push(`<span>${fill(esc(S.broken_by), { x: esc(by) })}${on ? ' ' + esc(fill(S.since, { x: date(on) })) : ''}</span>`);
+  if (noCaseLaw) bits.push(`<span>${esc(S.no_case_law_short)}</span>`);
   return `<li class="fault"><div class="where"><h3><a href="${esc(url('fault', { id }))}"><span lang="cs">${esc(label)}</span>` +
     (own ? '' : `<span class="vh">, ${esc(cit)}</span>`) + `</a></h3>` +
     (own ? '' : `<p class="act" lang="cs"><a href="${esc(url('act', { act }))}">${esc(cit)}</a><span class="title">${esc(title)}</span></p>`) +
     `</div><div class="what"><p class="kind">${esc(kind)}</p><blockquote lang="cs"><p>${quote(q)}</p></blockquote>` +
     `<p class="explain">${esc(explain)}</p><p class="meta">${bits.join('')}</p></div></li>`;
 }
+
+// [act key or '', citation, provision, address, text]
+const quotedPlace = ([, cit, label, href, text]) => {
+  const name = `${esc(cit)}${label ? ', ' + esc(label) : ''}`;
+  return `<li><p class="place">${href ? `<a href="${esc(href)}" rel="noopener">${name}</a>` : name}</p><blockquote><p>${law(text)}</p></blockquote></li>`;
+};
 
 function pager(el, page, pages, href) {
   if (pages < 2) { el.innerHTML = ''; return; }
@@ -244,8 +251,8 @@ async function faultPage(main) {
   const facts = [
     [S.d_act, actLink(f.act)],
     [S.d_place, `<span lang="cs">${esc(f.label)}</span>`],
-    f.target || f.tact ? [S.d_target, [f.target ? `<span lang="cs">${esc(f.target)}</span>` : '', f.tact && (f.tact[0] !== f.act[0] || !f.target) ? (f.tact[3] ? actLink(f.tact) : `<span lang="cs">${esc(f.tact[1])} ${esc(f.tact[2])}</span>`) : ''].filter(Boolean).join('<br>')] : null,
-    [S.d_broken, f.broke ? `<span lang="cs"><a href="${esc(url('faults', { broken: f.broke[0] }))}">${esc(f.broke[1])}</a> ${esc(f.broke[2])}</span>${f.broken_on ? `<br>${esc(fill(S.effective, { x: date(f.broken_on) }))}` : ''}` : esc(S.unknown_break)],
+    f.basis !== 'reading' && (f.target || f.tact) ? [S.d_target, [f.target ? `<span lang="cs">${esc(f.target)}</span>` : '', f.tact && (f.tact[0] !== f.act[0] || !f.target) ? (f.tact[3] ? actLink(f.tact) : `<span lang="cs">${esc(f.tact[1])} ${esc(f.tact[2])}</span>`) : ''].filter(Boolean).join('<br>')] : null,
+    !f.broke && (f.basis === 'reading' || !['reference', 'outdated'].includes(f.family)) ? null : [S.d_broken, f.broke ? `<span lang="cs"><a href="${esc(url('faults', { broken: f.broke[0] }))}">${esc(f.broke[1])}</a> ${esc(f.broke[2])}</span>${f.broken_on ? `<br>${esc(fill(S.effective, { x: date(f.broken_on) }))}` : ''}` : esc(S.unknown_break)],
     [S.d_severity, esc(S.severity[f.severity])], [S.d_family, esc(S.family[f.family])], [S.d_context, esc(S.context[f.context])],
     f.status ? [S.d_status, esc(S.status[f.status] || f.status)] : null,
     f.lean ? [S.d_lean, `<code>${esc(f.lean).replace(/([._])/g, '$1<wbr>')}</code> <button type="button" class="copy" data-copy="${esc(f.lean)}">${esc(S.copy)}</button>`] : null,
@@ -256,7 +263,11 @@ async function faultPage(main) {
     `<section aria-labelledby="h-q"><h2 id="h-q">${esc(S.d_quote)}</h2><blockquote class="big" lang="cs"><p>${quote(f.quote)}</p></blockquote>` +
     (f.quote[1] ? '' : `<p class="small">${esc(S.no_mark)}</p>`) +
     `<p><a class="button" href="${esc(f.url)}" rel="noopener">${esc(S.source)}</a></p></section>` +
-    `<section aria-labelledby="h-e"><h2 id="h-e">${esc(S.d_explain)}</h2><p class="explain">${esc(f.explain[li])}</p></section>` +
+    `<section aria-labelledby="h-e"><h2 id="h-e">${esc(S.d_explain)}</h2><p class="explain">${esc(f.explain[li])}</p>` +
+    (f.no_case_law ? `<p class="warn">${esc(S.no_case_law)}</p>` : '') + `</section>` +
+    // The first quote alone is already marked in the text above; several places are worth seeing side by side.
+    ((f.quotes || []).length > 1 ? `<section aria-labelledby="h-c"><h2 id="h-c">${esc(S.d_quotes)}</h2><ol class="places" lang="cs">${f.quotes.map(quotedPlace).join('')}</ol></section>` : '') +
+    (f.second ? `<section aria-labelledby="h-s"><h2 id="h-s">${esc(S.d_second)}</h2>${LANG !== f.second_lang && LANG === 'en' ? `<p class="small">${esc(S.second_lang)}</p>` : ''}<p lang="${f.second_lang}">${law(f.second)}</p></section>` : '') +
     `<section aria-labelledby="h-b"><h2 id="h-b">${esc(S.d_basis)}</h2><p>${basisMark(f.basis)}</p><p>${esc(S.basis_long[f.basis])}</p></section>` +
     `<section aria-labelledby="h-f" class="facts"><h2 id="h-f">${esc(S.d_facts)}</h2><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
   body.addEventListener('click', async e => {
@@ -273,23 +284,24 @@ async function actsPage(main) {
   try { acts = await get('acts.json'); } catch (e) { status.textContent = ''; return fail($('.table', main), e); }
   const text = acts.map(a => fold(a[1] + ' ' + a[2]));
   const by = { '': (a, b) => acts[b][5] - acts[a][5] || acts[b][4] - acts[a][4] || a - b, refs: (a, b) => acts[b][4] - acts[a][4], provs: (a, b) => acts[b][3] - acts[a][3], newest: (a, b) => b - a, oldest: (a, b) => a - b };
-  const read = () => { const p = params(); return { q: p.get('q') || '', sort: by[p.get('sort')] ? p.get('sort') : '', only: p.get('only') === 'faults' ? 'faults' : '', page: Math.max(1, parseInt(p.get('page')) || 1) }; };
+  const read = () => { const p = params(); return { q: p.get('q') || '', sort: by[p.get('sort')] ? p.get('sort') : '', only: p.get('only') === 'faults' ? 'faults' : '', read: p.get('read') === '1' ? '1' : '', page: Math.max(1, parseInt(p.get('page')) || 1) }; };
   const write = o => ({ ...o, page: o.page > 1 ? o.page : '' });
   const set = (change, push = true) => { state = { ...state, page: 1, ...change }; go(write(state), push); show(); };
   function show() {
     const o = state, words = fold(o.q).split(' ').filter(Boolean);
     if (document.activeElement !== form.q) form.q.value = o.q;
-    form.sort.value = o.sort; form.only.checked = !!o.only;
+    form.sort.value = o.sort; form.only.checked = !!o.only; form.read.checked = !!o.read;
     const found = [];
-    for (let i = 0; i < acts.length; i++) if ((!o.only || acts[i][5]) && words.every(w => text[i].includes(w))) found.push(i);
+    for (let i = 0; i < acts.length; i++) if ((!o.only || acts[i][5]) && (!o.read || acts[i][7] === 3) && words.every(w => text[i].includes(w))) found.push(i);
     found.sort(by[o.sort]);
     const pages = Math.max(1, Math.ceil(found.length / size)), page = Math.min(o.page, pages);
     tbody.innerHTML = found.slice((page - 1) * size, page * size).map(i => {
-      const [key, cit, title, provs, refs, faults, role] = acts[i];
+      const [key, cit, title, provs, refs, faults, role, read, judged] = acts[i];
       const cell = (label, v) => `<td data-label="${esc(label)}"${v ? '' : ' class="zero"'}>${num(v)}</td>`;
       return `<tr><th scope="row" lang="cs"><a href="${esc(url('act', { act: key }))}">${esc(cit)}</a> <span class="title">${esc(title)}</span>${role ? ` <span class="tag" lang="${LANG}">${esc(role === 1 ? S.a_amending : S.a_other)}</span>` : ''}</th>` +
-        cell(S.a_provs, provs) + cell(S.a_refs, refs) + cell(S.a_faults, faults) + '</tr>';
-    }).join('') || `<tr><td colspan="4" class="note">${esc(S.none_acts)}</td></tr>`;
+        cell(S.a_provs, provs) + cell(S.a_refs, refs) + `<td data-label="${esc(S.c_read)}"${read === 3 ? '' : ' class="zero"'}>${esc(S['c_read_' + read])}</td>` +
+        (faults || read < 3 || !judged ? cell(S.a_faults, faults) : `<td data-label="${esc(S.a_faults)}" class="zero">${esc(S.read_clean_tag)}</td>`) + '</tr>';
+    }).join('') || `<tr><td colspan="5" class="note">${esc(S.none_acts)}</td></tr>`;
     status.textContent = count(found.length, 'act') + (pages > 1 ? `, ${fill(S.range, { a: num((page - 1) * size + 1), b: num(Math.min(page * size, found.length)), n: num(found.length) })}` : '');
     pager(nav, page, pages, p => location.pathname + query(write({ ...state, page: p })));
   }
@@ -297,6 +309,7 @@ async function actsPage(main) {
   form.q.addEventListener('input', debounce(() => { if (form.q.value.trim() !== state.q) set({ q: form.q.value.trim() }, false); }, 120));
   form.addEventListener('change', e => {
     if (e.target.name === 'sort') set({ sort: e.target.value });
+    if (e.target.name === 'read') set({ read: e.target.checked ? '1' : '' });
     if (e.target.name === 'only') set({ only: e.target.checked ? 'faults' : '' });
   });
   nav.addEventListener('click', e => {
@@ -306,6 +319,15 @@ async function actsPage(main) {
   addEventListener('popstate', () => { state = read(); form.q.value = state.q; syncLang(); show(); });
   state = read(); form.q.value = state.q;
   show();
+}
+
+// What the two readers did with an act; a.read = [state, judged, candidates], see tools/build_web_data.py.
+function readNote(a) {
+  const [state, judged] = a.read, n = a.rows.filter(r => r[7] === 'reading').length;
+  const text = state === 3 && !judged ? S.read_wait : state === 3 && n ? `${S.read_yes} ${fill(S.read_counts, { n: num(n) })}`
+    : state === 3 ? `${a.rows.length ? S.read_yes : S.read_clean} ${S.read_clean_more}` : state === 2 ? S.read_part : state === 1 ? S.read_no : S.read_never;
+  const doubts = a.doubts.map(([id, label]) => `<a lang="cs" href="${esc(url('doubtful'))}#${esc(id)}">${esc(label)}</a>`).join('; ');
+  return `<p>${esc(text)}</p>` + (doubts ? `<p>${esc(S.a_doubts)} ${doubts}</p>` : '');
 }
 
 // --- one act ----------------------------------------------------------------------------------
@@ -325,6 +347,7 @@ async function actPage(main) {
     `<dl class="figures">${figure(a.provs, S.a_provs)}${figure(a.refs, S.a_refs)}${figure(a.inrefs, S.a_inrefs)}${figure(rows.length, S.a_faults)}</dl>` +
     (a.broke ? `<p>${fill(esc(S.a_caused), { n: caused })}</p>` : '') +
     (a.url ? `<p><a class="button" href="${esc(a.url)}" rel="noopener">${esc(S.source)}</a></p>` : '') +
+    `<section aria-labelledby="h-r"><h2 id="h-r">${esc(S.a_reading)}</h2>${readNote(a)}</section>` +
     `<section aria-labelledby="h-l"><h2 id="h-l">${esc(S.a_faults)}</h2>` +
     (rows.length ? `<p>${Object.entries(fam).map(([k, n]) => `${esc(S.family[k])} ${num(n)}`).join(', ')}. <a href="${esc(url('faults', { act: key }))}">${esc(S.a_filter)}</a></p>` : `<p>${esc(S.a_none)}</p>`) +
     `<p role="status" tabindex="-1" class="count"></p><ol class="faults own"></ol><nav class="pager" aria-label="${esc(S.pager)}"></nav></section>`;

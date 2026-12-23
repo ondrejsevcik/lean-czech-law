@@ -1,11 +1,12 @@
 """python3 -m unittest discover web/tests"""
-import json, subprocess, sys, tempfile, unittest
+import json, sqlite3, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "web"), str(ROOT / "tools")]
 import build_web_data as B  # noqa: E402
 import content as C  # noqa: E402
+import reading  # noqa: E402
 from typo import NB, date, num, path_label, plural, typo  # noqa: E402
 
 FAULT = dict(id="r-1", family="reference", kind="x", basis="proved", act="1/2000 Sb.", quote="podle § 60 odst. 2 se", severity="low",
@@ -80,6 +81,42 @@ class Honesty(unittest.TestCase):
     def test_counts_must_agree(self):
         with self.assertRaises(SystemExit):
             B.check_summary({"faults": {"total": 2}}, {}, 1)
+
+
+class Reading(unittest.TestCase):
+    """Coverage from a tiny review/ folder: one act read and judged, one read by the first reader only, one half read, one unread."""
+
+    def test_coverage(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            db = sqlite3.connect(d / "c.sqlite")
+            db.executescript("CREATE TABLE act(id, citation); CREATE TABLE prov(act_id, ord, kind, num, section, text);")
+            for i, cit in enumerate(("1/2000 Sb.", "2/2000 Sb.", "3/2000 Sb.", "4/2000 Sb.", "5/2000 Sb.")):
+                db.execute("INSERT INTO act VALUES (?,?)", (i, cit))
+                db.executemany("INSERT INTO prov VALUES (?,?,?,?,?,?)", [
+                    (i, 0, "frag", None, "prefix", "ab"), (i, 1, "par", "1", "norma", "<b>abc</b>"), (i, 2, "par", "2", "norma", "abcde")])
+            db.commit()
+
+            def write(name, rows):
+                (d / name).parent.mkdir(exist_ok=True)
+                (d / name).write_text("".join(json.dumps(x) + "\n" for x in rows))
+            (d / "batches.json").write_text(json.dumps([
+                dict(batch=1, acts=[dict(act="1/2000", range="all"), dict(act="2/2000", range="all"), dict(act="3/2000", range="§ 2 – end")]),
+                dict(batch=2, acts=[dict(act="3/2000", range="§ 1 – § 1"), dict(act="4/2000", range="all")])]))
+            write("first/coverage.b1.jsonl", [dict(act=a, read_fully=True) for a in ("1/2000", "2/2000 Sb.", "3/2000")])
+            write("first/coverage.jsonl", [dict(act="5/2000 Sb.", read_fully=True)])
+            write("first/1-2000.jsonl", [dict(path="p", kind="gap")] * 2)
+            write("second/1-2000.jsonl", [dict(path="p", kind="gap")] * 2)
+            write("first/2-2000.b1.jsonl", [dict(path="p", kind="gap")])
+            got = reading.coverage(d, d / "c.sqlite")
+        self.assertEqual({k: (a["state"], a["judged"], a["read_chars"]) for k, a in got["acts"].items()}, {
+            "1/2000": ("all", True, 10), "2/2000": ("all", False, 10), "3/2000": ("part", False, 5),
+            "4/2000": ("none", False, 0), "5/2000": ("all", True, 10)})
+        self.assertEqual(got["total"], dict(acts=5, chars=50, read_chars=35, candidates=3, waiting=1, read=3, part=1, judged=2, judged_chars=20))
+
+    def test_language_of_the_note(self):
+        self.assertEqual(B.reader_lang("Ověřeno, že odkaz míří jinam."), "cs")
+        self.assertEqual(B.reader_lang("Checked: the reference to § 5 odst. 2 is wrong."), "en")
 
 
 class Labels(unittest.TestCase):

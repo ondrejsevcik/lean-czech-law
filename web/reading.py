@@ -1,0 +1,93 @@
+"""How much of the statutes has been read, computed from review/. Used by the website and by README.
+
+A batch part counts as read when its coverage line says read_fully. The second reader does not read the whole text;
+an act counts as judged when every candidate of the first reader has a verdict.
+"""
+import collections
+import json
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import esb  # noqa: E402
+
+_FILE = re.compile(r"(\d+)-(\d{4})(?:\.b\d+)?\.jsonl$")
+
+
+def _lines(path):
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    try:
+                        yield json.loads(line)
+                    except ValueError:
+                        print(f"warning: {path} has a line that is not JSON (being written?)", file=sys.stderr)
+
+
+def _cit(name):
+    return name.replace("\u00a0", " ").replace(" Sb.", "").strip()
+
+
+def part_sizes(db, cit, starts):
+    """Characters of clean text per part of an act; parts begin at the given sections."""
+    rows = db.execute("SELECT p.kind, p.num, p.section, p.text FROM prov p JOIN act a ON a.id = p.act_id "
+                      "WHERE a.citation = ? ORDER BY p.ord", (cit + " Sb.",))
+    size, cur, left = collections.Counter(), None, set(starts)
+    for kind, num, section, text in rows:
+        if kind == "par" and section == "norma" and num in left:
+            left.discard(num)
+            cur = num
+        size[cur] += len(esb.clean(text))
+    if len(size) > 1 and None in size:                   # title and preamble belong to the first part
+        head = size.pop(None)
+        size[next(iter(size))] += head
+    return size
+
+
+def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
+    batches = json.loads((review / "batches.json").read_text(encoding="utf-8"))
+    acts = {}
+
+    def act(cit, title=""):
+        return acts.setdefault(cit, dict(title=title, parts=[], candidates=0, waiting=0))
+    for b in batches:
+        done = {_cit(x["act"]) for x in _lines(review / f"first/coverage.b{b['batch']}.jsonl") if x.get("read_fully") is True}
+        for u in b["acts"]:
+            m = re.match(r"§ (\w+)", u["range"])
+            act(_cit(u["act"]), u.get("title", ""))["parts"].append([m[1] if m else None, _cit(u["act"]) in done])
+    planned = set(acts)
+    for x in _lines(review / "first/coverage.jsonl"):       # the pilot acts are not in batches.json
+        if _cit(x["act"]) not in planned:
+            act(_cit(x["act"]))["parts"] = [[None, x.get("read_fully") is True]]
+    for path in sorted((review / "first").glob("*.jsonl")):
+        m = _FILE.match(path.name)
+        if not m or f"{m[1]}/{m[2]}" not in acts:
+            continue
+        key = lambda c: (c.get("path"), c.get("kind"))  # noqa: E731
+        first = collections.Counter(map(key, _lines(path)))
+        second = collections.Counter(map(key, _lines(review / "second" / path.name)))
+        a = acts[f"{m[1]}/{m[2]}"]
+        a["candidates"] += sum(first.values())
+        a["waiting"] += sum((first - second).values())
+    db = sqlite3.connect(f"file:{corpus}?mode=ro", uri=True)
+    total = collections.Counter()
+    for cit, a in acts.items():
+        parts = a.pop("parts")
+        size = part_sizes(db, cit, [s for s, _ in parts if s])
+        a["chars"] = sum(size.values())
+        a["read_chars"] = a["chars"] if all(d for _, d in parts) else sum(size[s] for s, d in parts if d)
+        a["state"] = "all" if all(d for _, d in parts) else "part" if any(d for _, d in parts) else "none"
+        judged = a["state"] == "all" and not a["waiting"]
+        a["judged"] = judged
+        total.update(acts=1, chars=a["chars"], read_chars=a["read_chars"], candidates=a["candidates"], waiting=a["waiting"],
+                     read=a["state"] == "all", part=a["state"] == "part", judged=judged, judged_chars=a["chars"] if judged else 0)
+    db.close()
+    return dict(total=dict(total), acts=acts)
+
+
+if __name__ == "__main__":
+    print(json.dumps(coverage()["total"], indent=1))

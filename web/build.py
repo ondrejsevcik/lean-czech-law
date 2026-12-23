@@ -12,8 +12,9 @@ from pathlib import Path
 from urllib.parse import quote as urlquote
 
 WEB = Path(__file__).resolve().parent
-sys.path.insert(0, str(WEB))
+sys.path[:0] = [str(WEB), str(WEB.parent / "tools")]
 import content as C  # noqa: E402
+from build_web_data import wilson  # noqa: E402
 from typo import typo, num, pct, plural, date, path_label, MONTHS_EN, NB  # noqa: E402
 
 esc = functools.partial(html.escape, quote=True)
@@ -66,7 +67,7 @@ class Site:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
 <title>{full}</title>
-<meta name="description" content="{esc(desc or self.t('Předpisy Sbírky zákonů převedené do jazyka Lean 4 a chyby, které se v nich našly.', 'The Czech Collection of Laws written in Lean 4, and the faults found in it.'))}">
+<meta name="description" content="{esc(desc or self.t('Chyby v účinných českých předpisech: odkazy, které nikam nevedou, rozpory a mezery. Část nálezů je dokázaná v Leanu 4.', 'Faults in Czech law in force: references that lead nowhere, contradictions and gaps. Some are proved in Lean 4.'))}">
 <meta name="color-scheme" content="light dark">
 {'<meta name="robots" content="noindex">' if self.f['sample'] else ''}
 <link rel="canonical" href="{addr(path)}">{links}<link rel="alternate" hreflang="x-default" href="{addr(others['cs'])}">
@@ -100,7 +101,7 @@ class Site:
         return path, doc
 
     def fault_item(self, r, level=3):
-        fid, label, q, explain, kind, by, family, basis, sev, ctx, on, cit, title, act = r
+        fid, label, q, explain, kind, by, family, basis, sev, ctx, on, cit, title, act, no_case_law = r
         bits = [f'<span class="basis"><i class="b-{basis}" aria-hidden="true"></i>{C.BASIS[basis][self.li]}</span>',
                 f'<span{" class=strong" if sev == "high" else ""}>{C.SEVERITY_FULL[sev][self.li]}</span>']
         if ctx != "operative":
@@ -108,6 +109,8 @@ class Site:
         if by:
             since = " " + C.STRINGS["since"][self.li].format(x=self.short(on)) if on else ""
             bits.append(f"<span>{C.STRINGS['broken_by'][self.li].format(x=esc(by))}{since}</span>")
+        if no_case_law:
+            bits.append(f"<span>{C.STRINGS['no_case_law_short'][self.li]}</span>")
         return (f'<li class="fault"><div class="where"><h{level}><a href="{self.href("fault", id=fid)}"><span lang="cs">{esc(label)}</span>'
                 f'<span class="vh">, {esc(cit)}</span></a></h{level}><p class="act" lang="cs"><a href="{self.href("act", act=act)}">{esc(cit)}</a>'
                 f'<span class="title">{esc(title)}</span></p></div><div class="what"><p class="kind">{esc(kind)}</p>'
@@ -132,6 +135,26 @@ class Site:
         return r.get("checked") or r.get("total") or self.f["references"]
 
 
+    # -- how much has been read (web/reading.py); None without review/ --
+    @property
+    def unread(self):
+        r = self.f["reading"]
+        return bool(r) and r["judged"] < r["acts"]
+
+    def reading_text(self):
+        r = self.f["reading"]
+        if not r:
+            return ""
+        share = pct(r["read_chars"] / r["chars"], self.lang)
+        if not self.unread:
+            return self.t("Umělá inteligence přečetla všechny účinné zákony kromě novel a její podněty posoudilo druhé, nezávislé čtení. Vyhlášky a nařízení vlády zkontroloval jen program.",
+                          "An AI has read all statutes in force except amending acts, and a second, independent reading has judged what it found. Decrees and government regulations were checked by a program only.")
+        return self.t(f"Umělá inteligence zatím přečetla {self.count(r['read'], 'statute')} z celkových {self.n(r['acts'])}, tedy {share} jejich textu; začala nejdelšími. "
+                      "Ostatní zákony, vyhlášky a nařízení vlády zkontroloval jen program. Rozpory a mezery v pravidlech program nepozná, proto jich zatím ukazujeme méně, než jich v zákonech nejspíš je.",
+                      f"An AI has so far read {self.n(r['read'])} of {self.n(r['acts'])} statutes, or {share} of their text, starting with the longest. "
+                      "The other statutes, decrees and government regulations were checked by a program only. A program cannot recognise contradictions and gaps in the rules, so we probably show fewer of them than there are.")
+
+
 def quote(q):
     law = lambda s: re.sub(r"(?:§+|odst\.|písm\.|čl\.|č\.) [0-9a-z/]+\)?", r'<span class="nb">\g<0></span>', esc(s))  # noqa: E731
     return law(q[0]) + (f"<mark>{law(q[1])}</mark>" if q[1] else "") + law(q[2])
@@ -144,37 +167,47 @@ NA = ("zatím není k dispozici", "not available yet")
 
 def home(s):
     f = s.f
-    proved = f["counts"]["basis"].get("proved", 0)
+    op = f["operative"]
+    n_op, high = sum(op["family"].values()), op["severity"].get("high", 0)
     ledger = [
-        (s.in_force, s.t("účinných předpisů", "acts in force"), s.href("acts")),
-        (s.provisions, s.t("ustanovení", "provisions"), s.href("acts", sort="provs")),
-        (s.references, s.t("zkontrolovaných odkazů", "references checked"), s.href("method")),
-        (f["faults"], s.t(plural(f["faults"], C.PLURALS["fault"][0]), "faults found"), s.href("faults")),
-        (proved, s.t("z toho dokázaných v Leanu", "of them proved in Lean"), s.href("faults", basis="proved")),
+        (0, s.in_force, s.t("účinných předpisů", "acts in force"), s.href("acts")),
+        (0, s.references, s.t("zkontrolovaných odkazů", "references checked"), s.href("method")),
+        (0, n_op, s.t(plural(n_op, C.PLURALS["fault"][0]) + " ve vlastním textu předpisů", "faults in operative text"), s.href("faults", context="operative")),
+        (1, high, s.t("z toho s vysokou závažností", "of them of high severity"), s.href("faults", context="operative", severity="high")),
+        (0, f["faults"], s.t("nálezů celkem, i s přílohami a poznámkami pod čarou", "faults in all, with annexes and footnotes"), s.href("faults")),
     ]
-    rows = "".join(f'<div{" class=sub" if i == 4 else ""}><dt><a href="{h}">{esc(l)}</a></dt><dd>{s.n(v)}</dd></div>' for i, (v, l, h) in enumerate(ledger))
+    rows = "".join(f'<div{" class=sub" if sub else ""}><dt><a href="{h}">{esc(l)}</a></dt><dd>{s.n(v)}</dd></div>' for sub, v, l, h in ledger)
+
+    def counts(key, v):
+        return (f'<td class="num" data-label="{s.t("v textu", "operative")}">{s.n(op[key].get(v, 0))}</td>'
+                f'<td class="num" data-label="{s.t("celkem", "total")}">{s.n(f["counts"][key].get(v, 0))}</td>')
+    heads = f'<th scope="col" class="num">{s.t("Ve vlastním textu", "Operative text")}</th><th scope="col" class="num">{s.t("Celkem", "Total")}</th>'
     bases = "".join(
         f'<tr><th scope="row"><a href="{s.href("faults", basis=b)}"><span class="basis"><i class="b-{b}" aria-hidden="true"></i>{C.BASIS[b][s.li]}</span></a></th>'
-        f'<td class="text">{s.t(*C.BASIS_LONG[b])}</td><td class="num">{s.n(f["counts"]["basis"].get(b, 0))}</td></tr>' for b in C.BASIS)
+        f'<td class="text">{s.t(*C.BASIS_LONG[b])}</td>{counts("basis", b)}</tr>' for b in C.BASIS)
     fams = "".join(
         f'<tr><th scope="row"><a href="{s.href("faults", family=k)}">{C.FAMILY[k][s.li]}</a></th>'
-        f'<td class="text">{s.t(*C.FAMILY_LONG[k])}</td><td class="num">{s.n(f["counts"]["family"].get(k, 0))}</td></tr>' for k in C.FAMILY)
+        f'<td class="text">{s.t(*C.FAMILY_LONG[k])}</td>{counts("family", k)}</tr>' for k in C.FAMILY)
+    reading = f"""
+<section class="notice" aria-labelledby="h-r"><h2 id="h-r">{s.t('Čtení ještě pokračuje', 'The reading is still under way') if s.unread else s.t('Co jsme přečetli', 'What we have read')}</h2>
+<p>{s.reading_text()}</p><p><a href="{s.href('method')}#cteni">{s.t('Rozsah čtení podrobně', 'The extent of the reading in detail')}</a></p></section>
+""" if f["reading"] else ""
     body = f"""
 <div class="hero">
 <h1 class="vh">{C.SITE[s.li]}</h1>
-<p class="lead">{s.t('Účinné české předpisy jsme převedli do dokazovacího jazyka Lean 4 a prověřili v nich číslování, znění i odkazy. Zveřejňujeme místa, kde právo nesedí samo se sebou.',
-  'We have written the Czech law in force in the proof language Lean 4 and checked its numbering, wording and references. We publish the places where the law does not fit together.')}</p>
-<div class="ledger"><dl>{rows}</dl><p class="small">{s.t(f'Stav k {date(f["snapshot"])}', f'As of {date(f["snapshot"], "en")}')}</p></div>
+<p class="lead">{s.t('V českých zákonech a vyhláškách hledáme chyby: odkazy, které nikam nevedou, pravidla, která si odporují, a pokuty, u kterých zákon zapomněl na částku.',
+  'We look for faults in Czech statutes and decrees: references that lead nowhere, rules that contradict each other, and offences for which the act forgot to set the fine.')}</p>
+<div class="ledger"><dl>{rows}</dl><p class="small">{s.t(f'Stav k {date(f["snapshot"])}. Většina nálezů jsou zastaralé odkazy v poznámkách pod čarou, které nejsou závazné.' if f['counts']['context'].get('footnote', 0) * 2 > f['faults'] else f'Stav k {date(f["snapshot"])}.', f'As of {date(f["snapshot"], "en")}.' + (' Most faults are outdated references in footnotes, which are not binding.' if f['counts']['context'].get('footnote', 0) * 2 > f['faults'] else ''))}</p></div>
 </div>
 
-<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Vybrané nálezy', 'Selected faults')}</h2><p><a href="{s.href('faults')}">{s.t('Prohlédnout všechny nálezy', 'Browse all faults')}</a></p></div>
+<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of grave faults')}</h2><p><a href="{s.href('faults')}">{s.t('Prohlédnout všechny nálezy', 'Browse all faults')}</a></p></div>
 {'' if s.li == 0 else '<p class="small">Quotations are in the Czech original. The problem is marked in red; the explanation follows in English.</p>'}
 <ol class="faults">{''.join(s.fault_item(r) for r in f['featured'][s.lang])}</ol></section>
-
+{reading}
 <section aria-labelledby="h-p"><h2 id="h-p">{s.t('Co znamená „dokázáno“', 'What “proved” means')}</h2>
 <div class="cols"><div><h3>{s.t('Znamená to', 'It means')}</h3><ul>
-<li>{s.t('Jádro Leanu ověřilo, že nález plyne z dat e-Sbírky. Třeba že text odkazuje na § 60 a předpis v datech žádný § 60 nemá.',
-         'The Lean kernel has checked that the finding follows from the e-Sbírka data. For example, that a text refers to § 60 and the act has no § 60 in the data.')}</li>
+<li>{s.t('Strukturu a odkazy předpisů jsme převedli do jazyka Lean 4, ve kterém lze tvrzení dokázat. Jeho jádro ověřilo, že nález plyne z dat e-Sbírky, třeba že text odkazuje na § 60 a předpis v datech žádný § 60 nemá.',
+         'We have written the structure and references of the acts in Lean 4, a language in which claims can be proved. The Lean kernel has checked that the finding follows from the e-Sbírka data. For example, that a text refers to § 60 and the act has no § 60 in the data.')}</li>
 <li>{s.t('Důkaz si může kdokoli spustit znovu na vlastním počítači a nemusí nám věřit.',
          'Anyone can run the proof again on their own computer and need not trust us.')}</li></ul></div>
 <div><h3>{s.t('Neznamená to', 'It does not mean')}</h3><ul>
@@ -182,12 +215,12 @@ def home(s):
          'That the legislator made a mistake. The reference may be deliberate, and the data itself may be wrong.')}</li>
 <li>{s.t('Že je ustanovení neplatné nebo se nepoužije. To posuzují soudy a úřady.',
          'That the provision is void or does not apply. That is for courts and authorities to decide.')}</li></ul></div></div>
-<table class="defs"><caption>{s.t('U každého nálezu uvádíme, jak ho víme', 'Every fault says how we know it')}</caption>
-<thead><tr><th scope="col">{s.t('Podklad', 'Basis')}</th><th scope="col">{s.t('Co za ním stojí', 'What stands behind it')}</th><th scope="col" class="num">{s.t('Nálezů', 'Faults')}</th></tr></thead><tbody>{bases}</tbody></table>
+<table class="defs"><caption>{s.t('U každého nálezu uvádíme, o co se opírá', 'Every fault says what it rests on')}</caption>
+<thead><tr><th scope="col">{s.t('Podklad', 'Basis')}</th><th scope="col">{s.t('Co za ním stojí', 'What stands behind it')}</th>{heads}</tr></thead><tbody>{bases}</tbody></table>
 </section>
 
 <section aria-labelledby="h-k"><h2 id="h-k">{s.t('Co hledáme', 'What we look for')}</h2>
-<table class="defs"><thead><tr><th scope="col">{s.t('Druh', 'Family')}</th><th scope="col">{s.t('Čeho se týká', 'What it covers')}</th><th scope="col" class="num">{s.t('Nálezů', 'Faults')}</th></tr></thead><tbody>{fams}</tbody></table></section>
+<table class="defs"><thead><tr><th scope="col">{s.t('Druh', 'Family')}</th><th scope="col">{s.t('Čeho se týká', 'What it covers')}</th>{heads}</tr></thead><tbody>{fams}</tbody></table></section>
 
 <section class="notice" aria-labelledby="h-n"><h2 id="h-n">{s.t('Než něco z toho použijete', 'Before you use any of this')}</h2>
 <p>{s.t('Pracujeme s úplnými zněními z e-Sbírky. Ta jsou jen informativní, závazné je znění vyhlášené ve Sbírce zákonů. Nálezy nejsou právní rada; než z nich něco vyvodíte, ověřte si je ve zdroji, na který každý z nich odkazuje.',
@@ -206,9 +239,12 @@ def faults(s):
             + (f'<span class="basis"><i class="b-{v}" aria-hidden="true"></i>{lab[s.li]}</span>' if key == "basis" else f"<span>{lab[s.li]}</span>")
             + f'<span class="n" data-count="{key}-{v}">{s.n(s.f["counts"][key].get(v, 0))}</span></label>' for v, lab in opts.items())
         groups += f"<fieldset><legend>{name}</legend>{items}</fieldset>"
+    nd = len(s.f["doubtful"][s.lang])
+    doubt = f"""<p class="intro">{s.t('Místa, u kterých si ani druhý čtenář nebyl jistý, mezi nálezy nejsou.', 'Places where even the second reader was not sure are not among the faults.')} <a href="{s.href('doubtful')}">{s.t('Sporná místa', 'Doubtful places')} ({s.n(nd)})</a></p>
+""" if nd else ""
     body = f"""
 <h1>{s.t('Nálezy', 'Faults')}</h1>
-<form class="search-form" role="search" action="">
+{doubt}<form class="search-form" role="search" action="">
 <div class="search"><label for="q">{s.t('Hledat v nálezech', 'Search the faults')}</label>
 <div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s.t('slovo, § nebo číslo předpisu', 'Czech word, § or act number')}"><button>{s.t('Hledat', 'Search')}</button></div></div>
 <div class="browse">
@@ -232,19 +268,47 @@ def fault(s):
     return s.page("fault", s.t("Nález", "Fault"), body, view="fault", attrs=f' data-shards="{s.f["detail_shards"]}"')
 
 
+def doubtful(s):
+    items = s.f["doubtful"][s.lang]
+
+    def place(q):
+        _, cit, label, href, text = q
+        name = esc(cit) + (", " + esc(label) if label else "")
+        link = f'<a href="{esc(href)}" rel="noopener">{name}</a>' if href else name
+        return f'<li><p class="place">{link}</p><blockquote><p>{quote([text, "", ""])}</p></blockquote></li>'
+
+    def item(d):
+        key, cit, title = d["act"]
+        note = ' (in Czech)' if s.lang == "en" and d["second_lang"] == "cs" else ""
+        more = f"""<details class="more"><summary>{C.STRINGS['d_quotes'][s.li]} ({len(d['quotes'])})</summary><ol class="places" lang="cs">{''.join(map(place, d['quotes']))}</ol></details>""" if len(d["quotes"]) > 1 else ""
+        return f"""<li class="fault" id="{esc(d['id'])}"><div class="where"><h2><a href="{esc(d['url'])}" rel="noopener" lang="cs">{esc(d['label'])}</a></h2>
+<p class="act" lang="cs"><a href="{s.href('act', act=key)}">{esc(cit)}</a><span class="title">{esc(title)}</span></p></div>
+<div class="what"><p class="kind">{esc(d['kind'])}?</p><blockquote lang="cs"><p>{quote(d['quote'])}</p></blockquote><p class="explain">{esc(d['explain'])}</p>
+<p class="why"><strong>{s.t('Proč je to sporné', 'Why it is doubtful')}{note}:</strong> <span lang="{d['second_lang']}">{esc(typo(d['second'], d['second_lang']))}</span></p>
+{f'<p class="warn">{C.STRINGS["no_case_law"][s.li]}</p>' if d['no_case_law'] else ''}{more}</div></li>"""
+    body = f"""<p class="back"><a href="{s.href('faults')}">{C.STRINGS['back'][s.li]}</a></p>
+<h1>{s.t('Sporná místa', 'Doubtful places')}</h1>
+<p class="intro">{s.t('První čtenář tu viděl chybu, druhý ji nedokázal potvrdit ani vyvrátit. Do žádného počtu nálezů tato místa nevstupují. Někdy by stačila judikatura nebo důvodová zpráva, jindy jde o výklad, na kterém se lze rozumně neshodnout.',
+   'The first reader saw a fault here; the second could neither confirm nor refute it. These places are not in any count of faults. Sometimes case law or an explanatory memorandum would settle the matter, sometimes it is a question on which reasonable readers can differ.')}</p>
+<p class="count intro">{s.t('Počet míst', 'Number of places')}: {s.n(len(items))}</p>
+<ol class="faults">{''.join(map(item, items)) or f'<li class="note">{s.t("Žádná sporná místa teď nejsou.", "There are no doubtful places at the moment.")}</li>'}</ol>"""
+    return s.page("doubtful", s.t("Sporná místa", "Doubtful places"), body)
+
+
 def acts(s):
     body = f"""
 <h1>{s.t('Předpisy', 'Acts')}</h1>
-<p class="intro">{s.t('Účinné předpisy Sbírky zákonů. U každého je počet ustanovení, odkazů, které z něj vedou, a nálezů.',
-  'Acts of the Czech Collection of Laws in force, each with the number of its provisions, of the references it makes and of its faults. Titles are in Czech.')}</p>
+<p class="intro">{s.t('Účinné předpisy Sbírky zákonů. U každého je počet ustanovení, odkazů, které z něj vedou, a nálezů. Sloupec Přečteno říká, zda ho četla i umělá inteligence; čteme jen zákony.',
+  'Acts of the Czech Collection of Laws in force, each with the number of its provisions, of the references it makes and of its faults. The column Read says whether an AI has read it too; we read statutes only. Titles are in Czech.')}</p>
 <form role="search" action="" class="search-form">
 <div class="search"><label for="q">{s.t('Hledat předpis', 'Search the acts')}</label>
 <div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s.t('číslo nebo název', 'number or Czech title')}"><button>{s.t('Hledat', 'Search')}</button></div></div>
 <div class="bar"><p role="status" tabindex="-1" class="count">{s.t('Načítám…', 'Loading…')}</p>
 <p class="only"><label><input type="checkbox" name="only" value="faults"> {s.t('jen předpisy s nálezem', 'only acts with faults')}</label></p>
+<p class="only"><label><input type="checkbox" name="read" value="1"> {s.t('jen přečtené', 'only those read')}</label></p>
 <p class="sort"><label for="sort">{s.t('Řadit podle', 'Sort by')}</label> <select id="sort" name="sort"><option value="">{s.t('počtu nálezů', 'number of faults')}</option><option value="refs">{s.t('počtu odkazů', 'number of references')}</option><option value="provs">{s.t('počtu ustanovení', 'number of provisions')}</option><option value="newest">{s.t('roku, od nejnovějších', 'year, newest first')}</option><option value="oldest">{s.t('roku, od nejstarších', 'year, oldest first')}</option></select></p></div></form>
 <noscript><p class="note">{s.t('Seznam předpisů potřebuje zapnutý JavaScript.', 'The list of acts needs JavaScript.')}</p></noscript>
-<div class="table"><table class="acts"><thead><tr><th scope="col">{s.t('Předpis', 'Act')}</th><th scope="col">{s.t('Ustanovení', 'Provisions')}</th><th scope="col">{s.t('Odkazy', 'References')}</th><th scope="col">{s.t('Nálezy', 'Faults')}</th></tr></thead><tbody></tbody></table></div>
+<div class="table"><table class="acts"><thead><tr><th scope="col">{s.t('Předpis', 'Act')}</th><th scope="col">{s.t('Ustanovení', 'Provisions')}</th><th scope="col">{s.t('Odkazy', 'References')}</th><th scope="col">{s.t('Přečteno', 'Read')}</th><th scope="col">{s.t('Nálezy', 'Faults')}</th></tr></thead><tbody></tbody></table></div>
 <nav class="pager" aria-label="{s.t('Stránkování', 'Pagination')}"></nav>"""
     return s.page("acts", s.t("Předpisy", "Acts"), body, view="acts")
 
@@ -269,7 +333,7 @@ def rules(s):
     if mods:
         lst = "".join(
             f'<li><h2><a href="{slug(m)}/">{esc(s.t(m["title_cs"], m["title_en"]))}</a></h2><p class="act" lang="cs">{esc(typo(m["_act"][1]))}{", " if m.get("sections") else ""}{esc(sections(m))}</p>'
-            f'<p class="small">{s.count(len(m.get("theorems", [])), "theorem")}{", " + s.count(len(m["findings"]), "fault") if m.get("findings") else ""}</p></li>' for m in mods)
+            f'<p class="small">{s.count(len(m.get("theorems", [])), "theorem")}{", " + s.count(len(m["findings"]), "observation") if m.get("findings") else ""}</p></li>' for m in mods)
         lst = f'<ol class="modules">{lst}</ol>'
     else:
         lst = f'<p class="note">{s.t("Pravidla zatím nejsou k dispozici.", "The rules are not available yet.")}</p>'
@@ -283,18 +347,31 @@ def sections(m):
 def rule_module(s, m):
     a = m["_act"]
     name = f'<a href="{s.href("act", act=a[0])}">{esc(typo(a[1]))}</a>' if a[3] else esc(typo(a[1]))
-    thms = "".join(f"""<li class="thm"><div class="where"><h3 lang="cs">{esc(place(x.get('path')))}</h3></div><div class="what">
+    thms = "".join(f"""<li class="thm"><div class="where"><h3 lang="cs">{esc(place(x.get('path')))}</h3>{f'<p class="act" lang="cs">{esc(typo(x["act"] if x["act"].endswith("Sb.") else x["act"] + " Sb."))}</p>' if x.get('act') else ''}</div><div class="what">
 <p class="statement">{esc(s.t(x['statement_cs'], x['statement_en']))}</p>
 {f'<blockquote lang="cs"><p>{quote([x["quote"], "", ""])}</p></blockquote>' if x.get('quote') else ''}
 <p class="small"><code>{re.sub(r'([._])', r'\1<wbr>', esc(x['name']))}</code></p></div></li>""" for x in m.get("theorems", []))
-    found = [i for i in m.get("findings", [])]
-    items = "".join(s.fault_item(s.f["rule_rows"][s.lang][i]) if isinstance(i, str) else f'<li class="note">{esc(s.t(i["text_cs"], i["text_en"]))}</li>' for i in found)
+    order = list(C.NATURE)
+
+    def note(i):
+        why = f"""<details class="more"><summary>{C.STRINGS['d_second'][s.li]}</summary><p lang="cs">{esc(typo(i['verdict_reason']))}</p></details>""" if i.get("verdict_reason") else ""
+        head = f'<div class="where"><h3>{C.NATURE[i["nature"]][s.li]}</h3></div>' if i.get("nature") else ""
+        return f'<li class="fault">{head}<div class="what"><p class="explain">{esc(s.t(i["text_cs"], i["text_en"]))}</p>{why}</div></li>'
+
+    def notes(key):
+        rank = lambda i: -1 if isinstance(i, str) else order.index(i["nature"]) if i.get("nature") else len(order)  # noqa: E731
+        return "".join(s.fault_item(s.f["rule_rows"][s.lang][i]) if isinstance(i, str) else note(i) for i in sorted(m.get(key, []), key=rank))
+    items, unsure, no = notes("findings"), notes("doubtful"), len(m.get("rejected", []))
+    assume = m.get(f"assumptions_{s.lang}")
+    refused = f'<p class="small">{s.t("Zamítnutých podnětů", "Rejected by the second reader")}: {s.n(no)}</p>' if no else ""
     body = f"""<p class="back"><a href="../">{s.t('Všechna pravidla', 'All rules')}</a></p>
 <header class="record-head"><h1>{esc(s.t(m['title_cs'], m['title_en']))}</h1><p class="lead-act" lang="cs">{name}{', ' + esc(typo(a[2])) if a[2] else ''}</p>
 {f'<p lang="cs">{esc(sections(m))}</p>' if m.get('sections') else ''}</header>
 {f'<p class="intro">{esc(s.t(m["summary_cs"], m["summary_en"]))}</p>' if m.get('summary_cs') and m.get('summary_en') else ''}
 <section aria-labelledby="h-t"><h2 id="h-t">{s.t('Dokázané věty', 'Proved theorems')}</h2><ol class="faults">{thms or f'<li class="note">{NA[s.li]}</li>'}</ol></section>
-{f'<section aria-labelledby="h-n"><h2 id="h-n">{s.t("Co se při přepisu ukázalo", "What the transcription revealed")}</h2><ol class="faults">{items}</ol></section>' if items else ''}"""
+{f'<section aria-labelledby="h-a"><h2 id="h-a">{s.t("Co model zjednodušuje a předpokládá", "What the model simplifies and assumes")}</h2><p>{esc(typo(assume, s.lang))}</p></section>' if assume else ''}
+{f'<section aria-labelledby="h-n"><h2 id="h-n">{s.t("Co se při přepisu ukázalo", "What the transcription revealed")}</h2><p>{s.t("Každý poznatek ověřilo druhé čtení. Ne každý je chyba a do počtu nálezů je nezahrnujeme.", "A second reading confirmed each observation. Not every one is a fault, and we do not include them in the count of faults.")}</p><ol class="faults">{items}</ol>{refused}</section>' if items else ''}
+{f'<section aria-labelledby="h-d"><h2 id="h-d">{s.t("Co zůstalo sporné", "What remains doubtful")}</h2><p>{s.t("Druhé čtení to nepotvrdilo ani nevyvrátilo.", "The second reading neither confirmed nor refuted this.")}</p><ol class="faults">{unsure}</ol></section>' if unsure else ''}"""
     sub = (slug(m) + "/", slug(m) + "/")
     return s.page("rules", s.t(m["title_cs"], m["title_en"]), body, sub=sub)
 
@@ -328,16 +405,25 @@ def method(s):
     li = s.li
     prec = f["precision_rows"]
     if prec:
-        rows = "".join(
-            f'<tr><th scope="row">{C.FAMILY[r["family"]][li]}<span class="sub">{C.BASIS[r["basis"]][li].lower()}</span></th><td data-label="{T("Vzorek", "Sample")}">{s.n(r["sampled"])}</td><td data-label="{T("Správně", "Correct")}">{s.n(r["correct"])}</td>'
-            f'<td data-label="{T("Nejasné", "Unclear")}">{s.n(r["unclear"])}</td><td data-label="{T("Přesnost", "Precision")}">{pct(r["rate"], s.lang) if r["rate"] is not None else "–"}</td>'
-            f'<td data-label="{T("95% interval", "95% interval")}">{f"{pct(r["ci"][0], s.lang)} – {pct(r["ci"][1], s.lang)}" if r["ci"] else "–"}</td></tr>' for r in prec)
+        P = f["precision_rows"]
+
+        def line(name, key=None, sub=""):
+            some = [r for r in P if key is None or key(r)]
+            n, k, u = (sum(r[x] for r in some) for x in ("sampled", "correct", "unclear"))
+            if not n:
+                return ""
+            lo, hi = wilson(k, n)
+            return (f'<tr><th scope="row">{name}{f"""<span class="sub">{sub}</span>""" if sub else ""}</th><td data-label="{T("Vzorek", "Sample")}">{s.n(n)}</td><td data-label="{T("Správně", "Correct")}">{s.n(k)}</td>'
+                    f'<td data-label="{T("Nejasné", "Unclear")}">{s.n(u)}</td><td data-label="{T("Přesnost", "Precision")}">{pct(k / n, s.lang)}</td>'
+                    f'<td data-label="{T("95% interval", "95% interval")}">{pct(lo, s.lang)} – {pct(hi, s.lang)}</td></tr>')
+        rows = line(f'<strong>{T("Celý vzorek", "Whole sample")}</strong>')
+        rows += "".join(line(C.CONTEXT[c][li], lambda r, c=c: r.get("context") == c) for c in ("operative", "annex", "footnote"))
+        rows += "".join(line(C.FAMILY[k][li], lambda r, k=k, x=x: (r["family"], r["basis"]) == (k, x), C.BASIS[x][li].lower()) for k in C.FAMILY for x in C.BASIS)
         p = f["precision"]
-        how = p.get(f"method_{s.lang}")
-        precision = f"""<p>{T('Z každé skupiny se náhodně vybral vzorek nálezů a každý se znovu posoudil proti textu v e-Sbírce. Přesnost je podíl správných nálezů ve vzorku; nejasné případy počítáme jako nesprávné.',
-            'A random sample of faults was drawn from each group and each one was judged again against the text in e-Sbírka. Precision is the share of correct faults in the sample; unclear cases count as incorrect.')}{f' {esc(typo(how, s.lang))}' if how else ''}</p>
-<div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{rows}</tbody></table></div>
-{f'<p class="small">{T("Semínko náhodného výběru", "Random seed")}: <code>{esc(str(p["seed"]))}</code></p>' if p.get("seed") is not None else ''}"""
+        how = p.get(f"method_{s.lang}") or T('Z každé skupiny se náhodně vybral vzorek nálezů a každý se znovu posoudil proti textu v e-Sbírce. Nejasné případy počítáme jako nesprávné.',
+            'A random sample of faults was drawn from each group and each one was judged again against the text in e-Sbírka. Unclear cases count as incorrect.')
+        precision = f"""<p>{T('Přesnost je podíl správných nálezů ve vzorku.', 'Precision is the share of correct faults in the sample.')} {esc(typo(how, s.lang))}</p>
+<div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{rows}</tbody></table></div>"""
     else:
         precision = f'<p class="note">{T("Přesnost jsme zatím nezměřili. Dokud tu čísla nejsou, berte nálezy jako podněty k ověření.", "We have not measured precision yet. Until the figures are here, treat the faults as leads to verify.")}</p>'
 
@@ -361,11 +447,28 @@ def method(s):
                             ("sorry", "Nedokončené důkazy (sorry)", "Unfinished proofs (sorry)"),
                             ("custom_axioms", "Vlastní axiomy", "Custom axioms"), ("native_decide", "Použití native_decide", "Uses of native_decide")):
             if b.get(key) is not None:
-                lines.append(f"<div><dt>{T(cs, en)}</dt><dd>{s.n(b[key]) if isinstance(b[key], int) else esc(str(b[key]))}</dd></div>")
+                lines.append(f"<div><dt>{T(cs, en)}</dt><dd>{s.n(b[key]) if isinstance(b[key], int) else esc(re.sub(r'^Lean \(version ([\d.]+).*', r'\1', str(b[key])))}</dd></div>")
         if b.get("built_at"):
             lines.append(f'<div><dt>{T("Naposledy ověřeno", "Last checked")}</dt><dd>{date(b["built_at"][:10], s.lang)}</dd></div>')
     build = f'<dl class="lines">{"".join(lines)}</dl>' if lines else f'<p class="note">{T("Výsledek sestavení v Leanu zatím není k dispozici.", "The result of the Lean build is not available yet.")}</p>'
     prior = "".join(f'<li><p class="repo"><a href="https://github.com/{r}" rel="noopener">{r}</a>{f""" ({T("web", "website")} <a href="{u}" rel="noopener">{site}</a>)""" if site else ""}</p><p>{T(cs, en)}</p></li>' for r, site, u, cs, en in PRIOR)
+
+    read_html, r = "", f["reading"]
+    if r:
+        whole = lambda n: f'{s.n(n)} ({pct(n / r["chars"], s.lang)})'  # noqa: E731
+        rd = [(T("Účinné zákony, které čteme", "Statutes in force that we read"), s.n(r["acts"])), (T("Znaků v nich", "Characters in them"), s.n(r["chars"])),
+              (T("Celé přečetl první čtenář", "Read in full by the first reader"), s.n(r["read"]))]
+        rd += [(T("Zčásti přečetl první čtenář", "Read in part by the first reader"), s.n(r["part"]))] if r["part"] else []
+        rd += [(T("Přečtených znaků", "Characters read"), whole(r["read_chars"])), (T("Podnětů prvního čtenáře", "Candidates of the first reader"), s.n(r["candidates"]))]
+        rd += [(T("Na druhé čtení čeká podnětů", "Candidates waiting for the second reader"), s.n(r["waiting"]))] if r["waiting"] else []
+        rd += [(T("Zákonů, u kterých je hotové i druhé čtení", "Statutes with the second reading finished"), s.n(r["judged"])), (T("Znaků v nich", "Characters in them"), whole(r["judged_chars"]))]
+        nd = len(f["doubtful"][s.lang])
+        read_html = f"""<p>{s.reading_text()}</p>
+<dl class="lines">{''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in rd)}</dl>
+<p>{T('První čtenář čte celý text zákona i s přílohami a poznámkami pod čarou. Druhý nečte celý zákon znovu: každý podnět prvního se snaží vyvrátit přímo ve zdroji. Co přehlédl první čtenář, druhý tedy nejspíš nenajde. Oba jsou jazykové modely, ne právníci.',
+        'The first reader reads the whole statute with its annexes and footnotes. The second does not read it all again but tries to refute each candidate in the source itself. What the first reader missed, the second will probably not find. Both are language models, not lawyers.')}</p>
+<p>{T('Novely a zákony o státním rozpočtu nečteme.', 'We do not read amending acts and state budget acts.')} {T('Co druhý čtenář nepotvrdil ani nevyvrátil, je mezi', 'What the second reader neither confirmed nor refuted is listed among the')} <a href="{s.href('doubtful')}">{T('spornými místy', 'doubtful places')}</a> ({s.n(nd)}). {T('Kde podnět závisí na judikatuře a ta nebyla prohledána, je to u nálezu napsáno.', 'Where a claim depends on case law that was not searched, the fault says so.')}
+<a href="{s.href('acts', read=1)}">{T('Seznam přečtených zákonů', 'List of the statutes read')}</a></p>"""
 
     secs = [
         ("data", T("Odkud jsou data", "Where the data comes from"), f"""<p>{T(f'Pracujeme s otevřenými daty e-Sbírky, která zveřejňuje Ministerstvo vnitra. Bereme znění účinná k {date(f["snapshot"])}: {s.count(s.in_force, "act")} a {s.count(s.provisions, "provision")}.',
@@ -375,11 +478,12 @@ def method(s):
         ("vrstvy", T("Tři vrstvy kontroly", "Three layers of checking"), f"""<ol class="layers">
 <li><h3>{T('Struktura', 'Structure')}</h3><p>{T('Každý předpis je v Leanu strom ustanovení. Kontrolujeme, že se označení neopakují a jdou po sobě a že každý odkaz vede na ustanovení, které existuje.',
    'In Lean every act is a tree of provisions. We check that labels do not repeat and follow one another, and that every reference leads to a provision that exists.')}</p></li>
-<li><h3>{T('Čtení', 'Reading')}</h3><p>{T('Smysl textu struktura nezachytí. Vybrané předpisy proto čte umělá inteligence a hledá rozpory, nesplnitelné podmínky a mezery. Nález zveřejníme, jen když ho potvrdí druhé čtení, které nezávisí na prvním.',
-   'Structure does not capture meaning. An AI therefore reads selected acts and looks for contradictions, conditions nobody can meet and gaps. We publish a finding only if a second reading, independent of the first, confirms it.')}</p></li>
+<li><h3>{T('Čtení', 'Reading')}</h3><p>{T('Smysl textu struktura nezachytí. Zákony proto postupně čte umělá inteligence a hledá rozpory, nesplnitelné podmínky a mezery. Nález zveřejníme, jen když ho potvrdí druhé čtení, které nezávisí na prvním.',
+   'Structure does not capture meaning. An AI therefore reads the statutes one by one and looks for contradictions, conditions nobody can meet and gaps. We publish a finding only if a second reading, independent of the first, confirms it.')}</p></li>
 <li><h3><a href="{s.href('rules')}">{T('Pravidla', 'Rules')}</a></h3><p>{T('Vybrané části zákonů přepisujeme do spustitelných pravidel a dokazujeme o nich věty.',
    'We transcribe selected parts of the codes into executable rules and prove theorems about them.')}</p></li></ol>"""),
-        ("podklad", T("Jak nález víme", "How we know a fault"), f"""<p>{T('U každého nálezu je uvedeno, na čem stojí. Slabší podklad nikdy nevydáváme za silnější.', 'Every fault says what it rests on. We never present a weaker basis as a stronger one.')}</p>
+        *([("cteni", T("Co jsme přečetli", "What we have read"), read_html)] if read_html else []),
+        ("podklad", T("O co se nález opírá", "What a fault rests on"), f"""<p>{T('Podklad je uveden u každého nálezu. Slabší nikdy nevydáváme za silnější.', 'The basis is given with every fault. We never present a weaker basis as a stronger one.')}</p>
 <div class="table"><table class="data"><thead><tr><th scope="col">{T('Druh', 'Family')}</th>{''.join(f'<th scope="col">{C.BASIS[x][li]}</th>' for x in C.BASIS)}<th scope="col">{T('Celkem', 'Total')}</th></tr></thead><tbody>{cross}</tbody></table></div>
 <p>{T('Důkaz ukazuje, že nález plyne z dat e-Sbírky. Neukazuje, že zákonodárce chyboval, ani že je ustanovení neplatné.', 'A proof shows that a finding follows from the e-Sbírka data. It does not show that the legislator erred or that the provision is void.')}</p>"""),
         ("zamer", T("Záměrné odkazy na staré právo", "Deliberate references to old law"), f"""<p>{T('Odkaz na zrušené ustanovení nemusí být chyba. Přechodná ustanovení, novely a obraty jako „ve znění účinném do“ míří na starší právo záměrně. Takové odkazy rozlišujeme a počítáme zvlášť, nezamlčujeme je.',
@@ -441,7 +545,7 @@ def main():
     if len({slug(m) for m in mods}) != len(mods):
         sys.exit("build: two rule modules share an id")
     for lang in LANGS:
-        jobs = [(k, fn, ()) for k, fn in dict(home=home, faults=faults, fault=fault, acts=acts, act=act, rules=rules, method=method).items()]
+        jobs = [(k, fn, ()) for k, fn in dict(home=home, faults=faults, fault=fault, acts=acts, act=act, rules=rules, method=method, doubtful=doubtful).items()]
         jobs += [("rules", rule_module, (m,)) for m in mods]
         for key, fn, args in jobs:
             s = Site(fig, a.base_url).at(lang)

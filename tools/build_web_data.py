@@ -14,7 +14,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "web"))
 from typo import typo, path_label  # noqa: E402
 import content  # noqa: E402
+import reading  # noqa: E402
 
+READ_CODE = {"none": 1, "part": 2, "all": 3}   # 0: not a statute, nobody plans to read it
 ROW_SHARD, SEARCH_SHARD, PER_DETAIL, ACT_SHARDS = 50, 5000, 100, 256
 FAMILIES = ["logic", "reference", "numbering", "wording", "outdated"]
 BASES = ["proved", "mechanical", "reading"]
@@ -167,11 +169,14 @@ def load_acts(path, sample):
     refs = dict(db.execute("SELECT src_act, count(*) FROM ref GROUP BY src_act"))
     inrefs = dict(db.execute("SELECT tgt_act, count(*) FROM ref WHERE src_act <> tgt_act GROUP BY tgt_act"))
     acts = []
-    for i, eli, cit, year, number, title, kind, vf, vt, status, role, veli in db.execute(
-            "SELECT id, eli, citation, year, number, title, kind, valid_from, valid_to, status, role, version_eli FROM act"):
+    have = {r[1] for r in db.execute("PRAGMA table_info(act)")}
+    extra = "coll, territory" if "coll" in have else "'sb', 'CR'"
+    for i, eli, cit, year, number, title, kind, vf, vt, status, role, veli, coll, terr in db.execute(
+            f"SELECT id, eli, citation, year, number, title, kind, valid_from, valid_to, status, role, version_eli, {extra} FROM act"):
         m = re.match(r"\d+", number or "")
         acts.append(dict(id=i, key=act_key(eli, cit), citation=cit or "", title=title or "", kind=kind or "",
                          valid_from=vf, valid_to=vt, status=status, role=role, version=veli, eli=eli,
+                         listed=status == "in_force" and coll == "sb" and terr != "SR" and role != "other",
                          provs=provs.get(i, 0), refs=refs.get(i, 0), inrefs=inrefs.get(i, 0),
                          order=(year or 0, int(m[0]) if m else 0, number or "")))
     db.close()
@@ -230,13 +235,19 @@ def check_summary(summary, counts, total):
             die(f"summary.json faults.by_{k} does not match faults.jsonl. Regenerate results.")
 
 
-def pick_featured(faults, acts_by_key, wanted, n=6):
-    if wanted:
-        by = {f["id"]: f for f in faults}
-        missing = [i for i in wanted if i not in by]
-        if missing:
-            die(f"summary.json featured ids not in faults.jsonl: {missing}")
-        return [by[i] for i in wanted]
+def pick_featured(faults, wanted, n=8):
+    """The home page leads with content.LEAD (chosen by hand for readers without legal training), graver ones first;
+    where those are gone, with summary.json "featured"; without either, with an automatic choice."""
+    by = {f["id"]: f for f in faults}
+    missing = [i for i in wanted or [] if i not in by]
+    if missing:
+        die(f"summary.json featured ids not in faults.jsonl: {missing}")
+    lead = [i for i in content.LEAD if i in by]
+    if wanted and len(lead) < len(content.LEAD):
+        warn(f"faults named in content.LEAD are gone: {[i for i in content.LEAD if i not in by]}")
+    if lead or wanted:
+        rest = sorted((i for i in wanted or [] if i not in lead), key=lambda i: SEVERITIES.index(by[i]["severity"]))
+        return sorted((by[i] for i in (lead + rest)[:n]), key=lambda f: SEVERITIES.index(f["severity"]))
     # Otherwise: severe faults in operative text with a visible problem, in the acts others cite most;
     # one per act and at most two per kind.
     def score(f):
@@ -251,6 +262,37 @@ def pick_featured(faults, acts_by_key, wanted, n=6):
         if len(out) == n:
             break
     return out
+
+
+# --- readings ----------------------------------------------------------------------------------
+
+def reader_lang(s):
+    """The second reader writes in Czech or in English; Czech is full of diacritics."""
+    marks = len(re.findall("[ěščřžýáíéúůďťň]", (s or "").lower()))
+    return "cs" if marks > len(s or "") * .02 else "en"
+
+
+class Places:
+    """Label and e-Sbírka address of a quoted provision."""
+
+    def __init__(self, corpus, index):
+        self.db, self.index = sqlite3.connect(f"file:{corpus}?mode=ro", uri=True), index
+
+    def anchor(self, act, path):
+        while path and "/" in path:                      # an unnumbered paragraph has no anchor of its own
+            hit = self.db.execute("SELECT anchor FROM prov WHERE path = ? AND act_id = ?", (path, act["id"])).fetchone()
+            if hit and hit[0]:
+                return hit[0]
+            path = path.rpartition("/")[0]
+        return None
+
+    def __call__(self, q, taken):
+        act = self.index.find(q["act"])
+        if not act:
+            return ["", typo(q["act"]), typo(path_label(q["path"])), None, q["text"]]
+        base, a = content.esbirka_url(act), self.anchor(act, q["path"])
+        return [act["key"] if act["key"] in taken else "", typo(act["citation"]), path_label(q["path"]),
+                base and base + (f"#{a}" if a else ""), q["text"]]
 
 
 # --- main --------------------------------------------------------------------------------------
@@ -279,12 +321,16 @@ def main():
         die("build.json does not say ok: true; the site must not claim proofs that did not check")
     rules = load_json(results / "rules.json", False, sample)
     faults = load_faults(results / "faults.jsonl", sample)
+    doubtful = load_faults(results / "doubtful.jsonl", sample) if (results / "doubtful.jsonl").exists() else []
+    both = {f["id"] for f in faults} & {f["id"] for f in doubtful}
+    if both:
+        die(f"counted as faults and doubtful at once: {sorted(both)[:5]}")
     meta, acts = load_acts(corpus, sample)
     index = ActIndex(acts)
 
     # Kind names come from summary.json "kinds" first, then from web/content.py.
     kinds = {**content.KINDS, **{k: (v["cs"], v["en"]) for k, v in (summary.get("kinds") or {}).items()}}
-    unknown = sorted({f["kind"] for f in faults} - set(kinds))
+    unknown = sorted({f["kind"] for f in faults + doubtful} - set(kinds))
     if unknown:
         warn(f"no Czech/English name for kinds {unknown}; add them to summary.json 'kinds'")
 
@@ -296,11 +342,11 @@ def main():
             return act
         if name not in strangers:
             strangers[name] = dict(key=act_key(None, name), citation=name, title=title or "", kind="", status="unknown",
-                                   role="", version=None, eli=None, valid_from=None, valid_to=None, provs=0, refs=0,
+                                   role="", version=None, eli=None, listed=False, valid_from=None, valid_to=None, provs=0, refs=0,
                                    inrefs=0, order=(0, 0, name))
         return strangers[name]
 
-    for f in faults:
+    for f in faults + doubtful:
         f["_act"] = resolve(f["act"], f.get("act_title"))
         f["_tact"] = resolve(f.get("target_act"))
         f["_broke"] = resolve(f.get("broken_by"))
@@ -320,17 +366,27 @@ def main():
     faults.sort(key=lambda f: (SEVERITIES.index(f["severity"]), CONTEXTS.index(f["context"]), FAMILIES.index(f["family"]),
                                f["_act"]["order"], natural(f.get("path")), f["id"]))
 
+    doubtful.sort(key=lambda f: (SEVERITIES.index(f["severity"]), f["_act"]["order"], natural(f.get("path")), f["id"]))
+    read = reading.coverage() if not sample and (ROOT / "review/batches.json").exists() else None
+
+    def read_state(act):
+        a = read and read["acts"].get(act["citation"].replace(" Sb.", ""))
+        return a and [READ_CODE[a["state"]], int(a["judged"]), a["candidates"]] or [0, 0, 0]
+
     data = out / "data"
     shutil.rmtree(data, ignore_errors=True)
 
-    # Acts that get a page: in force, or the subject of a fault.
+    # Acts that get a page: Czech acts of the Collection of Laws in force (the same set summary.json counts), or the subject of a fault.
     with_faults = collections.defaultdict(list)
     broke = collections.Counter(f["_broke"]["key"] for f in faults if f["_broke"])
     for i, f in enumerate(faults):
         with_faults[f["_act"]["key"]].append(i)
+    doubts = collections.defaultdict(list)
+    for f in doubtful:
+        doubts[f["_act"]["key"]].append([f["id"], typo(f.get("label") or path_label(f.get("path")))])
     pages, taken = [], set()
     for act in sorted([*acts, *strangers.values()], key=lambda x: (x["status"] != "in_force", x["order"])):
-        if (act["status"] == "in_force" or act["key"] in with_faults) and act["key"] not in taken:
+        if (act["listed"] or act["key"] in with_faults or act["key"] in doubts) and act["key"] not in taken:
             taken.add(act["key"]); pages.append(act)
     pages.sort(key=lambda x: x["order"])
 
@@ -353,7 +409,8 @@ def main():
         b = f["_broke"]
         return [f["id"], label(f), split_quote(f, 260), explain(f, lang), kind(f, li),
                 typo(b["citation"]) if b else None, f["family"], f["basis"], f["severity"], f["context"],
-                f.get("broken_on"), typo(f["_act"]["citation"]), typo(clip(f["_act"]["title"])), f["_act"]["key"]]
+                f.get("broken_on"), typo(f["_act"]["citation"]), typo(clip(f["_act"]["title"])), f["_act"]["key"],
+                int(f.get("case_law_checked") is False)]
 
     # 1. Columns for filtering and sorting, loaded once.
     used = {}
@@ -385,13 +442,16 @@ def main():
             shards[fnv(act["key"]) % ACT_SHARDS][act["key"]] = dict(
                 citation=typo(act["citation"]), title=typo(act["title"]), status=act["status"], role=act["role"],
                 valid_from=act["valid_from"], valid_to=act["valid_to"], provs=act["provs"], refs=act["refs"],
-                inrefs=act["inrefs"], broke=broke[act["key"]], url=content.esbirka_url(act),
+                inrefs=act["inrefs"], broke=broke[act["key"]], read=read_state(act), doubts=doubts[act["key"]], url=content.esbirka_url(act),
                 rows=[rows[i] for i in sorted(with_faults[act["key"]], key=lambda i: natural(faults[i].get("path")))])
         for h, shard in shards.items():
             dump(data / f"a/{lang}/{h}.json", shard)
     # 4. Full records, found by a hash of the id.
     nd = max(1, math.ceil(len(faults) / PER_DETAIL))
     shards = collections.defaultdict(dict)
+    places = Places(corpus, index)
+    for f in faults + doubtful:
+        f["_quotes"] = [places(q, taken) for q in f.get("quotes") or []]
     for i, f in enumerate(faults):
         shards[fnv(f["id"]) % nd][f["id"]] = dict(
             {k: f.get(k) for k in ("family", "basis", "severity", "context", "status", "path", "lean", "url", "broken_on")},
@@ -399,15 +459,17 @@ def main():
             target=path_label(f.get("target_path")) or None, act=[f["_act"]["key"], typo(f["_act"]["citation"]), typo(f["_act"]["title"])],
             tact=[f["_tact"]["key"], typo(f["_tact"]["citation"]), typo(f["_tact"]["title"]),
                   int(f["_tact"]["key"] in taken)] if f["_tact"] else None,
-            broke=[f["_broke"]["key"], typo(f["_broke"]["citation"]), typo(f["_broke"]["title"])] if f["_broke"] else None)
+            broke=[f["_broke"]["key"], typo(f["_broke"]["citation"]), typo(f["_broke"]["title"])] if f["_broke"] else None,
+            **(dict(quotes=f["_quotes"], second=f.get("second_reading"), second_lang=reader_lang(f.get("second_reading")),
+                    no_case_law=f.get("case_law_checked") is False) if f["basis"] == "reading" else {}))
     for h, shard in shards.items():
         dump(data / f"d/{h}.json", shard)
     # 5. Acts.
     dump(data / "acts.json", [[x["key"], typo(x["citation"]), typo(clip(x["title"])), x["provs"], x["refs"],
-                               len(with_faults[x["key"]]), {"amending": 1, "other": 2}.get(x["role"], 0)] for x in pages])
+                               len(with_faults[x["key"]]), {"amending": 1, "other": 2}.get(x["role"], 0), read_state(x)[0], read_state(x)[1]] for x in pages])
 
     # Figures for the pages rendered by web/build.py (not published itself).
-    featured = pick_featured(faults, used, summary.get("featured"))
+    featured = pick_featured(faults, summary.get("featured"))
     by_id = {f["id"]: f for f in faults}
     linked = {i for m in (rules or {}).get("modules", []) for i in m.get("findings", []) if isinstance(i, str)}
     absent = sorted(linked - set(by_id))
@@ -416,11 +478,20 @@ def main():
     for m in (rules or {}).get("modules", []):
         act = index.find(m["act"])
         m["_act"] = [act["key"], act["citation"], act["title"], int(act["key"] in taken)] if act else [None, m["act"], "", 0]
-    in_force = [x for x in acts if x["status"] == "in_force" and x["role"] != "other"]
+    in_force = [x for x in acts if x["listed"]]
+    operative = [f for f in faults if f["context"] == "operative"]
+
+    def doubt(f, lang, li):
+        return dict(id=f["id"], label=label(f), quote=split_quote(f, 600), kind=kind(f, li), explain=explain(f, lang), url=f["url"],
+                    act=[f["_act"]["key"], typo(f["_act"]["citation"]), typo(clip(f["_act"]["title"]))], quotes=f["_quotes"],
+                    second=f.get("second_reading"), second_lang=reader_lang(f.get("second_reading")),
+                    no_case_law=f.get("case_law_checked") is False)
     figures = dict(
         sample=sample, snapshot=summary.get("snapshot_date") or meta.get("snapshot_date"), summary=summary,
         counts=counts, cross={f"{x}/{y}": n for (x, y), n in
                               collections.Counter((f["family"], f["basis"]) for f in faults).items()},
+        operative={k: collections.Counter(f[k] for f in operative) for k in ENUMS}, reading=read and read["total"],
+        doubtful={"cs": [doubt(f, "cs", 0) for f in doubtful], "en": [doubt(f, "en", 1) for f in doubtful]},
         faults=len(faults), acts=len(in_force), provisions=sum(x["provs"] for x in in_force),
         references=sum(x["refs"] for x in in_force), acts_with_faults=len(with_faults), highlighted=sum(bool(f["_span"]) for f in faults),
         precision=precision, precision_rows=precision_rows(precision), build=build, rules=rules, meta=meta,
@@ -428,8 +499,10 @@ def main():
         rule_rows={"cs": {i: row(by_id[i], 0, "cs") for i in linked}, "en": {i: row(by_id[i], 1, "en") for i in linked}},
         detail_shards=nd, act_shards=ACT_SHARDS)
     digest = hashlib.sha256()
-    for p in ("faults.jsonl", "summary.json"):
-        digest.update((results / p).read_bytes())
+    for p in ("faults.jsonl", "summary.json", "doubtful.jsonl"):
+        if (results / p).exists():
+            digest.update((results / p).read_bytes())
+    digest.update(json.dumps(figures["reading"], sort_keys=True).encode())
     figures["version"] = digest.hexdigest()[:10]
     dump(out.parent / f"{out.name}.figures.json", figures)
     print(f"{out.relative_to(ROOT) if ROOT in out.parents else out}: {len(faults)} faults, {len(pages)} acts, "

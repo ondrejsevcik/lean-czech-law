@@ -13,9 +13,23 @@ PAGES = {
     "act": ("predpis/", "en/act/"),
     "rules": ("pravidla/", "en/rules/"),
     "method": ("metodika/", "en/methodology/"),
+    "doubtful": ("sporna-mista/", "en/doubtful/"),
 }
 NAV = [("faults", "Nálezy", "Faults"), ("acts", "Předpisy", "Acts"),
        ("rules", "Pravidla", "Rules"), ("method", "Metodika", "Methodology")]
+
+# Faults the home page and README lead with: grave, in operative text, and clear to a reader without legal training.
+# Chosen by hand; each was read together with the reason of the second reader. Ids that disappear are replaced from summary.json.
+LEAD = [
+    "rea-1997-48-36c9692",   # fee for emergency care: the exemption names a benefit that was replaced
+    "rea-1992-114-7197069",  # levy for felling trees: the act setting its amount was never passed
+    "rea-2012-201-b524127",  # one offence, two different maximum fines
+    "rea-1998-111-09df3cf",  # waiting period hits those who left on their own, not those sanctioned
+    "rea-2009-40-e4c8625",   # the milder crime is never time-barred, the graver one is
+    "rea-2011-427-1705252",  # the fine is said to stand in a subsection that has no amount
+    "rea-1992-246-47e7487",  # exempt from a certificate, yet it must be attached
+    "ref-2021-94-0762d9a",   # a proved one
+]
 
 FAMILY = {
     "logic": ("Logika", "Logic"),
@@ -39,7 +53,7 @@ FAMILY_LONG = {
 BASIS = {
     "proved": ("Dokázáno", "Proved"),
     "mechanical": ("Strojová kontrola", "Mechanical check"),
-    "reading": ("Čtení AI", "AI reading"),
+    "reading": ("Dvojí čtení AI", "Double AI reading"),
 }
 BASIS_LONG = {
     "proved": ("Jádro Leanu ověřilo větu, podle které nález plyne z dat e-Sbírky. Neplyne z ní, že se zákonodárce zmýlil.",
@@ -61,6 +75,14 @@ CONTEXT = {
     "historical": ("Historický předpis", "Historical act"),
 }
 STATUS = {"open": ("Trvá", "Open"), "confirmed": ("Potvrzeno", "Confirmed"), "fixed": ("Opraveno", "Fixed")}
+
+# What the transcription into rules showed (results/rules.json, "nature"); in this order.
+NATURE = {
+    "drafting_error": ("Zřejmá chyba v textu", "Apparent drafting error"),
+    "gap": ("Mezera v textu", "Gap in the text"),
+    "open_question": ("Otevřená otázka", "Open question"),
+    "policy": ("Volba zákonodárce, ne chyba", "A choice of the legislator, not a fault"),
+}
 
 # Fallback names of fault kinds; results/summary.json "kinds" overrides them.
 KINDS = {}
@@ -91,6 +113,12 @@ STRINGS = {
     "back_acts": ("Všechny předpisy", "All acts"),
     "d_quote": ("Znění podle e-Sbírky", "Wording in e-Sbírka, in the Czech original"),
     "d_explain": ("V čem je problém", "What is wrong"),
+    "d_quotes": ("Citovaná místa", "Quoted provisions, in the Czech original"),
+    "d_second": ("Poznámka druhého čtenáře", "The second reader’s note"),
+    "second_lang": ("", "The note is written in Czech."),
+    "no_case_law": ("Judikatura k tomuto místu nebyla prohledána. Soudy mohly otázku už vyřešit.",
+                    "Case law on this provision was not searched. The courts may have settled the question already."),
+    "no_case_law_short": ("judikatura neprohledána", "case law not searched"),
     "d_facts": ("Údaje o nálezu", "Details"),
     "d_act": ("Předpis", "Act"),
     "d_place": ("Ustanovení", "Provision"),
@@ -99,7 +127,7 @@ STRINGS = {
     "d_family": ("Druh", "Family"),
     "d_severity": ("Závažnost", "Severity"),
     "d_context": ("Kde v předpisu", "Where in the act"),
-    "d_basis": ("Jak to víme", "How we know"),
+    "d_basis": ("O co se nález opírá", "What it rests on"),
     "d_status": ("Stav", "Status"),
     "d_lean": ("Věta v Leanu", "Lean theorem"),
     "d_id": ("Označení", "Identifier"),
@@ -121,6 +149,23 @@ STRINGS = {
                  "Amendments made by this act caused {n} in acts in force."),
     "a_none": ("V tomto předpisu jsme nic nenašli. Neznamená to, že v něm žádná chyba není.",
                "We found nothing in this act. That does not mean it has no faults."),
+    "a_reading": ("Čtení", "Reading"),
+    "read_yes": ("Přečteno celé.", "Read in full."),
+    "read_clean": ("Přečteno, bez nálezu.", "Read, nothing found."),
+    "read_clean_more": ("Umělá inteligence přečetla celý předpis a čtením nevznikl žádný potvrzený nález.",
+                        "An AI read the whole act and the reading led to no confirmed fault."),
+    "read_counts": ("Potvrzených nálezů ze čtení: {n}.", "Confirmed faults from the reading: {n}."),
+    "read_wait": ("Přečteno prvním čtenářem. Druhé čtení ještě není hotové, proto tu jeho výsledky mohou chybět.",
+                  "Read by the first reader. The second reading is not finished, so its results may be missing here."),
+    "read_part": ("Přečteno zčásti, zbytek textu ještě čeká.", "Read in part; the rest of the text is still to come."),
+    "read_no": ("Zatím nepřečteno. Odkazy, číslování a slova zkontroloval jen program.",
+                "Not read yet. Only a program has checked its references, numbering and wording."),
+    "read_never": ("Čteme jen zákony. Tento předpis zkontroloval jen program.",
+                   "We read statutes only. This act was checked by a program alone."),
+    "a_doubts": ("Sporná místa, která mezi nálezy nepočítáme:", "Doubtful places, not counted as faults:"),
+    "c_read": ("Přečteno", "Read"),
+    "c_read_0": ("–", "–"), "c_read_1": ("zatím ne", "not yet"), "c_read_2": ("zčásti", "in part"), "c_read_3": ("celé", "in full"),
+    "read_clean_tag": ("přečteno, bez nálezu", "read, nothing found"),
     "a_filter": ("Filtrovat nálezy tohoto předpisu", "Filter the faults of this act"),
     "a_not_in_force": ("Předpis není mezi účinnými předpisy v datech.", "The act is not among the acts in force in the data."),
     "a_since": ("Účinnost od {x}", "In force since {x}"),
@@ -134,6 +179,8 @@ PLURALS = {
     "provision": (("ustanovení", "ustanovení", "ustanovení"), ("provision", "provisions")),
     "reference": (("odkaz", "odkazy", "odkazů"), ("reference", "references")),
     "theorem": (("věta", "věty", "vět"), ("theorem", "theorems")),
+    "statute": (("zákon", "zákony", "zákonů"), ("statute", "statutes")),
+    "observation": (("poznatek", "poznatky", "poznatků"), ("observation", "observations")),
 }
 
 
@@ -145,4 +192,6 @@ def fold(s):
 
 def esbirka_url(act):
     m = re.search(r"(\w+)/(\d+)/([^/]+)$", act["key"])
-    return f"https://www.e-sbirka.cz/{m[0]}" if m else None
+    v = re.search(r"/(\d{4}-\d\d-\d\d)", act.get("version") or "")
+    version = "/" + v[1] if v else ""
+    return f"https://e-sbirka.gov.cz/{m[0]}{version}" if m else None

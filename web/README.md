@@ -18,6 +18,9 @@ Labels are in `content.py`, longer texts in `build.py`, Czech typography in `typ
 
 Required: `results/summary.json`, `results/faults.jsonl`, `data/work/corpus.sqlite` (tables `meta`, `act`, `prov`, `ref`).
 Optional: `precision.json`, `build.json`, `rules.json`; without them the pages say the figures are not available yet.
+`doubtful.jsonl` has the shape of `faults.jsonl`; it gets its own page and is never counted.
+How much has been read is computed by `reading.py` from `review/`. The home page leads with the faults listed in
+`content.LEAD`, filled up from `featured`. The same list feeds README (`tools/update_readme.py`).
 
 The build stops when a record has an unknown family, basis, severity or context, when `id, family, kind, basis, act,
 quote, severity, context, url` is empty, when an id repeats, when `basis` is `proved` and `lean` is empty, when
@@ -60,8 +63,11 @@ Anything but `"ok": true` stops the build.
         "id": "vypovedni-doba", "act": "262/2006 Sb.", "title_cs": "…", "title_en": "…",
         "summary_cs": "…", "summary_en": "…", "sections": ["§ 51"],
         "theorems": [{"name": "CzLaw.Rules.…", "statement_cs": "…", "statement_en": "…", "quote": "…", "path": "par_51/odst_1"}],
-        "findings": ["fault-id", {"text_cs": "…", "text_en": "…"}] }] }
+        "assumptions_cs": "…", "assumptions_en": "…",
+        "findings": ["fault-id", {"text_cs": "…", "text_en": "…", "nature": "gap", "verdict_reason": "…"}],
+        "doubtful": [], "rejected": [] }] }
 `id` becomes the address and must be unique. `summary_*` is optional. A finding is a fault id or a note.
+Notes are shown as observations with their `nature` (`content.NATURE`), are not counted as faults, and `rejected` ones are only counted.
 
 ## Output data
 `faults.json` holds one code per fault for filtering, `q/` the search text (loaded on the first search), `r/<lang>/` rows
