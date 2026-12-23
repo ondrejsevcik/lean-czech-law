@@ -424,6 +424,15 @@ def method(s):
             'A random sample of faults was drawn from each group and each one was judged again against the text in e-Sbírka. Unclear cases count as incorrect.')
         precision = f"""<p>{T('Přesnost je podíl správných nálezů ve vzorku.', 'Precision is the share of correct faults in the sample.')} {esc(typo(how, s.lang))}</p>
 <div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{rows}</tbody></table></div>"""
+        q = p.get("readings")
+        if q:
+            sev = {"high": T("vysoká závažnost", "high severity"), "medium": T("střední závažnost", "medium severity"), "low": T("nízká závažnost", "low severity")}
+            body = "".join(f'<tr><th scope="row">{a}</th><td data-label="{T("Vzorek", "Sample")}">{s.n(x["sampled"])}</td><td data-label="{T("Správně", "Correct")}">{s.n(x["correct"])}</td>'
+                           f'<td data-label="{T("Nejasné", "Unclear")}">{s.n(x["unclear"])}</td><td data-label="{T("Přesnost", "Precision")}">{pct(x["correct"] / x["sampled"], s.lang)}</td>'
+                           f'<td data-label="{T("95% interval", "95% interval")}">{pct(x["interval"][0], s.lang)} – {pct(x["interval"][1], s.lang)}</td></tr>'
+                           for a, x in [(f'<strong>{T("Celý vzorek", "Whole sample")}</strong>', q)] + [(sev[x["severity"]], x) for x in q["by_severity"]] if x["sampled"])
+            precision += f"""<h3>{T('Nálezy z dvojího čtení', 'Findings of the double reading')}</h3><p>{esc(typo(q[f'method_{s.lang}'], s.lang))}</p>
+<div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{body}</tbody></table></div>"""
     else:
         precision = f'<p class="note">{T("Přesnost jsme zatím nezměřili. Dokud tu čísla nejsou, berte nálezy jako podněty k ověření.", "We have not measured precision yet. Until the figures are here, treat the faults as leads to verify.")}</p>'
 

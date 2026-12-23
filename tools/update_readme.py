@@ -41,6 +41,8 @@ def numbers(lang, summary, faults, read):
         (t("Sporná místa, mezi nálezy je nepočítáme", "Doubtful places, not counted as faults"), n(summary.get("doubtful", 0))),
         (t("Správné nálezy v náhodném vzorku (bez dvojího čtení)", "Correct faults in a random sample (without double reading)"),
          f"{n(p['correct'])} / {n(p['sampled'])} ({pct(p['correct'] / p['sampled'], lang)}, {t('95% interval', '95% interval')} {pct(lo, lang)} – {pct(hi, lang)})"),
+        *([(t("Správné nálezy v náhodném vzorku dvojího čtení", "Correct faults in a random sample of the double reading"),
+            f"{n(q['correct'])} / {n(q['sampled'])} ({pct(q['correct'] / q['sampled'], lang)}, 95% interval {pct(q['interval'][0], lang)} – {pct(q['interval'][1], lang)})")] if (q := p.get("readings")) else []),
         (t("Zákony přečtené umělou inteligencí", "Statutes read by an AI"),
          f"{n(r['read'])} / {n(r['acts'])} ({pct(r['read_chars'] / r['chars'], lang)} {t('textu', 'of the text')})"),
         (t("Zákony se spustitelnými pravidly", "Codes with executable rules"), n(len(rules))),

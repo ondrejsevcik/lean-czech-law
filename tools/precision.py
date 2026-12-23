@@ -3,6 +3,7 @@
 
     python3 tools/precision.py draw --round first --seed 11 --size 210    choose faults, print what a judge needs
     python3 tools/precision.py score --round fresh                        verdicts -> results/precision.json
+    python3 tools/precision.py readings --seed 5 --size 120 --out DIR     findings of the double reading, for a third, blind judge
 
 Verdicts live in review/precision-sample.jsonl, one line per judged fault: round, seed, id, family, kind, basis,
 context, act, path, verdict (correct | wrong | unclear), reason, judge. The judge is an AI model, not a lawyer.
@@ -22,6 +23,7 @@ import lawdb
 ROOT = lawdb.ROOT
 FAULTS = os.path.join(ROOT, "results/faults.jsonl")
 SAMPLE = os.path.join(ROOT, "review/precision-sample.jsonl")
+READINGS = os.path.join(ROOT, "review/precision-readings.jsonl")
 WEIGHT = {"operative": 3.0, "annex": 1.5}
 
 
@@ -112,13 +114,57 @@ def score(round_name):
                 weighted=round(weighted, 4) if weighted is not None else None, seed=rows[0]["seed"] if rows else None)
 
 
+def draw_readings(seed, size, out, parts):
+    """A plain random sample of the confirmed reading findings, and apart from it all those of high severity.
+    The judge sees the claim, not who confirmed it, why, or how severe it was held to be."""
+    faults = sorted((f for f in load(FAULTS) if f["basis"] == "reading"), key=lambda f: f["id"])
+    rng = random.Random(seed)
+    sample = rng.sample(faults, size)
+    ids = {f["id"] for f in sample}
+    chosen = sample + [f for f in faults if f["severity"] == "high" and f["id"] not in ids]
+    rng.shuffle(chosen)
+    show = ("id", "act", "act_title", "label", "path", "kind", "highlight", "quote", "quotes", "target_act", "target_path", "explain_cs", "url")
+    os.makedirs(out, exist_ok=True)
+    for i in range(parts):
+        with open(os.path.join(out, f"judge-{i + 1}.jsonl"), "w", encoding="utf-8") as fh:
+            for f in chosen[i::parts]:
+                fh.write(json.dumps({k: f.get(k) for k in show}, ensure_ascii=False) + "\n")
+    with open(os.path.join(out, "key.json"), "w", encoding="utf-8") as fh:
+        json.dump(dict(seed=seed, population=len(faults), sample=sorted(ids), high=sorted(f["id"] for f in faults if f["severity"] == "high")), fh, indent=1)
+    print(f"{len(chosen)} findings: {size} drawn from {len(faults)}, the rest are the other high ones")
+
+
+def score_readings():
+    """Third judgement of the double reading; None until it has been made."""
+    if not os.path.exists(READINGS):
+        return None
+    rows = load(READINGS)
+
+    def tally(some):
+        c = collections.Counter(r["verdict"] for r in some)
+        n = sum(c.values())
+        return dict(sampled=n, correct=c["correct"], unclear=c["unclear"], wrong=c["wrong"], interval=wilson(c["correct"], n))
+    drawn = [r for r in rows if r["drawn"]]
+    n = len(drawn)
+    return dict(tally(drawn), seed=rows[0]["seed"], population=rows[0]["population"], high=tally([r for r in rows if r["severity"] == "high"]),
+                by_severity=[dict(severity=x, **tally([r for r in drawn if r["severity"] == x])) for x in ("high", "medium", "low")], judge="AI model (Claude), not a lawyer",
+                method_cs=f"Náhodný vzorek {n} z {rows[0]['population']} nálezů dvojího čtení (semeno {rows[0]['seed']}). Posoudil je třetí jazykový model (AI), nikoli právník. Neviděl předchozí hodnocení ani určenou závažnost. "
+                          "Nejasné případy počítáme jako chybné. Je to stejný druh modelu jako u obou čtenářů, může tedy přehlédnout totéž co oni. Judikaturu neprohledával.",
+                method_en=f"A random sample of {n} of the {rows[0]['population']} findings of the double reading (seed {rows[0]['seed']}). They were judged by a third language model (AI), not a lawyer, which saw neither the earlier verdicts nor the "
+                          "severity given. Unclear cases count as wrong. It is the same kind of model as both readers, so it can miss what they missed. It did not search case law.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["draw", "score"])
+    ap.add_argument("action", choices=["draw", "score", "readings"])
     ap.add_argument("--round", default="fresh")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--size", type=int, default=210)
+    ap.add_argument("--out", default="")
+    ap.add_argument("--parts", type=int, default=4)
     args = ap.parse_args()
+    if args.action == "readings":
+        return draw_readings(args.seed, args.size, args.out or ap.error("--out is needed"), args.parts)
     if args.action == "draw":
         law = lawdb.Law()
         chosen, sizes, earlier = draw(args.round, args.seed, args.size)
@@ -137,6 +183,7 @@ def main():
                          "(AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays "
                          "as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
                strata=r["rows"], by_kind=r["by_kind"])
+    out["readings"] = score_readings()
     out["tuning_samples"] = [dict(round=x, seed=t["seed"], sampled=t["sampled"], correct=t["correct"], unclear=t["unclear"], interval=wilson(t["correct"], t["sampled"]), by_kind=t["by_kind"],
                                   note="used to improve the rules; not a measure of the published list") for x, t in tuning if t["sampled"]]
     with open(os.path.join(ROOT, "results/precision.json"), "w", encoding="utf-8") as fh:
