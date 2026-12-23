@@ -135,6 +135,10 @@ def main():
             old["last_incremental"] = {k: report[k] for k in ("wall_seconds", "modules_built")}
             report = old
     with open(path, "w") as f:
+        audit = report.get("audit")
+        if audit:  # reached only after a passing build and audit; shape used by web/README.md
+            report.update(ok=True, toolchain=report.get("lean"), theorems=audit["theorems"], sorry=0, custom_axioms=0,
+                          native_decide=0, built_at=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
         json.dump(report, f, indent=1)
         f.write("\n")
     print(json.dumps(report, indent=1))

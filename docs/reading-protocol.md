@@ -40,3 +40,11 @@ For each candidate in order: `act, path, kind, verdict` (confirmed | rejected | 
 corrected_explain_cs, corrected_explain_en`. The second reader reads the source itself, assumes the candidate is wrong, and
 looks for the innocent reading: other sections, general rules, transitional provisions, case law it knows
 (marked as from memory). `doubtful` is published separately and never counted as a finding.
+
+## Batches
+`review/batches.json` lists the acts per batch. A first reader of batch N reads every act and range listed there. When several
+readers share one act, write to `review/first/<number>-<year>.b<N>.jsonl`; otherwise use the plain name. Second readings mirror the
+file name. Coverage lines go to `review/first/coverage.b<N>.jsonl` so parallel readers never write the same file.
+Printing with `show_act.py` into a file in your own scratch folder and paging through it with large pages keeps the reading cheap.
+When a reference fault is already in `results/faults.jsonl`, do not record it again. Commit with
+`git commit -m ... -- <your paths>` and retry if another agent holds the git lock.
