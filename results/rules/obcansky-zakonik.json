@@ -85,8 +85,8 @@
   },
   {
    "name": "CzLaw.Rules.ObcanskyZakonik.promlceni_meze",
-   "statement_cs": "Promlčecí lhůta skončí vždy do 3 let od chvíle, kdy se věřitel o právu dozvěděl, a zároveň do 10 nebo 15 let od jeho vzniku. Jen u újmy na zdraví, životě a svobodě druhá mez chybí.",
-   "statement_en": "The limitation period always ends within 3 years of the creditor learning of the claim, and also within 10 or 15 years of its origin. Only for harm to health, life and liberty is the second limit missing.",
+   "statement_cs": "Promlčecí lhůta skončí vždy do 3 let od chvíle, kdy se věřitel o právu dozvěděl nebo dozvědět měl, a zároveň do 10 nebo 15 let od splatnosti, vzniku škody nebo jiné události, od níž zákon tuto mez počítá. Jen u újmy na zdraví, životě a svobodě druhá mez chybí.",
+   "statement_en": "The limitation period always ends within 3 years of the creditor learning of the claim, or of when they should have learned of it, and also within 10 or 15 years of the due date, the damage or whatever other event the Act counts this limit from. Only for harm to health, life and liberty is the second limit missing.",
    "quote": "Majetkové právo se promlčí nejpozději uplynutím deseti let ode dne, kdy dospělo",
    "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_629/odst_2"
   },
@@ -106,8 +106,8 @@
   },
   {
    "name": "CzLaw.Rules.ObcanskyZakonik.uznani_prodluzi_beznou_lhutu",
-   "statement_cs": "Uznání dluhu vždy prodlouží běžnou tříletou promlčecí lhůtu.",
-   "statement_en": "Acknowledging a debt always extends the ordinary three-year limitation period.",
+   "statement_cs": "Uzná-li dlužník dluh po začátku běžné tříleté promlčecí lhůty, lhůta se vždy prodlouží.",
+   "statement_en": "If the debtor acknowledges the debt after the ordinary three-year limitation period has begun, the period is always extended.",
    "quote": "Uznal-li dlužník svůj dluh, promlčí se právo za deset let ode dne, kdy k uznání dluhu došlo.",
    "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_639"
   },
@@ -127,8 +127,8 @@
   },
   {
    "name": "CzLaw.Rules.ObcanskyZakonik.prekazka_na_konci_a_na_zacatku",
-   "statement_cs": "Jediný den jednání o smíru v poslední den promlčecí lhůty ji prodlouží o šest měsíců. Na začátku lhůty přidá tentýž den jen den.",
-   "statement_en": "A single day of settlement talks on the last day of the limitation period extends it by six months. At its beginning the same day adds only one day.",
+   "statement_cs": "Jediný den mimosoudního jednání, na němž se strany dohodly, v poslední den promlčecí lhůty ji prodlouží o šest měsíců. Na začátku lhůty přidá tentýž den jen den.",
+   "statement_en": "A single day of agreed out-of-court negotiations on the last day of the limitation period extends it by six months. At its beginning the same day adds only one day.",
    "quote": "neskončí promlčecí lhůta dříve než za šest měsíců ode dne, kdy začala znovu běžet",
    "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_3/par_652"
   },
@@ -162,8 +162,8 @@
   },
   {
    "name": "CzLaw.Rules.ObcanskyZakonik.odmitnuti_vsech_deti",
-   "statement_cs": "Odmítnou-li dědictví ve prospěch matky obě bezdětné děti, nedostane matka vše: žijí-li rodiče zemřelého, má jen polovinu, stejně jako kdyby odmítlo jedno dítě.",
-   "statement_en": "If both childless children refuse the inheritance to benefit their mother, she does not get everything: if the deceased's parents are alive she has only half, the same as if one child had refused.",
+   "statement_cs": "Odmítnou-li dědictví obě bezdětné děti, aby zůstalo matce, nedostane matka vše: žijí-li rodiče zemřelého, má jen polovinu, stejně jako kdyby odmítlo jedno dítě.",
+   "statement_en": "If both childless children refuse the inheritance so that it stays with their mother, she does not get everything: if the deceased's parents are alive she has only half, the same as if one child had refused.",
    "quote": "Dědici druhé třídy dědí stejným dílem, manžel však vždy nejméně polovinu pozůstalosti.",
    "path": "norma/cast_3/hlava_3/dil_4/par_1636/odst_2"
   },
@@ -282,50 +282,85 @@
  ],
  "findings": [
   {
+   "verdict": "confirmed",
+   "nature": "gap",
    "text_cs": "Mezera v textu, bez praktických následků: § 2230 odst. 1 upravuje mlčky obnovený nájem, jehož doba byla delší nebo kratší než jeden rok, ne však přesně jeden rok. Podle první věty se smlouva obnoví „za podmínek ujednaných původně“, takže i tak vyjde jeden rok.",
-   "text_en": "A gap in the text without practical effect: § 2230(1) covers tacit renewal of leases that were longer or shorter than one year, but not of exactly one year. Under the first sentence the lease is renewed on the terms originally agreed, so the result is one year anyway."
+   "text_en": "A gap in the text without practical effect: § 2230(1) covers tacit renewal of leases that were longer or shorter than one year, but not of exactly one year. Under the first sentence the lease is renewed on the terms originally agreed, so the result is one year anyway.",
+   "verdict_reason": "§ 2230 odst. 1 má jen větve „delší než jeden rok“ a „kratší než jeden rok“; odst. 2 ani § 2231 a 2285 případ přesně jednoho roku nedoplňují. Výsledek plyne z věty první, proto bez následků."
   },
   {
-   "text_cs": "Překryv tříd dědiců: osobu, která se zemřelým žila, uvádí § 1636 odst. 1 ve druhé třídě a § 1637 odst. 1 ve třetí. Zbude-li jen ona a sourozenci, dala by jí doslovná druhá třída vše, třetí třída rovný díl se sourozenci. Model používá třetí třídu, protože ji § 1637 otevírá, kdykoli nedědí manžel ani rodič.",
-   "text_en": "Overlapping classes of heirs: § 1636(1) places a person who lived with the deceased in the second class, § 1637(1) in the third. If only that person and siblings remain, the second class read literally would give that person everything, the third an equal share with the siblings. The model uses the third class, because § 1637 opens it whenever neither spouse nor parent inherits."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "Neúplné znění: § 1640 odst. 2 říká, že místo dítěte prarodičů dědí jeho děti, ale neurčuje jejich podíl. § 1635 odst. 2 i § 1637 odst. 2 přitom výslovně uvádějí, že si dělí podíl rodiče. Dědí-li jeden strýc a místo druhého tři bratranci, mohou mít bratranci po šestině, nebo po čtvrtině. Model volí dělení podílu rodiče.",
+   "text_en": "Incomplete wording: § 1640(2) says that the children of a grandparent's child inherit in that child's place, but does not state their share. §§ 1635(2) and 1637(2) expressly say that they split the parent's share. If one uncle inherits and three cousins take the place of another, each cousin may have a sixth or a quarter. The model splits the parent's share.",
+   "verdict_reason": "§ 1635 odst. 2 a § 1637 odst. 2 říkají „nabývají jeho dědický podíl stejným dílem“, § 1640 odst. 2 jen „dědí jeho děti“ a odst. 1 zní „každý stejným dílem“. Jiné ustanovení podíl neurčuje. Obdoba s § 1637 je pravděpodobnější, text ji ale neříká."
   },
   {
-   "text_cs": "Nejasné znění: § 1640 odst. 2 říká, že místo dítěte prarodičů dědí jeho děti, ale neurčuje jejich podíl. § 1635 odst. 2 i § 1637 odst. 2 přitom výslovně uvádějí, že si dělí podíl rodiče. Bratranci tak mohou mít po šestině, nebo po čtvrtině. Model volí dělení podílu rodiče.",
-   "text_en": "Unclear wording: § 1640(2) says that the children of a grandparent's child inherit in that child's place, but does not state their share. §§ 1635(2) and 1637(2) expressly say that they split the parent's share. Cousins may thus have a sixth each or a quarter each. The model splits the parent's share."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Past v praxi, ne vada: odmítnou-li dědictví všechny děti, které nemají potomky, aby zůstalo pozůstalému rodiči, otevře se druhá třída a manžel se dělí s rodiči zemřelého, jsou-li naživu. Dostane polovinu, tedy ne víc, než kdyby odmítly všechny děti kromě jednoho. Tomu lze předejít: dědic se může dědictví vzdát ve prospěch druhého dědice (§ 1490).",
+   "text_en": "A practical trap, not a fault: if all children, having no descendants of their own, refuse so that everything stays with the surviving parent, the second class opens and the spouse shares with the deceased's parents if they are alive. The spouse gets half, no more than if all children but one had refused. There is a way round it: an heir may give up the inheritance in favour of another heir (§ 1490).",
+   "verdict_reason": "Výpočet podle § 1486, § 1636 odst. 1 a 2 souhlasí. Text ale mluvil o „odmítnutí ve prospěch“, které zákon nezná; k tomu slouží vzdání se dědictví podle § 1490. Doplněny i podmínky, za kterých past nastane."
   },
   {
-   "text_cs": "Past v praxi, ne vada: odmítnou-li dědictví všechny děti ve prospěch pozůstalého rodiče, otevře se druhá třída a manžel se dělí s rodiči zemřelého. Dostane polovinu, tedy ne víc, než kdyby odmítly všechny děti kromě jednoho.",
-   "text_en": "A practical trap, not a fault: if all children refuse in favour of the surviving parent, the second class opens and the spouse shares with the deceased's parents. The spouse gets half, no more than if all children but one had refused."
+   "verdict": "confirmed",
+   "nature": "open_question",
+   "text_cs": "Rozdíl k posouzení: podle § 1645 se při výpočtu povinných dílů počítá ten, kdo se dědictví zřekl, je nezpůsobilý nebo vyděděný. Toho, kdo dědictví po smrti zůstavitele odmítl, ustanovení nejmenuje. Ze dvou zletilých dětí má pak druhé povinný díl dvojnásobný (čtvrtinu místo osminy). Zda je to záměr, z textu nepoznáme.",
+   "text_en": "A difference worth examining: § 1645 counts a person who renounced, is unfit or was disinherited when forced shares are computed. It does not name a person who refused the inheritance after the death. Of two adult children, the other one's forced share is then twice as large (a quarter instead of an eighth). The text does not show whether this is intended.",
+   "verdict_reason": "§ 1645 vyjmenovává zřeknutí, nezpůsobilost a vydědění, odmítnutí (§ 1485) ne. § 1486 navíc na odmítnuvšího hledí, jako by dědictví nenabyl. Slova „kdo se zřekl dědictví“ by se dala vyložit šířeji, ale § 1484 užívá zřeknutí jen pro smlouvu předem."
   },
   {
-   "text_cs": "Rozdíl k posouzení: podle § 1645 se při výpočtu povinných dílů počítá ten, kdo se dědictví zřekl, je nezpůsobilý nebo vyděděný. Toho, kdo dědictví po smrti zůstavitele odmítl, ustanovení nejmenuje. Povinný díl druhého dítěte je pak dvojnásobný (čtvrtina místo osminy). Zda je to záměr, z textu nepoznáme.",
-   "text_en": "A difference worth examining: § 1645 counts a person who renounced, is unfit or was disinherited when forced shares are computed. It does not name a person who refused the inheritance after the death. The other child's forced share is then twice as large (a quarter instead of an eighth). The text does not show whether this is intended."
-  },
-  {
+   "verdict": "confirmed",
+   "nature": "policy",
    "text_cs": "Skok daný volbou zákonodárce: povinný díl klesne v den osmnáctých narozenin ze tří čtvrtin na čtvrtinu zákonného podílu (§ 1643 odst. 2). Rozhoduje tedy i to, zda zůstavitel zemře den před nimi.",
-   "text_en": "A cliff chosen by the legislator: on the eighteenth birthday the forced share falls from three quarters to one quarter of the statutory share (§ 1643(2)). It can thus matter whether the testator dies a day before it."
+   "text_en": "A cliff chosen by the legislator: on the eighteenth birthday the forced share falls from three quarters to one quarter of the statutory share (§ 1643(2)). It can thus matter whether the testator dies a day before it.",
+   "verdict_reason": "§ 1643 odst. 2 rozlišuje jen nezletilého a zletilého dědice, zletilost nastává dovršením osmnáctého roku (§ 30 odst. 1). Jiné zmírnění přechodu zákon nemá."
   },
   {
+   "verdict": "confirmed",
+   "nature": "open_question",
    "text_cs": "Nečekaný důsledek doslovného znění: § 639 stanoví po uznání dluhu lhůtu deset let od uznání. Sjednaly-li si strany podle § 630 patnáct let, brzké uznání lhůtu zkrátí, ačkoli má věřiteli prospívat. Zda delší ujednaná lhůta platí dál, zákon neříká.",
-   "text_en": "An unexpected consequence of the literal wording: after a debt is acknowledged, § 639 sets ten years from the acknowledgement. If the parties agreed on fifteen years under § 630, an early acknowledgement shortens the period although it should help the creditor. The Act does not say whether the longer agreed period continues to apply."
+   "text_en": "An unexpected consequence of the literal wording: after a debt is acknowledged, § 639 sets ten years from the acknowledgement. If the parties agreed on fifteen years under § 630, an early acknowledgement shortens the period although it should help the creditor. The Act does not say whether the longer agreed period continues to apply.",
+   "verdict_reason": "§ 639 nemá výjimku pro ujednanou lhůtu a § 630 neříká, jak se ujednání chová po uznání. Výklad, že strany mohou ujednat i lhůtu po uznání, je možný, text ho ale nepotvrzuje ani nevylučuje."
   },
   {
-   "text_cs": "Skok plynoucí z § 647 a 652: jediný den jednání o smíru v poslední den promlčecí lhůty ji prodlouží o šest měsíců, na začátku lhůty jen o jeden den. Zřejmě jde o záměrnou ochranu věřitele.",
-   "text_en": "A cliff following from §§ 647 and 652: a single day of settlement talks on the last day of the limitation period extends it by six months, at its start by only one day. This appears to be deliberate protection of the creditor."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Skok plynoucí z § 647 a 652: jediný den mimosoudního jednání, na němž se strany dohodly, v poslední den promlčecí lhůty ji prodlouží o šest měsíců, na začátku lhůty jen o jeden den. Zřejmě jde o záměrnou ochranu věřitele.",
+   "text_en": "A cliff following from §§ 647 and 652: a single day of agreed out-of-court negotiations on the last day of the limitation period extends it by six months, at its start by only one day. This appears to be deliberate protection of the creditor.",
+   "verdict_reason": "§ 652 dává po každé překážce podle § 646 až 651 nejméně šest měsíců. § 647 dnes předpokládá uzavření dohody o mimosoudním jednání, nestačí tedy samo jednání; text to nově říká."
   },
   {
+   "verdict": "confirmed",
+   "nature": "open_question",
    "text_cs": "Výkladová otázka: § 636 odst. 3 vylučuje u újmy na svobodě, životě a zdraví desetiletou a patnáctiletou mez, ale nezmiňuje obecnou desetiletou mez z § 629 odst. 2. Model předpokládá, že neplatí ani ta, takže konečná mez chybí.",
-   "text_en": "A question of interpretation: § 636(3) removes the ten- and fifteen-year limits for harm to liberty, life and health, but does not mention the general ten-year limit in § 629(2). The model assumes that this one does not apply either, so there is no final limit."
+   "text_en": "A question of interpretation: § 636(3) removes the ten- and fifteen-year limits for harm to liberty, life and health, but does not mention the general ten-year limit in § 629(2). The model assumes that this one does not apply either, so there is no final limit.",
+   "verdict_reason": "§ 636 odst. 3 vylučuje jen odstavce 1 a 2. Obecná mez v § 629 odst. 2 platí, „ledaže zákon zvlášť stanoví jinou promlčecí lhůtu“, a není zřejmé, zda takovým ustanovením je i pouhé vyloučení. Smysl § 636 odst. 3 svědčí pro čtení, které používá model."
   },
   {
+   "verdict": "confirmed",
+   "nature": "gap",
    "text_cs": "Drobná neúplnost: podle § 1829 odst. 4 běží po dodatečném poučení nových 14 dnů, jen přišlo-li poučení do roka od převzetí zboží nebo uzavření smlouvy. Lhůta bez poučení však trvá ještě asi dva týdny poté a pro poučení v tomto čase pravidlo chybí. Model ponechává původní konec. Kolem přestupného roku může pozdní poučení lhůtu o den prodloužit.",
-   "text_en": "A minor omission: under § 1829(4), late information starts a new 14-day period only if it came within a year of receiving the goods or concluding the contract. The period without information, however, runs for about two more weeks, and no rule covers information given in that time. The model keeps the original end. Around a leap year, late information can extend the period by a day."
+   "text_en": "A minor omission: under § 1829(4), late information starts a new 14-day period only if it came within a year of receiving the goods or concluding the contract. The period without information, however, runs for about two more weeks, and no rule covers information given in that time. The model keeps the original end. Around a leap year, late information can extend the period by a day.",
+   "verdict_reason": "§ 1829 odst. 4 věta první běží rok od uplynutí čtrnáctidenní lhůty, věta druhá rok už od převzetí zboží nebo uzavření smlouvy. Mezi oběma konci leží asi 14 dnů bez pravidla. Stejnou mezeru má vzorová směrnice 2011/83/EU, čl. 10 (z paměti)."
   },
   {
-   "text_cs": "Rozdíl mezi zákony: občanský zákoník (§ 605 odst. 1) začíná dny počítat až následujícím dnem, zákoník práce počítá u patnáctidenních výpovědních dob i den doručení. A § 607 posouvá z víkendu jen konec lhůty, o konci doby mlčí.",
-   "text_en": "A difference between the codes: the Civil Code (§ 605(1)) starts counting days on the following day, while the Labour Code's fifteen-day notice periods include the day of delivery. And § 607 moves only the end of a time limit (lhůta) off a weekend; it is silent on the end of a period of time (doba)."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Rozdíl mezi zákony: v občanském zákoníku počíná doba určená podle dnů až dnem, který následuje po rozhodné skutečnosti (§ 605 odst. 1). Výpovědní doba podle zákoníku práce začíná už dnem doručení (§ 51, 51a a 77). A § 607 posouvá z víkendu nebo svátku jen konec lhůty, o konci doby mlčí.",
+   "text_en": "A difference between the codes: in the Civil Code a period set in days begins on the day after the event (§ 605(1)), while a notice period under the Labour Code begins on the day of delivery itself (§§ 51, 51a and 77). And § 607 moves only the end of a time limit (lhůta) off a weekend or holiday; it is silent on the end of a period of time (doba).",
+   "verdict_reason": "Rozdíl je skutečný, ale širší, než text tvrdil: zákoník práce počítá den doručení u všech výpovědních dob (§ 51 odst. 1, § 51a, § 77 odst. 5) a obecně to říká i jeho § 333. § 607 mluví jen o lhůtě, § 605 a 606 o lhůtě i době."
   }
  ],
  "assumptions_cs": "U dědění vycházíme z čisté pozůstalosti a ze zadaného stavu každé osoby; zda je někdo nezpůsobilý dědit nebo vyděděný právem, model neposuzuje. Předpokládáme, že zůstavitel ani smlouva neurčili jinak, tedy že děti vyděděného nebo toho, kdo se práva zřekl, nedědí. Dítě, které nedědí a nemá potomky, se do dělení nepočítá. Zadavatel musí uvést nejvýše dva rodiče, čtyři prarodiče a dva členy každé dvojice praprarodičů; model to nekontroluje. Několikeré příbuzenství (§ 1641) lze vyjádřit opakovaným číslem osoby. U povinného dílu chybí započtení, odkazy a odmítnutí s výhradou povinného dílu. U promlčení jsou dny, kdy se věřitel dozvěděl a kdy právo vzniklo, vstupem; zvláštní lhůty (§ 631 až 634) a důvody stavění rozlišené podle § 645 a 646 chybí. Svátky počítáme podle zákona č. 245/2000 Sb. ve znění ke dni korpusu, posun na pracovní den jsme ověřili pro roky 2026 až 2035. U nájmu počítáme celé měsíce a předpokládáme, že se pronajímatel neozval.",
- "assumptions_en": "For succession we start from the net estate and the given status of each person; whether someone is rightly unfit or disinherited is not assessed. We assume that neither the testator nor a contract provided otherwise, so children of a disinherited or renouncing person do not inherit. A child who does not inherit and has no descendants is not counted in the division. The user must enter at most two parents, four grandparents and two members of each pair of great-grandparents; the model does not check this. Multiple kinship (§ 1641) can be expressed by repeating a person's number. For the forced share, set-off, legacies and refusal with reservation of the forced share are missing. For limitation, the days on which the creditor learned of the claim and on which it arose are inputs; special periods (§§ 631 to 634) and the separate grounds of suspension in §§ 645 and 646 are missing. Holidays follow Act No. 245/2000 as of the corpus date; the shift to a working day was checked for 2026 to 2035. Leases are counted in whole months and the landlord is assumed to have remained silent."
+ "assumptions_en": "For succession we start from the net estate and the given status of each person; whether someone is rightly unfit or disinherited is not assessed. We assume that neither the testator nor a contract provided otherwise, so children of a disinherited or renouncing person do not inherit. A child who does not inherit and has no descendants is not counted in the division. The user must enter at most two parents, four grandparents and two members of each pair of great-grandparents; the model does not check this. Multiple kinship (§ 1641) can be expressed by repeating a person's number. For the forced share, set-off, legacies and refusal with reservation of the forced share are missing. For limitation, the days on which the creditor learned of the claim and on which it arose are inputs; special periods (§§ 631 to 634) and the separate grounds of suspension in §§ 645 and 646 are missing. Holidays follow Act No. 245/2000 as of the corpus date; the shift to a working day was checked for 2026 to 2035. Leases are counted in whole months and the landlord is assumed to have remained silent.",
+ "rejected": [
+  {
+   "verdict": "rejected",
+   "nature": "drafting_error",
+   "text_cs": "Překryv tříd dědiců: osobu, která se zemřelým žila, uvádí § 1636 odst. 1 ve druhé třídě a § 1637 odst. 1 ve třetí. Zbude-li jen ona a sourozenci, dala by jí doslovná druhá třída vše, třetí třída rovný díl se sourozenci. Model používá třetí třídu, protože ji § 1637 otevírá, kdykoli nedědí manžel ani rodič.",
+   "text_en": "Overlapping classes of heirs: § 1636(1) places a person who lived with the deceased in the second class, § 1637(1) in the third. If only that person and siblings remain, the second class read literally would give that person everything, the third an equal share with the siblings. The model uses the third class, because § 1637 opens it whenever neither spouse nor parent inherits.",
+   "verdict_reason": "Zákon otázku sám řeší. § 1637 odst. 1 otevírá třetí třídu výslovně tehdy, „nedědí-li manžel ani žádný z rodičů“, a znovu v ní jmenuje spolužijící osobu. Kdyby ta mohla dědit sama už ve druhé třídě, byla by tato slova zbytečná. Stejně stavěl třídy i dřívější občanský zákoník a praxe je v tom ustálená (z paměti). Překryv znění tedy nezpůsobuje nejistotu."
+  }
+ ]
 }

@@ -89,8 +89,8 @@
   },
   {
    "name": "CzLaw.Rules.Constitution.override_needs_101",
-   "statement_cs": "K přehlasování Senátu i prezidentova veta je třeba právě 101 hlasů.",
-   "statement_en": "Overriding the Senate or a presidential veto takes exactly 101 votes.",
+   "statement_cs": "K přehlasování Senátu i prezidentova veta je třeba aspoň 101 hlasů a tolik také stačí.",
+   "statement_en": "Overriding the Senate or a presidential veto takes at least 101 votes, and that many are enough.",
    "quote": "Jestliže Poslanecká sněmovna setrvá na vráceném zákonu nadpoloviční většinou všech poslanců, zákon se vyhlásí.",
    "path": "norma/hlava_2/cl_50/odst_2",
    "label": "čl. 50 odst. 2"
@@ -137,8 +137,8 @@
   },
   {
    "name": "CzLaw.Rules.Constitution.formation_exits",
-   "statement_cs": "Z opakovaných neúspěchů vedou v rámci volebního období jen tři cesty: vyslovení důvěry, rozpuštění prezidentem po třech neúspěších, nebo rozpuštění na návrh 120 poslanců.",
-   "statement_en": "Within the term there are only three ways out of repeated failures: a vote of confidence, dissolution by the president after three failures, or dissolution proposed by 120 deputies.",
+   "statement_cs": "Z opakovaných neúspěchů vedou v modelu během volebního období jen tři cesty: vyslovení důvěry, rozpuštění prezidentem po třech neúspěších, nebo rozpuštění na návrh 120 poslanců. Ostatní důvody rozpuštění podle čl. 35 odst. 1 tu nejsou.",
+   "statement_en": "Within the term the model has only three ways out of repeated failures: a vote of confidence, dissolution by the president after three failures, or dissolution proposed by 120 deputies. The other grounds for dissolution in Art. 35(1) are not included here.",
    "quote": "navrhne-li mu to Poslanecká sněmovna usnesením, s nímž vyslovila souhlas třípětinová většina všech poslanců",
    "path": "norma/hlava_2/cl_35/odst_2",
    "label": "čl. 35 odst. 2"
@@ -294,8 +294,8 @@
   },
   {
    "name": "CzLaw.Rules.Constitution.overflow_bounded",
-   "statement_cs": "Zaokrouhlení volebního čísla nikdy nerozdá v prvním skrutiniu víc než o dva a ve druhém víc než o jeden mandát navíc, pokud nejde o nepatrné počty hlasů. S tím počítá i § 51 odst. 4.",
-   "statement_en": "Rounding the quota never gives out more than two seats too many in the first scrutiny and one in the second, tiny numbers of votes aside. § 51(4) relies on exactly that.",
+   "statement_cs": "Dělení volebním číslem nikdy nerozdá v prvním skrutiniu víc než o dva a ve druhém víc než o jeden mandát navíc, pokud nejde o nepatrné počty hlasů. S tím počítá i § 51 odst. 4.",
+   "statement_en": "Dividing by the quota never gives out more than two seats too many in the first scrutiny and one in the second, tiny numbers of votes aside. § 51(4) relies on exactly that.",
    "quote": "Bylo-li takto přikázáno o jeden mandát více, než se mělo podle odstavce 2 přikázat, odečte se přebývající mandát",
    "path": "norma/cast_1/oddil_2/par_51/odst_4",
    "label": "§ 51 odst. 4",
@@ -304,51 +304,70 @@
  ],
  "findings": [
   {
-   "kind": "gap",
-   "text_cs": "Čl. 66: Uvolní-li se nejdřív úřad prezidenta a Sněmovna je rozpuštěna až potom, text neurčuje, kdo jmenuje vládu a svolá novou Sněmovnu. Předseda Sněmovny rozpuštěním ztratí mandát (čl. 25 písm. e) a předseda Senátu nastupuje podle slov Ústavy jen tehdy, byla-li Sněmovna rozpuštěna už v okamžiku uvolnění úřadu. Totéž platí po běžném konci volebního období do zvolení nového předsedy. Mezera v textu; podle smyslu by zřejmě nastoupil předseda Senátu. Nezávisle ji našlo i čtení Ústavy v tomto projektu.",
-   "text_en": "Art. 66: If the presidency falls vacant first and the Chamber is dissolved afterwards, the text does not say who appoints a government and convenes the new Chamber. The Speaker of the Chamber loses his seat through the dissolution (Art. 25(e)), and by its words the Constitution calls on the Speaker of the Senate only if the Chamber was already dissolved when the office fell vacant. The same holds after an ordinary end of term until a new Speaker is elected. A gap in the text; by its purpose the Speaker of the Senate would probably step in. The reading stage of this project found it independently."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "Čl. 66: Uvolní-li se nejdřív úřad prezidenta a Sněmovna je rozpuštěna až potom, text neurčuje, kdo jmenuje vládu, přijme její demisi nebo jmenuje ústavní soudce. Předseda Sněmovny rozpuštěním ztratí mandát (čl. 25 písm. e) a předseda Senátu nastupuje podle slov Ústavy jen tehdy, byla-li Sněmovna rozpuštěna už v okamžiku uvolnění úřadu. Totéž platí po běžném konci volebního období do zvolení nového předsedy. Nová Sněmovna se sejde i bez svolání (čl. 34 odst. 1). Mezera v textu; podle smyslu by zřejmě nastoupil předseda Senátu. Nezávisle ji našlo i čtení Ústavy v tomto projektu.",
+   "text_en": "Art. 66: If the presidency falls vacant first and the Chamber is dissolved afterwards, the text does not say who appoints a government, accepts its resignation or appoints constitutional judges. The Speaker of the Chamber loses his seat through the dissolution (Art. 25(e)), and by its words the Constitution calls on the Speaker of the Senate only if the Chamber was already dissolved when the office fell vacant. The same holds after an ordinary end of term until a new Speaker is elected. The new Chamber meets even if nobody convenes it (Art. 34(1)). A gap in the text; by its purpose the Speaker of the Senate would probably step in. The reading stage of this project found it independently.",
+   "verdict_reason": "Čl. 66 váže nástup předsedy Senátu jen na uvolnění úřadu „v době, kdy je Poslanecká sněmovna rozpuštěna“. Zákon č. 90/1995 Sb. bývalému předsedovi Sněmovny ponechává jen svolání ustavující schůze (§ 22 odst. 3), ne funkce prezidenta. Tvrzení o svolání bylo přehnané: Sněmovna se podle čl. 34 odst. 1 sejde i sama."
   },
   {
-   "kind": "gap",
-   "text_cs": "Čl. 33 Ústavy a čl. 11 ústavního zákona 110/1998 Sb.: Senát zastupuje Sněmovnu jen po rozpuštění. Skončí-li volební období běžně, může až 30 dnů trvat, než se nová Sněmovna sejde, a nikdo v té době nemůže prodloužit nouzový stav ani přijmout naléhavé opatření. Prezident může mezeru zkrátit dřívějším svoláním a stará Sněmovna může souhlas dát předem.",
-   "text_en": "Art. 33 of the Constitution and Art. 11 of Constitutional Act 110/1998: The Senate stands in for the Chamber only after a dissolution. If the term ends in the ordinary way, up to 30 days can pass before the new Chamber meets, and nobody can then prolong a state of emergency or adopt an urgent measure. The president can shorten the gap by convening the Chamber sooner, and the old Chamber can consent in advance."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "Čl. 33 Ústavy a čl. 11 ústavního zákona č. 110/1998 Sb.: Senát zastupuje Sněmovnu jen po rozpuštění. Skončí-li volební období běžně, může až 30 dnů trvat, než se nová Sněmovna sejde, a v té době nemá kdo dát souhlas s prodloužením nouzového stavu ani přijmout naléhavé zákonné opatření. Prezident může mezeru zkrátit dřívějším svoláním a stará Sněmovna může dát souhlas předem.",
+   "text_en": "Art. 33 of the Constitution and Art. 11 of Constitutional Act No. 110/1998: The Senate stands in for the Chamber only after a dissolution. If the term ends in the ordinary way, up to 30 days can pass before the new Chamber meets, and in that time nobody can consent to prolonging a state of emergency or adopt an urgent statutory measure. The president can shorten the gap by convening the Chamber sooner, and the old Chamber can consent in advance.",
+   "verdict_reason": "Čl. 33 odst. 1 mluví jen o „rozpuštění“ a čl. 11 ústavního zákona č. 110/1998 Sb. o době, kdy je Sněmovna „rozpuštěna“; zánik uplynutím období Ústava odlišuje (čl. 34 odst. 4). Mandáty zanikají (čl. 25 písm. b) a schůze se koná až do 30 dnů po volbách."
   },
   {
-   "kind": "open_question",
-   "text_cs": "Čl. 68 odst. 4: Ústava neříká, co následuje, když důvěru nezíská ani třetí vláda a prezident Sněmovnu nerozpustí. Nestanoví ani lhůtu pro jmenování předsedy vlády. Vláda v demisi tak může vládnout neomezeně dlouho v rámci volebního období. Známá otevřená otázka, ne chyba.",
-   "text_en": "Art. 68(4): The Constitution does not say what follows if the third government is refused too and the president does not dissolve the Chamber. Nor does it set a deadline for appointing a prime minister. A resigned government can thus stay for as long as the term lasts. A known open question, not an error."
+   "verdict": "confirmed",
+   "nature": "open_question",
+   "text_cs": "Čl. 68 odst. 4: Ústava neříká, co následuje, když důvěru nezíská ani třetí vláda a prezident Sněmovnu nerozpustí. Nestanoví ani lhůtu pro jmenování předsedy vlády. Vláda v demisi tak může vládnout až do konce volebního období, nenavrhne-li rozpuštění 120 poslanců. Známá otevřená otázka, ne chyba.",
+   "text_en": "Art. 68(4): The Constitution does not say what follows if the third government is refused too and the president does not dissolve the Chamber. Nor does it set a deadline for appointing a prime minister. A resigned government can thus stay until the end of the term, unless 120 deputies propose a dissolution. A known open question, not an error.",
+   "verdict_reason": "Čl. 35 odst. 1 zní „může“, čl. 68 končí třetím pokusem a lhůtu pro jmenování předsedy vlády neobsahuje. Čl. 62 písm. d) drží vládu v demisi „až do jmenování nové vlády“. Politická a ústavněprávní pojistka (čl. 35 odst. 2) existuje, ale jen z vůle 120 poslanců."
   },
   {
-   "kind": "gap",
+   "verdict": "confirmed",
+   "nature": "policy",
    "text_cs": "Čl. 66: V době bez prezidenta zastává předseda Sněmovny tři role zároveň: navrhuje předsedu vlády (čl. 68 odst. 4), jmenuje ho a může Sněmovnu rozpustit. Pojistka, kterou má třetí pokus přinést, tím odpadá. Zvláštnost uspořádání, ne rozpor v textu.",
-   "text_en": "Art. 66: While there is no president, the Speaker of the Chamber holds three roles at once: he proposes the prime minister (Art. 68(4)), appoints him and may dissolve the Chamber. The check that the third attempt is meant to provide disappears. A peculiarity of the design, not a contradiction."
+   "text_en": "Art. 66: While there is no president, the Speaker of the Chamber holds three roles at once: he proposes the prime minister (Art. 68(4)), appoints him and may dissolve the Chamber. The check that the third attempt is meant to provide disappears. A peculiarity of the design, not a contradiction.",
+   "verdict_reason": "Čl. 66 svěřuje předsedovi Sněmovny funkce podle čl. 62 písm. a) a c) a čl. 68 odst. 4 mu ponechává návrh. Nejde o mezeru, text je úplný; povaha proto opravena na volbu ústavodárce."
   },
   {
-   "kind": "open_question",
+   "verdict": "confirmed",
+   "nature": "open_question",
    "text_cs": "Čl. 51 a čl. 66: Zákony podepisuje také prezident, ale v době bez prezidenta tuto pravomoc nikdo nepřebírá. Ústava ani neříká, co se stane, když prezident zákon nepodepíše a nevrátí ho do 15 dnů. Zda je podpis podmínkou vyhlášení, je otevřená otázka.",
-   "text_en": "Art. 51 and Art. 66: Laws are also signed by the president, but nobody takes over this power while there is none. Nor does the Constitution say what happens if the president neither signs a law nor returns it within 15 days. Whether the signature is a condition of promulgation is an open question."
+   "text_en": "Art. 51 and Art. 66: Laws are also signed by the president, but nobody takes over this power while there is none. Nor does the Constitution say what happens if the president neither signs a law nor returns it within 15 days. Whether the signature is a condition of promulgation is an open question.",
+   "verdict_reason": "Čl. 66 přenáší z čl. 62 jen písmena a) až e) a k); podpis zákonů je v písmenu i). Čl. 50 a 51 následek nečinnosti nestanoví a § 98 zákona č. 90/1995 Sb. také ne. Praxe zákony bez podpisu prezidenta vyhlašuje (z paměti), text o tom mlčí."
   },
   {
-   "kind": "open_question",
-   "text_cs": "Čl. 40 a čl. 46 až 48: U zákonů, které musí schválit obě komory, Ústava výslovně nevylučuje pravidla o mlčení Senátu a o přehlasování 101 poslanci. Vyplývá to až ze smyslu čl. 40. Jednací řád (§ 97 odst. 7) pak dovoluje návrh Senátu posílat opakovaně, bez omezení počtu kol.",
-   "text_en": "Art. 40 and Arts. 46 to 48: For laws that both chambers must approve, the Constitution does not expressly exclude the rules on the silence of the Senate and on being overridden by 101 deputies. This follows only from the purpose of Art. 40. The Rules of Procedure (§ 97(7)) then allow the bill to be sent to the Senate again and again without a limit on the rounds."
+   "verdict": "confirmed",
+   "nature": "open_question",
+   "text_cs": "Čl. 40 a čl. 46 až 48: U zákonů, které musí schválit obě komory, Ústava výslovně nevylučuje pravidla o mlčení Senátu a o přehlasování 101 poslanci. Vyplývá to až ze smyslu čl. 40; jednací řád Senátu (§ 113) výslovně zakazuje jen návrh, aby se Senát zákonem nezabýval. Jednací řád Sněmovny (§ 97 odst. 7) dovoluje posílat návrh Senátu opakovaně, bez omezení počtu kol.",
+   "text_en": "Art. 40 and Arts. 46 to 48: For laws that both chambers must approve, the Constitution does not expressly exclude the rules on the silence of the Senate and on being overridden by 101 deputies. This follows only from the purpose of Art. 40; the Senate's Rules of Procedure (§ 113) expressly bar only a motion not to deal with the bill. The Chamber's Rules of Procedure (§ 97(7)) allow the bill to be sent to the Senate again and again without a limit on the rounds.",
+   "verdict_reason": "Čl. 46 odst. 3, čl. 47 a 48 mluví obecně o „návrhu zákona“ a § 97 odst. 2 zákona č. 90/1995 Sb. výjimku také nemá. Jen vyjádření vůle nezabývat se vylučuje výslovně § 113 zákona č. 107/1999 Sb. Čl. 40 ale žádá, aby zákon „byl schválen“ oběma komorami, takže výsledek je málo sporný."
   },
   {
-   "kind": "open_question",
-   "text_cs": "Čl. 56 odst. 7 a 8: Desetidenní lhůta pro vyhlášení volby po uvolnění úřadu je zčásti jen zdánlivá. Aby volba začala v pátek a do 90 dnů, zbývají podle dne v týdnu 4 až 10 dnů. Počítáme přitom, že do 90 dnů musí připadnout první den volby.",
-   "text_en": "Art. 56(7) and (8): The ten-day deadline for calling an election after a vacancy is partly an illusion. For the election to begin on a Friday and within 90 days, 4 to 10 days are left depending on the weekday. We assume that the first day of the election must fall within the 90 days."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Čl. 56 odst. 7 a 8: Desetidenní lhůta pro vyhlášení volby po uvolnění úřadu je zčásti jen zdánlivá. Volba se musí konat do 90 dnů, vyhlášena musí být nejméně 80 dnů předem a začíná v pátek. Podle toho, na který den v týdnu uvolnění připadlo, zbývá na vyhlášení 4 až 10 dnů. Důsledek souběhu tří lhůt, ne chyba.",
+   "text_en": "Art. 56(7) and (8): The ten-day deadline for calling an election after a vacancy is partly an illusion. The election must take place within 90 days, must be called at least 80 days ahead and begins on a Friday. Depending on the weekday of the vacancy, 4 to 10 days are left for calling it. A consequence of three deadlines meeting, not an error.",
+   "verdict_reason": "Výpočet ověřen pro všech sedm dnů: nejpozdější pátek leží 84 až 90 dnů po uvolnění úřadu, od něj se odečítá 80 dnů. Dnem voleb je první den na území republiky (§ 2 odst. 4 zákona č. 88/2024 Sb.), předpoklad modelu je tedy v zákoně. Jde o důsledek, ne o otevřenou otázku."
   },
   {
-   "kind": "gap",
-   "text_cs": "Zákon 247/1995 Sb., § 49 odst. 4 a 5: Pokud nepostoupí aspoň dvě strany, hranice se sníží o procento a pak „o další procento“. Doslova jde o dvě snížení a zákon neřeší, co když nestačí ani to. Opakované snižování by vždy skončilo. V praxi téměř nemožný případ.",
-   "text_en": "Act 247/1995, § 49(4) and (5): If fewer than two parties get through, the threshold falls by one per cent and then \"by a further per cent\". Literally that is two reductions, and the act does not say what happens if they are not enough. Repeated lowering would always end. A nearly impossible case in practice."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "Zákon č. 247/1995 Sb., § 49 odst. 4 a 5: Pokud nepostoupí aspoň dvě strany, hranice se sníží o procento a pak „o další procento“. Doslova jde o dvě snížení a zákon neřeší, co když nestačí ani to. Opakované snižování by nakonec dvě strany pustilo vždy, zákon ho ale nezmiňuje. V praxi téměř nemožný případ.",
+   "text_en": "Act No. 247/1995, § 49(4) and (5): If fewer than two parties get through, the threshold falls by one per cent and then \"by a further per cent\". Literally that is two reductions, and the act does not say what happens if they are not enough. Repeated lowering would always let two parties in eventually, but the act does not mention it. A nearly impossible case in practice.",
+   "verdict_reason": "§ 49 odst. 4 stanoví jedno snížení a odst. 5 „o další procento“; opakování neuvádí ani on, ani § 50. Čtení, že se odst. 5 použije opakovaně, je rozumné, ale není napsáno."
   },
   {
-   "kind": "policy",
-   "text_cs": "Čl. 39: Běžný zákon může schválit 34 poslanců a 14 senátorů, ústavní zákon v Senátu 17 senátorů, tedy méně, než kolik je třeba pro vyhlášení války (41). Nízké kvorum navíc odměňuje odpůrce, kteří nepřijdou. Důsledek zvolených většin, ne chyba.",
-   "text_en": "Art. 39: 34 deputies and 14 senators can pass an ordinary law, and 17 senators a constitutional one, fewer than a declaration of war requires (41). The low quorum also rewards opponents who stay away. A consequence of the chosen majorities, not an error."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Čl. 39: Běžný zákon může při nejnižší účasti schválit 34 poslanců a 14 senátorů. V Senátu stačí na ústavní zákon 17 hlasů, tedy méně než na vyhlášení válečného stavu (41). Nízké kvorum navíc zvýhodňuje odpůrce, kteří nepřijdou. Důsledek zvolených většin, ne chyba.",
+   "text_en": "Art. 39: At the lowest attendance, 34 deputies and 14 senators can pass an ordinary law. In the Senate 17 votes suffice for a constitutional law, fewer than for declaring a state of war (41). The low quorum also favours opponents who stay away. A consequence of the chosen majorities, not an error.",
+   "verdict_reason": "Čísla souhlasí s čl. 39 odst. 1 až 4: třetina z 200 je 67 a z 81 je 27 přítomných, z toho nadpoloviční většina 34 a 14, tři pětiny z 27 dávají 17."
   }
  ],
  "assumptions_cs": "Kdo je přítomen a nehlasuje pro, počítá se jako hlas proti. Zákonodárný proces a sestavování vlády jsou zjednodušené přechodové systémy: obsahují jen kroky uvedené v definicích. Předpokládáme, že Senát vrací ústavní zákon s úpravami stejnou většinou, jakou ho schvaluje, že jeho zamítnutím takový návrh končí a že o přehlasování Senátu ani o mlčení Senátu u těchto zákonů nejde. Počítání neúspěšných vlád začíná znovu po volbách a po pádu vlády, která důvěru měla; čtvrtý a další pokus bereme jako dovolený. V přechodovém systému vlády prezident rozpouští Sněmovnu jen po trojím odepření důvěry; ostatní důvody z čl. 35 jsou v samostatném pravidle. Každé hlasování o důvěře, které neskončí jejím vyslovením, bereme jako odepření. Volby a skrutinia: jen hranice pro vstup, postup do druhého kola a počet přidělených mandátů, ne přidělování kandidátům, odstoupení kandidátů ani losování. Vynechali jsme soudní přezkum, ústavní žalobu, neschopnost prezidenta úřad vykonávat a podrobnosti krizových stavů. Věta o modelu není právní rada.",
- "assumptions_en": "Whoever is present and does not vote for counts as a vote against. The legislative process and the forming of a government are simplified transition systems that contain only the steps given in the definitions. We assume that the Senate returns a constitutional bill with amendments by the same majority by which it approves one, that its rejection ends such a bill, and that for these laws the Senate can be neither overridden nor deemed to consent by silence. The count of failed governments restarts after an election and after the fall of a government that had confidence; a fourth and further attempt is taken as allowed. In the transition system for governments the president dissolves the Chamber only after three refusals; the other grounds of Art. 35 are in a separate rule. Every confidence vote that does not grant confidence counts as a refusal. Elections: only the entry thresholds, the way to the second round and the number of seats given out, not the assignment to candidates, withdrawals or drawing lots. Left out: judicial review, impeachment, the inability of a president to hold office, and the details of states of crisis. A theorem about the model is not legal advice."
+ "assumptions_en": "Whoever is present and does not vote for counts as a vote against. The legislative process and the forming of a government are simplified transition systems that contain only the steps given in the definitions. We assume that the Senate returns a constitutional bill with amendments by the same majority by which it approves one, that its rejection ends such a bill, and that for these laws the Senate can be neither overridden nor deemed to consent by silence. The count of failed governments restarts after an election and after the fall of a government that had confidence; a fourth and further attempt is taken as allowed. In the transition system for governments the president dissolves the Chamber only after three refusals; the other grounds of Art. 35 are in a separate rule. Every confidence vote that does not grant confidence counts as a refusal. Elections: only the entry thresholds, the way to the second round and the number of seats given out, not the assignment to candidates, withdrawals or drawing lots. Left out: judicial review, impeachment, the inability of a president to hold office, and the details of states of crisis. A theorem about the model is not legal advice.",
+ "rejected": []
 }

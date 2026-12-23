@@ -652,6 +652,7 @@ theorem vykon_odhad (v : Vykon) (h : v.prestavkyOk) :
     omega
 
 /-- Kdo má řádné přestávky a jedenáctihodinový odpočinek, nemůže za 24 hodin odpracovat víc než 12 hodin, ani přesčas.
+Předpokladem jsou přestávky vcelku; rozdělené (§ 88 odst. 2) by mohly dát o půl hodiny víc.
 Dvanáctihodinová mez směny (§ 83 odst. 1) tak u dospělých plyne už z § 88 a § 90 odst. 1. -/
 theorem max_12_hodin (v : Vykon) (h : v.prestavkyOk) (o : v.odpocinekOk .bezny) : v.prace ≤ maxSmena := by
   have := vykon_odhad v h
@@ -679,8 +680,9 @@ theorem meze_jsou_dosazitelne :
     (let v : Vykon := ⟨360, [(30, 360), (30, 300)]⟩
      v.prestavkyOk ∧ v.odpocinekOk .mimoradny ∧ v.prace = 17 * 60) := by decide
 
-/-- Týden dospělého zaměstnance se všemi odpočinky v plné délce: mezi výkony denní odpočinek 11 hodin a jednou 24 hodin
-spolu s denním odpočinkem, tedy 35 hodin.
+/-- Týden dospělého zaměstnance se všemi odpočinky v plné délce: mezi `n` výkony je `n - 1` denních odpočinků po 11 hodinách
+a jeden z nich se prodlouží o 24 hodin na odpočinek v týdnu. Odpočinek po posledním výkonu může spadat až do dalšího
+týdne, proto se do něj nepočítá.
 
 Zdroj: 262/2006 § 92 odst. 1
 Text: „Zaměstnavatel je povinen v rámci týdne zaměstnanci staršímu 18 let poskytnout nepřetržitý odpočinek v trvání alespoň
@@ -690,30 +692,45 @@ Zdroj: 262/2006 § 350a
 Text: „Týdnem se pro účely tohoto zákona rozumí 7 po sobě následujících kalendářních dnů.“ -/
 def tydenOk (vs : List Vykon) : Prop :=
   (∀ v ∈ vs, v.prestavkyOk ∧ v.odpocinekOk .bezny) ∧
-  (vs.map Vykon.rozpeti).sum + 660 * (vs.length - 1) + (24 * 60 + 660) ≤ 7 * 24 * 60
+  (vs.map Vykon.rozpeti).sum + 660 * (vs.length - 1) + 24 * 60 ≤ 7 * 24 * 60
 
 instance (vs : List Vykon) : Decidable (tydenOk vs) := by unfold tydenOk; infer_instance
 
-/-- V jednom týdnu lze s plnými odpočinky odpracovat nejvýše 72 hodin, včetně přesčasů. -/
-theorem tyden_max_72 (vs : List Vykon) (h : tydenOk vs) : (vs.map Vykon.prace).sum ≤ 72 * 60 := by
+/-- V jednom týdnu lze s plnými odpočinky odpracovat nejvýše 75 hodin, včetně přesčasů; v nejvýše šesti výkonech 72. -/
+theorem tyden_max_75 (vs : List Vykon) (h : tydenOk vs) :
+    (vs.map Vykon.prace).sum ≤ 75 * 60 ∧ (vs.length ≤ 6 → (vs.map Vykon.prace).sum ≤ 72 * 60) := by
   obtain ⟨h1, h2⟩ := h
-  have key : (vs.map Vykon.prace).sum ≤ 720 * vs.length ∧
-      (vs.map Vykon.prace).sum ≤ (vs.map Vykon.rozpeti).sum := by
+  -- `k` je počet výkonů s přestávkou
+  have key : ∃ k, k ≤ vs.length ∧ (vs.map Vykon.prace).sum ≤ 360 * vs.length + 360 * k ∧
+      (vs.map Vykon.prace).sum + 30 * k ≤ (vs.map Vykon.rozpeti).sum := by
     clear h2
     induction vs with
-    | nil => simp
+    | nil => exact ⟨0, by simp⟩
     | cons v vs ih =>
-      have a := ih fun w hw => h1 w (List.mem_cons_of_mem _ hw)
+      obtain ⟨k, a1, a2, a3⟩ := ih fun w hw => h1 w (List.mem_cons_of_mem _ hw)
       have b := h1 v List.mem_cons_self
       have c := max_12_hodin v b.1 b.2
-      simp only [List.map_cons, List.sum_cons, List.length_cons, Vykon.rozpeti, maxSmena] at *
-      omega
-  omega
+      have d := vykon_odhad v b.1
+      by_cases e : v.dalsi.length = 0
+      · refine ⟨k, ?_⟩
+        simp only [List.map_cons, List.sum_cons, List.length_cons, Vykon.rozpeti] at *
+        omega
+      · refine ⟨k + 1, ?_⟩
+        simp only [List.map_cons, List.sum_cons, List.length_cons, Vykon.rozpeti, maxSmena] at *
+        omega
+  obtain ⟨k, a1, a2, a3⟩ := key
+  refine ⟨?_, fun h6 => by omega⟩
+  by_cases h6 : vs.length ≤ 6
+  · omega
+  · by_cases h7 : vs.length = 7
+    · by_cases hk : k ≤ 5 <;> omega
+    · omega
 
-/-- Oněch 72 hodin (šest dvanáctihodinových směn) žádné pravidlo o odpočinku neporušuje. -/
-theorem tyden_72_existuje :
-    tydenOk (List.replicate 6 ⟨360, [(30, 360)]⟩) ∧
-    ((List.replicate 6 (⟨360, [(30, 360)]⟩ : Vykon)).map Vykon.prace).sum = 72 * 60 := by decide
+/-- Oněch 75 hodin žádné pravidlo o odpočinku neporušuje: pět dvanáctihodinových výkonů, odpočinek v týdnu, pak ještě 6 a 9
+hodin práce. -/
+theorem tyden_75_existuje :
+    let vs : List Vykon := List.replicate 5 ⟨360, [(30, 360)]⟩ ++ [⟨360, []⟩, ⟨360, [(30, 180)]⟩]
+    tydenOk vs ∧ (vs.map Vykon.prace).sum = 75 * 60 := by decide
 
 /-- Zkrácený týdenní odpočinek a období, za které se musí dorovnat: (týdny, hodiny).
 
@@ -745,6 +762,7 @@ def narizenyOk (tydny : List Nat) : Prop := (∀ t ∈ tydny, t ≤ 8) ∧ tydny
 instance (t : List Nat) : Decidable (narizenyOk t) := by unfold narizenyOk; infer_instance
 
 /-- Celkový rozsah práce přesčas (nařízené i dohodnuté) ve vyrovnávacím období; delší než 26 týdnů jen podle kolektivní smlouvy.
+Práce, za kterou zaměstnanec dostal náhradní volno, se nepočítá (§ 93 odst. 5), a proto do seznamu nepatří.
 
 Zdroj: 262/2006 § 93 odst. 4
 Text: „Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po
@@ -913,7 +931,8 @@ theorem kraceni_priklad : kraceniDoslova 13 1 40 = 80 ∧ kraceni 13 1 40 = 13 �
 
 /-! ## 8. Dohody o pracích konaných mimo pracovní poměr (§ 75 až 77) -/
 
-/-- Dohoda o provedení práce: hodiny u jednoho zaměstnavatele po kalendářních letech.
+/-- Dohoda o provedení práce: hodiny u jednoho zaměstnavatele po kalendářních letech, bez dob podle § 348 odst. 1, které se
+nezapočítávají (§ 75 odst. 2 věta druhá).
 
 Zdroj: 262/2006 § 75 odst. 1
 Text: „Rozsah práce vykonávané na základě dohody o provedení práce nesmí být větší než 300 hodin v kalendářním roce.“
@@ -936,8 +955,8 @@ def dpcOk (T : Nat) (tydny : List Nat) : Bool := tydny.length ≤ 52 && 2 * tydn
 /-- Limit 300 hodin je na kalendářní rok: v prosinci a lednu lze odpracovat 600 hodin. -/
 theorem dpp_prelom_roku : dppOk [300, 300] = true ∧ dppOk [301] = false := by decide
 
-/-- Dohoda o pracovní činnosti na 52 týdnů dovolí půl roku pracovat na plných 40 hodin; skončí-li však po 26 týdnech, limit
-je překročen zpětně, ačkoli se do té doby nic nezměnilo. -/
+/-- Dohoda o pracovní činnosti uzavřená na 52 týdnů dovolí půl roku pracovat na plných 40 hodin; dohoda uzavřená jen na
+26 týdnů totéž nedovolí. Rozhoduje doba, na kterou byla dohoda uzavřena, ne to, kdy skutečně skončila. -/
 theorem dpc_naraz_a_konec :
     dpcOk 2400 (List.replicate 26 2400 ++ List.replicate 26 0) = true ∧
     dpcOk 2400 (List.replicate 26 2400) = false := by decide

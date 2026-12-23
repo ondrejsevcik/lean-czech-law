@@ -1099,7 +1099,7 @@ theorem great_scale_classes (rd : Reading) :
 
 /-! ## Cannabis for own use, § 285 -/
 
-/-- Level by a limit and its tenfold and hundredfold: 0 not an offence, 1 up to six months, 2 up to three
+/-- Level by a limit and its tenfold and hundredfold: 0 not covered by § 285, 1 up to six months, 2 up to three
 years, 3 six months to five years. "Větším než" excludes the limit itself. Pomocná definice. -/
 def level (limit amount : Nat) : Nat :=
   if limit * 100 < amount then 3 else if limit * 10 < amount then 2 else if limit < amount then 1 else 0
@@ -1152,7 +1152,8 @@ elsewhere alone does not. -/
 example : ownUseLevel 0 2000 500 = 1 ∧ ownUseLevel 0 0 501 = 2 ∧ ownUseLevel 6 0 0 = 1 ∧
     ownUseLevel 5 200 50 = 0 := by decide
 
-/-- The highest prison term by the words of § 284(1) and § 285 for cannabis kept at home. `small`: the "malé
+/-- The highest prison term by the words of § 284(1) and § 285 for cannabis kept at home, § 285 being the special rule
+wherever it applies, i.e. above 200 g. `small`: the "malé
 množství" in grams, which the Code leaves to case law. § 284(1) does not exempt cannabis.
 
 Zdroj: 40/2009 § 284 odst. 1
@@ -1233,7 +1234,7 @@ theorem juvenileLimit_le (e : Bool) (hi : Nat) :
   all_goals simp_all
   all_goals omega
 
-/-- From the 15th birthday to the 18th. -/
+/-- By completed years; under § 139 a year is completed only after the birthday itself has passed. -/
 example : ageStatus 14 = .child ∧ ageStatus 15 = .juvenile ∧ ageStatus 17 = .juvenile ∧ ageStatus 18 = .adult := by
   decide
 

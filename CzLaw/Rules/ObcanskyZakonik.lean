@@ -218,7 +218,7 @@ def konecPoRozhodnuti (plnitDo : Datum) : Datum := plnitDo.plusLet 10
 theorem uznani_po_rozhodnuti {a b : Datum} (ha : a.Platne) (hb : b.Platne) (h : a.poradi ≤ b.poradi) :
     (konecPoRozhodnuti a).poradi ≤ (konecPoUznani b none).poradi := Datum.plusMesicu_mono ha hb _ h
 
-/-- Konec lhůty po překážce (jednání, soudní řízení, hrozba, vyšší moc), která trvala ode dne `od` do dne před `znovu`:
+/-- Konec lhůty po překážce (dohodnuté mimosoudní jednání, soudní řízení, hrozba, vyšší moc), která trvala ode dne `od` do dne před `znovu`:
 zbytek lhůty doběhne, nejméně však šest měsíců ode dne, kdy začala znovu běžet.
 
 Zdroj: 89/2012 § 647
@@ -230,7 +230,8 @@ než za šest měsíců ode dne, kdy začala znovu běžet.“ -/
 def konecPoPrekazce (puvodni od znovu : Datum) : Datum :=
   pozdejsi (znovu.plusDnu (puvodni.poradi - od.poradi)) (znovu.plusMesicu 6)
 
-/-- Jediný den jednání o dohodě v poslední den lhůty ji prodlouží o šest měsíců; tentýž den na jejím začátku o den. -/
+/-- Jediný den mimosoudního jednání, na němž se strany dohodly, v poslední den lhůty ji prodlouží
+o šest měsíců; tentýž den na jejím začátku o den. -/
 theorem prekazka_na_konci_a_na_zacatku :
     konecPoPrekazce ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ ⟨2027, 7, 1⟩ = ⟨2028, 1, 1⟩ ∧
     konecPoPrekazce ⟨2027, 6, 30⟩ ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ = ⟨2027, 7, 1⟩ := by decide +kernel
@@ -634,8 +635,8 @@ theorem manzel_aspon_polovina (r : Rodina) : 1 / 2 ≤ r.podilManzela ↔ pocetK
 /-- Pomocná definice: bezdětná osoba ve stavu `s`. -/
 def clovek (k : Nat) (s : Stav) (nezletily : Bool := false) (deti : List Osoba := []) : Osoba := .mk k s nezletily deti
 
-/-- Odmítnutí ve prospěch rodiče nemusí vyjít. Manžel (0), dvě děti (1, 2), žijící rodiče zůstavitele (3, 4): odmítne-li jedno
-dítě, má manžel polovinu; odmítnou-li obě, má také jen polovinu a zbytek připadne prarodičům dětí. -/
+/-- Odmítnutí, z něhož má mít prospěch pozůstalý rodič, nemusí vyjít. Manžel (0), dvě děti (1, 2), žijící
+rodiče zůstavitele (3, 4): odmítne-li jedno dítě, má manžel polovinu; odmítnou-li obě, má také jen polovinu a zbytek připadne prarodičům dětí. -/
 theorem odmitnuti_vsech_deti :
     Rodina.dedicove { manzel := some 0, deti := [clovek 1 .dedi, clovek 2 .dedi], rodice := [3, 4] } =
       [(0, 1/3), (1, 1/3), (2, 1/3)] ∧
@@ -845,7 +846,7 @@ Zdroj: 89/2012 § 2285
 Text: „platí, že je nájem znovu ujednán na tutéž dobu, na jakou byl ujednán dříve, nejvýše ale na dobu dvou let“ -/
 def obnoveniNajmuBytu (puvodne : Nat) : Nat := min puvodne 24
 
-/-- Jediná délka, na kterou § 2230 odst. 1 nemyslí, je právě jeden rok, tedy nejběžnější nájemní doba. -/
+/-- Jediná délka, na kterou § 2230 odst. 1 nemyslí, je právě jeden rok. -/
 theorem najem_presne_na_rok (n : Nat) : obnoveniNajmu n = none ↔ n = 12 := by
   unfold obnoveniNajmu; split <;> (try split) <;> simp <;> omega
 

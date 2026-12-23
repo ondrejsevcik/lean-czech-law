@@ -337,8 +337,8 @@
   },
   {
    "name": "CzLaw.Rules.CriminalCode.home_possession_inversion",
-   "statement_cs": "Doslovně čteno hrozí za neoprávněné držení konopí nad malé množství, ale nejvýše 200 g doma, až 2 roky (§ 284), kdežto za 201 g jen 6 měsíců (§ 285).",
-   "statement_en": "Read literally, unlawful possession of cannabis above a small amount but at most 200 g at home carries up to 2 years (§ 284), while 201 g carry only 6 months (§ 285).",
+   "statement_cs": "Doslovně čteno hrozí za neoprávněné držení konopí nad malé množství, ale nejvýše 200 g doma, až 2 roky (§ 284), kdežto za 201 g jen 6 měsíců podle zvláštního pravidla § 285.",
+   "statement_en": "Read literally, unlawful possession of cannabis above a small amount but at most 200 g at home carries up to 2 years (§ 284), while 201 g carry only 6 months under the special rule of § 285.",
    "quote": "Kdo neoprávněně pro vlastní potřebu přechovává omamnou nebo psychotropní látku nebo jed v množství větším než malém, bude potrestán odnětím svobody až na dvě léta",
    "path": "norma/cast_2/hlava_7/dil_1/par_284/odst_1",
    "label": "§ 284 odst. 1"
@@ -364,61 +364,85 @@
  ],
  "findings": [
   {
-   "kind": "possible_error",
+   "verdict": "confirmed",
+   "nature": "drafting_error",
    "text_cs": "§ 283a odst. 6 písm. a): Novela účinná od roku 2026 měla konopí trestat mírněji než jiné drogy. Prodej ve větším nebo značném rozsahu dítěti od 15 let má ale u konopí sazbu 5 až 10 let, u ostatních drog 2 až 10 let (§ 283 odst. 2 písm. d). Pravděpodobné přehlédnutí zákonodárce; ověřeno pro všechny kombinace okolností v modelu při obou výkladech.",
-   "text_en": "§ 283a(6)(a): The amendment effective from 2026 was meant to punish cannabis less severely than other drugs. Yet a sale on a larger or considerable scale to a child of 15 or over carries 5 to 10 years for cannabis and 2 to 10 years for other drugs (§ 283(2)(d)). Probably an oversight of the legislator; checked for all combinations of circumstances in the model under both readings."
+   "text_en": "§ 283a(6)(a): The amendment effective from 2026 was meant to punish cannabis less severely than other drugs. Yet a sale on a larger or considerable scale to a child of 15 or over carries 5 to 10 years for cannabis and 2 to 10 years for other drugs (§ 283(2)(d)). Probably an oversight of the legislator; checked for all combinations of circumstances in the model under both readings.",
+   "verdict_reason": "§ 283 odst. 2 písm. c) a d) dává 2 až 10 let, § 283a odst. 6 písm. a) 5 až 10 let, ačkoli základní i ostatní sazby § 283a jsou mírnější. § 289 ani jiné ustanovení to nevyrovnává. Dítětem je i osoba od 15 do 18 let (§ 126)."
   },
   {
-   "kind": "possible_error",
-   "text_cs": "§ 283a odst. 6 písm. a) a odst. 7 písm. b) se překrývají. Buď se „vůči dítěti mladšímu patnácti let“ čte samostatně, a pak i nepatrné množství konopí znamená 5 až 10 let, zatímco u jiné drogy 1 až 5 let. Nebo se čte spolu s větším rozsahem, a pak jsou tato slova zbytečná. Ani jeden výklad nedává soustavu bez vady.",
-   "text_en": "§ 283a(6)(a) and (7)(b) overlap. Either \"to a child under fifteen\" is read on its own, and then even a tiny amount of cannabis means 5 to 10 years against 1 to 5 for another drug. Or it is read together with the larger scale, and then the words are superfluous. Neither reading gives a sound scale."
+   "verdict": "confirmed",
+   "nature": "drafting_error",
+   "text_cs": "V § 283a se odst. 6 písm. a) a odst. 7 písm. b) překrývají. Buď se slova „vůči dítěti mladšímu patnácti let“ čtou samostatně, a pak i malé množství konopí znamená 5 až 10 let, zatímco u jiné drogy 1 až 5 let. Nebo se čtou spolu s větším rozsahem, a pak jsou zbytečná, protože tentýž případ přísněji trestá odst. 7. Ani jeden výklad nedává bezvadnou soustavu.",
+   "text_en": "In § 283a, paragraphs (6)(a) and (7)(b) overlap. Either the words \"to a child under fifteen\" are read on their own, and then even a small amount of cannabis means 5 to 10 years against 1 to 5 for another drug. Or they are read together with the larger scale, and then they are superfluous, because paragraph (7) punishes the same case more severely. Neither reading gives a sound scale.",
+   "verdict_reason": "Oba výklady písmene a) ověřeny proti znění odst. 4 písm. b), odst. 6 a odst. 7 písm. b). § 283 odst. 2 písm. d) přitom u mladších dětí množstevní podmínku má („v množství větším než malém“); v § 283a zřejmě vypadla."
   },
   {
-   "kind": "possible_error",
-   "text_cs": "§ 88 odst. 2 písm. c): Ve výčtu činů, u kterých je třeba vykonat dvě třetiny trestu, je § 283 odst. 4, ale chybí nový § 283a odst. 8 se stejnou sazbou a stejným následkem. Zřejmě opomenutí při vložení § 283a, i když nelze vyloučit záměr.",
-   "text_en": "§ 88(2)(c): The list of offences for which two thirds of the sentence must be served contains § 283(4) but not the new § 283a(8), which has the same range and covers the same result. Apparently an omission when § 283a was inserted, although intent cannot be excluded."
+   "verdict": "confirmed",
+   "nature": "drafting_error",
+   "text_cs": "§ 88 odst. 2 písm. c): Ve výčtu činů, u kterých je třeba vykonat dvě třetiny trestu, je § 283 odst. 4, ale chybí nový § 283a odst. 8 se stejnou sazbou a stejným následkem. Přitom § 88 přepsala i § 283a vložila táž novela, zákon č. 270/2025 Sb. Zřejmě jde o opomenutí, i když záměr nelze vyloučit.",
+   "text_en": "§ 88(2)(c): The list of offences for which two thirds of the sentence must be served contains § 283(4) but not the new § 283a(8), which has the same range and covers the same result. Yet one and the same amendment, Act No. 270/2025, rewrote § 88 and inserted § 283a. Apparently an omission, although intent cannot be excluded.",
+   "verdict_reason": "Celý § 88 přepsala táž novela, která vložila § 283a (zákon č. 270/2025 Sb., čl. I body 38 a 87), a uvedla jen § 283 odst. 4. Nic v textu nevysvětluje, proč by se stejný následek se stejnou sazbou posuzoval jinak."
   },
   {
-   "kind": "gap",
-   "text_cs": "§ 65 odst. 3: Přeměna obecně prospěšných prací na vězení není omezena horní hranicí sazby, jako je tomu u domácího vězení (§ 61 odst. 1) a peněžitého trestu (§ 68 odst. 3). U činů se sazbou do šesti měsíců může 300 hodin znamenat 300 dnů vězení. Jde o mezeru v textu; soud může přeměně předejít tím, že uloží méně hodin, a přeměna je jen možností.",
-   "text_en": "§ 65(3): The conversion of community service into prison is not capped by the range of the offence, as it is for house arrest (§ 61(1)) and fines (§ 68(3)). For offences punishable by up to six months, 300 hours can become 300 days. A gap in the text; the court can avoid it by imposing fewer hours, and the conversion is optional."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "§ 65 odst. 3: Přeměna obecně prospěšných prací na vězení není omezena horní hranicí sazby, jako je tomu u domácího vězení (§ 61 odst. 1) a peněžitého trestu (§ 68 odst. 3). U činů se sazbou do šesti měsíců tak 300 neodpracovaných hodin může znamenat 300 dnů vězení. Jde o mezeru v textu. Soud ji může obejít tím, že uloží nejvýše 180 hodin; přeměna navíc není povinná.",
+   "text_en": "§ 65(3): The conversion of community service into prison is not capped by the range of the offence, as it is for house arrest (§ 61(1)) and fines (§ 68(3)). For offences punishable by up to six months, 300 unserved hours can thus become 300 days in prison. This is a gap in the text. The court can avoid it by imposing no more than 180 hours; nor is the conversion mandatory.",
+   "verdict_reason": "§ 61 odst. 1 a § 68 odst. 3 mez výslovně mají, § 65 odst. 3 ne a obecné pravidlo o přeměnách trestní zákoník neobsahuje. Upřesněno, že překročení hrozí jen nad 180 neodpracovaných hodin."
   },
   {
-   "kind": "open_question",
-   "text_cs": "§ 43, § 59 a § 108: Zákon neříká, v jakém pořadí se zvýšení používají, ani zda se sčítají. Pro horní hranici 12 let vychází 20 let, nebo 21 let a 4 měsíce. Současné použití § 59 a § 108 dává z 20 let přes 35 let. Je to otázka výkladu, ne prokázaná chyba.",
-   "text_en": "§ 43, § 59 and § 108: The Code does not say in which order the raises apply or whether they add up. An upper limit of 12 years becomes 20 years or 21 years and 4 months. Applying § 59 and § 108 together turns 20 years into more than 35. A question of interpretation, not a proven error."
+   "verdict": "confirmed",
+   "nature": "open_question",
+   "text_cs": "§ 43, § 59 a § 108: Zákon neříká, v jakém pořadí se zvýšení používají, ani zda se sčítají. Použije-li se § 43 i § 59, vychází z horní hranice 12 let podle pořadí 20 let, nebo 21 let a 4 měsíce. Současné použití § 59 a § 108 by z 20 let udělalo přes 35 let. Je to otázka výkladu, ne prokázaná chyba.",
+   "text_en": "§ 43, § 59 and § 108: The Code does not say in which order the raises apply or whether they add up. If both § 43 and § 59 are used, an upper limit of 12 years becomes 20 years or 21 years and 4 months, depending on the order. Applying § 59 and § 108 together would turn 20 years into more than 35. A question of interpretation, not a proven error.",
+   "verdict_reason": "§ 43 odst. 1, § 59 a § 108 na sebe neodkazují; pořadí ani sčítání neřeší žádné jiné ustanovení. Slova „ani po tomto zvýšení“ v § 43 míří jen na zvýšení podle § 43. Praxe zvýšení podle § 59 i § 108 zároveň nemusí připouštět, text ho ale nevylučuje."
   },
   {
-   "kind": "open_question",
-   "text_cs": "§ 54 odst. 1 a § 55 odst. 1: Podle definice je každý trest nad 20 do 30 let výjimečný. Zákon ale vedle něj počítá s tresty nad 20 let podle § 59 a § 108. Na tom, kam trest patří, závisí promlčení jeho výkonu (30, nebo 20 let) i zahlazení odsouzení (15, nebo 10 let).",
-   "text_en": "§ 54(1) and § 55(1): By definition every sentence over 20 and up to 30 years is exceptional. Yet the Code also provides for sentences over 20 years under § 59 and § 108. The label decides when execution becomes time-barred (30 or 20 years) and when the conviction can be expunged (15 or 10 years)."
+   "verdict": "doubtful",
+   "nature": "open_question",
+   "text_cs": "§ 54 odst. 1 a § 55 odst. 1: Podle slov definice je každý trest nad 20 do 30 let výjimečný. Zákon ale vedle něj počítá s tresty nad 20 let podle § 59 a § 108 a v § 55 odst. 1 je uvádí zvlášť, takže za výjimečné je spíš nepovažuje. Na tom závisí promlčení výkonu trestu (30, nebo 20 let) i zahlazení odsouzení (15, nebo 10 let).",
+   "text_en": "§ 54(1) and § 55(1): By the words of the definition every sentence over 20 and up to 30 years is exceptional. Yet the Code also provides for sentences over 20 years under § 59 and § 108 and lists them separately in § 55(1), so it probably does not regard them as exceptional. The label decides when execution becomes time-barred (30 or 20 years) and when the conviction can be expunged (15 or 10 years).",
+   "verdict_reason": "Definice v § 54 odst. 1 opravdu žádnou výjimku nemá. § 55 odst. 1 však vedle sebe staví zvýšení podle § 59 a 108 a výjimečný trest jako různé případy a výjimečný trest lze uložit jen tam, kde to zákon u daného činu dovoluje (§ 54 odst. 1 věta druhá). Rozumné čtení proto zvýšený trest za výjimečný nepovažuje a otázka je tím z větší části vyřešena."
   },
   {
-   "kind": "open_question",
-   "text_cs": "§ 43 odst. 1 a 2: Byl-li dřívější trest delší než 20 let podle § 59 nebo § 108, nemůže být souhrnný trest zároveň do stropu 20 let i ne mírnější než dřívější, ledaže se zvýšení použije znovu. Krajní případ.",
-   "text_en": "§ 43(1) and (2): If the earlier sentence exceeded 20 years under § 59 or § 108, a cumulative sentence cannot both respect the cap of 20 years and be no milder than the earlier one, unless the raise is applied again. A corner case."
-  },
-  {
-   "kind": "policy",
+   "verdict": "confirmed",
+   "nature": "policy",
    "text_cs": "§ 14 odst. 2: Přečinem je každý nedbalostní čin bez ohledu na sazbu, i 8 až 15 let podle § 282 odst. 2 při hrubé nedbalosti. To otevírá domácí vězení a obecně prospěšné práce. Důsledek jasného pravidla, ne chyba.",
-   "text_en": "§ 14(2): Every negligent offence is a misdemeanour whatever its range, even 8 to 15 years under § 282(2) in case of gross negligence. This opens house arrest and community service. A consequence of a clear rule, not an error."
+   "text_en": "§ 14(2): Every negligent offence is a misdemeanour whatever its range, even 8 to 15 years under § 282(2) in case of gross negligence. This opens house arrest and community service. A consequence of a clear rule, not an error.",
+   "verdict_reason": "§ 14 odst. 2 zahrnuje „všechny nedbalostní trestné činy“ bez ohledu na sazbu a § 282 odst. 2 trestá i hrubou nedbalost. § 60 odst. 1 a § 62 odst. 1 žádají jen přečin."
   },
   {
-   "kind": "policy",
-   "text_cs": "§ 34: U činů s horní hranicí nad 15 let, u kterých nejde o vraždu ani o možnost výjimečného trestu, je promlčecí doba kratší než nejvyšší trest. Volba zákonodárce.",
-   "text_en": "§ 34: For offences with an upper limit above 15 years that are neither murder nor open to an exceptional sentence, the limitation period is shorter than the maximum sentence. A choice of the legislator."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "§ 34: U činů s horní hranicí nad 15 let je promlčecí doba (15 let) kratší než nejvyšší trest. Neplatí to jen pro vraždu, činy s možností výjimečného trestu a činy při privatizaci, kde činí 30 let. Volba zákonodárce.",
+   "text_en": "§ 34: For offences with an upper limit above 15 years, the limitation period (15 years) is shorter than the maximum sentence. The only exceptions are murder, offences open to an exceptional sentence and offences in privatisation projects, where it is 30 years. A choice of the legislator.",
+   "verdict_reason": "§ 34 odst. 1 písm. b) dává 15 let všem činům se sazbou od deseti let; výjimky jsou jen v písm. a). Doplněn třetí případ z písmene a), privatizační projekty."
   },
   {
-   "kind": "policy",
-   "text_cs": "§ 88 odst. 2: Třicetiletý trest a doživotí mají stejnou nejkratší dobu do podmíněného propuštění, 20 let. Rozdíl zůstává v tom, že u doživotí nejde propustit opětovně (§ 91 odst. 5) a že soud může podle § 54 odst. 4 dobu nezapočítat.",
-   "text_en": "§ 88(2): A 30-year sentence and a life sentence share the same earliest release, 20 years. The difference is that release from a life sentence is not possible a second time (§ 91(5)) and that the court may exclude time served under § 54(4)."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "§ 88 odst. 2: Třicetiletý výjimečný trest a doživotí mají stejnou nejkratší dobu do podmíněného propuštění, 20 let. Rozdíl zůstává v tom, že z doživotí nelze propustit opětovně (§ 91 odst. 5) a že soud u něj může rozhodnout, že se doba ve věznici se zvýšenou ostrahou nezapočítá (§ 54 odst. 4).",
+   "text_en": "§ 88(2): An exceptional sentence of 30 years and a life sentence share the same earliest release, 20 years. The difference is that release from a life sentence is not possible a second time (§ 91(5)) and that the court may decide not to count time spent in a high-security prison (§ 54(4)).",
+   "verdict_reason": "Dvě třetiny ze 30 let jsou 20 let (§ 88 odst. 2 písm. c) a stejně dlouhou dobu stanoví písmeno d) pro doživotí. Rozdíly podle § 54 odst. 4 a § 91 odst. 5 ověřeny."
   },
   {
-   "kind": "confirmed_reading",
-   "text_cs": "§ 284 odst. 1 nevyjímá konopí, takže neoprávněné držení do 200 g doma je doslovně trestnější než držení většího množství podle § 285. Tentýž rozpor našlo nezávisle i čtení zákona v tomto projektu; smysl novely ukazuje, že § 285 má být zvláštní úpravou.",
-   "text_en": "§ 284(1) does not exempt cannabis, so by its words unlawful possession of up to 200 g at home is punished more severely than possession of more under § 285. The reading stage of this project found the same conflict independently; the purpose of the amendment suggests that § 285 is meant as the special rule."
+   "verdict": "confirmed",
+   "nature": "drafting_error",
+   "text_cs": "Do § 284 odst. 1 patří podle jeho slov i konopí, protože ho ustanovení nevyjímá. Neoprávněné držení nejvýše 200 g doma, je-li to víc než malé množství, by tak bylo trestnější (až 2 roky) než držení většího množství podle § 285 (až 6 měsíců). Zákon o návykových látkách přitom takové držení v § 39 odst. 2 označuje za přestupek; § 285 má tedy zřejmě být zvláštní úpravou, text to ale neříká. Tentýž rozpor našlo nezávisle i čtení zákona v tomto projektu.",
+   "text_en": "By its words § 284(1) covers cannabis too, because it does not exempt it. Unlawful possession of at most 200 g at home, if more than a small amount, would thus be punished more severely (up to 2 years) than possession of more under § 285 (up to 6 months). Yet § 39(2) of the Addictive Substances Act treats it as an administrative offence, so § 285 is apparently meant as the special rule; the text does not say so. The reading stage of this project found the same conflict independently.",
+   "verdict_reason": "§ 284 odst. 1 trestá „omamnou nebo psychotropní látku“ bez výjimky. Zákon č. 167/1998 Sb. v § 39 odst. 2 písm. a) totéž jednání (nad 100 g doma) označuje za přestupek, takže § 284 použít zřejmě neměl. Výslovné vyloučení v trestním zákoníku ale chybí."
   }
  ],
  "assumptions_cs": "Tresty se počítají v měsících, peněžitý trest a přeměny ve dnech; šest měsíců je podle § 68 odst. 6 180 dnů, tento přepočet používáme obdobně i u obecně prospěšných prací. „Horní polovina“ zvýšené sazby začíná uprostřed mezi původní dolní a zvýšenou horní hranicí. Nejpřísněji trestný čin je ten s nejvyšší horní hranicí. „Větší počet“ činů ani „malé množství“ drogy zákon neurčuje číslem, proto jsou to vstupy modelu. Písmena uvnitř § 283 a § 283a bereme jako samostatné možnosti a § 283a jako zvláštní pravidlo pro konopí, i když v § 283a mezi písmeny chybí „nebo“. Seznam 40 sazeb zvláštní části vytáhl z textu program (755 výskytů); jeho úplnost Lean nedokazuje. Promlčení počítá jen délku doby, ne její začátek, stavení a přerušení, ani činy, které se nepromlčují (§ 35). Nemodelovali jsme uvážení soudu, polehčující a přitěžující okolnosti, ochranná opatření, zákazy a propadnutí, účastenství ani podrobnosti trestání mladistvých. Věta o modelu není právní rada.",
- "assumptions_en": "Prison terms are counted in months, fines and conversions in days; six months are 180 days under § 68(6), and we use the same conversion by analogy for community service. The \"upper half\" of a raised range starts midway between the original lower and the raised upper limit. The most severely punishable offence is the one with the highest upper limit. The Code gives no number for a \"larger number\" of offences or a \"small amount\" of a drug, so these are inputs of the model. Letters within § 283 and § 283a are taken as separate alternatives and § 283a as the special rule for cannabis, although \"or\" is missing between the letters of § 283a. The list of 40 ranges of the special part was extracted from the text by a program (755 occurrences); Lean does not prove it complete. Limitation covers only the length of the period, not its start, suspension or interruption, nor offences that are never time-barred (§ 35). Left out: judicial discretion, mitigating and aggravating circumstances, protective measures, bans and forfeiture, participation, and the details of juvenile sentencing. A theorem about the model is not legal advice."
+ "assumptions_en": "Prison terms are counted in months, fines and conversions in days; six months are 180 days under § 68(6), and we use the same conversion by analogy for community service. The \"upper half\" of a raised range starts midway between the original lower and the raised upper limit. The most severely punishable offence is the one with the highest upper limit. The Code gives no number for a \"larger number\" of offences or a \"small amount\" of a drug, so these are inputs of the model. Letters within § 283 and § 283a are taken as separate alternatives and § 283a as the special rule for cannabis, although \"or\" is missing between the letters of § 283a. The list of 40 ranges of the special part was extracted from the text by a program (755 occurrences); Lean does not prove it complete. Limitation covers only the length of the period, not its start, suspension or interruption, nor offences that are never time-barred (§ 35). Left out: judicial discretion, mitigating and aggravating circumstances, protective measures, bans and forfeiture, participation, and the details of juvenile sentencing. A theorem about the model is not legal advice.",
+ "rejected": [
+  {
+   "verdict": "rejected",
+   "nature": "open_question",
+   "text_cs": "§ 43 odst. 1 a 2: Byl-li dřívější trest delší než 20 let podle § 59 nebo § 108, nemůže být souhrnný trest zároveň do stropu 20 let i ne mírnější než dřívější, ledaže se zvýšení použije znovu. Krajní případ.",
+   "text_en": "§ 43(1) and (2): If the earlier sentence exceeded 20 years under § 59 or § 108, a cumulative sentence cannot both respect the cap of 20 years and be no milder than the earlier one, unless the raise is applied again. A corner case.",
+   "verdict_reason": "Rozpor nenastane. Souhrnný trest se ukládá znovu za všechny sbíhající se činy, tedy i za ten, pro který byl dřívější trest zvýšen. § 59 nebo § 108 se proto použije znovu (§ 108 dokonce povinně) a jeho odstavec 2 dovoluje překročit 20 let. Strop v § 43 odst. 1 platí jen pro zvýšení podle § 43."
+  }
+ ]
 }

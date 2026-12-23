@@ -232,8 +232,8 @@
   },
   {
    "name": "CzLaw.Rules.ZakonikPrace.max_12_hodin",
-   "statement_cs": "Dospělý s řádnými přestávkami a jedenáctihodinovým odpočinkem nemůže za 24 hodin odpracovat víc než 12 hodin, ani přesčas. Dvanáctihodinový limit směny tak plyne už z pravidel o přestávkách a odpočinku.",
-   "statement_en": "An adult with proper breaks and eleven hours of rest cannot work more than 12 hours in any 24, not even as overtime. The twelve-hour shift limit thus already follows from the rules on breaks and rest.",
+   "statement_cs": "Dospělý s řádnými nedělenými přestávkami a jedenáctihodinovým odpočinkem nemůže za 24 hodin od začátku práce odpracovat víc než 12 hodin, ani přesčas. Dvanáctihodinový limit směny tak plyne už z pravidel o přestávkách a odpočinku.",
+   "statement_en": "An adult with proper undivided breaks and eleven hours of rest cannot work more than 12 hours in the 24 hours from the start of work, not even as overtime. The twelve-hour shift limit thus already follows from the rules on breaks and rest.",
    "quote": "v trvání alespoň 11 hodin během 24 hodin po sobě jdoucích",
    "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
   },
@@ -259,16 +259,16 @@
    "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
   },
   {
-   "name": "CzLaw.Rules.ZakonikPrace.tyden_max_72",
-   "statement_cs": "S plnými odpočinky lze v jednom týdnu odpracovat nejvýše 72 hodin, včetně přesčasů.",
-   "statement_en": "With full rest periods at most 72 hours can be worked in one week, overtime included.",
+   "name": "CzLaw.Rules.ZakonikPrace.tyden_max_75",
+   "statement_cs": "S plnými odpočinky lze v jednom týdnu odpracovat nejvýše 75 hodin včetně přesčasů, při nejvýše šesti směnách 72 hodin.",
+   "statement_en": "With full rest periods at most 75 hours can be worked in one week, overtime included; with no more than six shifts at most 72.",
    "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
    "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
   },
   {
-   "name": "CzLaw.Rules.ZakonikPrace.tyden_72_existuje",
-   "statement_cs": "Týden se 72 hodinami (šest dvanáctihodinových směn) pravidla o odpočinku dodrží.",
-   "statement_en": "A 72-hour week (six twelve-hour shifts) complies with the rules on rest.",
+   "name": "CzLaw.Rules.ZakonikPrace.tyden_75_existuje",
+   "statement_cs": "Týden se 75 hodinami práce pravidla o odpočinku dodrží: pět dvanáctihodinových směn, odpočinek 35 hodin a pak ještě 6 a 9 hodin práce. Denní odpočinek po poslední z nich už připadne na další týden.",
+   "statement_en": "A week with 75 hours of work complies with the rules on rest: five twelve-hour shifts, 35 hours of rest, then another 6 and 9 hours of work. The daily rest after the last of them falls into the next week.",
    "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
    "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
   },
@@ -302,8 +302,8 @@
   },
   {
    "name": "CzLaw.Rules.ZakonikPrace.prescas_rok_max_416",
-   "statement_cs": "Za 52 týdnů lze odpracovat nejvýše 416 hodin přesčas, ať se průměruje po 26, nebo podle kolektivní smlouvy po 52 týdnech.",
-   "statement_en": "At most 416 hours of overtime can be worked in 52 weeks, whether averaged over 26 weeks or, by collective agreement, over 52.",
+   "statement_cs": "Za 52 týdnů lze odpracovat nejvýše 416 hodin přesčas, ať se průměruje po 26, nebo podle kolektivní smlouvy po 52 týdnech. Nepočítá se práce, za kterou zaměstnanec dostal náhradní volno.",
+   "statement_en": "At most 416 hours of overtime can be worked in 52 weeks, whether averaged over 26 weeks or, by collective agreement, over 52. Work compensated by time off is not counted.",
    "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
    "path": "norma/cast_4/hlava_5/par_93/odst_4"
   },
@@ -358,8 +358,8 @@
   },
   {
    "name": "CzLaw.Rules.ZakonikPrace.dpc_naraz_a_konec",
-   "statement_cs": "Roční dohoda o pracovní činnosti dovolí půl roku pracovat 40 hodin týdně a půl roku vůbec. Trvala-li by jen první půlrok, tatáž práce by limit překročila.",
-   "statement_en": "A one-year agreement to perform work allows 40 hours a week for half a year and none for the other half. If it covered only the first half, the same work would exceed the limit.",
+   "statement_cs": "Dohoda o pracovní činnosti uzavřená na rok dovolí půl roku pracovat 40 hodin týdně a půl roku vůbec. Kdyby byla uzavřena jen na první půlrok, tatáž práce by limit překročila.",
+   "statement_en": "An agreement to perform work concluded for a year allows 40 hours a week for half a year and none for the other half. If it were concluded only for the first half, the same work would exceed the limit.",
    "quote": "se posuzuje za celou dobu, na kterou byla dohoda o pracovní činnosti uzavřena, nejdéle však za období 52 týdnů",
    "path": "norma/cast_3/par_76/odst_3"
   },
@@ -380,58 +380,98 @@
  ],
  "findings": [
   {
+   "verdict": "confirmed",
+   "nature": "drafting_error",
    "text_cs": "Pravděpodobná legislativní vada: § 54 písm. a) i b) upravují výpověď při přemístění zaměstnavatele podle § 52 písm. b), každé s jinou výhradou. Při přemístění mimo sjednané místo písmeno a) výpověď těhotné dovoluje a písmeno b) nedovoluje; při přemístění v rámci místa je to u ostatních chráněných naopak. Podle e-Sbírky vložil písmeno b) zákon č. 365/2011 Sb. a písmeno a) zůstalo beze změny. Smyslu ochrany odpovídá číst výhrady společně, ale text to neříká.",
-   "text_en": "Probable drafting fault: letters (a) and (b) of § 54 both govern notice upon the employer's relocation under § 52(b), each with a different proviso. When the employer moves outside the agreed place, (a) allows notice to a pregnant employee and (b) does not; when it moves within the place, the reverse holds for other protected employees. According to e-Sbírka, letter (b) was inserted by Act No. 365/2011 and letter (a) was left unchanged. The purpose of the protection suggests reading the provisos together, but the text does not say so."
+   "text_en": "Probable drafting fault: letters (a) and (b) of § 54 both govern notice upon the employer's relocation under § 52(b), each with a different proviso. When the employer moves outside the agreed place, (a) allows notice to a pregnant employee and (b) does not; when it moves within the place, the reverse holds for other protected employees. According to e-Sbírka, letter (b) was inserted by Act No. 365/2011 and letter (a) was left unchanged. The purpose of the protection suggests reading the provisos together, but the text does not say so.",
+   "verdict_reason": "Obě písmena platí a žádné pravidlo o jejich vztahu v § 53 a 54 není. Evidence změn potvrzuje, že písmeno b) vložil zákon č. 365/2011 Sb. (čl. I bod 59) a písmeno a) od té doby nezměnila žádná novela."
   },
   {
-   "text_cs": "Nejasné znění: § 67 odst. 1 písm. d) přičítá k trojnásobku výdělku „částky uvedené v písmenech a) až c)“. Tyto částky se navzájem vylučují, takže se míní jen ta, která odpovídá délce poměru (celkem 4 až 6 výdělků). Doslovný součet všech by dal 9.",
-   "text_en": "Unclear wording: § 67(1)(d) adds to three wages “the amounts stated in letters (a) to (c)”. Those amounts exclude one another, so only the one matching the length of employment is meant (4 to 6 wages in total). Literally adding all of them would give 9."
+   "verdict": "confirmed",
+   "nature": "drafting_error",
+   "text_cs": "Nepřesné znění: § 67 odst. 1 písm. d) přičítá k trojnásobku výdělku součet „částek uvedených v písmenech a) až c)“. Tyto částky se navzájem vylučují, takže se míní jen ta, která odpovídá délce poměru (celkem 4 až 6 výdělků). Doslovný součet všech by dal 9.",
+   "text_en": "Inaccurate wording: § 67(1)(d) adds to three wages “the amounts stated in letters (a) to (c)”. Those amounts exclude one another, so only the one matching the length of employment is meant (4 to 6 wages in total). Literally adding all of them would give 9.",
+   "verdict_reason": "Písmena a) až c) mají navzájem se vylučující podmínky, množné číslo „částek“ proto nemůže platit doslova. Rozumné čtení je jediné, vada je jen v znění."
   },
   {
-   "text_cs": "Nejasné znění: poslední věta § 39 odst. 2 mluví o „předchozím“ poměru. Kdyby se tříletá doba posuzovala pro každý dřívější poměr zvlášť, tříleté smlouvy by šlo řetězit bez konce a oba limity by ztratily smysl. Model proto počítá mezeru jen od bezprostředně předchozího poměru.",
-   "text_en": "Unclear wording: the last sentence of § 39(2) speaks of the “previous” employment. If the three years were assessed for each earlier contract separately, three-year contracts could be chained without end and both limits would lose their meaning. The model therefore measures the gap only from the immediately preceding contract."
+   "verdict": "doubtful",
+   "nature": "open_question",
+   "text_cs": "Možná nejasnost: poslední věta § 39 odst. 2 mluví o „předchozím“ poměru. Kdyby se tříletá doba posuzovala pro každý dřívější poměr zvlášť, tříleté smlouvy by šlo řetězit bez konce a oba limity by u nich ztratily smysl. Takové čtení je proto nepravděpodobné a model počítá mezeru jen od bezprostředně předchozího poměru.",
+   "text_en": "A possible ambiguity: the last sentence of § 39(2) speaks of the “previous” employment. If the three years were assessed for each earlier contract separately, three-year contracts could be chained without end and both limits would lose their meaning for them. That reading is therefore unlikely, and the model measures the gap only from the immediately preceding contract.",
+   "verdict_reason": "Slovo „předchozího“ druhé čtení připouští, ale zákon ho prakticky vylučuje: strop 9 let se počítá „ode dne vzniku prvního pracovního poměru“ a při klouzavém posuzování by u navazujících tříletých smluv nikdy nezapůsobil. Nejasnost je proto spíš teoretická."
   },
   {
-   "text_cs": "Překryv pravidel, ne vada: u řetězce navazujících smluv plyne devítiletý strop z § 39 odst. 2 už z pravidla 3 roky a 2 opakování. Samostatný význam má u náhrad za rodiče a u smluv s mezerami, kde kratší než tříletá přestávka zaměstnavateli spíš uškodí.",
-   "text_en": "Overlap of rules, not a fault: for contracts that follow each other, the nine-year cap in § 39(2) already follows from the rule of 3 years and 2 repetitions. It has a meaning of its own for parental-leave cover and for contracts with gaps, where a break shorter than three years works against the employer."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Překryv pravidel, ne vada: u řetězce navazujících smluv plyne devítiletý strop z § 39 odst. 2 už z pravidla o 3 letech a 2 opakováních. Samostatný význam má u náhrad za zaměstnance na rodičovské a podobné dovolené a u smluv s mezerami. Přestávka kratší než tři roky se totiž do devíti let počítá, takže zaměstnavateli spíš uškodí.",
+   "text_en": "Overlap of rules, not a fault: for contracts that follow each other, the nine-year cap in § 39(2) already follows from the rule of 3 years and 2 repetitions. It has a meaning of its own for cover during parental and similar leave and for contracts with gaps. A break shorter than three years counts towards the nine years, so it tends to work against the employer.",
+   "verdict_reason": "Tři poměry po nejvýše třech letech dají bez mezer nejvýše 9 let (§ 39 odst. 2 věta první), věta druhá uvolňuje jen počet opakování. Strop tak samostatně působí právě v uvedených případech."
   },
   {
-   "text_cs": "Doslovné znění vede k absurdnímu výsledku: podle § 223 odst. 3 musí po krácení zbýt aspoň 2 týdny dovolené. Kdo ale za rok získal jen 13 hodin a měl hodinu neomluvené absence, by doslova dostal 80 hodin. Rozumný výklad je, že krácení nárok nezvyšuje; text na nároky pod 2 týdny nemyslí.",
-   "text_en": "The literal wording leads to an absurd result: under § 223(3) at least 2 weeks of leave must remain after a reduction. An employee who earned only 13 hours in the year and had one hour of unexcused absence would literally receive 80 hours. The sensible reading is that a reduction does not increase the entitlement; the text does not consider entitlements below 2 weeks."
+   "verdict": "confirmed",
+   "nature": "gap",
+   "text_cs": "Doslovné znění vede k absurdnímu výsledku: podle § 223 odst. 3 musí po krácení zbýt aspoň 2 týdny dovolené. Kdo byl zaměstnán celý rok, ale odpracoval jen 4 týdny, získal při 40hodinovém týdnu 13 hodin; za hodinu neomluvené absence by doslova dostal 80 hodin. Rozumný výklad je, že krácení nárok nezvyšuje; text na nároky pod 2 týdny nemyslí.",
+   "text_en": "The literal wording leads to an absurd result: under § 223(3) at least 2 weeks of leave must remain after a reduction. Someone employed all year who worked only 4 weeks earned 13 hours at a 40-hour week; for one hour of unexcused absence they would literally receive 80 hours. The sensible reading is that a reduction does not increase the entitlement; the text does not consider entitlements below 2 weeks.",
+   "verdict_reason": "§ 223 odst. 3 žádá „alespoň“ 2 týdny pro každého, kdo byl zaměstnán celý rok, a nárok pod 2 týdny může u celoročního poměru vzniknout (§ 213 odst. 3 a 4, § 216 odst. 3). Text s ním nepočítá."
   },
   {
-   "text_cs": "Skok daný volbou zákonodárce: dvanáctý odpracovaný týden (§ 216 odst. 3) zvedne při 20 týdnech nemoci dovolenou ze 34 na 99 hodin. Jeden týden práce tak přidá 65 hodin dovolené.",
-   "text_en": "A cliff chosen by the legislator: with 20 weeks of illness, the twelfth week worked (§ 216(3)) raises leave from 34 to 99 hours. One week of work thus adds 65 hours of leave."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Skok daný volbou zákonodárce: při 20 týdnech nemoci (ne z pracovního úrazu), 40hodinovém týdnu a čtyřtýdenní výměře zvedne dvanáctý odpracovaný týden (§ 216 odst. 3) dovolenou ze 34 na 99 hodin. Jeden týden práce tak přidá 65 hodin dovolené.",
+   "text_en": "A cliff chosen by the legislator: with 20 weeks of illness (not from a work injury), a 40-hour week and four weeks of entitlement, the twelfth week worked (§ 216(3)) raises leave from 34 to 99 hours. One week of work thus adds 65 hours of leave.",
+   "verdict_reason": "Výpočet souhlasí: 11 × 160 / 52 = 33,8 a 32 × 160 / 52 = 98,5, zaokrouhleno nahoru (§ 216 odst. 5). § 216 odst. 2 písm. a) však nezahrnuje pracovní úraz a nemoc z povolání; doplněno."
   },
   {
+   "verdict": "confirmed",
+   "nature": "policy",
    "text_cs": "Skok daný volbou zákonodárce: odstupné roste jen v den, kdy pracovní poměr dosáhne jednoho a dvou let. Protože se počítá i výpovědní doba, může o celém jednom výdělku rozhodnout, zda byla výpověď doručena o den dříve.",
-   "text_en": "A cliff chosen by the legislator: severance rises only on the days when employment reaches one and two years. Since the notice period counts too, a whole monthly wage can depend on whether notice was delivered a day earlier."
+   "text_en": "A cliff chosen by the legislator: severance rises only on the days when employment reaches one and two years. Since the notice period counts too, a whole monthly wage can depend on whether notice was delivered a day earlier.",
+   "verdict_reason": "§ 67 odst. 1 rozlišuje jen podle celých let trvání poměru „při skončení“, výpovědní doba do trvání patří (§ 51 odst. 1). Příklad 30. a 31. 10. 2026 přepočítán."
   },
   {
-   "text_cs": "Skok plynoucí z textu § 53 odst. 2: rozhoduje jen to, zda poslední den výpovědní doby spadá do ochranné doby. Padesátidenní nemoc uvnitř výpovědní doby nezmění nic; o den delší, která zasáhne její konec, ji prodlouží o 51 dnů.",
-   "text_en": "A cliff following from § 53(2): all that matters is whether the last day of the notice period falls into the protected period. Fifty days of illness inside the notice period change nothing; one day more, reaching its end, extends it by 51 days."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Skok plynoucí z textu § 53 odst. 2: rozhoduje jen to, zda poslední den výpovědní doby spadá do ochranné doby. Padesátidenní nemoc uvnitř výpovědní doby nezmění nic; trvá-li o den déle a zasáhne poslední den, pracovní poměr se prodlouží o 51 dnů, ledaže o to zaměstnanec nestojí.",
+   "text_en": "A cliff following from § 53(2): all that matters is whether the last day of the notice period falls into the protected period. Fifty days of illness inside the notice period change nothing; one day more, reaching the last day, extends the employment by 51 days, unless the employee does not want that.",
+   "verdict_reason": "§ 53 odst. 2 podmiňuje prodloužení tím, že doba „měla uplynout v ochranné době“. Doplněno, že zaměstnanec může prodloužení odmítnout."
   },
   {
-   "text_cs": "Neobvyklé počítání, ne vada: výpovědní doba začíná dnem doručení a končí dnem téhož čísla (§ 51 odst. 1), trvá tedy o den déle než celé měsíce. Patnáctidenní doba podle § 51a a § 77 začíná také dnem doručení, ale den navíc nemá.",
-   "text_en": "An unusual way of counting, not a fault: the notice period starts on the day of delivery and ends on the day with the same number (§ 51(1)), so it lasts one day longer than whole months. The fifteen-day periods in §§ 51a and 77 also start on the day of delivery but have no extra day."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Neobvyklé počítání, ne vada: výpovědní doba začíná dnem doručení a končí dnem téhož čísla (§ 51 odst. 1). Trvá tedy o den déle než celé měsíce, pokud takový den v posledním měsíci je. Patnáctidenní doba podle § 51a a § 77 začíná také dnem doručení, ale den navíc nemá.",
+   "text_en": "An unusual way of counting, not a fault: the notice period starts on the day of delivery and ends on the day with the same number (§ 51(1)). It thus lasts one day longer than whole months, provided the last month has such a day. The fifteen-day periods in §§ 51a and 77 also start on the day of delivery but have no extra day.",
+   "verdict_reason": "§ 51 odst. 1 to říká výslovně, § 333 obecně. Den navíc chybí, není-li v posledním měsíci den téhož čísla; doplněno."
   },
   {
+   "verdict": "confirmed",
+   "nature": "policy",
    "text_cs": "Rozdílná ochrana, zřejmě záměr: těhotnou zaměstnankyni nelze pro zvlášť hrubé porušení propustit okamžitě (§ 55 odst. 2), ale výpověď z téhož důvodu dostat může (§ 54 písm. c), zatímco pro mírnější porušení ne (písm. d).",
-   "text_en": "Uneven protection, apparently intended: a pregnant employee cannot be dismissed with immediate effect for an especially gross breach (§ 55(2)), but can be given notice for it (§ 54(c)), while a lesser breach does not allow even notice (letter d)."
+   "text_en": "Uneven protection, apparently intended: a pregnant employee cannot be dismissed with immediate effect for an especially gross breach (§ 55(2)), but can be given notice for it (§ 54(c)), while a lesser breach does not allow even notice (letter d).",
+   "verdict_reason": "§ 54 písm. c) těhotnou mezi výjimkami nejmenuje, písm. d) ano; § 55 odst. 2 ji chrání jen před okamžitým zrušením. Rozlišení je v textu důsledné, nejde o přehlédnutí v jediném slově."
   },
   {
-   "text_cs": "Překryv pravidel, ne vada: u dospělých s běžným odpočinkem plyne nejvyšší délka směny 12 hodin už z povinných přestávek a z jedenáctihodinového odpočinku. Samostatný význam má § 83 odst. 1 jen tam, kde se odpočinek smí zkrátit.",
-   "text_en": "Overlap of rules, not a fault: for adults with normal rest, the twelve-hour maximum shift already follows from the mandatory breaks and the eleven hours of rest. § 83(1) matters on its own only where rest may be shortened."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Překryv pravidel, ne vada: u dospělých s nezkráceným odpočinkem a nedělenými přestávkami plyne nejvyšší délka směny 12 hodin už z povinných přestávek a z jedenáctihodinového odpočinku. Samostatný význam má § 83 odst. 1 hlavně tam, kde se odpočinek smí zkrátit nebo přestávka rozdělit.",
+   "text_en": "Overlap of rules, not a fault: for adults with full rest and undivided breaks, the twelve-hour maximum shift already follows from the mandatory breaks and the eleven hours of rest. § 83(1) matters on its own mainly where rest may be shortened or a break divided.",
+   "verdict_reason": "Platí jen při přestávkách vcelku. Rozdělená přestávka (§ 88 odst. 2) by ve 13 hodinách mezi odpočinky nechala až 12,5 hodiny práce, a tam limit § 83 odst. 1 samostatný význam má. Doplněno."
   },
   {
-   "text_cs": "Volba zákonodárce: rozsah dohody o provedení práce se měří jen kalendářním rokem (§ 75), dohoda o pracovní činnosti průměrem za dobu dohody (§ 76). Práci lze proto soustředit kolem Nového roku nebo na začátek dohody.",
-   "text_en": "A choice of the legislator: an agreement to complete a job is measured only by the calendar year (§ 75), an agreement to perform work by the average over its term (§ 76). Work can therefore be concentrated around New Year or at the start of the agreement."
+   "verdict": "confirmed",
+   "nature": "policy",
+   "text_cs": "Volba zákonodárce: rozsah dohody o provedení práce se měří jen kalendářním rokem (§ 75), dohoda o pracovní činnosti průměrem za dobu, na kterou byla uzavřena (§ 76). Práci lze proto soustředit kolem Nového roku nebo na začátek dohody; omezují ji jen pravidla o odpočinku.",
+   "text_en": "A choice of the legislator: an agreement to complete a job is measured only by the calendar year (§ 75), an agreement to perform work by the average over the term for which it was concluded (§ 76). Work can therefore be concentrated around New Year or at the start of the agreement, limited only by the rules on rest.",
+   "verdict_reason": "§ 75 odst. 1 a § 76 odst. 2 a 3 ověřeny. Pravidla o denním a týdenním odpočinku platí i pro dohody (§ 77 odst. 2), soustředění práce tedy omezují."
   },
   {
-   "text_cs": "Mezera ke zvážení: § 68 ukládá vrátit poměrnou část odstupného při návratu k zaměstnavateli v pracovním poměru nebo na dohodu o pracovní činnosti. Dohodu o provedení práce ani dvanáctinásobnou náhradu podle § 271ca nezmiňuje. Zda je to záměr, z textu nepoznáme.",
-   "text_en": "A gap worth considering: § 68 requires part of the severance to be repaid on return to the employer under an employment contract or an agreement to perform work. It mentions neither the agreement to complete a job nor the twelvefold compensation under § 271ca. The text does not show whether this is intended."
+   "verdict": "confirmed",
+   "nature": "open_question",
+   "text_cs": "Rozdíl ke zvážení: § 68 ukládá vrátit poměrnou část odstupného při návratu k zaměstnavateli v pracovním poměru nebo na dohodu o pracovní činnosti. Dohodu o provedení práce nezmiňuje. Nemluví ani o dvanáctinásobné náhradě, která se od června 2025 vyplácí podle § 271ca místo odstupného. Zda je to záměr, z textu nepoznáme.",
+   "text_en": "A difference worth considering: § 68 requires part of the severance to be repaid on return to the employer under an employment contract or an agreement to perform work. It does not mention the agreement to complete a job. Nor does it mention the twelvefold compensation paid since June 2025 under § 271ca in place of severance. The text does not show whether this is intended.",
+   "verdict_reason": "§ 68 jmenuje jen pracovní poměr a dohodu o pracovní činnosti a mluví jen o odstupném. Dvanáctinásobek při pracovním úrazu byl do 31. 5. 2025 odstupným; zákon č. 120/2025 Sb. ho přesunul do § 271ca a § 68 nezměnil."
   }
  ],
- "assumptions_cs": "Modelujeme jen zákonná minima a maxima, ne kolektivní smlouvy. Délku odstupného měříme od vzniku poměru k jeho poslednímu dni; započtený předchozí poměr přidáváme ve dnech a šestiměsíční mezeru neověřujeme. Smlouvy na dobu určitou počítáme v celých měsících a výjimky podle § 39 odst. 3, 4 a 6 vynecháváme. Zkušební dobu počítáme v polovinách měsíce, prodloužení o zameškané dny (§ 35 odst. 5) chybí. U pracovní doby předpokládáme dospělého zaměstnance, práci, kterou lze přerušit, a přestávky vcelku; 24 hodin pro odpočinek běží od začátku práce. Odpočinek zkrácený podle § 90 odst. 2 a 3 ověřujeme bez povinného dorovnání. U dovolené počítáme celé odpracované týdny a neměnnou pracovní dobu. Chybí mladiství, noční práce, pohotovost, zdravotnictví (§ 83a, 90b), dodatková dovolená, konec poměru podle § 51a odst. 1 a § 63 a příplatky.",
- "assumptions_en": "We model only statutory minimums and maximums, not collective agreements. Length of employment for severance runs from its start to its last day; earlier employment that counts is added in days and the six-month gap is not checked. Fixed-term contracts are counted in whole months and the exceptions in § 39(3), (4) and (6) are left out. Probation is counted in half months; its extension by missed days (§ 35(5)) is missing. For working time we assume an adult employee, work that can be interrupted and undivided breaks; the 24 hours for rest run from the start of work. Rest shortened under § 90(2) and (3) is checked without the compensation the Act requires. For leave we count whole weeks worked and constant working hours. Young employees, night work, stand-by, health care (§§ 83a, 90b), additional leave, termination under § 51a(1) and § 63, and wage supplements are missing."
+ "assumptions_cs": "Modelujeme jen zákonná minima a maxima, ne kolektivní smlouvy. Délku odstupného měříme od vzniku poměru k jeho poslednímu dni; započtený předchozí poměr přidáváme ve dnech a šestiměsíční mezeru neověřujeme. Smlouvy na dobu určitou počítáme v celých měsících a výjimky podle § 39 odst. 3, 4 a 6 vynecháváme. Zkušební dobu počítáme v polovinách měsíce, prodloužení o zameškané dny (§ 35 odst. 5) chybí. U pracovní doby předpokládáme dospělého zaměstnance, práci, kterou lze přerušit, a přestávky vcelku; 24 hodin pro odpočinek běží od začátku práce. Odpočinek zkrácený podle § 90 odst. 2 a 3 ověřujeme bez povinného dorovnání. U dovolené počítáme celé odpracované týdny a neměnnou pracovní dobu. Chybí mladiství, noční práce, pohotovost, zdravotnictví (§ 83a, 90b), dodatková dovolená, konec poměru podle § 51a odst. 1 a § 63 a příplatky. Do limitu přesčasů nepatří práce, za kterou bylo poskytnuto náhradní volno (§ 93 odst. 5), a do 300 hodin dohody doby podle § 348 odst. 1; model je nerozlišuje, zadavatel je musí vynechat.",
+ "assumptions_en": "We model only statutory minimums and maximums, not collective agreements. Length of employment for severance runs from its start to its last day; earlier employment that counts is added in days and the six-month gap is not checked. Fixed-term contracts are counted in whole months and the exceptions in § 39(3), (4) and (6) are left out. Probation is counted in half months; its extension by missed days (§ 35(5)) is missing. For working time we assume an adult employee, work that can be interrupted and undivided breaks; the 24 hours for rest run from the start of work. Rest shortened under § 90(2) and (3) is checked without the compensation the Act requires. For leave we count whole weeks worked and constant working hours. Young employees, night work, stand-by, health care (§§ 83a, 90b), additional leave, termination under § 51a(1) and § 63, and wage supplements are missing. Overtime compensated by time off (§ 93(5)) does not count towards the overtime limits, nor do the periods under § 348(1) towards the 300 hours; the model does not distinguish them, so they must be left out of the input.",
+ "rejected": []
 }

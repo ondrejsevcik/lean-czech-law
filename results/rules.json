@@ -1,0 +1,1601 @@
+{
+ "modules": [
+  {
+   "id": "obcansky-zakonik",
+   "act": "89/2012 Sb.",
+   "title_cs": "Občanský zákoník",
+   "title_en": "Civil Code",
+   "summary_cs": "Počítání lhůt, promlčení, dědění ze zákona ve všech šesti třídách, povinný díl potomků, mlčky obnovený nájem a odstoupení spotřebitele od smlouvy jako spustitelná pravidla s dokázanými vlastnostmi.",
+   "summary_en": "Counting of time limits, limitation periods, intestate succession in all six classes, the forced share of descendants, tacit renewal of leases and consumer withdrawal as executable rules with proved properties.",
+   "sections": [
+    "§ 605",
+    "§ 606",
+    "§ 607",
+    "§ 611",
+    "§ 619",
+    "§ 626",
+    "§ 629",
+    "§ 630",
+    "§ 635",
+    "§ 636",
+    "§ 637",
+    "§ 638",
+    "§ 639",
+    "§ 640",
+    "§ 647",
+    "§ 652",
+    "§ 1479",
+    "§ 1484",
+    "§ 1486",
+    "§ 1634",
+    "§ 1635",
+    "§ 1636",
+    "§ 1637",
+    "§ 1638",
+    "§ 1639",
+    "§ 1640",
+    "§ 1642",
+    "§ 1643",
+    "§ 1645",
+    "§ 1646",
+    "§ 1829",
+    "§ 2230",
+    "§ 2285"
+   ],
+   "theorems": [
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.tydny_stejny_den",
+     "statement_cs": "Lhůta určená podle týdnů končí vždy na stejný den v týdnu, na jaký připadla rozhodná skutečnost.",
+     "statement_en": "A time limit set in weeks always ends on the same day of the week as the event that started it.",
+     "quote": "Konec lhůty nebo doby určené podle týdnů, měsíců nebo let připadá na den, který se pojmenováním nebo číslem shoduje se dnem, na který připadá skutečnost, od níž se lhůta nebo doba počítá.",
+     "path": "norma/cast_1/hlava_5/dil_2/par_605/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.mesice_se_neskladaji",
+     "statement_cs": "Dva měsíce od 31. ledna končí 31. března, ale měsíc a pak ještě měsíc 28. března.",
+     "statement_en": "Two months from 31 January end on 31 March, but one month followed by another month ends on 28 March.",
+     "quote": "Není-li takový den v posledním měsíci, připadne konec lhůty nebo doby na poslední den měsíce.",
+     "path": "norma/cast_1/hlava_5/dil_2/par_605/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.poradi_casti_mesice",
+     "statement_cs": "Měsíc a půl od 15. ledna 2027 končí 2. března; kdyby se půlměsíc počítal první, skončil by 28. února.",
+     "statement_en": "A month and a half from 15 January 2027 ends on 2 March; if the half month were counted first, it would end on 28 February.",
+     "quote": "počítá se část měsíce naposled",
+     "path": "norma/cast_1/hlava_5/dil_2/par_606/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.posun_nezkrati",
+     "statement_cs": "Posun konce lhůty na pracovní den lhůtu nikdy nezkrátí.",
+     "statement_en": "Moving the end of a time limit to a working day never shortens it.",
+     "quote": "Připadne-li poslední den lhůty na sobotu, neděli nebo svátek, je posledním dnem lhůty pracovní den nejblíže následující.",
+     "path": "norma/cast_1/hlava_5/dil_2/par_607"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.posun_nejvyse_5",
+     "statement_cs": "V letech 2026 až 2035 se konec lhůty kvůli víkendu a svátkům posune nejvýše o 5 dnů.",
+     "statement_en": "From 2026 to 2035, weekends and holidays move the end of a time limit by at most 5 days.",
+     "quote": "Připadne-li poslední den lhůty na sobotu, neděli nebo svátek, je posledním dnem lhůty pracovní den nejblíže následující.",
+     "path": "norma/cast_1/hlava_5/dil_2/par_607"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.posun_vanoce",
+     "statement_cs": "Lhůta končící na Štědrý den skončí v roce 2026 až 28. prosince a v roce 2031 až 29. prosince.",
+     "statement_en": "A time limit ending on 24 December runs until 28 December in 2026 and until 29 December in 2031.",
+     "quote": "Připadne-li poslední den lhůty na sobotu, neděli nebo svátek, je posledním dnem lhůty pracovní den nejblíže následující.",
+     "path": "norma/cast_1/hlava_5/dil_2/par_607"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.promlceni_meze",
+     "statement_cs": "Promlčecí lhůta skončí vždy do 3 let od chvíle, kdy se věřitel o právu dozvěděl nebo dozvědět měl, a zároveň do 10 nebo 15 let od splatnosti, vzniku škody nebo jiné události, od níž zákon tuto mez počítá. Jen u újmy na zdraví, životě a svobodě druhá mez chybí.",
+     "statement_en": "The limitation period always ends within 3 years of the creditor learning of the claim, or of when they should have learned of it, and also within 10 or 15 years of the due date, the damage or whatever other event the Act counts this limit from. Only for harm to health, life and liberty is the second limit missing.",
+     "quote": "Majetkové právo se promlčí nejpozději uplynutím deseti let ode dne, kdy dospělo",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_629/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.promlceni_monotonni",
+     "statement_cs": "Kdo se o svém právu dozví později, nemá nikdy dřívější konec lhůty.",
+     "statement_en": "Someone who learns of their claim later never has an earlier end of the limitation period.",
+     "quote": "Promlčecí lhůta trvá tři roky.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_629/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.promlceni_priklady",
+     "statement_cs": "Kdo se o škodě dozví 9 a půl roku po jejím vzniku, má na žalobu půl roku; byla-li způsobena úmyslně, plné tři roky.",
+     "statement_en": "Someone who learns of damage 9 and a half years after it occurred has half a year to sue; if it was caused intentionally, the full three years.",
+     "quote": "Právo na náhradu škody nebo jiné újmy se promlčí nejpozději za deset let ode dne, kdy škoda nebo újma vznikla.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_636/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.uznani_prodluzi_beznou_lhutu",
+     "statement_cs": "Uzná-li dlužník dluh po začátku běžné tříleté promlčecí lhůty, lhůta se vždy prodlouží.",
+     "statement_en": "If the debtor acknowledges the debt after the ordinary three-year limitation period has begun, the period is always extended.",
+     "quote": "Uznal-li dlužník svůj dluh, promlčí se právo za deset let ode dne, kdy k uznání dluhu došlo.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_639"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.uznani_muze_zkratit",
+     "statement_cs": "Ujednanou patnáctiletou lhůtu může uznání dluhu podle doslovného znění zkrátit: z konce v roce 2041 na rok 2037.",
+     "statement_en": "Read literally, acknowledging a debt can shorten an agreed fifteen-year period: from an end in 2041 to 2037.",
+     "quote": "Uznal-li dlužník svůj dluh, promlčí se právo za deset let ode dne, kdy k uznání dluhu došlo.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_639"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.uznani_po_rozhodnuti",
+     "statement_cs": "Uzná-li dlužník po splatnosti dluh přiznaný rozhodnutím, lhůta se nikdy nezkrátí.",
+     "statement_en": "If the debtor acknowledges an adjudicated debt after it fell due, the period is never shortened.",
+     "quote": "Právo přiznané rozhodnutím orgánu veřejné moci se promlčí za deset let ode dne, kdy mělo být podle rozhodnutí plněno.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_2/par_640"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.prekazka_na_konci_a_na_zacatku",
+     "statement_cs": "Jediný den mimosoudního jednání, na němž se strany dohodly, v poslední den promlčecí lhůty ji prodlouží o šest měsíců. Na začátku lhůty přidá tentýž den jen den.",
+     "statement_en": "A single day of agreed out-of-court negotiations on the last day of the limitation period extends it by six months. At its beginning the same day adds only one day.",
+     "quote": "neskončí promlčecí lhůta dříve než za šest měsíců ode dne, kdy začala znovu běžet",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_3/par_652"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.pojistne_priklad",
+     "statement_cs": "Právo na pojistné plnění se promlčí 4 roky po pojistné události, u životního pojištění 11 let po ní.",
+     "statement_en": "A claim to an insurance payout becomes time-barred 4 years after the insured event, or 11 years for life insurance.",
+     "quote": "U práva na pojistné plnění počne promlčecí lhůta běžet za jeden rok od pojistné události.",
+     "path": "norma/cast_1/hlava_5/dil_3/oddil_1/pododdil_1/par_626"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.podily_davaji_celek",
+     "statement_cs": "Podíly zákonných dědiců dávají dohromady vždy přesně celou pozůstalost, v každé ze šesti tříd a pro každou rodinu. Nedědí-li nikdo, připadá pozůstalost státu.",
+     "statement_en": "The shares of the heirs at law always add up to exactly the whole estate, in each of the six classes and for every family. If there is no heir, the estate goes to the state.",
+     "quote": "V první třídě dědiců dědí zůstavitelovy děti a jeho manžel, každý z nich stejným dílem.",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1635/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.manzel_vzdy_dedi",
+     "statement_cs": "Pozůstalý manžel, který není z dědění vyloučen a dědictví neodmítne, dědí ze zákona vždy. Sourozenci zůstavitele vedle něj nedědí nikdy.",
+     "statement_en": "A surviving spouse who is not excluded and does not refuse always inherits by law. The deceased's siblings never inherit alongside the spouse.",
+     "quote": "Nedědí-li zůstavitelovi potomci, dědí ve druhé třídě manžel",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1636/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.manzel_aspon_polovina",
+     "statement_cs": "Manžel má ze zákona aspoň polovinu, právě když vedle něj dědí nejvýše jedno dítě (nebo jeho potomci).",
+     "statement_en": "The spouse receives at least half by law exactly when no more than one child (or that child's descendants) inherits alongside.",
+     "quote": "Dědici druhé třídy dědí stejným dílem, manžel však vždy nejméně polovinu pozůstalosti.",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1636/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.odmitnuti_vsech_deti",
+     "statement_cs": "Odmítnou-li dědictví obě bezdětné děti, aby zůstalo matce, nedostane matka vše: žijí-li rodiče zemřelého, má jen polovinu, stejně jako kdyby odmítlo jedno dítě.",
+     "statement_en": "If both childless children refuse the inheritance so that it stays with their mother, she does not get everything: if the deceased's parents are alive she has only half, the same as if one child had refused.",
+     "quote": "Dědici druhé třídy dědí stejným dílem, manžel však vždy nejméně polovinu pozůstalosti.",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1636/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.odmitnuti_s_vnuky",
+     "statement_cs": "Odmítne-li dítě, které má vlastní děti, přejde podíl na ně a manželovi se nic nezmění. Na děti vyděděného podíl nepřejde.",
+     "statement_en": "If a child with children of their own refuses, the share passes to them and nothing changes for the spouse. The share of a disinherited child does not pass on.",
+     "quote": "Nedědí-li některé dítě, nabývají jeho dědický podíl stejným dílem jeho děti",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1635/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.spoluzijici_dve_cteni",
+     "statement_cs": "Osoba, která se zemřelým žila, a jeho sourozenec dědí podle § 1637 každý polovinu. Podle samotného znění § 1636 by první z nich dostala vše.",
+     "statement_en": "Under § 1637 a person who lived with the deceased and the deceased's sibling inherit half each. By the wording of § 1636 alone, the former would receive everything.",
+     "quote": "Nedědí-li manžel ani žádný z rodičů, dědí ve třetí třídě stejným dílem zůstavitelovi sourozenci a ti, kteří žili se zůstavitelem",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1637/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.spoluzijici_kdy_se_lisi",
+     "statement_cs": "Obě čtení se rozejdou jen tehdy, když nedědí potomek, manžel ani rodič a zemřelý s někým žil ve společné domácnosti.",
+     "statement_en": "The two readings diverge only when no descendant, spouse or parent inherits and the deceased shared a household with someone.",
+     "quote": "dědí ve druhé třídě manžel, zůstavitelovi rodiče a dále ti, kteří žili se zůstavitelem",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1636/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.sesta_trida_dve_cteni",
+     "statement_cs": "Žije-li jeden strýc a po druhém zůstali tři bratranci, mají bratranci po šestině, nebo po čtvrtině podle toho, zda se dělí o podíl svého otce, nebo dědí po hlavách. Zákon to neurčuje.",
+     "statement_en": "If one uncle is alive and the other left three cousins, each cousin has a sixth or a quarter, depending on whether they split their father's share or inherit per head. The Act does not say.",
+     "quote": "Nedědí-li některé z dětí prarodičů zůstavitele, dědí jeho děti.",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1640/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.vnuk_sourozence_az_v_seste",
+     "statement_cs": "Vnuka sourozence vyloučí z dědění i jediná žijící prababička zemřelého; dítě sourozence by před ní mělo přednost.",
+     "statement_en": "A sibling's grandchild is shut out by even one living great-grandparent of the deceased; a sibling's child would rank ahead of that great-grandparent.",
+     "quote": "dědí v šesté třídě děti dětí sourozenců zůstavitele",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1640/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.pata_trida_priklady",
+     "statement_cs": "Osm praprarodičů má po osmině. Přežije-li z otcovy strany jen jeden, dostane celou její polovinu.",
+     "statement_en": "Eight great-grandparents receive an eighth each. If only one survives on the father's side, that person takes the whole half of that side.",
+     "quote": "Obě dvojice prarodičů se dělí rovným dílem o polovinu, která na ně připadá.",
+     "path": "norma/cast_3/hlava_3/dil_4/par_1639/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.volna_ctvrtina",
+     "statement_cs": "Povinné díly všech potomků nikdy nepřesáhnou tři čtvrtiny pozůstalosti. O zbylé čtvrtině může zůstavitel vždy rozhodnout volně.",
+     "statement_en": "The forced shares of all descendants never exceed three quarters of the estate. The testator can always dispose freely of the remaining quarter.",
+     "quote": "Je-li nepominutelný dědic nezletilý, musí se mu dostat alespoň tolik, kolik činí tři čtvrtiny jeho zákonného dědického podílu.",
+     "path": "norma/cast_3/hlava_3/dil_5/oddil_1/par_1643/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.osmnacte_narozeniny",
+     "statement_cs": "Dovršením 18 let klesne povinný díl na třetinu: jedinému dítěti ze tří čtvrtin pozůstalosti na čtvrtinu.",
+     "statement_en": "Turning 18 cuts the forced share to a third: for an only child from three quarters of the estate to one quarter.",
+     "quote": "Je-li nepominutelný dědic nezletilý, musí se mu dostat alespoň tolik, kolik činí tři čtvrtiny jeho zákonného dědického podílu.",
+     "path": "norma/cast_3/hlava_3/dil_5/oddil_1/par_1643/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.vydedeni_nezvysi_povinny_dil",
+     "statement_cs": "Vydědění jednoho dítěte nikdy nezvýší povinný díl druhého.",
+     "statement_en": "Disinheriting one child never increases the forced share of another.",
+     "quote": "ale při výpočtu povinných dílů ostatních dědiců se k němu hledí právě tak, jako by z dědického práva nebyl vyloučen",
+     "path": "norma/cast_3/hlava_3/dil_5/oddil_1/par_1645"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.vydeden_a_odmitl_se_lisi",
+     "statement_cs": "Ze dvou zletilých dětí má jedno povinný díl osminu, je-li druhé vyděděné, ale čtvrtinu, jestliže druhé dědictví odmítlo.",
+     "statement_en": "Of two adult children, one has a forced share of an eighth if the other is disinherited, but a quarter if the other refused the inheritance.",
+     "quote": "ale při výpočtu povinných dílů ostatních dědiců se k němu hledí právě tak, jako by z dědického práva nebyl vyloučen",
+     "path": "norma/cast_3/hlava_3/dil_5/oddil_1/par_1645"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.najem_presne_na_rok",
+     "statement_cs": "Pravidlo o mlčky obnoveném nájmu upravuje doby delší a kratší než rok, ale ne nájem přesně na jeden rok.",
+     "statement_en": "The rule on tacitly renewed leases covers terms longer and shorter than a year, but not a lease of exactly one year.",
+     "quote": "Byla-li původně nájemní doba delší než jeden rok, platí, že nyní byla uzavřena na jeden rok; byla-li kratší než jeden rok, platí, že nyní byla uzavřena na tuto dobu.",
+     "path": "norma/cast_4/hlava_2/dil_2/oddil_3/pododdil_1/par_2230/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.najem_mezera_neskodna",
+     "statement_cs": "Mezera je neškodná: obě sousední pravidla by u jednoročního nájmu dala stejný výsledek, jeden rok.",
+     "statement_en": "The gap is harmless: for a one-year lease both neighbouring rules would give the same result, one year.",
+     "quote": "Byla-li původně nájemní doba delší než jeden rok, platí, že nyní byla uzavřena na jeden rok; byla-li kratší než jeden rok, platí, že nyní byla uzavřena na tuto dobu.",
+     "path": "norma/cast_4/hlava_2/dil_2/oddil_3/pododdil_1/par_2230/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.byt_a_jina_vec",
+     "statement_cs": "Nájem bytu se mlčky obnoví vždy nejméně na stejně dlouho jako nájem jiné věci, u nájmů nad jeden rok na déle.",
+     "statement_en": "The lease of a flat is always tacitly renewed for at least as long as that of another thing, and for longer if the lease exceeded one year.",
+     "quote": "nejvýše ale na dobu dvou let",
+     "path": "norma/cast_4/hlava_2/dil_2/oddil_3/pododdil_2/par_2285"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.odstoupeni_meze",
+     "statement_cs": "Nepoučí-li prodejce spotřebitele, trvá lhůta pro odstoupení 379 až 380 dnů místo 14.",
+     "statement_en": "If the trader does not inform the consumer, the withdrawal period lasts 379 to 380 days instead of 14.",
+     "quote": "může od smlouvy odstoupit do jednoho roku ode dne uplynutí lhůty podle odstavce 1, 2 nebo 3",
+     "path": "norma/cast_4/hlava_1/dil_4/oddil_2/pododdil_1/par_1829/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.pozdni_pouceni_nejvys_o_den",
+     "statement_cs": "Dodatečné poučení může proti úplnému mlčení lhůtu prodloužit nejvýše o jediný den.",
+     "statement_en": "Informing the consumer late can extend the period by at most one day compared with never informing them.",
+     "quote": "skončí lhůta pro odstoupení uplynutím čtrnácti dnů ode dne, kdy spotřebitel obdržel poučení",
+     "path": "norma/cast_4/hlava_1/dil_4/oddil_2/pododdil_1/par_1829/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ObcanskyZakonik.pozdni_pouceni_priklad",
+     "statement_cs": "Kolem přestupného roku se ten jeden den opravdu přidá: u zboží převzatého 20. 2. 2028 končí lhůta bez poučení 5. 3. 2029, s poučením 20. 2. 2029 až 6. 3. 2029.",
+     "statement_en": "Around a leap year that one day is really added: for goods received on 20 February 2028 the period ends on 5 March 2029 without information, and on 6 March 2029 if it was given on 20 February 2029.",
+     "quote": "skončí lhůta pro odstoupení uplynutím čtrnácti dnů ode dne, kdy spotřebitel obdržel poučení",
+     "path": "norma/cast_4/hlava_1/dil_4/oddil_2/pododdil_1/par_1829/odst_4"
+    }
+   ],
+   "assumptions_cs": "U dědění vycházíme z čisté pozůstalosti a ze zadaného stavu každé osoby; zda je někdo nezpůsobilý dědit nebo vyděděný právem, model neposuzuje. Předpokládáme, že zůstavitel ani smlouva neurčili jinak, tedy že děti vyděděného nebo toho, kdo se práva zřekl, nedědí. Dítě, které nedědí a nemá potomky, se do dělení nepočítá. Zadavatel musí uvést nejvýše dva rodiče, čtyři prarodiče a dva členy každé dvojice praprarodičů; model to nekontroluje. Několikeré příbuzenství (§ 1641) lze vyjádřit opakovaným číslem osoby. U povinného dílu chybí započtení, odkazy a odmítnutí s výhradou povinného dílu. U promlčení jsou dny, kdy se věřitel dozvěděl a kdy právo vzniklo, vstupem; zvláštní lhůty (§ 631 až 634) a důvody stavění rozlišené podle § 645 a 646 chybí. Svátky počítáme podle zákona č. 245/2000 Sb. ve znění ke dni korpusu, posun na pracovní den jsme ověřili pro roky 2026 až 2035. U nájmu počítáme celé měsíce a předpokládáme, že se pronajímatel neozval.",
+   "assumptions_en": "For succession we start from the net estate and the given status of each person; whether someone is rightly unfit or disinherited is not assessed. We assume that neither the testator nor a contract provided otherwise, so children of a disinherited or renouncing person do not inherit. A child who does not inherit and has no descendants is not counted in the division. The user must enter at most two parents, four grandparents and two members of each pair of great-grandparents; the model does not check this. Multiple kinship (§ 1641) can be expressed by repeating a person's number. For the forced share, set-off, legacies and refusal with reservation of the forced share are missing. For limitation, the days on which the creditor learned of the claim and on which it arose are inputs; special periods (§§ 631 to 634) and the separate grounds of suspension in §§ 645 and 646 are missing. Holidays follow Act No. 245/2000 as of the corpus date; the shift to a working day was checked for 2026 to 2035. Leases are counted in whole months and the landlord is assumed to have remained silent.",
+   "findings": [
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Mezera v textu, bez praktických následků: § 2230 odst. 1 upravuje mlčky obnovený nájem, jehož doba byla delší nebo kratší než jeden rok, ne však přesně jeden rok. Podle první věty se smlouva obnoví „za podmínek ujednaných původně“, takže i tak vyjde jeden rok.",
+     "text_en": "A gap in the text without practical effect: § 2230(1) covers tacit renewal of leases that were longer or shorter than one year, but not of exactly one year. Under the first sentence the lease is renewed on the terms originally agreed, so the result is one year anyway.",
+     "verdict_reason": "§ 2230 odst. 1 má jen větve „delší než jeden rok“ a „kratší než jeden rok“; odst. 2 ani § 2231 a 2285 případ přesně jednoho roku nedoplňují. Výsledek plyne z věty první, proto bez následků."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Neúplné znění: § 1640 odst. 2 říká, že místo dítěte prarodičů dědí jeho děti, ale neurčuje jejich podíl. § 1635 odst. 2 i § 1637 odst. 2 přitom výslovně uvádějí, že si dělí podíl rodiče. Dědí-li jeden strýc a místo druhého tři bratranci, mohou mít bratranci po šestině, nebo po čtvrtině. Model volí dělení podílu rodiče.",
+     "text_en": "Incomplete wording: § 1640(2) says that the children of a grandparent's child inherit in that child's place, but does not state their share. §§ 1635(2) and 1637(2) expressly say that they split the parent's share. If one uncle inherits and three cousins take the place of another, each cousin may have a sixth or a quarter. The model splits the parent's share.",
+     "verdict_reason": "§ 1635 odst. 2 a § 1637 odst. 2 říkají „nabývají jeho dědický podíl stejným dílem“, § 1640 odst. 2 jen „dědí jeho děti“ a odst. 1 zní „každý stejným dílem“. Jiné ustanovení podíl neurčuje. Obdoba s § 1637 je pravděpodobnější, text ji ale neříká."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Past v praxi, ne vada: odmítnou-li dědictví všechny děti, které nemají potomky, aby zůstalo pozůstalému rodiči, otevře se druhá třída a manžel se dělí s rodiči zemřelého, jsou-li naživu. Dostane polovinu, tedy ne víc, než kdyby odmítly všechny děti kromě jednoho. Tomu lze předejít: dědic se může dědictví vzdát ve prospěch druhého dědice (§ 1490).",
+     "text_en": "A practical trap, not a fault: if all children, having no descendants of their own, refuse so that everything stays with the surviving parent, the second class opens and the spouse shares with the deceased's parents if they are alive. The spouse gets half, no more than if all children but one had refused. There is a way round it: an heir may give up the inheritance in favour of another heir (§ 1490).",
+     "verdict_reason": "Výpočet podle § 1486, § 1636 odst. 1 a 2 souhlasí. Text ale mluvil o „odmítnutí ve prospěch“, které zákon nezná; k tomu slouží vzdání se dědictví podle § 1490. Doplněny i podmínky, za kterých past nastane."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Rozdíl k posouzení: podle § 1645 se při výpočtu povinných dílů počítá ten, kdo se dědictví zřekl, je nezpůsobilý nebo vyděděný. Toho, kdo dědictví po smrti zůstavitele odmítl, ustanovení nejmenuje. Ze dvou zletilých dětí má pak druhé povinný díl dvojnásobný (čtvrtinu místo osminy). Zda je to záměr, z textu nepoznáme.",
+     "text_en": "A difference worth examining: § 1645 counts a person who renounced, is unfit or was disinherited when forced shares are computed. It does not name a person who refused the inheritance after the death. Of two adult children, the other one's forced share is then twice as large (a quarter instead of an eighth). The text does not show whether this is intended.",
+     "verdict_reason": "§ 1645 vyjmenovává zřeknutí, nezpůsobilost a vydědění, odmítnutí (§ 1485) ne. § 1486 navíc na odmítnuvšího hledí, jako by dědictví nenabyl. Slova „kdo se zřekl dědictví“ by se dala vyložit šířeji, ale § 1484 užívá zřeknutí jen pro smlouvu předem."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Skok daný volbou zákonodárce: povinný díl klesne v den osmnáctých narozenin ze tří čtvrtin na čtvrtinu zákonného podílu (§ 1643 odst. 2). Rozhoduje tedy i to, zda zůstavitel zemře den před nimi.",
+     "text_en": "A cliff chosen by the legislator: on the eighteenth birthday the forced share falls from three quarters to one quarter of the statutory share (§ 1643(2)). It can thus matter whether the testator dies a day before it.",
+     "verdict_reason": "§ 1643 odst. 2 rozlišuje jen nezletilého a zletilého dědice, zletilost nastává dovršením osmnáctého roku (§ 30 odst. 1). Jiné zmírnění přechodu zákon nemá."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Nečekaný důsledek doslovného znění: § 639 stanoví po uznání dluhu lhůtu deset let od uznání. Sjednaly-li si strany podle § 630 patnáct let, brzké uznání lhůtu zkrátí, ačkoli má věřiteli prospívat. Zda delší ujednaná lhůta platí dál, zákon neříká.",
+     "text_en": "An unexpected consequence of the literal wording: after a debt is acknowledged, § 639 sets ten years from the acknowledgement. If the parties agreed on fifteen years under § 630, an early acknowledgement shortens the period although it should help the creditor. The Act does not say whether the longer agreed period continues to apply.",
+     "verdict_reason": "§ 639 nemá výjimku pro ujednanou lhůtu a § 630 neříká, jak se ujednání chová po uznání. Výklad, že strany mohou ujednat i lhůtu po uznání, je možný, text ho ale nepotvrzuje ani nevylučuje."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Skok plynoucí z § 647 a 652: jediný den mimosoudního jednání, na němž se strany dohodly, v poslední den promlčecí lhůty ji prodlouží o šest měsíců, na začátku lhůty jen o jeden den. Zřejmě jde o záměrnou ochranu věřitele.",
+     "text_en": "A cliff following from §§ 647 and 652: a single day of agreed out-of-court negotiations on the last day of the limitation period extends it by six months, at its start by only one day. This appears to be deliberate protection of the creditor.",
+     "verdict_reason": "§ 652 dává po každé překážce podle § 646 až 651 nejméně šest měsíců. § 647 dnes předpokládá uzavření dohody o mimosoudním jednání, nestačí tedy samo jednání; text to nově říká."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Výkladová otázka: § 636 odst. 3 vylučuje u újmy na svobodě, životě a zdraví desetiletou a patnáctiletou mez, ale nezmiňuje obecnou desetiletou mez z § 629 odst. 2. Model předpokládá, že neplatí ani ta, takže konečná mez chybí.",
+     "text_en": "A question of interpretation: § 636(3) removes the ten- and fifteen-year limits for harm to liberty, life and health, but does not mention the general ten-year limit in § 629(2). The model assumes that this one does not apply either, so there is no final limit.",
+     "verdict_reason": "§ 636 odst. 3 vylučuje jen odstavce 1 a 2. Obecná mez v § 629 odst. 2 platí, „ledaže zákon zvlášť stanoví jinou promlčecí lhůtu“, a není zřejmé, zda takovým ustanovením je i pouhé vyloučení. Smysl § 636 odst. 3 svědčí pro čtení, které používá model."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Drobná neúplnost: podle § 1829 odst. 4 běží po dodatečném poučení nových 14 dnů, jen přišlo-li poučení do roka od převzetí zboží nebo uzavření smlouvy. Lhůta bez poučení však trvá ještě asi dva týdny poté a pro poučení v tomto čase pravidlo chybí. Model ponechává původní konec. Kolem přestupného roku může pozdní poučení lhůtu o den prodloužit.",
+     "text_en": "A minor omission: under § 1829(4), late information starts a new 14-day period only if it came within a year of receiving the goods or concluding the contract. The period without information, however, runs for about two more weeks, and no rule covers information given in that time. The model keeps the original end. Around a leap year, late information can extend the period by a day.",
+     "verdict_reason": "§ 1829 odst. 4 věta první běží rok od uplynutí čtrnáctidenní lhůty, věta druhá rok už od převzetí zboží nebo uzavření smlouvy. Mezi oběma konci leží asi 14 dnů bez pravidla. Stejnou mezeru má vzorová směrnice 2011/83/EU, čl. 10 (z paměti)."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Rozdíl mezi zákony: v občanském zákoníku počíná doba určená podle dnů až dnem, který následuje po rozhodné skutečnosti (§ 605 odst. 1). Výpovědní doba podle zákoníku práce začíná už dnem doručení (§ 51, 51a a 77). A § 607 posouvá z víkendu nebo svátku jen konec lhůty, o konci doby mlčí.",
+     "text_en": "A difference between the codes: in the Civil Code a period set in days begins on the day after the event (§ 605(1)), while a notice period under the Labour Code begins on the day of delivery itself (§§ 51, 51a and 77). And § 607 moves only the end of a time limit (lhůta) off a weekend or holiday; it is silent on the end of a period of time (doba).",
+     "verdict_reason": "Rozdíl je skutečný, ale širší, než text tvrdil: zákoník práce počítá den doručení u všech výpovědních dob (§ 51 odst. 1, § 51a, § 77 odst. 5) a obecně to říká i jeho § 333. § 607 mluví jen o lhůtě, § 605 a 606 o lhůtě i době."
+    }
+   ],
+   "doubtful": [],
+   "rejected": [
+    {
+     "verdict": "rejected",
+     "nature": "drafting_error",
+     "text_cs": "Překryv tříd dědiců: osobu, která se zemřelým žila, uvádí § 1636 odst. 1 ve druhé třídě a § 1637 odst. 1 ve třetí. Zbude-li jen ona a sourozenci, dala by jí doslovná druhá třída vše, třetí třída rovný díl se sourozenci. Model používá třetí třídu, protože ji § 1637 otevírá, kdykoli nedědí manžel ani rodič.",
+     "text_en": "Overlapping classes of heirs: § 1636(1) places a person who lived with the deceased in the second class, § 1637(1) in the third. If only that person and siblings remain, the second class read literally would give that person everything, the third an equal share with the siblings. The model uses the third class, because § 1637 opens it whenever neither spouse nor parent inherits.",
+     "verdict_reason": "Zákon otázku sám řeší. § 1637 odst. 1 otevírá třetí třídu výslovně tehdy, „nedědí-li manžel ani žádný z rodičů“, a znovu v ní jmenuje spolužijící osobu. Kdyby ta mohla dědit sama už ve druhé třídě, byla by tato slova zbytečná. Stejně stavěl třídy i dřívější občanský zákoník a praxe je v tom ustálená (z paměti). Překryv znění tedy nezpůsobuje nejistotu."
+    }
+   ]
+  },
+  {
+   "id": "trestni-zakonik",
+   "act": "40/2009 Sb.",
+   "title_cs": "Trestní zákoník",
+   "title_en": "Criminal Code",
+   "summary_cs": "Třídění trestných činů, hranice škody, zvyšování a snižování trestů, souběh, podmíněné odsouzení, přeměny trestů, promlčení, podmíněné propuštění a nová pravidla pro drogy a konopí od roku 2026.",
+   "summary_en": "Classes of offences, damage thresholds, raising and reducing sentences, several offences, suspended sentences, conversion of penalties, limitation periods, conditional release, and the rules on drugs and cannabis in force since 2026.",
+   "sections": [
+    "§ 14",
+    "§ 25",
+    "§ 34",
+    "§ 43",
+    "§ 53",
+    "§ 54",
+    "§ 55",
+    "§ 58",
+    "§ 59",
+    "§ 60",
+    "§ 61",
+    "§ 63",
+    "§ 65",
+    "§ 68",
+    "§ 69",
+    "§ 81",
+    "§ 82",
+    "§ 83",
+    "§ 88",
+    "§ 94",
+    "§ 108",
+    "§ 138",
+    "§ 140",
+    "§ 205",
+    "§ 206",
+    "§ 209",
+    "§ 282",
+    "§ 283",
+    "§ 283a",
+    "§ 284",
+    "§ 285"
+   ],
+   "theorems": [
+    {
+     "name": "CzLaw.Rules.CriminalCode.classify_correct",
+     "statement_cs": "Každý trestný čin patří právě do jedné ze tří tříd: přečin, zločin, který není zvlášť závažný, nebo zvlášť závažný zločin.",
+     "statement_en": "Every offence belongs to exactly one of three classes: misdemeanour (přečin), crime that is not particularly serious, or particularly serious crime.",
+     "quote": "Trestné činy se dělí na přečiny a zločiny.",
+     "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.particularly_serious_is_crime",
+     "statement_cs": "Zvlášť závažný zločin nikdy není zároveň přečinem.",
+     "statement_en": "A particularly serious crime is never a misdemeanour at the same time.",
+     "quote": "zvlášť závažnými zločiny jsou ty úmyslné trestné činy, na něž trestní zákon stanoví trest odnětí svobody s horní hranicí trestní sazby nejméně deset let",
+     "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.negligent_offence_with_fifteen_years_is_misdemeanour",
+     "statement_cs": "I čin se sazbou 8 až 15 let může být přečinem: nakládání se zvláštním štěpným materiálem z hrubé nedbalosti. Proto za něj zákon připouští i domácí vězení.",
+     "statement_en": "Even an offence with a range of 8 to 15 years can be a misdemeanour: handling special fissile material through gross negligence. The Code therefore allows even house arrest for it.",
+     "quote": "Přečiny jsou všechny nedbalostní trestné činy",
+     "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.damage_mono",
+     "statement_cs": "Vyšší částka nikdy nevede k nižšímu stupni škody.",
+     "statement_en": "A larger amount never leads to a lower degree of damage.",
+     "quote": "škodou velkého rozsahu škoda dosahující částky nejméně 10 000 000 Kč",
+     "path": "norma/cast_1/hlava_8/par_138/odst_1/pism_e"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.fraud_iff",
+     "statement_cs": "Podvod je trestným činem právě od škody 10 000 Kč.",
+     "statement_en": "Fraud is an offence exactly from damage of CZK 10,000.",
+     "quote": "škodou nikoli nepatrnou škoda dosahující částky nejméně 10 000 Kč",
+     "path": "norma/cast_1/hlava_8/par_138/odst_1/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.fraud_cliffs",
+     "statement_cs": "Jediná koruna mění sazbu: při škodě 9 999 Kč nejde o trestný čin, od 10 000 Kč hrozí až 2 roky, od 100 000 Kč 1 až 5 let, od 1 000 000 Kč 2 až 8 let, od 10 000 000 Kč 5 až 10 let.",
+     "statement_en": "A single crown changes the range: CZK 9,999 is no offence, from 10,000 up to 2 years, from 100,000 1 to 5 years, from 1,000,000 2 to 8 years, from 10,000,000 5 to 10 years.",
+     "quote": "Odnětím svobody na jeden rok až pět let bude pachatel potrestán, způsobí-li činem uvedeným v odstavci 1 větší škodu.",
+     "path": "norma/cast_2/hlava_5/par_209/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.fraud_class",
+     "statement_cs": "Podvod je podle výše škody přečinem do 1 milionu Kč, pak zločinem a od 10 milionů Kč zvlášť závažným zločinem. Hranice 100 000 Kč zvedá sazbu, ale ne třídu.",
+     "statement_en": "By damage alone, fraud is a misdemeanour below CZK 1 million, then a crime, and from CZK 10 million a particularly serious crime. The CZK 100,000 threshold raises the range but not the class.",
+     "quote": "způsobí-li takovým činem značnou škodu",
+     "path": "norma/cast_2/hlava_5/par_209/odst_3/pism_d"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.fraud_limitation",
+     "statement_cs": "Podvod se promlčí za 3 roky, od škody 100 000 Kč za 10 let a od 10 milionů Kč za 15 let. Na hranici 1 milionu se promlčecí doba nemění.",
+     "statement_en": "Fraud becomes time-barred after 3 years, from CZK 100,000 after 10 years and from CZK 10 million after 15 years. The CZK 1 million threshold does not change the period.",
+     "quote": "deset let, činí-li horní hranice trestní sazby odnětí svobody nejméně pět let",
+     "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1/pism_c"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.upperHalf_valid",
+     "statement_cs": "Zvýšená sazba pro recidivistu nebo pro čin ve prospěch organizované zločinecké skupiny není nikdy prázdná, nezačíná níž než původní a nekončí nad 26 lety a 8 měsíci.",
+     "statement_en": "The raised range for a repeat offender or for organised crime is never empty, never starts below the ordinary one and never ends above 26 years and 8 months.",
+     "quote": "může soud uložit trest v horní polovině trestní sazby odnětí svobody stanovené v trestním zákoně, jejíž horní hranice se zvyšuje o jednu třetinu",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_59/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.raised_above_twenty_iff",
+     "statement_cs": "Zvýšená horní hranice přesáhne 20 let právě tehdy, je-li původní vyšší než 15 let.",
+     "statement_en": "The raised upper limit exceeds 20 years exactly if the original one is above 15 years.",
+     "quote": "Horní hranice trestní sazby trestu odnětí svobody může po zvýšení podle odstavce 1 převyšovat dvacet let.",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_59/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.only_fifteen_to_twenty_jumps",
+     "statement_cs": "Mezi 40 různými sazbami zvláštní části je jediná, u které zvýšená sazba leží celá nad původní: 15 až 20 let (například vražda podle § 140 odst. 3). Nejnižší trest je pak 20 let a 10 měsíců.",
+     "statement_en": "Among the 40 different ranges of the special part there is just one whose raised range lies entirely above the ordinary one: 15 to 20 years (for example murder under § 140(3)). The lowest sentence is then 20 years and 10 months.",
+     "quote": "Takovému pachateli soud uloží trest odnětí svobody v horní polovině takto stanovené trestní sazby odnětí svobody",
+     "path": "norma/cast_1/hlava_7/par_108/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.both_raises_exceed_thirty_years",
+     "statement_cs": "Použije-li se zvýšení podle § 59 i § 108 zároveň, vychází z 20 let horní hranice přes 35 let. Strop 30 let se podle svých slov týká jen výjimečného trestu.",
+     "statement_en": "If the raises under § 59 and § 108 are both applied, 20 years become more than 35. By its words, the cap of 30 years covers only the exceptional sentence.",
+     "quote": "Při ukládání výjimečného trestu odnětí svobody nad dvacet až do třiceti let nesmí horní hranice převyšovat třicet let.",
+     "path": "norma/cast_1/hlava_7/par_108/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.aggregate_valid",
+     "statement_cs": "Rozmezí úhrnného trestu není nikdy prázdné, i když se dolní hranice bere z jiného činu než horní. Nepřesáhne 20 let a není nižší než horní hranice kteréhokoli z činů.",
+     "statement_en": "The range of an aggregate sentence is never empty, although the lower limit may come from another offence than the upper one. It never exceeds 20 years and never falls below the upper limit of any single offence.",
+     "quote": "Jsou-li dolní hranice trestních sazeb odnětí svobody různé, je dolní hranicí úhrnného trestu nejvyšší z nich.",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.aggregate_raise_helps_iff",
+     "statement_cs": "Zvýšení horní hranice při větším počtu trestných činů má účinek právě tehdy, je-li původní hranice pod 20 lety.",
+     "statement_en": "Raising the upper limit for a larger number of offences has an effect exactly if the original limit is below 20 years.",
+     "quote": "horní hranice trestní sazby odnětí svobody však nesmí ani po tomto zvýšení převyšovat dvacet let",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.order_of_raises_matters",
+     "statement_cs": "Záleží na pořadí, v jakém se použije zvýšení za více činů (§ 43) a za recidivu (§ 59). Výsledky se liší právě u sazeb s horní hranicí od 12 let.",
+     "statement_en": "The order of the raise for several offences (§ 43) and for repeat offending (§ 59) matters. The results differ exactly for ranges with an upper limit of 12 years or more.",
+     "quote": "jde-li o vícečinný souběh většího počtu trestných činů, může soud pachateli uložit trest odnětí svobody v rámci trestní sazby, jejíž horní hranice se zvyšuje o jednu třetinu",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.cumulative_possible_iff",
+     "statement_cs": "Souhrnný trest jde uložit právě tehdy, když dřívější trest nepřesahuje horní hranici sazby pro souhrnný trest.",
+     "statement_en": "A cumulative sentence can be imposed exactly if the earlier sentence does not exceed the upper limit of the range for the cumulative one.",
+     "quote": "Souhrnný trest nesmí být mírnější než trest uložený rozsudkem dřívějším.",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.reducedFloor_mono",
+     "statement_cs": "Nejnižší trest po mimořádném snížení neklesá s přísností činu: vyšší dolní hranice sazby nikdy nedá nižší minimum.",
+     "statement_en": "The lowest sentence after an extraordinary reduction never falls as offences get graver: a higher lower limit never gives a lower floor.",
+     "quote": "pod pět let, činí-li dolní hranice trestní sazby odnětí svobody alespoň dvanáct let",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_58/odst_5/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.suspendable_after_reduction_iff",
+     "statement_cs": "S mimořádným snížením podle § 58 odst. 1 až 4 lze dosáhnout podmíněného trestu právě u činů s dolní hranicí pod 12 let.",
+     "statement_en": "With an extraordinary reduction under § 58(1) to (4), a suspended sentence is within reach exactly for offences with a lower limit below 12 years.",
+     "quote": "pod tři léta, činí-li dolní hranice trestní sazby odnětí svobody alespoň osm let",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_58/odst_5/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.murder_suspension",
+     "statement_cs": "Text zákona nevylučuje podmíněný trest za vraždu podle § 140 odst. 1 (10 až 18 let), vylučuje ho ale za vraždu s rozmyslem podle odstavce 2 (12 až 20 let), není-li tu důvod ke snížení bez vázanosti dolní mezí.",
+     "statement_en": "The text does not rule out a suspended sentence for murder under § 140(1) (10 to 18 years). It does for premeditated murder under paragraph 2 (12 to 20 years), unless a ground for reduction without a floor applies.",
+     "quote": "Kdo jiného úmyslně usmrtí, bude potrestán odnětím svobody na deset až osmnáct let.",
+     "path": "norma/cast_2/hlava_1/dil_1/par_140/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.probation_exists",
+     "statement_cs": "Pro každý trest, který lze podmíněně odložit, existuje zákonná zkušební doba a soud má vždy na výběr v rozpětí aspoň dvou let.",
+     "statement_en": "For every sentence that can be suspended there is a lawful probation period, and the court always has at least two years to choose from.",
+     "quote": "nikoliv však na dobu kratší, než je délka podmíněně odloženého trestu odnětí svobody",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_6/par_82/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.extension_cliff",
+     "statement_cs": "Zkušební dobu stanovenou na 5 let nejde prodloužit. Plné prodloužení o 2 roky je možné právě do délky 3 let.",
+     "statement_en": "A probation period set at 5 years cannot be extended. The full extension of 2 years is available exactly up to a length of 3 years.",
+     "quote": "přiměřeně prodloužit zkušební dobu, ne však o více než dvě léta",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_6/par_83/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.fine_beside_prison_iff",
+     "statement_cs": "Peněžitý trest se vedle vězení vejde právě tehdy, zbývá-li do horní hranice sazby aspoň 20 dnů. Vedle nejvyššího možného vězení tedy pokutu uložit nejde.",
+     "statement_en": "A fine fits next to a prison term exactly if at least 20 days remain below the upper limit. The maximum prison term therefore excludes a fine.",
+     "quote": "Počet denních sazeb nesmí však ani spolu s uloženým trestem odnětí svobody a náhradním trestem odnětí svobody za trest domácího vězení přesahovat horní hranici trestní sazby trestu odnětí svobody.",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_68/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.converted_fine_within_limit",
+     "statement_cs": "Ani když odsouzený nic nezaplatí, nepřesáhne vězení spolu s přeměněným peněžitým trestem horní hranici sazby.",
+     "statement_en": "Even if nothing is paid, prison together with the converted fine never exceeds the upper limit of the range.",
+     "quote": "každá zcela nezaplacená částka odpovídající jedné denní sazbě se počítá za jeden den odnětí svobody",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_69/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.converted_service_exceeds_limit",
+     "statement_cs": "U obecně prospěšných prací taková pojistka chybí. U činů se sazbou do 6 měsíců dá více než 180 neodpracovaných hodin delší vězení, než jaké lze za čin uložit; u ostatních sazeb zákona to nastat nemůže.",
+     "statement_en": "Community service has no such safeguard. For offences punishable by up to 6 months, more than 180 unserved hours give a longer prison term than the offence allows; for all other ranges of the Code this cannot happen.",
+     "quote": "přitom každá i jen započatá hodina nevykonaného trestu obecně prospěšných prací se počítá za jeden den odnětí svobody",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_65/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.house_arrest_substitute_within_limit",
+     "statement_cs": "Náhradní trest za domácí vězení nikdy nepřesáhne jeden rok ani horní hranici sazby.",
+     "statement_en": "The substitute prison term for house arrest never exceeds one year or the upper limit of the range.",
+     "quote": "náhradní trest odnětí svobody nesmí přesahovat horní hranici trestní sazby trestu odnětí svobody",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_61/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.excludes_iff_same_group",
+     "statement_cs": "Zákazy souběhu trestů tvoří tři skupiny (vězení, domácí vězení a obecně prospěšné práce; peněžitý trest a propadnutí celého majetku; zákaz pobytu a vyhoštění). Vylučují se právě dva různé tresty z téže skupiny.",
+     "statement_en": "The banned combinations of penalties form three groups (prison, house arrest and community service; fine and forfeiture of all property; residence ban and expulsion). Two penalties exclude each other exactly if they are different members of one group.",
+     "quote": "Nelze však uložit domácí vězení vedle odnětí svobody a obecně prospěšných prací, obecně prospěšné práce vedle odnětí svobody, peněžitý trest vedle propadnutí celého majetku a zákaz pobytu vedle vyhoštění.",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_4/par_53/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.prosecutionLimit_mono",
+     "statement_cs": "Přísněji trestný čin se nikdy nepromlčí dřív než mírnější.",
+     "statement_en": "A more severely punishable offence never becomes time-barred sooner than a milder one.",
+     "quote": "Trestní odpovědnost za trestný čin zaniká uplynutím promlčecí doby, jež činí",
+     "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.prosecutionLimit_covers_sentence_iff",
+     "statement_cs": "Promlčecí doba trestního stíhání je aspoň tak dlouhá jako nejvyšší trest právě u sazeb do 15 let. Loupež s následkem smrti (10 až 18 let) se promlčí za 15 let.",
+     "statement_en": "The limitation period for prosecution is at least as long as the maximum sentence exactly for upper limits up to 15 years. Robbery causing death (10 to 18 years) becomes time-barred after 15.",
+     "quote": "patnáct let, činí-li horní hranice trestní sazby odnětí svobody nejméně deset let",
+     "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.executionLimit_covers_sentence_iff",
+     "statement_cs": "Výkon obyčejného trestu odnětí svobody se nepromlčí dřív, než by trest sám uplynul, právě u trestů do 20 let.",
+     "statement_en": "The execution of an ordinary prison sentence does not become time-barred before the sentence itself would end exactly for sentences up to 20 years.",
+     "quote": "dvacet let, jde-li o odsouzení k trestu odnětí svobody převyšujícímu deset let",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_9/par_94/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.same_term_two_limits",
+     "statement_cs": "Výkon trestu 25 let se promlčí za 30 let, jde-li o výjimečný trest, ale už za 20 let, byl-li uložen mimořádným zvýšením.",
+     "statement_en": "The execution of a 25-year sentence becomes time-barred after 30 years if it is an exceptional sentence, but after 20 if it was imposed through an extraordinary increase.",
+     "quote": "Výjimečným trestem se rozumí jednak trest odnětí svobody nad dvacet až do třiceti let",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_4/par_54/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.thirty_years_equals_life",
+     "statement_cs": "Z třicetiletého výjimečného trestu lze být podmíněně propuštěn po 20 letech, stejně jako z doživotí.",
+     "statement_en": "Release from an exceptional sentence of 30 years is possible after 20 years, the same as from a life sentence.",
+     "quote": "dvacet let, jde-li o pachatele odsouzeného k trestu odnětí svobody na doživotí",
+     "path": "norma/cast_1/hlava_5/dil_2/oddil_7/par_88/odst_2/pism_d"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.release_list_misses_cannabis",
+     "statement_cs": "Drogový čin s následkem smrti má sazbu 8 až 18 let podle § 283 odst. 4 i podle § 283a odst. 8. Z osmnáctiletého trestu lze být propuštěn u prvního po 12 letech, u druhého (konopí) po 9 letech.",
+     "statement_en": "A drug offence causing death carries 8 to 18 years under both § 283(4) and § 283a(8). From an 18-year sentence release is possible after 12 years for the first and after 9 for the second (cannabis).",
+     "quote": "Odnětím svobody na osm až osmnáct let nebo propadnutím majetku bude pachatel potrestán",
+     "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_8"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.cannabis_stricter_iff",
+     "statement_cs": "Přesný výčet případů, kdy je dolní hranice sazby za obchod s konopím vyšší než za stejný obchod s jinou drogou: ve větším nebo značném rozsahu vůči dítěti od 15 let, a podle jednoho výkladu i jakékoli menší množství vůči dítěti mladšímu 15 let, vždy bez následku na zdraví, úmyslu získat značný prospěch a mezinárodní skupiny.",
+     "statement_en": "The exact list of cases in which the lower limit for a cannabis deal is higher than for the same deal with another drug: on a larger or considerable scale to a child of 15 or over and, on one reading, any smaller amount to a child under 15, always without harm to health, intended considerable gain or an international group.",
+     "quote": "ve větším rozsahu vůči dítěti nebo vůči dítěti mladšímu patnácti let",
+     "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_6/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.cannabis_to_child_example",
+     "statement_cs": "Prodej šestnáctiletému ve větším rozsahu: za pervitin 2 až 10 let, za konopí 5 až 10 let.",
+     "statement_en": "A sale to a 16-year-old on a larger scale: 2 to 10 years for methamphetamine, 5 to 10 years for cannabis.",
+     "quote": "ve větším rozsahu vůči dítěti nebo v množství větším než malém vůči dítěti mladšímu patnácti let",
+     "path": "norma/cast_2/hlava_7/dil_1/par_283/odst_2/pism_d"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.second_alternative_void",
+     "statement_cs": "Vztahují-li se slova „ve větším rozsahu“ i na dítě mladší 15 let, nemá druhá část § 283a odst. 6 písm. a) žádný účinek, protože tentýž případ přísněji postihuje odstavec 7 písm. b).",
+     "statement_en": "If the words \"on a larger scale\" also cover a child under 15, the second part of § 283a(6)(a) has no effect, because paragraph 7(b) punishes the same case more severely.",
+     "quote": "spáchá-li takový čin ve větším rozsahu vůči dítěti mladšímu patnácti let",
+     "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_7/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.great_scale_classes",
+     "statement_cs": "Obchod s konopím ve velkém rozsahu mezi dospělými, bez úmyslu získat značný prospěch, je přečin. U jiných drog je to zvlášť závažný zločin.",
+     "statement_en": "Trading cannabis on a great scale among adults, without intending considerable gain, is a misdemeanour. With other drugs it is a particularly serious crime.",
+     "quote": "Odnětím svobody až na pět let bude pachatel potrestán, spáchá-li čin uvedený v odstavci 1",
+     "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.ownUse_free_iff",
+     "statement_cs": "Ustanovení § 285 o konopí pro vlastní potřebu se nepoužije právě do 5 rostlin, 200 g doma a 50 g jinde; všechny tři meze platí současně a nesčítají se.",
+     "statement_en": "The provision on cannabis for own use (§ 285) does not apply exactly up to 5 plants, 200 g at home and 50 g elsewhere; the three limits hold side by side and are not added up.",
+     "quote": "v celkovém množství větším než 200 g ve svém obydlí",
+     "path": "norma/cast_2/hlava_7/dil_1/par_285/odst_2/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.home_possession_inversion",
+     "statement_cs": "Doslovně čteno hrozí za neoprávněné držení konopí nad malé množství, ale nejvýše 200 g doma, až 2 roky (§ 284), kdežto za 201 g jen 6 měsíců podle zvláštního pravidla § 285.",
+     "statement_en": "Read literally, unlawful possession of cannabis above a small amount but at most 200 g at home carries up to 2 years (§ 284), while 201 g carry only 6 months under the special rule of § 285.",
+     "quote": "Kdo neoprávněně pro vlastní potřebu přechovává omamnou nebo psychotropní látku nebo jed v množství větším než malém, bude potrestán odnětím svobody až na dvě léta",
+     "path": "norma/cast_2/hlava_7/dil_1/par_284/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.juvenile_valid",
+     "statement_cs": "Snížená sazba pro mladistvého není nikdy prázdná, dolní hranice je nejvýše 1 rok a horní nejvýše 5 let.",
+     "statement_en": "The reduced range for a juvenile is never empty; its lower limit is at most 1 year and its upper limit at most 5.",
+     "quote": "Trestní sazby odnětí svobody stanovené v trestním zákoníku se u mladistvých snižují na polovinu, přičemž však horní hranice trestní sazby nesmí převyšovat pět let a dolní hranice jeden rok.",
+     "path": "norma/cast_1/hlava_2/dil_6/par_31/odst_1",
+     "act": "218/2003"
+    },
+    {
+     "name": "CzLaw.Rules.CriminalCode.juvenile_limit_needs_unhalved_range",
+     "statement_cs": "Pětiletá promlčecí doba pro mladistvé dává smysl jen tehdy, počítá-li se s nesníženou sazbou trestního zákoníku. Ze snížené sazby by nepřipadala v úvahu nikdy.",
+     "statement_en": "The five-year limitation period for juveniles makes sense only if it refers to the unreduced range of the Criminal Code. With the reduced range it could never apply.",
+     "quote": "pět let, činí-li horní hranice trestní sazby odnětí svobody nejméně deset let",
+     "path": "norma/cast_1/hlava_2/dil_2/par_8/odst_1/pism_b",
+     "act": "218/2003"
+    }
+   ],
+   "assumptions_cs": "Tresty se počítají v měsících, peněžitý trest a přeměny ve dnech; šest měsíců je podle § 68 odst. 6 180 dnů, tento přepočet používáme obdobně i u obecně prospěšných prací. „Horní polovina“ zvýšené sazby začíná uprostřed mezi původní dolní a zvýšenou horní hranicí. Nejpřísněji trestný čin je ten s nejvyšší horní hranicí. „Větší počet“ činů ani „malé množství“ drogy zákon neurčuje číslem, proto jsou to vstupy modelu. Písmena uvnitř § 283 a § 283a bereme jako samostatné možnosti a § 283a jako zvláštní pravidlo pro konopí, i když v § 283a mezi písmeny chybí „nebo“. Seznam 40 sazeb zvláštní části vytáhl z textu program (755 výskytů); jeho úplnost Lean nedokazuje. Promlčení počítá jen délku doby, ne její začátek, stavení a přerušení, ani činy, které se nepromlčují (§ 35). Nemodelovali jsme uvážení soudu, polehčující a přitěžující okolnosti, ochranná opatření, zákazy a propadnutí, účastenství ani podrobnosti trestání mladistvých. Věta o modelu není právní rada.",
+   "assumptions_en": "Prison terms are counted in months, fines and conversions in days; six months are 180 days under § 68(6), and we use the same conversion by analogy for community service. The \"upper half\" of a raised range starts midway between the original lower and the raised upper limit. The most severely punishable offence is the one with the highest upper limit. The Code gives no number for a \"larger number\" of offences or a \"small amount\" of a drug, so these are inputs of the model. Letters within § 283 and § 283a are taken as separate alternatives and § 283a as the special rule for cannabis, although \"or\" is missing between the letters of § 283a. The list of 40 ranges of the special part was extracted from the text by a program (755 occurrences); Lean does not prove it complete. Limitation covers only the length of the period, not its start, suspension or interruption, nor offences that are never time-barred (§ 35). Left out: judicial discretion, mitigating and aggravating circumstances, protective measures, bans and forfeiture, participation, and the details of juvenile sentencing. A theorem about the model is not legal advice.",
+   "findings": [
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "§ 283a odst. 6 písm. a): Novela účinná od roku 2026 měla konopí trestat mírněji než jiné drogy. Prodej ve větším nebo značném rozsahu dítěti od 15 let má ale u konopí sazbu 5 až 10 let, u ostatních drog 2 až 10 let (§ 283 odst. 2 písm. d). Pravděpodobné přehlédnutí zákonodárce; ověřeno pro všechny kombinace okolností v modelu při obou výkladech.",
+     "text_en": "§ 283a(6)(a): The amendment effective from 2026 was meant to punish cannabis less severely than other drugs. Yet a sale on a larger or considerable scale to a child of 15 or over carries 5 to 10 years for cannabis and 2 to 10 years for other drugs (§ 283(2)(d)). Probably an oversight of the legislator; checked for all combinations of circumstances in the model under both readings.",
+     "verdict_reason": "§ 283 odst. 2 písm. c) a d) dává 2 až 10 let, § 283a odst. 6 písm. a) 5 až 10 let, ačkoli základní i ostatní sazby § 283a jsou mírnější. § 289 ani jiné ustanovení to nevyrovnává. Dítětem je i osoba od 15 do 18 let (§ 126)."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "V § 283a se odst. 6 písm. a) a odst. 7 písm. b) překrývají. Buď se slova „vůči dítěti mladšímu patnácti let“ čtou samostatně, a pak i malé množství konopí znamená 5 až 10 let, zatímco u jiné drogy 1 až 5 let. Nebo se čtou spolu s větším rozsahem, a pak jsou zbytečná, protože tentýž případ přísněji trestá odst. 7. Ani jeden výklad nedává bezvadnou soustavu.",
+     "text_en": "In § 283a, paragraphs (6)(a) and (7)(b) overlap. Either the words \"to a child under fifteen\" are read on their own, and then even a small amount of cannabis means 5 to 10 years against 1 to 5 for another drug. Or they are read together with the larger scale, and then they are superfluous, because paragraph (7) punishes the same case more severely. Neither reading gives a sound scale.",
+     "verdict_reason": "Oba výklady písmene a) ověřeny proti znění odst. 4 písm. b), odst. 6 a odst. 7 písm. b). § 283 odst. 2 písm. d) přitom u mladších dětí množstevní podmínku má („v množství větším než malém“); v § 283a zřejmě vypadla."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "§ 88 odst. 2 písm. c): Ve výčtu činů, u kterých je třeba vykonat dvě třetiny trestu, je § 283 odst. 4, ale chybí nový § 283a odst. 8 se stejnou sazbou a stejným následkem. Přitom § 88 přepsala i § 283a vložila táž novela, zákon č. 270/2025 Sb. Zřejmě jde o opomenutí, i když záměr nelze vyloučit.",
+     "text_en": "§ 88(2)(c): The list of offences for which two thirds of the sentence must be served contains § 283(4) but not the new § 283a(8), which has the same range and covers the same result. Yet one and the same amendment, Act No. 270/2025, rewrote § 88 and inserted § 283a. Apparently an omission, although intent cannot be excluded.",
+     "verdict_reason": "Celý § 88 přepsala táž novela, která vložila § 283a (zákon č. 270/2025 Sb., čl. I body 38 a 87), a uvedla jen § 283 odst. 4. Nic v textu nevysvětluje, proč by se stejný následek se stejnou sazbou posuzoval jinak."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "§ 65 odst. 3: Přeměna obecně prospěšných prací na vězení není omezena horní hranicí sazby, jako je tomu u domácího vězení (§ 61 odst. 1) a peněžitého trestu (§ 68 odst. 3). U činů se sazbou do šesti měsíců tak 300 neodpracovaných hodin může znamenat 300 dnů vězení. Jde o mezeru v textu. Soud ji může obejít tím, že uloží nejvýše 180 hodin; přeměna navíc není povinná.",
+     "text_en": "§ 65(3): The conversion of community service into prison is not capped by the range of the offence, as it is for house arrest (§ 61(1)) and fines (§ 68(3)). For offences punishable by up to six months, 300 unserved hours can thus become 300 days in prison. This is a gap in the text. The court can avoid it by imposing no more than 180 hours; nor is the conversion mandatory.",
+     "verdict_reason": "§ 61 odst. 1 a § 68 odst. 3 mez výslovně mají, § 65 odst. 3 ne a obecné pravidlo o přeměnách trestní zákoník neobsahuje. Upřesněno, že překročení hrozí jen nad 180 neodpracovaných hodin."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "§ 43, § 59 a § 108: Zákon neříká, v jakém pořadí se zvýšení používají, ani zda se sčítají. Použije-li se § 43 i § 59, vychází z horní hranice 12 let podle pořadí 20 let, nebo 21 let a 4 měsíce. Současné použití § 59 a § 108 by z 20 let udělalo přes 35 let. Je to otázka výkladu, ne prokázaná chyba.",
+     "text_en": "§ 43, § 59 and § 108: The Code does not say in which order the raises apply or whether they add up. If both § 43 and § 59 are used, an upper limit of 12 years becomes 20 years or 21 years and 4 months, depending on the order. Applying § 59 and § 108 together would turn 20 years into more than 35. A question of interpretation, not a proven error.",
+     "verdict_reason": "§ 43 odst. 1, § 59 a § 108 na sebe neodkazují; pořadí ani sčítání neřeší žádné jiné ustanovení. Slova „ani po tomto zvýšení“ v § 43 míří jen na zvýšení podle § 43. Praxe zvýšení podle § 59 i § 108 zároveň nemusí připouštět, text ho ale nevylučuje."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "§ 14 odst. 2: Přečinem je každý nedbalostní čin bez ohledu na sazbu, i 8 až 15 let podle § 282 odst. 2 při hrubé nedbalosti. To otevírá domácí vězení a obecně prospěšné práce. Důsledek jasného pravidla, ne chyba.",
+     "text_en": "§ 14(2): Every negligent offence is a misdemeanour whatever its range, even 8 to 15 years under § 282(2) in case of gross negligence. This opens house arrest and community service. A consequence of a clear rule, not an error.",
+     "verdict_reason": "§ 14 odst. 2 zahrnuje „všechny nedbalostní trestné činy“ bez ohledu na sazbu a § 282 odst. 2 trestá i hrubou nedbalost. § 60 odst. 1 a § 62 odst. 1 žádají jen přečin."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "§ 34: U činů s horní hranicí nad 15 let je promlčecí doba (15 let) kratší než nejvyšší trest. Neplatí to jen pro vraždu, činy s možností výjimečného trestu a činy při privatizaci, kde činí 30 let. Volba zákonodárce.",
+     "text_en": "§ 34: For offences with an upper limit above 15 years, the limitation period (15 years) is shorter than the maximum sentence. The only exceptions are murder, offences open to an exceptional sentence and offences in privatisation projects, where it is 30 years. A choice of the legislator.",
+     "verdict_reason": "§ 34 odst. 1 písm. b) dává 15 let všem činům se sazbou od deseti let; výjimky jsou jen v písm. a). Doplněn třetí případ z písmene a), privatizační projekty."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "§ 88 odst. 2: Třicetiletý výjimečný trest a doživotí mají stejnou nejkratší dobu do podmíněného propuštění, 20 let. Rozdíl zůstává v tom, že z doživotí nelze propustit opětovně (§ 91 odst. 5) a že soud u něj může rozhodnout, že se doba ve věznici se zvýšenou ostrahou nezapočítá (§ 54 odst. 4).",
+     "text_en": "§ 88(2): An exceptional sentence of 30 years and a life sentence share the same earliest release, 20 years. The difference is that release from a life sentence is not possible a second time (§ 91(5)) and that the court may decide not to count time spent in a high-security prison (§ 54(4)).",
+     "verdict_reason": "Dvě třetiny ze 30 let jsou 20 let (§ 88 odst. 2 písm. c) a stejně dlouhou dobu stanoví písmeno d) pro doživotí. Rozdíly podle § 54 odst. 4 a § 91 odst. 5 ověřeny."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "Do § 284 odst. 1 patří podle jeho slov i konopí, protože ho ustanovení nevyjímá. Neoprávněné držení nejvýše 200 g doma, je-li to víc než malé množství, by tak bylo trestnější (až 2 roky) než držení většího množství podle § 285 (až 6 měsíců). Zákon o návykových látkách přitom takové držení v § 39 odst. 2 označuje za přestupek; § 285 má tedy zřejmě být zvláštní úpravou, text to ale neříká. Tentýž rozpor našlo nezávisle i čtení zákona v tomto projektu.",
+     "text_en": "By its words § 284(1) covers cannabis too, because it does not exempt it. Unlawful possession of at most 200 g at home, if more than a small amount, would thus be punished more severely (up to 2 years) than possession of more under § 285 (up to 6 months). Yet § 39(2) of the Addictive Substances Act treats it as an administrative offence, so § 285 is apparently meant as the special rule; the text does not say so. The reading stage of this project found the same conflict independently.",
+     "verdict_reason": "§ 284 odst. 1 trestá „omamnou nebo psychotropní látku“ bez výjimky. Zákon č. 167/1998 Sb. v § 39 odst. 2 písm. a) totéž jednání (nad 100 g doma) označuje za přestupek, takže § 284 použít zřejmě neměl. Výslovné vyloučení v trestním zákoníku ale chybí."
+    }
+   ],
+   "doubtful": [
+    {
+     "verdict": "doubtful",
+     "nature": "open_question",
+     "text_cs": "§ 54 odst. 1 a § 55 odst. 1: Podle slov definice je každý trest nad 20 do 30 let výjimečný. Zákon ale vedle něj počítá s tresty nad 20 let podle § 59 a § 108 a v § 55 odst. 1 je uvádí zvlášť, takže za výjimečné je spíš nepovažuje. Na tom závisí promlčení výkonu trestu (30, nebo 20 let) i zahlazení odsouzení (15, nebo 10 let).",
+     "text_en": "§ 54(1) and § 55(1): By the words of the definition every sentence over 20 and up to 30 years is exceptional. Yet the Code also provides for sentences over 20 years under § 59 and § 108 and lists them separately in § 55(1), so it probably does not regard them as exceptional. The label decides when execution becomes time-barred (30 or 20 years) and when the conviction can be expunged (15 or 10 years).",
+     "verdict_reason": "Definice v § 54 odst. 1 opravdu žádnou výjimku nemá. § 55 odst. 1 však vedle sebe staví zvýšení podle § 59 a 108 a výjimečný trest jako různé případy a výjimečný trest lze uložit jen tam, kde to zákon u daného činu dovoluje (§ 54 odst. 1 věta druhá). Rozumné čtení proto zvýšený trest za výjimečný nepovažuje a otázka je tím z větší části vyřešena."
+    }
+   ],
+   "rejected": [
+    {
+     "verdict": "rejected",
+     "nature": "open_question",
+     "text_cs": "§ 43 odst. 1 a 2: Byl-li dřívější trest delší než 20 let podle § 59 nebo § 108, nemůže být souhrnný trest zároveň do stropu 20 let i ne mírnější než dřívější, ledaže se zvýšení použije znovu. Krajní případ.",
+     "text_en": "§ 43(1) and (2): If the earlier sentence exceeded 20 years under § 59 or § 108, a cumulative sentence cannot both respect the cap of 20 years and be no milder than the earlier one, unless the raise is applied again. A corner case.",
+     "verdict_reason": "Rozpor nenastane. Souhrnný trest se ukládá znovu za všechny sbíhající se činy, tedy i za ten, pro který byl dřívější trest zvýšen. § 59 nebo § 108 se proto použije znovu (§ 108 dokonce povinně) a jeho odstavec 2 dovoluje překročit 20 let. Strop v § 43 odst. 1 platí jen pro zvýšení podle § 43."
+    }
+   ]
+  },
+  {
+   "id": "ustava",
+   "act": "1/1993 Sb.",
+   "title_cs": "Ústava České republiky",
+   "title_en": "Constitution of the Czech Republic",
+   "summary_cs": "Kvora a většiny v obou komorách, cesta zákona včetně veta, sestavování vlády a rozpuštění Sněmovny, volba prezidenta, zastupování prezidenta a vstup stran do Sněmovny.",
+   "summary_en": "Quorums and majorities in both chambers, the path of a law including the veto, forming a government and dissolving the Chamber, presidential elections, standing in for the president, and the entry of parties into the Chamber.",
+   "sections": [
+    "čl. 16",
+    "čl. 17",
+    "čl. 25",
+    "čl. 33",
+    "čl. 34",
+    "čl. 35",
+    "čl. 39",
+    "čl. 40",
+    "čl. 42",
+    "čl. 46",
+    "čl. 47",
+    "čl. 48",
+    "čl. 50",
+    "čl. 51",
+    "čl. 56",
+    "čl. 62",
+    "čl. 63",
+    "čl. 66",
+    "čl. 68",
+    "čl. 72",
+    "čl. 73"
+   ],
+   "theorems": [
+    {
+     "name": "CzLaw.Rules.Constitution.chamber_minimum",
+     "statement_cs": "Nejmenší počet poslanců, kteří mohou něco schválit: 34 pro běžný zákon (při 67 přítomných), 101 pro nadpoloviční většinu všech, 120 pro ústavní zákon.",
+     "statement_en": "The smallest number of deputies who can adopt something: 34 for an ordinary law (with 67 present), 101 for an absolute majority, 120 for a constitutional law.",
+     "quote": "Komory jsou způsobilé se usnášet za přítomnosti alespoň jedné třetiny svých členů.",
+     "path": "norma/hlava_2/cl_39/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.senate_minimum",
+     "statement_cs": "V Senátu stačí 14 hlasů pro běžné usnesení, 17 pro ústavní zákon a 41 pro nadpoloviční většinu všech senátorů, například pro vyhlášení válečného stavu.",
+     "statement_en": "In the Senate 14 votes are enough for an ordinary resolution, 17 for a constitutional law and 41 for an absolute majority of all senators, for example to declare a state of war.",
+     "quote": "je třeba souhlasu třípětinové většiny všech poslanců a třípětinové většiny přítomných senátorů",
+     "path": "norma/hlava_2/cl_39/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.opponent_makes_quorum",
+     "statement_cs": "Hlasuje-li 34 poslanců pro a 32 proti, nic se nepřijme, protože jich je v sále málo. Přijde-li jeden další odpůrce, zákon projde.",
+     "statement_en": "With 34 deputies for and 32 against, nothing is adopted because too few are present. If one more opponent comes, the law passes.",
+     "quote": "Komory jsou způsobilé se usnášet za přítomnosti alespoň jedné třetiny svých členů.",
+     "path": "norma/hlava_2/cl_39/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.boycott_works_iff",
+     "statement_cs": "Odpůrci mohou běžný zákon zmařit odchodem ze sálu právě tehdy, má-li nejvýše 66 zastánců.",
+     "statement_en": "Opponents can defeat an ordinary law by leaving the room exactly if it has at most 66 supporters.",
+     "quote": "K přijetí usnesení komory je třeba souhlasu nadpoloviční většiny přítomných poslanců nebo senátorů, nestanoví-li Ústava jinak.",
+     "path": "norma/hlava_2/cl_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.ordinary_process_ends",
+     "statement_cs": "O běžném návrhu zákona je rozhodnuto nejpozději po šesti krocích, ať komory a prezident udělají cokoli.",
+     "statement_en": "An ordinary bill is decided after at most six steps, whatever the chambers and the president do.",
+     "quote": "Návrh zákona je přijat, schválí-li jej Sněmovna nadpoloviční většinou všech poslanců.",
+     "path": "norma/cast_12/par_97/odst_5",
+     "act": "90/1995"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.both_chambers_can_loop",
+     "statement_cs": "Ústavní nebo volební zákon může mezi komorami kolovat libovolněkrát. Počet kol neomezuje Ústava ani jednací řád, jen konec volebního období.",
+     "statement_en": "A constitutional or electoral bill can go back and forth between the chambers any number of times. Neither the Constitution nor the Rules of Procedure limit the rounds; only the end of the term does.",
+     "quote": "Vysloví-li Sněmovna s návrhem zákona souhlas, zašle se návrh zákona Senátu",
+     "path": "norma/cast_12/par_97/odst_7",
+     "act": "90/1995"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.process_no_deadlock",
+     "statement_cs": "Zákonodárný proces nemá slepou uličku: z každé nerozhodnuté fáze vede další krok.",
+     "statement_en": "The legislative process has no dead end: every undecided stage has a next step.",
+     "quote": "Senát svým usnesením návrh zákona schválí nebo zamítne nebo vrátí Poslanecké sněmovně s pozměňovacími návrhy anebo vyjádří vůli nezabývat se jím.",
+     "path": "norma/hlava_2/cl_46/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.override_needs_101",
+     "statement_cs": "K přehlasování Senátu i prezidentova veta je třeba aspoň 101 hlasů a tolik také stačí.",
+     "statement_en": "Overriding the Senate or a presidential veto takes at least 101 votes, and that many are enough.",
+     "quote": "Jestliže Poslanecká sněmovna setrvá na vráceném zákonu nadpoloviční většinou všech poslanců, zákon se vyhlásí.",
+     "path": "norma/hlava_2/cl_50/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.senate_version_is_cheaper",
+     "statement_cs": "Vrátí-li Senát zákon s úpravami, může jeho verzi přijmout už 34 poslanců, kdežto původní verze Sněmovny potřebuje 101.",
+     "statement_en": "If the Senate returns a bill with amendments, 34 deputies can adopt its version, while the Chamber's own version needs 101.",
+     "quote": "hlasuje o něm Poslanecká sněmovna ve znění schváleném Senátem. Jejím usnesením je návrh zákona přijat.",
+     "path": "norma/hlava_2/cl_47/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.constitutional_law_needs",
+     "statement_cs": "Žádnou cestou nevznikne ústavní zákon bez aspoň 120 poslanců a 17 senátorů.",
+     "statement_en": "No route leads to a constitutional law without at least 120 deputies and 17 senators.",
+     "quote": "K přijetí ústavního zákona a souhlasu k ratifikaci mezinárodní smlouvy uvedené v čl. 10a odst. 1 je třeba souhlasu třípětinové většiny všech poslanců",
+     "path": "norma/hlava_2/cl_39/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.constitutional_no_veto_no_silence",
+     "statement_cs": "Ústavní zákon nemůže prezident vrátit a nepřijme se ani mlčením Senátu; běžný zákon mlčením Senátu přijat je.",
+     "statement_en": "The president cannot return a constitutional law, and the silence of the Senate does not adopt it; an ordinary law is adopted by silence.",
+     "quote": "Prezident republiky má právo vrátit přijatý zákon s výjimkou zákona ústavního",
+     "path": "norma/hlava_2/cl_50/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.formation_can_loop",
+     "statement_cs": "Jmenování vlády a odepření důvěry se mohou opakovat bez omezení. Po třetím neúspěchu Ústava rozpuštění Sněmovny dovoluje, ale nepřikazuje.",
+     "statement_en": "Appointing a government and refusing it confidence can repeat without limit. After the third failure the Constitution allows the Chamber to be dissolved but does not require it.",
+     "quote": "Jestliže ani takto jmenovaná vláda nezíská důvěru Poslanecké sněmovny, jmenuje prezident republiky předsedu vlády na návrh předsedy Poslanecké sněmovny.",
+     "path": "norma/hlava_3/cl_68/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.formation_no_deadlock",
+     "statement_cs": "Při sestavování vlády nikdy nenastane stav, ze kterého by nevedl žádný dovolený krok, ani v posledních třech měsících volebního období.",
+     "statement_en": "Forming a government never reaches a state with no permitted step, not even in the last three months of the term.",
+     "quote": "Předsedu vlády jmenuje prezident republiky a na jeho návrh jmenuje ostatní členy vlády",
+     "path": "norma/hlava_3/cl_68/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.formation_exits",
+     "statement_cs": "Z opakovaných neúspěchů vedou v modelu během volebního období jen tři cesty: vyslovení důvěry, rozpuštění prezidentem po třech neúspěších, nebo rozpuštění na návrh 120 poslanců. Ostatní důvody rozpuštění podle čl. 35 odst. 1 tu nejsou.",
+     "statement_en": "Within the term the model has only three ways out of repeated failures: a vote of confidence, dissolution by the president after three failures, or dissolution proposed by 120 deputies. The other grounds for dissolution in Art. 35(1) are not included here.",
+     "quote": "navrhne-li mu to Poslanecká sněmovna usnesením, s nímž vyslovila souhlas třípětinová většina všech poslanců",
+     "path": "norma/hlava_2/cl_35/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.ban_no_dissolution",
+     "statement_cs": "V posledních třech měsících volebního období nevede k rozpuštění Sněmovny žádná posloupnost kroků.",
+     "statement_en": "In the last three months of the term no sequence of steps leads to a dissolution.",
+     "quote": "Poslaneckou sněmovnu nelze rozpustit tři měsíce před skončením jejího volebního období.",
+     "path": "norma/hlava_2/cl_35/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.president_waits_for_three",
+     "statement_cs": "Z důvodu odepřené důvěry může prezident Sněmovnu rozpustit až po třech jmenováních a třech neúspěšných hlasováních.",
+     "statement_en": "On the ground of refused confidence the president can dissolve the Chamber only after three appointments and three failed votes.",
+     "quote": "Poslanecká sněmovna nevyslovila důvěru nově jmenované vládě, jejíž předseda byl prezidentem republiky jmenován na návrh předsedy Poslanecké sněmovny",
+     "path": "norma/hlava_2/cl_35/odst_1/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.third_refusal_bounds",
+     "statement_cs": "Samotná hlasování o třech vládách zaberou nejvýše 90 dnů. Celková doba ale omezena není, protože pro jmenování premiéra Ústava lhůtu nemá.",
+     "statement_en": "The votes on three governments take at most 90 days. The whole has no limit, because the Constitution sets no deadline for appointing a prime minister.",
+     "quote": "Vláda předstoupí do třiceti dnů po svém jmenování před Poslaneckou sněmovnu a požádá ji o vyslovení důvěry.",
+     "path": "norma/hlava_3/cl_68/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.confidence_asymmetry",
+     "statement_cs": "Vládu může uvést do úřadu 34 poslanců, k jejímu svržení je ale třeba 101. Když sama požádá o důvěru a dostane 100 hlasů z 200, padne.",
+     "statement_en": "34 deputies can put a government in office, but it takes 101 to bring it down. If it asks for confidence itself and gets 100 votes of 200, it falls.",
+     "quote": "K přijetí návrhu je třeba souhlasu nadpoloviční většiny všech poslanců.",
+     "path": "norma/hlava_3/cl_72/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.overthrow_without_election",
+     "statement_cs": "Se 101 až 119 hlasy lze vládu svrhnout, ale předčasné volby si Sněmovna vynutit nemůže.",
+     "statement_en": "With 101 to 119 votes the Chamber can overthrow the government but cannot force an early election.",
+     "quote": "třípětinová většina všech poslanců",
+     "path": "norma/hlava_2/cl_35/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.dissolution_ban",
+     "statement_cs": "Prezident musí Sněmovnu rozpustit právě tehdy, navrhne-li to aspoň 120 poslanců a nejde o poslední tři měsíce období. Jinak jen může, nebo nesmí.",
+     "statement_en": "The president must dissolve the Chamber exactly if at least 120 deputies propose it and it is not within the last three months of the term. Otherwise the president merely may, or may not.",
+     "quote": "Prezident republiky Poslaneckou sněmovnu rozpustí",
+     "path": "norma/hlava_2/cl_35/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.days_without_chamber",
+     "statement_cs": "Po rozpuštění může být země bez zasedající Sněmovny nejvýše 90 dnů, po běžném konci volebního období nejvýše 30 dnů.",
+     "statement_en": "After a dissolution the country can be without a sitting Chamber for at most 90 days, after an ordinary end of term for at most 30.",
+     "quote": "Byla-li Poslanecká sněmovna rozpuštěna, konají se volby do šedesáti dnů po jejím rozpuštění.",
+     "path": "norma/hlava_2/cl_17/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.emergency_gap",
+     "statement_cs": "Souhlas s prodloužením nouzového stavu nemá kdo dát právě v době mezi běžným koncem volebního období a první schůzí nové Sněmovny. Senát zastupuje jen rozpuštěnou Sněmovnu.",
+     "statement_en": "Nobody can consent to prolonging a state of emergency exactly between the ordinary end of the term and the first session of the new Chamber. The Senate stands in only for a dissolved Chamber.",
+     "quote": "V době, kdy je Poslanecká sněmovna rozpuštěna, přísluší Senátu",
+     "path": "norma/cl_11",
+     "act": "110/1998"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.vacancy_window",
+     "statement_cs": "Uvolní-li se úřad prezidenta, lhůty na sebe přesně navazují bez rezervy: využije-li předseda Senátu všech 10 dnů, zbývá pro začátek volby jediný den.",
+     "statement_en": "If the presidency falls vacant, the deadlines meet with no slack: if the Speaker of the Senate uses all 10 days, a single day is left for the election to begin.",
+     "quote": "vyhlásí předseda Senátu volbu prezidenta republiky nejpozději do deseti dnů poté a zároveň nejpozději osmdesát dnů před jejím konáním",
+     "path": "norma/hlava_3/cl_56/odst_8"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.vacancy_friday",
+     "statement_cs": "Volby začínají v pátek, a proto se všech 10 dnů dá využít jen tehdy, uvolnil-li se úřad v sobotu. Bezpečně stačí vyhlásit volbu do 4 dnů, do 5 už ne vždy.",
+     "statement_en": "Elections begin on a Friday, so all 10 days are usable only if the office fell vacant on a Saturday. Calling the election within 4 days is always safe, within 5 not always.",
+     "quote": "Na území České republiky se volby konají ve 2 dnech, kterými jsou pátek a sobota.",
+     "path": "norma/cast_1/par_2/odst_2",
+     "act": "88/2024"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.ordinary_window",
+     "statement_cs": "Zákon o volbě prezidenta zužuje ústavní okno na 44 až 60 dnů před koncem období. Každý den v týdnu v něm připadne aspoň na dvě data.",
+     "statement_en": "The act on presidential elections narrows the constitutional window to 44 to 60 days before the end of the term. Every weekday falls on at least two dates in it.",
+     "quote": "aby se případné druhé kolo volby prezidenta konalo nejpozději 30 dnů před uplynutím volebního období úřadujícího prezidenta republiky",
+     "path": "norma/cast_1/hlava_1/par_3/odst_1",
+     "act": "275/2012"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.secondRound_two",
+     "statement_cs": "Kandidují-li aspoň dva lidé a nikdo neodstoupí, postoupí do druhého kola vždy aspoň dva, ať hlasy dopadnou jakkoli. Při shodě jich může být i víc.",
+     "statement_en": "With at least two candidates and no withdrawals, at least two always reach the second round, however the votes fall. With ties there can be more.",
+     "quote": "nejsou-li takoví kandidáti alespoň dva, postupují i kandidáti, kteří obdrželi druhý nejvyšší počet platných hlasů oprávněných voličů",
+     "path": "norma/hlava_3/cl_56/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.second_round_two_candidates",
+     "statement_cs": "Ze dvou kandidátů je ve druhém kole jeden zvolen právě tehdy, nemají-li stejně hlasů. Při shodě se vyhlašuje nová volba.",
+     "statement_en": "Of two candidates in the second round one is elected exactly if their votes differ. A tie leads to a new election.",
+     "quote": "Je-li takových kandidátů více, prezident republiky není zvolen a do deseti dnů se vyhlásí nová volba prezidenta republiky.",
+     "path": "norma/hlava_3/cl_56/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.holder_none_iff",
+     "statement_cs": "Bez prezidenta nemá šest skupin jeho pravomocí komu připadnout: jmenování vedení Nejvyššího soudu, milosti, vracení zákonů, jejich podpis, vedení NKÚ a jmenování generálů. Skončí-li Sněmovna až po uvolnění úřadu, přibude k nim sedm dalších.",
+     "statement_en": "Without a president, six groups of powers pass to nobody: heads of the Supreme Court, pardons, returning laws, signing them, heads of the Supreme Audit Office, and generals. If the Chamber ends after the office fell vacant, seven more join them.",
+     "quote": "přísluší výkon funkcí podle čl. 63 odst. 1 písm. a) až e) a h) až k) a čl. 63 odst. 2 předsedovi vlády",
+     "path": "norma/hlava_3/cl_66"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.order_of_vacancy_and_dissolution_matters",
+     "statement_cs": "Záleží na pořadí. Je-li Sněmovna rozpuštěna dřív, než se uvolní úřad prezidenta, jmenuje vládu předseda Senátu. V opačném pořadí text neurčuje nikoho.",
+     "statement_en": "The order matters. If the Chamber is dissolved before the presidency falls vacant, the Speaker of the Senate appoints the government. In the reverse order the text names nobody.",
+     "quote": "uvolní-li se úřad prezidenta republiky v době, kdy je Poslanecká sněmovna rozpuštěna, přísluší výkon těchto funkcí předsedovi Senátu",
+     "path": "norma/hlava_3/cl_66"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.speaker_proposes_and_appoints",
+     "statement_cs": "Bez prezidenta jmenuje předsedu vlády předseda Sněmovny, při třetím pokusu na svůj vlastní návrh. Odmítne-li Sněmovna i tuto vládu, může ji sám rozpustit.",
+     "statement_en": "Without a president the Speaker of the Chamber appoints the prime minister, at the third attempt on his own proposal. If the Chamber refuses that government too, he can dissolve it himself.",
+     "quote": "výkon funkcí prezidenta republiky podle čl. 62 písm. a) až e) a k)",
+     "path": "norma/hlava_3/cl_66"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.coalition_penalty",
+     "statement_cs": "Tři strany spojené v koalici mohou s 10,8 % hlasů propadnout, i když samostatná strana vstoupí do Sněmovny s 5 %.",
+     "statement_en": "Three parties in a coalition can miss the Chamber with 10.8% of the votes, although a single party enters with 5%.",
+     "quote": "které koalice složené ze 3 a více politických stran, popřípadě politických hnutí získaly méně než 11 procent z celkového počtu platných hlasů",
+     "path": "norma/cast_1/oddil_2/par_49/odst_1/pism_c",
+     "act": "247/1995"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.two_reductions_may_fail",
+     "statement_cs": "Dvojí snížení volební hranice nemusí stačit: má-li jedna strana 92 % a čtyři další po 2 %, zůstane i při 3 % ve hře jediná.",
+     "statement_en": "Lowering the electoral threshold twice may not be enough: if one party has 92% and four others 2% each, only one is left even at 3%.",
+     "quote": "sníží Český statistický úřad hranici o další procento",
+     "path": "norma/cast_1/oddil_2/par_49/odst_5",
+     "act": "247/1995"
+    },
+    {
+     "name": "CzLaw.Rules.Constitution.overflow_bounded",
+     "statement_cs": "Dělení volebním číslem nikdy nerozdá v prvním skrutiniu víc než o dva a ve druhém víc než o jeden mandát navíc, pokud nejde o nepatrné počty hlasů. S tím počítá i § 51 odst. 4.",
+     "statement_en": "Dividing by the quota never gives out more than two seats too many in the first scrutiny and one in the second, tiny numbers of votes aside. § 51(4) relies on exactly that.",
+     "quote": "Bylo-li takto přikázáno o jeden mandát více, než se mělo podle odstavce 2 přikázat, odečte se přebývající mandát",
+     "path": "norma/cast_1/oddil_2/par_51/odst_4",
+     "act": "247/1995"
+    }
+   ],
+   "assumptions_cs": "Kdo je přítomen a nehlasuje pro, počítá se jako hlas proti. Zákonodárný proces a sestavování vlády jsou zjednodušené přechodové systémy: obsahují jen kroky uvedené v definicích. Předpokládáme, že Senát vrací ústavní zákon s úpravami stejnou většinou, jakou ho schvaluje, že jeho zamítnutím takový návrh končí a že o přehlasování Senátu ani o mlčení Senátu u těchto zákonů nejde. Počítání neúspěšných vlád začíná znovu po volbách a po pádu vlády, která důvěru měla; čtvrtý a další pokus bereme jako dovolený. V přechodovém systému vlády prezident rozpouští Sněmovnu jen po trojím odepření důvěry; ostatní důvody z čl. 35 jsou v samostatném pravidle. Každé hlasování o důvěře, které neskončí jejím vyslovením, bereme jako odepření. Volby a skrutinia: jen hranice pro vstup, postup do druhého kola a počet přidělených mandátů, ne přidělování kandidátům, odstoupení kandidátů ani losování. Vynechali jsme soudní přezkum, ústavní žalobu, neschopnost prezidenta úřad vykonávat a podrobnosti krizových stavů. Věta o modelu není právní rada.",
+   "assumptions_en": "Whoever is present and does not vote for counts as a vote against. The legislative process and the forming of a government are simplified transition systems that contain only the steps given in the definitions. We assume that the Senate returns a constitutional bill with amendments by the same majority by which it approves one, that its rejection ends such a bill, and that for these laws the Senate can be neither overridden nor deemed to consent by silence. The count of failed governments restarts after an election and after the fall of a government that had confidence; a fourth and further attempt is taken as allowed. In the transition system for governments the president dissolves the Chamber only after three refusals; the other grounds of Art. 35 are in a separate rule. Every confidence vote that does not grant confidence counts as a refusal. Elections: only the entry thresholds, the way to the second round and the number of seats given out, not the assignment to candidates, withdrawals or drawing lots. Left out: judicial review, impeachment, the inability of a president to hold office, and the details of states of crisis. A theorem about the model is not legal advice.",
+   "findings": [
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Čl. 66: Uvolní-li se nejdřív úřad prezidenta a Sněmovna je rozpuštěna až potom, text neurčuje, kdo jmenuje vládu, přijme její demisi nebo jmenuje ústavní soudce. Předseda Sněmovny rozpuštěním ztratí mandát (čl. 25 písm. e) a předseda Senátu nastupuje podle slov Ústavy jen tehdy, byla-li Sněmovna rozpuštěna už v okamžiku uvolnění úřadu. Totéž platí po běžném konci volebního období do zvolení nového předsedy. Nová Sněmovna se sejde i bez svolání (čl. 34 odst. 1). Mezera v textu; podle smyslu by zřejmě nastoupil předseda Senátu. Nezávisle ji našlo i čtení Ústavy v tomto projektu.",
+     "text_en": "Art. 66: If the presidency falls vacant first and the Chamber is dissolved afterwards, the text does not say who appoints a government, accepts its resignation or appoints constitutional judges. The Speaker of the Chamber loses his seat through the dissolution (Art. 25(e)), and by its words the Constitution calls on the Speaker of the Senate only if the Chamber was already dissolved when the office fell vacant. The same holds after an ordinary end of term until a new Speaker is elected. The new Chamber meets even if nobody convenes it (Art. 34(1)). A gap in the text; by its purpose the Speaker of the Senate would probably step in. The reading stage of this project found it independently.",
+     "verdict_reason": "Čl. 66 váže nástup předsedy Senátu jen na uvolnění úřadu „v době, kdy je Poslanecká sněmovna rozpuštěna“. Zákon č. 90/1995 Sb. bývalému předsedovi Sněmovny ponechává jen svolání ustavující schůze (§ 22 odst. 3), ne funkce prezidenta. Tvrzení o svolání bylo přehnané: Sněmovna se podle čl. 34 odst. 1 sejde i sama."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Čl. 33 Ústavy a čl. 11 ústavního zákona č. 110/1998 Sb.: Senát zastupuje Sněmovnu jen po rozpuštění. Skončí-li volební období běžně, může až 30 dnů trvat, než se nová Sněmovna sejde, a v té době nemá kdo dát souhlas s prodloužením nouzového stavu ani přijmout naléhavé zákonné opatření. Prezident může mezeru zkrátit dřívějším svoláním a stará Sněmovna může dát souhlas předem.",
+     "text_en": "Art. 33 of the Constitution and Art. 11 of Constitutional Act No. 110/1998: The Senate stands in for the Chamber only after a dissolution. If the term ends in the ordinary way, up to 30 days can pass before the new Chamber meets, and in that time nobody can consent to prolonging a state of emergency or adopt an urgent statutory measure. The president can shorten the gap by convening the Chamber sooner, and the old Chamber can consent in advance.",
+     "verdict_reason": "Čl. 33 odst. 1 mluví jen o „rozpuštění“ a čl. 11 ústavního zákona č. 110/1998 Sb. o době, kdy je Sněmovna „rozpuštěna“; zánik uplynutím období Ústava odlišuje (čl. 34 odst. 4). Mandáty zanikají (čl. 25 písm. b) a schůze se koná až do 30 dnů po volbách."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Čl. 68 odst. 4: Ústava neříká, co následuje, když důvěru nezíská ani třetí vláda a prezident Sněmovnu nerozpustí. Nestanoví ani lhůtu pro jmenování předsedy vlády. Vláda v demisi tak může vládnout až do konce volebního období, nenavrhne-li rozpuštění 120 poslanců. Známá otevřená otázka, ne chyba.",
+     "text_en": "Art. 68(4): The Constitution does not say what follows if the third government is refused too and the president does not dissolve the Chamber. Nor does it set a deadline for appointing a prime minister. A resigned government can thus stay until the end of the term, unless 120 deputies propose a dissolution. A known open question, not an error.",
+     "verdict_reason": "Čl. 35 odst. 1 zní „může“, čl. 68 končí třetím pokusem a lhůtu pro jmenování předsedy vlády neobsahuje. Čl. 62 písm. d) drží vládu v demisi „až do jmenování nové vlády“. Politická a ústavněprávní pojistka (čl. 35 odst. 2) existuje, ale jen z vůle 120 poslanců."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Čl. 66: V době bez prezidenta zastává předseda Sněmovny tři role zároveň: navrhuje předsedu vlády (čl. 68 odst. 4), jmenuje ho a může Sněmovnu rozpustit. Pojistka, kterou má třetí pokus přinést, tím odpadá. Zvláštnost uspořádání, ne rozpor v textu.",
+     "text_en": "Art. 66: While there is no president, the Speaker of the Chamber holds three roles at once: he proposes the prime minister (Art. 68(4)), appoints him and may dissolve the Chamber. The check that the third attempt is meant to provide disappears. A peculiarity of the design, not a contradiction.",
+     "verdict_reason": "Čl. 66 svěřuje předsedovi Sněmovny funkce podle čl. 62 písm. a) a c) a čl. 68 odst. 4 mu ponechává návrh. Nejde o mezeru, text je úplný; povaha proto opravena na volbu ústavodárce."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Čl. 51 a čl. 66: Zákony podepisuje také prezident, ale v době bez prezidenta tuto pravomoc nikdo nepřebírá. Ústava ani neříká, co se stane, když prezident zákon nepodepíše a nevrátí ho do 15 dnů. Zda je podpis podmínkou vyhlášení, je otevřená otázka.",
+     "text_en": "Art. 51 and Art. 66: Laws are also signed by the president, but nobody takes over this power while there is none. Nor does the Constitution say what happens if the president neither signs a law nor returns it within 15 days. Whether the signature is a condition of promulgation is an open question.",
+     "verdict_reason": "Čl. 66 přenáší z čl. 62 jen písmena a) až e) a k); podpis zákonů je v písmenu i). Čl. 50 a 51 následek nečinnosti nestanoví a § 98 zákona č. 90/1995 Sb. také ne. Praxe zákony bez podpisu prezidenta vyhlašuje (z paměti), text o tom mlčí."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Čl. 40 a čl. 46 až 48: U zákonů, které musí schválit obě komory, Ústava výslovně nevylučuje pravidla o mlčení Senátu a o přehlasování 101 poslanci. Vyplývá to až ze smyslu čl. 40; jednací řád Senátu (§ 113) výslovně zakazuje jen návrh, aby se Senát zákonem nezabýval. Jednací řád Sněmovny (§ 97 odst. 7) dovoluje posílat návrh Senátu opakovaně, bez omezení počtu kol.",
+     "text_en": "Art. 40 and Arts. 46 to 48: For laws that both chambers must approve, the Constitution does not expressly exclude the rules on the silence of the Senate and on being overridden by 101 deputies. This follows only from the purpose of Art. 40; the Senate's Rules of Procedure (§ 113) expressly bar only a motion not to deal with the bill. The Chamber's Rules of Procedure (§ 97(7)) allow the bill to be sent to the Senate again and again without a limit on the rounds.",
+     "verdict_reason": "Čl. 46 odst. 3, čl. 47 a 48 mluví obecně o „návrhu zákona“ a § 97 odst. 2 zákona č. 90/1995 Sb. výjimku také nemá. Jen vyjádření vůle nezabývat se vylučuje výslovně § 113 zákona č. 107/1999 Sb. Čl. 40 ale žádá, aby zákon „byl schválen“ oběma komorami, takže výsledek je málo sporný."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Čl. 56 odst. 7 a 8: Desetidenní lhůta pro vyhlášení volby po uvolnění úřadu je zčásti jen zdánlivá. Volba se musí konat do 90 dnů, vyhlášena musí být nejméně 80 dnů předem a začíná v pátek. Podle toho, na který den v týdnu uvolnění připadlo, zbývá na vyhlášení 4 až 10 dnů. Důsledek souběhu tří lhůt, ne chyba.",
+     "text_en": "Art. 56(7) and (8): The ten-day deadline for calling an election after a vacancy is partly an illusion. The election must take place within 90 days, must be called at least 80 days ahead and begins on a Friday. Depending on the weekday of the vacancy, 4 to 10 days are left for calling it. A consequence of three deadlines meeting, not an error.",
+     "verdict_reason": "Výpočet ověřen pro všech sedm dnů: nejpozdější pátek leží 84 až 90 dnů po uvolnění úřadu, od něj se odečítá 80 dnů. Dnem voleb je první den na území republiky (§ 2 odst. 4 zákona č. 88/2024 Sb.), předpoklad modelu je tedy v zákoně. Jde o důsledek, ne o otevřenou otázku."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Zákon č. 247/1995 Sb., § 49 odst. 4 a 5: Pokud nepostoupí aspoň dvě strany, hranice se sníží o procento a pak „o další procento“. Doslova jde o dvě snížení a zákon neřeší, co když nestačí ani to. Opakované snižování by nakonec dvě strany pustilo vždy, zákon ho ale nezmiňuje. V praxi téměř nemožný případ.",
+     "text_en": "Act No. 247/1995, § 49(4) and (5): If fewer than two parties get through, the threshold falls by one per cent and then \"by a further per cent\". Literally that is two reductions, and the act does not say what happens if they are not enough. Repeated lowering would always let two parties in eventually, but the act does not mention it. A nearly impossible case in practice.",
+     "verdict_reason": "§ 49 odst. 4 stanoví jedno snížení a odst. 5 „o další procento“; opakování neuvádí ani on, ani § 50. Čtení, že se odst. 5 použije opakovaně, je rozumné, ale není napsáno."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Čl. 39: Běžný zákon může při nejnižší účasti schválit 34 poslanců a 14 senátorů. V Senátu stačí na ústavní zákon 17 hlasů, tedy méně než na vyhlášení válečného stavu (41). Nízké kvorum navíc zvýhodňuje odpůrce, kteří nepřijdou. Důsledek zvolených většin, ne chyba.",
+     "text_en": "Art. 39: At the lowest attendance, 34 deputies and 14 senators can pass an ordinary law. In the Senate 17 votes suffice for a constitutional law, fewer than for declaring a state of war (41). The low quorum also favours opponents who stay away. A consequence of the chosen majorities, not an error.",
+     "verdict_reason": "Čísla souhlasí s čl. 39 odst. 1 až 4: třetina z 200 je 67 a z 81 je 27 přítomných, z toho nadpoloviční většina 34 a 14, tři pětiny z 27 dávají 17."
+    }
+   ],
+   "doubtful": [],
+   "rejected": []
+  },
+  {
+   "id": "zakonik-prace",
+   "act": "262/2006 Sb.",
+   "title_cs": "Zákoník práce",
+   "title_en": "Labour Code",
+   "summary_cs": "Výpovědní a ochranná doba, odstupné, hromadné propouštění, zkušební doba, smlouvy na dobu určitou, pracovní doba, odpočinek, přesčasy, dovolená a dohody mimo pracovní poměr jako spustitelná pravidla s dokázanými vlastnostmi.",
+   "summary_en": "Notice and protected periods, severance pay, collective redundancies, probation, fixed-term contracts, working time, rest, overtime, leave and agreements outside employment as executable rules with proved properties.",
+   "sections": [
+    "§ 35",
+    "§ 39",
+    "§ 50",
+    "§ 51",
+    "§ 51a",
+    "§ 52",
+    "§ 53",
+    "§ 54",
+    "§ 55",
+    "§ 62",
+    "§ 67",
+    "§ 68",
+    "§ 75",
+    "§ 76",
+    "§ 77",
+    "§ 83",
+    "§ 88",
+    "§ 90",
+    "§ 92",
+    "§ 93",
+    "§ 212",
+    "§ 213",
+    "§ 216",
+    "§ 223",
+    "§ 271ca",
+    "§ 350a"
+   ],
+   "theorems": [
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_1_nebo_2",
+     "statement_cs": "Zákonná výpovědní doba je vždy jeden, nebo dva měsíce. Jeden měsíc platí jen pro výpověď zaměstnavatele podle § 52 písm. f), g) a h).",
+     "statement_en": "The statutory notice period is always one or two months. One month applies only to an employer's notice under § 52(f), (g) and (h).",
+     "quote": "Výpovědní doba činí nejméně 2 měsíce, s výjimkou výpovědi dané",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_ve_dnech",
+     "statement_cs": "Pro každé datum doručení trvá dvouměsíční výpovědní doba 60 až 63 dnů a jednoměsíční 29 až 32 dnů, včetně dne doručení.",
+     "statement_en": "For every delivery date, a two-month notice period lasts 60 to 63 days and a one-month period 29 to 32 days, counting the day of delivery.",
+     "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_krajni_hodnoty",
+     "statement_cs": "Krajní délky skutečně nastávají: doručení 31. 12. 2026 dá 60 dnů, 1. 7. 2026 dá 63 dnů.",
+     "statement_en": "The extreme lengths do occur: delivery on 31 December 2026 gives 60 days, delivery on 1 July 2026 gives 63.",
+     "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.sjednana_doba_bez_horni_meze",
+     "statement_cs": "Dohodnout lze jakkoli dlouhou výpovědní dobu, § 51 nestanoví horní mez. Pod zákonné minimum jít nelze.",
+     "statement_en": "The parties may agree on a notice period of any length; § 51 sets no upper limit. They cannot go below the statutory minimum.",
+     "quote": "Písemnou dohodou mezi zaměstnavatelem a zaměstnancem lze prodloužit výpovědní dobu nebo změnit její běh.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.pozdejsi_doruceni_neskonci_drive",
+     "statement_cs": "Později doručená výpověď nikdy neskončí pracovní poměr dříve.",
+     "statement_en": "A notice delivered later never ends the employment earlier.",
+     "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.ctyri_doruceni_jeden_konec",
+     "statement_cs": "Výpovědi doručené 28., 29., 30. a 31. prosince 2026 končí všechny 28. února 2027.",
+     "statement_en": "Notices delivered on 28, 29, 30 and 31 December 2026 all end on 28 February 2027.",
+     "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.den_navic",
+     "statement_cs": "Patnáctidenní výpovědní doba trvá včetně dne doručení přesně 15 dnů, ale dvouměsíční má o den víc než dva kalendářní měsíce.",
+     "statement_en": "A fifteen-day notice period lasts exactly 15 days including the day of delivery, but a two-month period has one day more than two calendar months.",
+     "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.ochranna_doba_skok",
+     "statement_cs": "Nemoc, která skončí den před koncem výpovědní doby, pracovní poměr neprodlouží vůbec. Trvá-li o jediný den déle, prodlouží ho o celou svou délku.",
+     "statement_en": "Sick leave that ends the day before the notice period expires does not extend the employment at all. If it lasts one day longer, it extends the employment by its whole length.",
+     "quote": "ochranná doba se do výpovědní doby nezapočítává",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_53/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.premisteni_rozpor_a_b",
+     "statement_cs": "Písmena a) a b) § 54 obě upravují přemístění zaměstnavatele a ve dvou ze čtyř možných situací dávají opačný výsledek.",
+     "statement_en": "Letters (a) and (b) of § 54 both govern relocation of the employer and give opposite results in two of the four possible situations.",
+     "quote": "pro organizační změny uvedené v § 52 písm. b); to neplatí v případě těhotné zaměstnankyně",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.premisteni_doslovne",
+     "statement_cs": "Stačí-li kterékoli písmeno § 54, zákaz výpovědi při přemístění chrání jen těhotné a rodiče, a to jen při přemístění v rámci sjednaného místa práce.",
+     "statement_en": "If any single letter of § 54 suffices, the ban on dismissal upon relocation protects only pregnant employees and parents, and only when the employer moves within the agreed place of work.",
+     "quote": "jestliže se zaměstnavatel přemísťuje v mezích místa (míst) výkonu práce",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.zruseni_zamestnavatele_prolomi_vse",
+     "statement_cs": "Ruší-li se zaměstnavatel, neplatí zákaz výpovědi pro nikoho, ani pro těhotnou zaměstnankyni.",
+     "statement_en": "When the employer is being closed down, the ban on dismissal protects no one, not even a pregnant employee.",
+     "quote": "pro organizační změny uvedené v § 52 písm. a) a b)",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.duvody_c_az_f_neprolomi",
+     "statement_cs": "Pro nadbytečnost, zdravotní důvody a nesplňování předpokladů nelze dát výpověď v ochranné době nikdy.",
+     "statement_en": "Redundancy, health reasons and failure to meet job requirements never allow notice during the protected period.",
+     "quote": "Zákaz výpovědi podle § 53 se nevztahuje na výpověď danou zaměstnanci",
+     "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.tehotna_okamzite_ne_vypovedi_ano",
+     "statement_cs": "Za nejtěžší porušení povinností nelze s těhotnou zaměstnankyní zrušit pracovní poměr okamžitě, výpověď z téhož důvodu jí však dát lze. Totéž platí v pozdější části rodičovské dovolené a u nikoho jiného.",
+     "statement_en": "For the gravest breach, a pregnant employee cannot be dismissed with immediate effect, yet she can be given notice for the same reason. The same holds in the later part of parental leave, and for nobody else.",
+     "quote": "Zaměstnavatel nesmí okamžitě zrušit pracovní poměr s těhotnou zaměstnankyní",
+     "path": "norma/cast_2/hlava_4/dil_4/par_55/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.odstupne_monotonni",
+     "statement_cs": "Delší pracovní poměr nikdy nevede k nižšímu odstupnému; ani započtení předchozího poměru ho nesníží.",
+     "statement_en": "Longer employment never leads to lower severance pay; nor does counting an earlier employment reduce it.",
+     "quote": "přísluší od zaměstnavatele při skončení pracovního poměru odstupné ve výši nejméně",
+     "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.odstupne_skoky",
+     "statement_cs": "Odstupné roste jen skokem: v den naplnění prvního roku z jednoho výdělku na dva, v den naplnění druhého roku ze dvou na tři.",
+     "statement_en": "Severance rises only in jumps: from one monthly wage to two on the day the first year is complete, and from two to three when the second is.",
+     "quote": "dvojnásobku jeho průměrného výdělku, jestliže jeho pracovní poměr u zaměstnavatele trval alespoň 1 rok a méně než 2 roky",
+     "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.odstupne_mozne_vyse",
+     "statement_cs": "Zákonné minimum odstupného je vždy nejvýše 6, nebo přesně 12 průměrných výdělků; nic mezi tím neexistuje.",
+     "statement_en": "The statutory minimum of severance is always at most 6, or exactly 12, average monthly wages; there is nothing in between.",
+     "quote": "odstupné ve výši nejméně dvanáctinásobku průměrného výdělku",
+     "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.odstupne_den_doruceni",
+     "statement_cs": "Při nástupu 1. 1. 2026 dá výpověď pro nadbytečnost doručená 30. 10. 2026 jeden výdělek, doručená o den později dva.",
+     "statement_en": "For employment from 1 January 2026, a redundancy notice delivered on 30 October 2026 yields one monthly wage; delivered a day later, two.",
+     "quote": "jestliže jeho pracovní poměr u zaměstnavatele trval alespoň 1 rok a méně než 2 roky",
+     "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.konto_dve_cteni",
+     "statement_cs": "V kontu pracovní doby dává obvyklé čtení 4 až 6 výdělků, doslovný součet všech částek 9. Rozdíl je vždy aspoň 3 výdělky.",
+     "statement_en": "Under a working time account the usual reading gives 4 to 6 wages, while literally adding all the amounts gives 9. The difference is always at least 3 wages.",
+     "quote": "součtu trojnásobku jeho průměrného výdělku a částek uvedených v písmenech a) až c)",
+     "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_d"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.zdravotni_duvod_vse_nebo_nic",
+     "statement_cs": "Kdo nesmí dál dělat svou práci kvůli pracovnímu úrazu, dostane 12 výdělků; kdo z jiných zdravotních příčin, nedostane ze zákona nic.",
+     "statement_en": "An employee who can no longer do the job because of a work injury receives 12 wages; one with any other medical cause receives nothing by law.",
+     "quote": "jednorázová náhrada ve výši dvanáctinásobku průměrného měsíčního výdělku",
+     "path": "norma/cast_11/hlava_3/dil_5/oddil_2/par_271ca/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.vraceni_meze",
+     "statement_cs": "Kdo se k zaměstnavateli vrátí hned druhý den, vrací celé odstupné; kdo po uplynutí doby, nic. Nikdo nevrací víc, než dostal.",
+     "statement_en": "An employee who returns the very next day repays the whole severance; one who returns after the period repays nothing. Nobody repays more than they received.",
+     "quote": "Poměrná část odstupného se stanoví podle počtu kalendářních dnů od nového nástupu do zaměstnání do uplynutí doby podle odstavce 1.",
+     "path": "norma/cast_2/hlava_4/dil_8/par_68/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.prah_neklesa",
+     "statement_cs": "Počet výpovědí potřebný pro hromadné propouštění s velikostí zaměstnavatele nikdy neklesá a pásma na sebe navazují.",
+     "statement_en": "The number of dismissals that counts as collective redundancy never falls as the employer grows, and the size bands join up.",
+     "quote": "10 % zaměstnanců u zaměstnavatele zaměstnávajícího od 101 do 300 zaměstnanců",
+     "path": "norma/cast_2/hlava_4/dil_6/par_62/odst_1/pism_b"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.prah_priklady",
+     "statement_cs": "S 19 zaměstnanci nejde o hromadné propouštění nikdy; s 20 je hranice 10 lidí, se 101 zaměstnancem 11, od 300 stále 30.",
+     "statement_en": "With 19 employees it is never a collective redundancy; with 20 the threshold is 10 people, with 101 it is 11, and from 300 up it stays at 30.",
+     "quote": "10 zaměstnancům u zaměstnavatele zaměstnávajícího od 20 do 100 zaměstnanců",
+     "path": "norma/cast_2/hlava_4/dil_6/par_62/odst_1/pism_a"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.polovina_rozhoduje",
+     "statement_cs": "Polovina sjednané doby omezí zkušební dobu jen u smluv kratších než 8 měsíců, u vedoucích kratších než 16 měsíců.",
+     "statement_en": "The half-of-the-term rule limits probation only for contracts shorter than 8 months, or 16 months for managers.",
+     "quote": "Zkušební doba nesmí být sjednána delší, než je polovina sjednané doby trvání pracovního poměru na dobu určitou.",
+     "path": "norma/cast_2/hlava_2/par_35/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.retezec_nejvyse_tri_a_devet_let",
+     "statement_cs": "V řetězci smluv na dobu určitou bez tříleté mezery jsou nejvýše 3 poměry a dohromady trvají nejvýše 9 let už podle první věty. Devítiletý strop proto něco mění jen u náhrad za rodiče a u smluv s mezerami.",
+     "statement_en": "A chain of fixed-term contracts without a three-year gap has at most 3 contracts and lasts at most 9 years in total by the first sentence alone. The nine-year cap therefore matters only for parental-leave cover and for contracts with gaps.",
+     "quote": "Pracovní poměr na dobu určitou smí být sjednán nejdéle na 3 roky a mezi týmiž smluvními stranami může být opakován nejvýše dvakrát",
+     "path": "norma/cast_2/hlava_2/par_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.mezera_uskodi",
+     "statement_cs": "Tři tříleté smlouvy těsně po sobě projdou; tytéž smlouvy s ročními mezerami ne, protože poslední končí 11 let po vzniku první.",
+     "statement_en": "Three three-year contracts back to back are lawful; the same contracts with one-year gaps are not, because the last ends 11 years after the first began.",
+     "quote": "nesmí přesáhnout 9 let ode dne vzniku prvního pracovního poměru na dobu určitou",
+     "path": "norma/cast_2/hlava_2/par_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.nahrada_devet_let",
+     "statement_cs": "Při náhradě za rodiče lze uzavřít devět ročních smluv po sobě, desátou už ne.",
+     "statement_en": "When covering for a parent on leave, nine one-year contracts in a row are lawful, a tenth is not.",
+     "quote": "může být pracovní poměr na dobu určitou sjednáván bez omezení počtu opakování podle věty první",
+     "path": "norma/cast_2/hlava_2/par_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.tri_roky_prace_tri_mezera",
+     "statement_cs": "Střídání tří let práce a tří let přestávky projde opakovaně; ověřeno pro 10 smluv za 57 let.",
+     "statement_en": "Alternating three years of work with three years off is lawful again and again; checked for 10 contracts over 57 years.",
+     "quote": "k předchozímu pracovnímu poměru na dobu určitou mezi týmiž smluvními stranami se nepřihlíží",
+     "path": "norma/cast_2/hlava_2/par_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.klouzave_cteni_vyprazdni_limit",
+     "statement_cs": "Kdyby se tříletá doba počítala pro každý dřívější poměr zvlášť, prošlo by deset samostatných tříletých smluv hned po sobě. Při obvyklém čtení neprojde už čtvrtá.",
+     "statement_en": "If the three years were counted separately for each earlier contract, ten separate three-year contracts in a row would be lawful. Under the usual reading even the fourth is not.",
+     "quote": "Jestliže od skončení předchozího pracovního poměru na dobu určitou uplynula doba 3 let, k předchozímu pracovnímu poměru na dobu určitou mezi týmiž smluvními stranami se nepřihlíží.",
+     "path": "norma/cast_2/hlava_2/par_39/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.max_12_hodin",
+     "statement_cs": "Dospělý s řádnými nedělenými přestávkami a jedenáctihodinovým odpočinkem nemůže za 24 hodin od začátku práce odpracovat víc než 12 hodin, ani přesčas. Dvanáctihodinový limit směny tak plyne už z pravidel o přestávkách a odpočinku.",
+     "statement_en": "An adult with proper undivided breaks and eleven hours of rest cannot work more than 12 hours in the 24 hours from the start of work, not even as overtime. The twelve-hour shift limit thus already follows from the rules on breaks and rest.",
+     "quote": "v trvání alespoň 11 hodin během 24 hodin po sobě jdoucích",
+     "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.nad_12_hodin_dve_poruseni",
+     "statement_cs": "Práce delší než 12 hodin s řádnými přestávkami nikdy neporuší jen limit směny: vždy chybí i plný denní odpočinek.",
+     "statement_en": "Work of more than 12 hours with proper breaks never breaches the shift limit alone: the full daily rest is always missing too.",
+     "quote": "Délka směny nesmí přesáhnout 12 hodin.",
+     "path": "norma/cast_4/hlava_2/dil_1/par_83/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.max_se_zkracenym_odpocinkem",
+     "statement_cs": "Se zkráceným odpočinkem lze za 24 hodin odpracovat nejvýše 15 hodin, při havárii nebo živelní události nejvýše 17.",
+     "statement_en": "With shortened rest at most 15 hours can be worked in 24, and at most 17 in an accident or natural disaster.",
+     "quote": "Odpočinek podle odstavce 1 může být zkrácen až na 8 hodin během 24 hodin po sobě jdoucích",
+     "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.meze_jsou_dosazitelne",
+     "statement_cs": "Meze 12, 15 a 17 hodin jsou přesné: pro každou existuje rozvrh, který jí dosáhne a dodrží přestávky i odpočinek.",
+     "statement_en": "The limits of 12, 15 and 17 hours are exact: for each there is a schedule that reaches it while keeping the breaks and the rest.",
+     "quote": "v trvání alespoň 11 hodin během 24 hodin po sobě jdoucích",
+     "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.tyden_max_75",
+     "statement_cs": "S plnými odpočinky lze v jednom týdnu odpracovat nejvýše 75 hodin včetně přesčasů, při nejvýše šesti směnách 72 hodin.",
+     "statement_en": "With full rest periods at most 75 hours can be worked in one week, overtime included; with no more than six shifts at most 72.",
+     "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
+     "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.tyden_75_existuje",
+     "statement_cs": "Týden se 75 hodinami práce pravidla o odpočinku dodrží: pět dvanáctihodinových směn, odpočinek 35 hodin a pak ještě 6 a 9 hodin práce. Denní odpočinek po poslední z nich už připadne na další týden.",
+     "statement_en": "A week with 75 hours of work complies with the rules on rest: five twelve-hour shifts, 35 hours of rest, then another 6 and 9 hours of work. The daily rest after the last of them falls into the next week.",
+     "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
+     "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.tydenni_odpocinek_konzistentni",
+     "statement_cs": "Všechny čtyři výjimky pro týdenní odpočinek (70, 105, 140 a 210 hodin) vycházejí v průměru přesně na 35 hodin týdně, stejně jako základní pravidlo.",
+     "statement_en": "All four exceptions for weekly rest (70, 105, 140 and 210 hours) average exactly 35 hours a week, the same as the basic rule.",
+     "quote": "aby zaměstnanci byl poskytnut za období 2 týdnů nepřetržitý odpočinek v týdnu v délce alespoň 70 hodin",
+     "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.narizeny_nikdy_neprekroci_celkovy",
+     "statement_cs": "Kdo dodrží limit nařízených přesčasů, nemůže překročit celkový limit. Ten omezuje jen přesčasy dohodnuté.",
+     "statement_en": "Keeping within the limit on ordered overtime makes it impossible to exceed the overall limit, which therefore restricts only agreed overtime.",
+     "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+     "path": "norma/cast_4/hlava_5/par_93/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.osm_hodin_nejvyse_18_tydnu",
+     "statement_cs": "Plných osm hodin přesčas lze nařídit nejvýše v 18 týdnech roku.",
+     "statement_en": "The full eight hours of overtime can be ordered in at most 18 weeks of a year.",
+     "quote": "Nařízená práce přesčas nesmí u zaměstnance činit více než 8 hodin v jednotlivých týdnech a 150 hodin v kalendářním roce.",
+     "path": "norma/cast_4/hlava_5/par_93/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.sest_tydnu_po_72",
+     "statement_cs": "S dohodnutými přesčasy lze odpracovat šest týdnů po sobě po 72 hodinách a průměr za 26 týdnů zůstane dodržen.",
+     "statement_en": "With agreed overtime, six consecutive weeks of 72 hours are possible while the 26-week average is still met.",
+     "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+     "path": "norma/cast_4/hlava_5/par_93/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.prescas_rok_max_416",
+     "statement_cs": "Za 52 týdnů lze odpracovat nejvýše 416 hodin přesčas, ať se průměruje po 26, nebo podle kolektivní smlouvy po 52 týdnech. Nepočítá se práce, za kterou zaměstnanec dostal náhradní volno.",
+     "statement_en": "At most 416 hours of overtime can be worked in 52 weeks, whether averaged over 26 weeks or, by collective agreement, over 52. Work compensated by time off is not counted.",
+     "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+     "path": "norma/cast_4/hlava_5/par_93/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dovolena_jeden_vzorec",
+     "statement_cs": "Pravidla pro část roku, celý rok a práci navíc dávají od čtvrtého odpracovaného týdne jeden společný vzorec bez skoků.",
+     "statement_en": "The rules for part of a year, a full year and extra work give one common formula without jumps from the fourth week worked.",
+     "quote": "Poměrná část dovolené činí za každou odpracovanou stanovenou týdenní pracovní dobu",
+     "path": "norma/cast_9/hlava_2/par_213/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dovolena_monotonni",
+     "statement_cs": "Víc odpracovaných týdnů nikdy neznamená kratší dovolenou.",
+     "statement_en": "More weeks worked never mean less leave.",
+     "quote": "Poměrná část dovolené činí za každou odpracovanou stanovenou týdenní pracovní dobu",
+     "path": "norma/cast_9/hlava_2/par_213/odst_4"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dovolena_priklady",
+     "statement_cs": "Při 40 hodinách týdně a čtyřtýdenní výměře: 3 týdny práce nedají žádnou dovolenou, 4 týdny 13 hodin, celý rok 160 hodin.",
+     "statement_en": "At 40 hours a week and four weeks' entitlement: 3 weeks of work give no leave, 4 weeks give 13 hours, a full year 160 hours.",
+     "quote": "konal u něho v příslušném kalendářním roce práci alespoň po dobu 4 týdnů",
+     "path": "norma/cast_9/hlava_2/par_213/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dvanacty_tyden_skok",
+     "statement_cs": "Kdo byl 20 týdnů nemocný a odpracoval 11 týdnů, má 34 hodin dovolené; s dvanáctým odpracovaným týdnem 99 hodin.",
+     "statement_en": "An employee who was ill for 20 weeks and worked 11 has 34 hours of leave; with a twelfth week worked, 99 hours.",
+     "quote": "odpracoval alespoň dvanáctinásobek stanovené týdenní pracovní doby",
+     "path": "norma/cast_9/hlava_4/dil_1/par_216/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.nemoc_nad_20_tydnu",
+     "statement_cs": "Nemoc nad 20 týdnů v roce už dovolenou nezvyšuje.",
+     "statement_en": "Illness beyond 20 weeks in a year adds no further leave.",
+     "quote": "Jen do výše dvacetinásobku stanovené týdenní pracovní doby",
+     "path": "norma/cast_9/hlava_4/dil_1/par_216/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.kraceni_dva_vyklady",
+     "statement_cs": "Doslovné znění se od výkladu, že krácení nesmí dovolenou zvýšit, liší právě u nároku kratšího než 2 týdny.",
+     "statement_en": "The literal wording differs from the reading that a reduction cannot increase leave exactly when the entitlement is below 2 weeks.",
+     "quote": "Při krácení dovolené musí být zaměstnanci, jehož pracovní poměr k témuž zaměstnavateli trval po celý kalendářní rok, poskytnuta dovolená alespoň v délce 2 týdnů.",
+     "path": "norma/cast_9/hlava_4/dil_6/par_223/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dpp_prelom_roku",
+     "statement_cs": "Limit dohody o provedení práce se s novým rokem obnoví: 300 hodin na konci jednoho roku a 300 na začátku dalšího projde.",
+     "statement_en": "The limit for an agreement to complete a job resets with the new year: 300 hours at the end of one year and 300 at the start of the next are allowed.",
+     "quote": "nesmí být větší než 300 hodin v kalendářním roce",
+     "path": "norma/cast_3/par_75/odst_1"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dpc_naraz_a_konec",
+     "statement_cs": "Dohoda o pracovní činnosti uzavřená na rok dovolí půl roku pracovat 40 hodin týdně a půl roku vůbec. Kdyby byla uzavřena jen na první půlrok, tatáž práce by limit překročila.",
+     "statement_en": "An agreement to perform work concluded for a year allows 40 hours a week for half a year and none for the other half. If it were concluded only for the first half, the same work would exceed the limit.",
+     "quote": "se posuzuje za celou dobu, na kterou byla dohoda o pracovní činnosti uzavřena, nejdéle však za období 52 týdnů",
+     "path": "norma/cast_3/par_76/odst_3"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dpc_max_1040",
+     "statement_cs": "Na dohodu o pracovní činnosti lze při čtyřicetihodinové týdenní době odpracovat nejvýše 1040 hodin za 52 týdnů.",
+     "statement_en": "Under an agreement to perform work at most 1040 hours can be worked in 52 weeks, given a 40-hour week.",
+     "quote": "v rozsahu překračujícím v průměru polovinu stanovené týdenní pracovní doby",
+     "path": "norma/cast_3/par_76/odst_2"
+    },
+    {
+     "name": "CzLaw.Rules.ZakonikPrace.dpp_dovolena",
+     "statement_cs": "Z dohody o provedení práce vzniká dovolená až od 80 odpracovaných hodin (7 hodin) a z plných 300 hodin je to 24 hodin.",
+     "statement_en": "An agreement to complete a job gives leave only from 80 hours worked (7 hours of leave), and the full 300 hours give 24 hours.",
+     "quote": "pro účely dovolené činí délka týdenní pracovní doby 20 hodin týdně",
+     "path": "norma/cast_3/par_77/odst_8"
+    }
+   ],
+   "assumptions_cs": "Modelujeme jen zákonná minima a maxima, ne kolektivní smlouvy. Délku odstupného měříme od vzniku poměru k jeho poslednímu dni; započtený předchozí poměr přidáváme ve dnech a šestiměsíční mezeru neověřujeme. Smlouvy na dobu určitou počítáme v celých měsících a výjimky podle § 39 odst. 3, 4 a 6 vynecháváme. Zkušební dobu počítáme v polovinách měsíce, prodloužení o zameškané dny (§ 35 odst. 5) chybí. U pracovní doby předpokládáme dospělého zaměstnance, práci, kterou lze přerušit, a přestávky vcelku; 24 hodin pro odpočinek běží od začátku práce. Odpočinek zkrácený podle § 90 odst. 2 a 3 ověřujeme bez povinného dorovnání. U dovolené počítáme celé odpracované týdny a neměnnou pracovní dobu. Chybí mladiství, noční práce, pohotovost, zdravotnictví (§ 83a, 90b), dodatková dovolená, konec poměru podle § 51a odst. 1 a § 63 a příplatky. Do limitu přesčasů nepatří práce, za kterou bylo poskytnuto náhradní volno (§ 93 odst. 5), a do 300 hodin dohody doby podle § 348 odst. 1; model je nerozlišuje, zadavatel je musí vynechat.",
+   "assumptions_en": "We model only statutory minimums and maximums, not collective agreements. Length of employment for severance runs from its start to its last day; earlier employment that counts is added in days and the six-month gap is not checked. Fixed-term contracts are counted in whole months and the exceptions in § 39(3), (4) and (6) are left out. Probation is counted in half months; its extension by missed days (§ 35(5)) is missing. For working time we assume an adult employee, work that can be interrupted and undivided breaks; the 24 hours for rest run from the start of work. Rest shortened under § 90(2) and (3) is checked without the compensation the Act requires. For leave we count whole weeks worked and constant working hours. Young employees, night work, stand-by, health care (§§ 83a, 90b), additional leave, termination under § 51a(1) and § 63, and wage supplements are missing. Overtime compensated by time off (§ 93(5)) does not count towards the overtime limits, nor do the periods under § 348(1) towards the 300 hours; the model does not distinguish them, so they must be left out of the input.",
+   "findings": [
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "Pravděpodobná legislativní vada: § 54 písm. a) i b) upravují výpověď při přemístění zaměstnavatele podle § 52 písm. b), každé s jinou výhradou. Při přemístění mimo sjednané místo písmeno a) výpověď těhotné dovoluje a písmeno b) nedovoluje; při přemístění v rámci místa je to u ostatních chráněných naopak. Podle e-Sbírky vložil písmeno b) zákon č. 365/2011 Sb. a písmeno a) zůstalo beze změny. Smyslu ochrany odpovídá číst výhrady společně, ale text to neříká.",
+     "text_en": "Probable drafting fault: letters (a) and (b) of § 54 both govern notice upon the employer's relocation under § 52(b), each with a different proviso. When the employer moves outside the agreed place, (a) allows notice to a pregnant employee and (b) does not; when it moves within the place, the reverse holds for other protected employees. According to e-Sbírka, letter (b) was inserted by Act No. 365/2011 and letter (a) was left unchanged. The purpose of the protection suggests reading the provisos together, but the text does not say so.",
+     "verdict_reason": "Obě písmena platí a žádné pravidlo o jejich vztahu v § 53 a 54 není. Evidence změn potvrzuje, že písmeno b) vložil zákon č. 365/2011 Sb. (čl. I bod 59) a písmeno a) od té doby nezměnila žádná novela."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "drafting_error",
+     "text_cs": "Nepřesné znění: § 67 odst. 1 písm. d) přičítá k trojnásobku výdělku součet „částek uvedených v písmenech a) až c)“. Tyto částky se navzájem vylučují, takže se míní jen ta, která odpovídá délce poměru (celkem 4 až 6 výdělků). Doslovný součet všech by dal 9.",
+     "text_en": "Inaccurate wording: § 67(1)(d) adds to three wages “the amounts stated in letters (a) to (c)”. Those amounts exclude one another, so only the one matching the length of employment is meant (4 to 6 wages in total). Literally adding all of them would give 9.",
+     "verdict_reason": "Písmena a) až c) mají navzájem se vylučující podmínky, množné číslo „částek“ proto nemůže platit doslova. Rozumné čtení je jediné, vada je jen v znění."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Překryv pravidel, ne vada: u řetězce navazujících smluv plyne devítiletý strop z § 39 odst. 2 už z pravidla o 3 letech a 2 opakováních. Samostatný význam má u náhrad za zaměstnance na rodičovské a podobné dovolené a u smluv s mezerami. Přestávka kratší než tři roky se totiž do devíti let počítá, takže zaměstnavateli spíš uškodí.",
+     "text_en": "Overlap of rules, not a fault: for contracts that follow each other, the nine-year cap in § 39(2) already follows from the rule of 3 years and 2 repetitions. It has a meaning of its own for cover during parental and similar leave and for contracts with gaps. A break shorter than three years counts towards the nine years, so it tends to work against the employer.",
+     "verdict_reason": "Tři poměry po nejvýše třech letech dají bez mezer nejvýše 9 let (§ 39 odst. 2 věta první), věta druhá uvolňuje jen počet opakování. Strop tak samostatně působí právě v uvedených případech."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "gap",
+     "text_cs": "Doslovné znění vede k absurdnímu výsledku: podle § 223 odst. 3 musí po krácení zbýt aspoň 2 týdny dovolené. Kdo byl zaměstnán celý rok, ale odpracoval jen 4 týdny, získal při 40hodinovém týdnu 13 hodin; za hodinu neomluvené absence by doslova dostal 80 hodin. Rozumný výklad je, že krácení nárok nezvyšuje; text na nároky pod 2 týdny nemyslí.",
+     "text_en": "The literal wording leads to an absurd result: under § 223(3) at least 2 weeks of leave must remain after a reduction. Someone employed all year who worked only 4 weeks earned 13 hours at a 40-hour week; for one hour of unexcused absence they would literally receive 80 hours. The sensible reading is that a reduction does not increase the entitlement; the text does not consider entitlements below 2 weeks.",
+     "verdict_reason": "§ 223 odst. 3 žádá „alespoň“ 2 týdny pro každého, kdo byl zaměstnán celý rok, a nárok pod 2 týdny může u celoročního poměru vzniknout (§ 213 odst. 3 a 4, § 216 odst. 3). Text s ním nepočítá."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Skok daný volbou zákonodárce: při 20 týdnech nemoci (ne z pracovního úrazu), 40hodinovém týdnu a čtyřtýdenní výměře zvedne dvanáctý odpracovaný týden (§ 216 odst. 3) dovolenou ze 34 na 99 hodin. Jeden týden práce tak přidá 65 hodin dovolené.",
+     "text_en": "A cliff chosen by the legislator: with 20 weeks of illness (not from a work injury), a 40-hour week and four weeks of entitlement, the twelfth week worked (§ 216(3)) raises leave from 34 to 99 hours. One week of work thus adds 65 hours of leave.",
+     "verdict_reason": "Výpočet souhlasí: 11 × 160 / 52 = 33,8 a 32 × 160 / 52 = 98,5, zaokrouhleno nahoru (§ 216 odst. 5). § 216 odst. 2 písm. a) však nezahrnuje pracovní úraz a nemoc z povolání; doplněno."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Skok daný volbou zákonodárce: odstupné roste jen v den, kdy pracovní poměr dosáhne jednoho a dvou let. Protože se počítá i výpovědní doba, může o celém jednom výdělku rozhodnout, zda byla výpověď doručena o den dříve.",
+     "text_en": "A cliff chosen by the legislator: severance rises only on the days when employment reaches one and two years. Since the notice period counts too, a whole monthly wage can depend on whether notice was delivered a day earlier.",
+     "verdict_reason": "§ 67 odst. 1 rozlišuje jen podle celých let trvání poměru „při skončení“, výpovědní doba do trvání patří (§ 51 odst. 1). Příklad 30. a 31. 10. 2026 přepočítán."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Skok plynoucí z textu § 53 odst. 2: rozhoduje jen to, zda poslední den výpovědní doby spadá do ochranné doby. Padesátidenní nemoc uvnitř výpovědní doby nezmění nic; trvá-li o den déle a zasáhne poslední den, pracovní poměr se prodlouží o 51 dnů, ledaže o to zaměstnanec nestojí.",
+     "text_en": "A cliff following from § 53(2): all that matters is whether the last day of the notice period falls into the protected period. Fifty days of illness inside the notice period change nothing; one day more, reaching the last day, extends the employment by 51 days, unless the employee does not want that.",
+     "verdict_reason": "§ 53 odst. 2 podmiňuje prodloužení tím, že doba „měla uplynout v ochranné době“. Doplněno, že zaměstnanec může prodloužení odmítnout."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Neobvyklé počítání, ne vada: výpovědní doba začíná dnem doručení a končí dnem téhož čísla (§ 51 odst. 1). Trvá tedy o den déle než celé měsíce, pokud takový den v posledním měsíci je. Patnáctidenní doba podle § 51a a § 77 začíná také dnem doručení, ale den navíc nemá.",
+     "text_en": "An unusual way of counting, not a fault: the notice period starts on the day of delivery and ends on the day with the same number (§ 51(1)). It thus lasts one day longer than whole months, provided the last month has such a day. The fifteen-day periods in §§ 51a and 77 also start on the day of delivery but have no extra day.",
+     "verdict_reason": "§ 51 odst. 1 to říká výslovně, § 333 obecně. Den navíc chybí, není-li v posledním měsíci den téhož čísla; doplněno."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Rozdílná ochrana, zřejmě záměr: těhotnou zaměstnankyni nelze pro zvlášť hrubé porušení propustit okamžitě (§ 55 odst. 2), ale výpověď z téhož důvodu dostat může (§ 54 písm. c), zatímco pro mírnější porušení ne (písm. d).",
+     "text_en": "Uneven protection, apparently intended: a pregnant employee cannot be dismissed with immediate effect for an especially gross breach (§ 55(2)), but can be given notice for it (§ 54(c)), while a lesser breach does not allow even notice (letter d).",
+     "verdict_reason": "§ 54 písm. c) těhotnou mezi výjimkami nejmenuje, písm. d) ano; § 55 odst. 2 ji chrání jen před okamžitým zrušením. Rozlišení je v textu důsledné, nejde o přehlédnutí v jediném slově."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Překryv pravidel, ne vada: u dospělých s nezkráceným odpočinkem a nedělenými přestávkami plyne nejvyšší délka směny 12 hodin už z povinných přestávek a z jedenáctihodinového odpočinku. Samostatný význam má § 83 odst. 1 hlavně tam, kde se odpočinek smí zkrátit nebo přestávka rozdělit.",
+     "text_en": "Overlap of rules, not a fault: for adults with full rest and undivided breaks, the twelve-hour maximum shift already follows from the mandatory breaks and the eleven hours of rest. § 83(1) matters on its own mainly where rest may be shortened or a break divided.",
+     "verdict_reason": "Platí jen při přestávkách vcelku. Rozdělená přestávka (§ 88 odst. 2) by ve 13 hodinách mezi odpočinky nechala až 12,5 hodiny práce, a tam limit § 83 odst. 1 samostatný význam má. Doplněno."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "policy",
+     "text_cs": "Volba zákonodárce: rozsah dohody o provedení práce se měří jen kalendářním rokem (§ 75), dohoda o pracovní činnosti průměrem za dobu, na kterou byla uzavřena (§ 76). Práci lze proto soustředit kolem Nového roku nebo na začátek dohody; omezují ji jen pravidla o odpočinku.",
+     "text_en": "A choice of the legislator: an agreement to complete a job is measured only by the calendar year (§ 75), an agreement to perform work by the average over the term for which it was concluded (§ 76). Work can therefore be concentrated around New Year or at the start of the agreement, limited only by the rules on rest.",
+     "verdict_reason": "§ 75 odst. 1 a § 76 odst. 2 a 3 ověřeny. Pravidla o denním a týdenním odpočinku platí i pro dohody (§ 77 odst. 2), soustředění práce tedy omezují."
+    },
+    {
+     "verdict": "confirmed",
+     "nature": "open_question",
+     "text_cs": "Rozdíl ke zvážení: § 68 ukládá vrátit poměrnou část odstupného při návratu k zaměstnavateli v pracovním poměru nebo na dohodu o pracovní činnosti. Dohodu o provedení práce nezmiňuje. Nemluví ani o dvanáctinásobné náhradě, která se od června 2025 vyplácí podle § 271ca místo odstupného. Zda je to záměr, z textu nepoznáme.",
+     "text_en": "A difference worth considering: § 68 requires part of the severance to be repaid on return to the employer under an employment contract or an agreement to perform work. It does not mention the agreement to complete a job. Nor does it mention the twelvefold compensation paid since June 2025 under § 271ca in place of severance. The text does not show whether this is intended.",
+     "verdict_reason": "§ 68 jmenuje jen pracovní poměr a dohodu o pracovní činnosti a mluví jen o odstupném. Dvanáctinásobek při pracovním úrazu byl do 31. 5. 2025 odstupným; zákon č. 120/2025 Sb. ho přesunul do § 271ca a § 68 nezměnil."
+    }
+   ],
+   "doubtful": [
+    {
+     "verdict": "doubtful",
+     "nature": "open_question",
+     "text_cs": "Možná nejasnost: poslední věta § 39 odst. 2 mluví o „předchozím“ poměru. Kdyby se tříletá doba posuzovala pro každý dřívější poměr zvlášť, tříleté smlouvy by šlo řetězit bez konce a oba limity by u nich ztratily smysl. Takové čtení je proto nepravděpodobné a model počítá mezeru jen od bezprostředně předchozího poměru.",
+     "text_en": "A possible ambiguity: the last sentence of § 39(2) speaks of the “previous” employment. If the three years were assessed for each earlier contract separately, three-year contracts could be chained without end and both limits would lose their meaning for them. That reading is therefore unlikely, and the model measures the gap only from the immediately preceding contract.",
+     "verdict_reason": "Slovo „předchozího“ druhé čtení připouští, ale zákon ho prakticky vylučuje: strop 9 let se počítá „ode dne vzniku prvního pracovního poměru“ a při klouzavém posuzování by u navazujících tříletých smluv nikdy nezapůsobil. Nejasnost je proto spíš teoretická."
+    }
+   ],
+   "rejected": []
+  }
+ ]
+}

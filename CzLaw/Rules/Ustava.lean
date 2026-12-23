@@ -464,7 +464,8 @@ theorem formation_no_deadlock (ban : Bool) (p : Phase) : ∃ m p', move ban p m 
   case governing => exact ⟨.resign, _, rfl⟩
   case dissolved => exact ⟨.election, _, rfl⟩
 
-/-- What ends the loop: a vote of confidence, the president after three failures, or 120 deputies. Nothing else. -/
+/-- What ends the loop: a vote of confidence, the president after three failures, or 120 deputies. Nothing else in
+this model; the grounds of Art. 35(1)(b) to (d) are in `Facts.mayDissolve`. -/
 theorem formation_exits {ban : Bool} {n : Nat} {m : Move} {p' : Phase} :
     (move ban (.vacant n) m = some p' → p' = .seeking n ∨
       (p' = .dissolved ∧ ban = false ∧
