@@ -36,7 +36,8 @@ def rawKinds : List (String × Kind) :=
    ("postfix", .postfix), ("zaver", .zaver), ("poznamkypodcarou", .poznamkypodcarou),
    ("cast", .cast), ("hlava", .hlava), ("dil", .dil), ("oddil", .oddil), ("pododdil", .pododdil),
    ("frag", .frag), ("par", .par), ("cl", .cl), ("odst", .odst), ("pism", .pism), ("bod", .bod),
-   ("priloha", .priloha), ("pol", .pol), ("ppc", .ppc)]
+   ("priloha", .priloha), ("pol", .pol), ("ppc", .ppc),
+   ("other", .other)]
 
 /-- Splits off an occurrence number `:n`. -/
 def splitOccurrence (s : String) : String × Nat :=
@@ -77,7 +78,7 @@ def showStep (s : Step) : String :=
   | .odst => s!"({l})"
   | .pism => s!"{l})"
   | .bod => s!"{l}."
-  | .other => l
+  | .other => if s.label.isEmpty then s!"other_{l}" else l
   | k => (rawKinds.find? (·.2 == k)).elim "" (·.1) ++ (if s.label.isEmpty then l else "_" ++ l)
 
 /-- Inverse of `Step.code`, for display. -/
@@ -282,7 +283,7 @@ def bodyOf (env : Environment) (act : Name) : Option Expr :=
   | _ => none
 
 /-- Path of codes for a written path: literally if it names layout steps, otherwise the only
-provision that can be cited like this. -/
+provision that can be cited like this, and if there are several, the one without layout steps. -/
 def resolve (cache : Cache) (act : Name) (path : String) : CommandElabM (List Nat × Cache) := do
   let steps ← liftE (parsePath path)
   let codes := steps.map Step.code
@@ -298,7 +299,9 @@ def resolve (cache : Cache) (act : Name) (path : String) : CommandElabM (List Na
   let found := cands.flatMap fun (p, c) => (readings codes.tail c).map (p ++ ·)
   match found with
   | #[p] => return (p, cache)
-  | _ => throwError "{act}: '{path}' has {found.size} readings"
+  | _ =>
+    if found.contains codes then return (codes, cache)
+    throwError "{act}: '{path}' has {found.size} readings"
 
 /-- `czech_refs name r#"…"#` defines `name.refs`, the resolved references of the act `name`, and proves
 `name.refs_valid : AllValid name.refs`. Long lists are split into `name.refs_1`, `name.refs_2` …. A line with a path is the citing provision (`/` = the act

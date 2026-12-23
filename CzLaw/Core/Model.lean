@@ -18,18 +18,20 @@ namespace CzLaw
 inductive Kind where
   -- layout: not part of a citation, so a citation may pass over it
   | norma | novela | prilohy | prefix | postfix | zaver | poznamkypodcarou
-  | cast | hlava | dil | oddil | pododdil | frag
+  | cast | hlava | dil | oddil | pododdil
   -- provisions that a citation has to name
   | par | cl | odst | pism | bod | priloha | pol | ppc | other
+  -- a paragraph of text without a designation; never contains other provisions
+  | frag
   deriving DecidableEq, Repr, Inhabited
 
 /-- Number of a kind. Kinds below 16 are layout. -/
 def Kind.code : Kind → Nat
   | .norma => 0 | .novela => 1 | .prilohy => 2 | .prefix => 3 | .postfix => 4 | .zaver => 5
   | .poznamkypodcarou => 6 | .cast => 7 | .hlava => 8 | .dil => 9 | .oddil => 10
-  | .pododdil => 11 | .frag => 12
+  | .pododdil => 11
   | .par => 16 | .cl => 17 | .odst => 18 | .pism => 19 | .bod => 20 | .priloha => 21
-  | .pol => 22 | .ppc => 23 | .other => 24
+  | .pol => 22 | .ppc => 23 | .other => 24 | .frag => 25
 
 /-- One step of a path, e.g. `§ 52` or the second `písm. o)` of the same subsection. -/
 structure Step where
