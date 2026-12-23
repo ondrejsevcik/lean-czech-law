@@ -1,0 +1,3 @@
+{"act": "221/1999", "range": "all", "read_fully": true, "notes": "Celý text včetně poznámek pod čarou. Vadné odkazy v § 122 odst. 1 a § 143 odst. 9 už jsou ve faults.jsonl, znovu nezapsány. Judikatura nehledána.", "reader": "claude-opus-5-6, first reader, batch 104"}
+{"act": "503/2012", "range": "all", "read_fully": true, "notes": "Celý text včetně novelizačních částí a poznámek pod čarou. Novelizační body čteny jako text, účinky v měněných zákonech neověřovány. Judikatura nehledána.", "reader": "claude-opus-5-6, first reader, batch 104"}
+{"act": "313/2004", "range": "all", "read_fully": true, "notes": "Tři paragrafy, bez kandidátů.", "reader": "claude-opus-5-6, first reader, batch 104"}
