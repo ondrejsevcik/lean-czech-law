@@ -1,0 +1,7 @@
+{"act": "191/1950", "range": "all", "read_fully": true, "notes": "Celý zákon přečten v pořadí, 2 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "320/2015", "range": "all", "read_fully": true, "notes": "Celý zákon včetně novelizačních částí, přílohy a poznámek přečten v pořadí, bez kandidátů.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "418/2011", "range": "all", "read_fully": true, "notes": "Celý zákon přečten v pořadí, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "320/2001", "range": "all", "read_fully": true, "notes": "Celý zákon včetně novelizačních částí a poznámek přečten v pořadí, 4 kandidáti.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "242/2016", "range": "all", "read_fully": true, "notes": "Celý zákon včetně zrušovacích ustanovení a poznámek přečten v pořadí, bez nových kandidátů; vadný odkaz v § 47 odst. 1 písm. f) je už v results/faults.jsonl.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "194/2010", "range": "all", "read_fully": true, "notes": "Celý zákon včetně novelizačních částí, přílohy a poznámek přečten v pořadí, 1 kandidát.", "reader": "claude-opus-5-6, first reader, batch 145"}
+{"act": "215/1919", "range": "all", "read_fully": true, "notes": "Celý zákon přečten v pořadí, bez kandidátů; nepoužitelnost zákona výslovně řeší § 32 odst. 1 zákona č. 229/1991 Sb.", "reader": "claude-opus-5-6, first reader, batch 145"}
