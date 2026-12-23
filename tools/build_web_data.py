@@ -37,6 +37,11 @@ def dump(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def clip(title, limit=200):
+    """Some titles run to a thousand characters. Lists get a cut version, the act's own page the whole."""
+    return title if len(title) <= limit else title[:limit].rsplit(" ", 1)[0].rstrip(" ,;") + " …"
+
+
 def fnv(s):
     """FNV-1a, 32 bit, over UTF-8. app.js computes the same to find a shard."""
     h = 0x811C9DC5
@@ -157,7 +162,8 @@ def load_acts(path, sample):
     meta = dict(db.execute("SELECT key, value FROM meta"))
     if (meta.get("sample") == "1") != sample:
         die(f"{path}: sample marker does not match the build mode")
-    provs = dict(db.execute("SELECT act_id, count(*) FROM prov WHERE kind <> 'frag' GROUP BY act_id"))
+    provs = dict(db.execute("SELECT act_id, count(*) FROM prov "
+                           "WHERE kind IN ('par','cl','odst','pism','bod','pol') GROUP BY act_id"))
     refs = dict(db.execute("SELECT src_act, count(*) FROM ref GROUP BY src_act"))
     inrefs = dict(db.execute("SELECT tgt_act, count(*) FROM ref WHERE src_act <> tgt_act GROUP BY tgt_act"))
     acts = []
@@ -299,6 +305,9 @@ def main():
         f["_tact"] = resolve(f.get("target_act"))
         f["_broke"] = resolve(f.get("broken_by"))
         f["_span"] = highlight(f)
+    markup = [f["id"] for f in faults if re.search(r"</?[a-z]+[ >/]", f["quote"])]
+    if markup:
+        warn(f"{len(markup)} quotes contain markup, which readers will see as text, e.g. {markup[:3]}")
     lost = sorted({f["act"] for f in faults if f["act"] in strangers})
     if lost:
         warn(f"{len(lost)} acts with faults are not in the corpus, e.g. {lost[:3]}")
@@ -344,7 +353,7 @@ def main():
         b = f["_broke"]
         return [f["id"], label(f), split_quote(f, 260), explain(f, lang), kind(f, li),
                 typo(b["citation"]) if b else None, f["family"], f["basis"], f["severity"], f["context"],
-                f.get("broken_on"), typo(f["_act"]["citation"]), typo(f["_act"]["title"]), f["_act"]["key"]]
+                f.get("broken_on"), typo(f["_act"]["citation"]), typo(clip(f["_act"]["title"])), f["_act"]["key"]]
 
     # 1. Columns for filtering and sorting, loaded once.
     used = {}
@@ -357,7 +366,7 @@ def main():
     col = lambda k: "".join(str(ENUMS[k].index(f[k])) for f in faults)  # noqa: E731
     dump(data / "faults.json", dict(
         n=len(faults), row=ROW_SHARD, search=SEARCH_SHARD, enums=ENUMS, cols={k: col(k) for k in ENUMS},
-        acts=[[x["key"], typo(x["citation"]), typo(x["title"]), int(x["key"] in taken)] for x in order],
+        acts=[[x["key"], typo(x["citation"]), typo(clip(x["title"])), int(x["key"] in taken)] for x in order],
         act=[pos[f["_act"]["key"]] for f in faults], broke=[pos[f["_broke"]["key"]] if f["_broke"] else -1 for f in faults],
         on=[int((f.get("broken_on") or "0").replace("-", "")[:8] or 0) for f in faults]))
     # 2. Search text, loaded when someone searches.
@@ -387,15 +396,15 @@ def main():
         shards[fnv(f["id"]) % nd][f["id"]] = dict(
             {k: f.get(k) for k in ("family", "basis", "severity", "context", "status", "path", "lean", "url", "broken_on")},
             label=label(f), quote=split_quote(f), kind=[kind(f, 0), kind(f, 1)], explain=[explain(f, "cs"), explain(f, "en")],
-            target=target_text(f), act=[f["_act"]["key"], typo(f["_act"]["citation"]), typo(f["_act"]["title"])],
+            target=path_label(f.get("target_path")) or None, act=[f["_act"]["key"], typo(f["_act"]["citation"]), typo(f["_act"]["title"])],
             tact=[f["_tact"]["key"], typo(f["_tact"]["citation"]), typo(f["_tact"]["title"]),
                   int(f["_tact"]["key"] in taken)] if f["_tact"] else None,
             broke=[f["_broke"]["key"], typo(f["_broke"]["citation"]), typo(f["_broke"]["title"])] if f["_broke"] else None)
     for h, shard in shards.items():
         dump(data / f"d/{h}.json", shard)
     # 5. Acts.
-    dump(data / "acts.json", [[x["key"], typo(x["citation"]), typo(x["title"]), x["provs"], x["refs"],
-                               len(with_faults[x["key"]]), int(x["role"] == "amending")] for x in pages])
+    dump(data / "acts.json", [[x["key"], typo(x["citation"]), typo(clip(x["title"])), x["provs"], x["refs"],
+                               len(with_faults[x["key"]]), {"amending": 1, "other": 2}.get(x["role"], 0)] for x in pages])
 
     # Figures for the pages rendered by web/build.py (not published itself).
     featured = pick_featured(faults, used, summary.get("featured"))
@@ -407,7 +416,7 @@ def main():
     for m in (rules or {}).get("modules", []):
         act = index.find(m["act"])
         m["_act"] = [act["key"], act["citation"], act["title"], int(act["key"] in taken)] if act else [None, m["act"], "", 0]
-    in_force = [x for x in acts if x["status"] == "in_force"]
+    in_force = [x for x in acts if x["status"] == "in_force" and x["role"] != "other"]
     figures = dict(
         sample=sample, snapshot=summary.get("snapshot_date") or meta.get("snapshot_date"), summary=summary,
         counts=counts, cross={f"{x}/{y}": n for (x, y), n in

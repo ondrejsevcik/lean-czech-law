@@ -41,7 +41,8 @@ looks for the target's label or citation, or a doubled word; if it finds nothing
       "gaps": [{"cs": "…", "en": "…"}] }
 Zero counts may be left out. `kinds` names every value of `kind`. `featured` picks the faults on the home page, in order;
 without it the build picks severe ones in frequently cited acts. `gaps` are added to the limits in the methodology.
-Where `acts`, `provisions` or `references` are missing, they are counted from the corpus.
+Where `acts`, `provisions` or `references` are missing, they are counted from the corpus:
+provisions are `par, cl, odst, pism, bod, pol`, acts exclude the role `other`. Counts per act always come from the corpus.
 
 ### precision.json
     { "seed": 1, "method_cs": "…", "method_en": "…",

@@ -244,7 +244,7 @@ async function faultPage(main) {
   const facts = [
     [S.d_act, actLink(f.act)],
     [S.d_place, `<span lang="cs">${esc(f.label)}</span>`],
-    f.target || f.tact ? [S.d_target, `<span lang="cs">${esc(f.target || f.tact[1])}</span>${f.tact && f.tact[3] && f.tact[0] !== f.act[0] ? `<br>${actLink(f.tact)}` : ''}`] : null,
+    f.target || f.tact ? [S.d_target, [f.target ? `<span lang="cs">${esc(f.target)}</span>` : '', f.tact && (f.tact[0] !== f.act[0] || !f.target) ? (f.tact[3] ? actLink(f.tact) : `<span lang="cs">${esc(f.tact[1])} ${esc(f.tact[2])}</span>`) : ''].filter(Boolean).join('<br>')] : null,
     [S.d_broken, f.broke ? `<span lang="cs"><a href="${esc(url('faults', { broken: f.broke[0] }))}">${esc(f.broke[1])}</a> ${esc(f.broke[2])}</span>${f.broken_on ? `<br>${esc(fill(S.effective, { x: date(f.broken_on) }))}` : ''}` : esc(S.unknown_break)],
     [S.d_severity, esc(S.severity[f.severity])], [S.d_family, esc(S.family[f.family])], [S.d_context, esc(S.context[f.context])],
     f.status ? [S.d_status, esc(S.status[f.status] || f.status)] : null,
@@ -285,9 +285,9 @@ async function actsPage(main) {
     found.sort(by[o.sort]);
     const pages = Math.max(1, Math.ceil(found.length / size)), page = Math.min(o.page, pages);
     tbody.innerHTML = found.slice((page - 1) * size, page * size).map(i => {
-      const [key, cit, title, provs, refs, faults, amending] = acts[i];
+      const [key, cit, title, provs, refs, faults, role] = acts[i];
       const cell = (label, v) => `<td data-label="${esc(label)}"${v ? '' : ' class="zero"'}>${num(v)}</td>`;
-      return `<tr><th scope="row" lang="cs"><a href="${esc(url('act', { act: key }))}">${esc(cit)}</a> <span class="title">${esc(title)}</span>${amending ? ` <span class="tag" lang="${LANG}">${esc(S.a_amending)}</span>` : ''}</th>` +
+      return `<tr><th scope="row" lang="cs"><a href="${esc(url('act', { act: key }))}">${esc(cit)}</a> <span class="title">${esc(title)}</span>${role ? ` <span class="tag" lang="${LANG}">${esc(role === 1 ? S.a_amending : S.a_other)}</span>` : ''}</th>` +
         cell(S.a_provs, provs) + cell(S.a_refs, refs) + cell(S.a_faults, faults) + '</tr>';
     }).join('') || `<tr><td colspan="4" class="note">${esc(S.none_acts)}</td></tr>`;
     status.textContent = count(found.length, 'act') + (pages > 1 ? `, ${fill(S.range, { a: num((page - 1) * size + 1), b: num(Math.min(page * size, found.length)), n: num(found.length) })}` : '');

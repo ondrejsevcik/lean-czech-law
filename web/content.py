@@ -116,6 +116,7 @@ STRINGS = {
     "a_faults": ("Nálezy", "Faults"),
     "a_act": ("Předpis", "Act"),
     "a_amending": ("novela", "amending act"),
+    "a_other": ("jiný dokument", "other document"),
     "a_caused": ("Tento předpis svými změnami způsobil {n} v účinných předpisech.",
                  "Amendments made by this act caused {n} in acts in force."),
     "a_none": ("V tomto předpisu jsme nic nenašli. Neznamená to, že v něm žádná chyba není.",
