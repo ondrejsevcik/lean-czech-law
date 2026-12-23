@@ -123,6 +123,8 @@ input[type=checkbox]{width:1.1rem;height:1.1rem;margin:0;accent-color:var(--ink)
 .filters .empty:not(:has(:checked)){color:var(--muted)}
 .filters #f-act{width:100%}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 2rem;justify-content:space-between}
+.search+.bar{margin-top:1rem}
+.record-head p[lang]:not(.lead-act){margin-top:.4rem}
 .count{font-variant-numeric:tabular-nums}
 .sort{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
 .only label{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;cursor:pointer}

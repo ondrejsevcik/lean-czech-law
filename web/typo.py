@@ -10,9 +10,10 @@ _RULES = [(re.compile(p), r) for p, r in [
     (r"(§+)[ ]+", r"\1" + NB),
     (r"(?<![\w<])(odst|písm|čl|č|sv|str|roč|hl|příl|tis|mil|mld|tzv|sec|art|para)\.[ ]+(?=\S)", r"\1." + NB),
     (r"(?<!\w)([Bb]od(?:u|y|ů|ě|em)?|[Čč]ást(?:i|í)?|[Hh]lav(?:a|y|ě|u)|[Pp]říloh(?:a|y|e|u)) (?=[\dIVX])", r"\1" + NB),
-    (r"(?<=\d) (?=(?:Sb\.|Kč|%|odst\.|písm\.|MB))", NB),
+    (r"(?<=\d) (?=(?:Sb\.|Kč|%|MB))", NB),
     (r"Sb\. m\. s\.", f"Sb.{NB}m.{NB}s."),
     (r"(?<!\d)(\d{1,2})\. (?=(?:\d|" + "|".join(MONTHS_CS) + r"))", r"\1." + NB),
+    (r"\be-(?=Sbír)", "e-\u2060"),  # word joiner: no line break inside the name
     (r"(Lean) (?=4)", r"\1" + NB),
 ]]
 # Single-letter prepositions and conjunctions must not end a line. "<a href" is markup, not a word.

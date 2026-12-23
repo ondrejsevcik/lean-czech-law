@@ -269,6 +269,8 @@ def main():
     summary = load_json(results / "summary.json", True, sample)
     precision = load_json(results / "precision.json", False, sample)
     build = load_json(results / "build.json", False, sample)
+    if build and build.get("ok") is not True:
+        die("build.json does not say ok: true; the site must not claim proofs that did not check")
     rules = load_json(results / "rules.json", False, sample)
     faults = load_faults(results / "faults.jsonl", sample)
     meta, acts = load_acts(corpus, sample)

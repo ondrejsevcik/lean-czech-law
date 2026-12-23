@@ -39,7 +39,7 @@ FAMILY_LONG = {
 BASIS = {
     "proved": ("Dokázáno", "Proved"),
     "mechanical": ("Strojová kontrola", "Mechanical check"),
-    "reading": ("Čtení", "Reading"),
+    "reading": ("Čtení AI", "AI reading"),
 }
 BASIS_LONG = {
     "proved": ("Jádro Leanu ověřilo větu, podle které nález plyne z dat e-Sbírky. Neplyne z ní, že se zákonodárce zmýlil.",

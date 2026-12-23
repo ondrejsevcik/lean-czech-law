@@ -210,7 +210,7 @@ def faults(s):
 <h1>{s.t('Nálezy', 'Faults')}</h1>
 <form class="search-form" role="search" action="">
 <div class="search"><label for="q">{s.t('Hledat v nálezech', 'Search the faults')}</label>
-<div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s.t('slova z textu, § nebo číslo předpisu', 'Czech words from the text, § or act number')}"><button>{s.t('Hledat', 'Search')}</button></div></div>
+<div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s.t('slovo, § nebo číslo předpisu', 'Czech word, § or act number')}"><button>{s.t('Hledat', 'Search')}</button></div></div>
 <div class="browse">
 <details class="filters"><summary>{s.t('Filtry', 'Filters')} <span class="active"></span></summary>
 <fieldset><legend><label for="f-act">{s.t('Předpis', 'Act')}</label></legend><input id="f-act" list="acts" autocomplete="off" placeholder="{s.t('číslo nebo název', 'number or Czech title')}"><datalist id="acts"></datalist></fieldset>
@@ -334,8 +334,8 @@ def method(s):
             f'<td data-label="{T("95% interval", "95% interval")}">{f"{pct(r["ci"][0], s.lang)} – {pct(r["ci"][1], s.lang)}" if r["ci"] else "–"}</td></tr>' for r in prec)
         p = f["precision"]
         how = p.get(f"method_{s.lang}")
-        precision = f"""<p>{T('Z každé skupiny jsme náhodně vybrali vzorek nálezů a každý znovu posoudili proti textu v e-Sbírce. Přesnost je podíl správných nálezů ve vzorku; nejasné případy počítáme jako nesprávné.',
-            'From each group we drew a random sample of faults and judged each one again against the text in e-Sbírka. Precision is the share of correct faults in the sample; unclear cases count as incorrect.')}{f' {esc(typo(how, s.lang))}' if how else ''}</p>
+        precision = f"""<p>{T('Z každé skupiny se náhodně vybral vzorek nálezů a každý se znovu posoudil proti textu v e-Sbírce. Přesnost je podíl správných nálezů ve vzorku; nejasné případy počítáme jako nesprávné.',
+            'A random sample of faults was drawn from each group and each one was judged again against the text in e-Sbírka. Precision is the share of correct faults in the sample; unclear cases count as incorrect.')}{f' {esc(typo(how, s.lang))}' if how else ''}</p>
 <div class="table"><table class="data"><thead><tr><th scope="col">{T('Skupina', 'Group')}</th><th scope="col">{T('Vzorek', 'Sample')}</th><th scope="col">{T('Správně', 'Correct')}</th><th scope="col">{T('Nejasné', 'Unclear')}</th><th scope="col">{T('Přesnost', 'Precision')}</th><th scope="col">{T('95% interval', '95% interval')}</th></tr></thead><tbody>{rows}</tbody></table></div>
 {f'<p class="small">{T("Semínko náhodného výběru", "Random seed")}: <code>{esc(str(p["seed"]))}</code></p>' if p.get("seed") is not None else ''}"""
     else:
