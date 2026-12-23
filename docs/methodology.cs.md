@@ -64,27 +64,37 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je nem
 | z toho přečtené z textu | 1 936 |
 | Nejisté odkazy, nehlásíme | 32 514 |
 | Záměrné odkazy na staré právo | 49 656 |
-| Nálezy v textu a přílohách | 883 |
-| Všechny nálezy včetně poznámek pod čarou | 3 597 |
+| Nálezy v textu a přílohách | 1 581 |
+| Všechny nálezy včetně poznámek pod čarou | 4 307 |
 | Správných ve vzorku | 205 / 215 (95,3 %; 95% interval 91,6 %–97,5 %) |
 
 | Druh | text a přílohy | celkem |
 |---|---|---|
 | Odkaz na zrušené ustanovení | 273 | 534 |
+| Odkaz na nesprávné ustanovení | 255 | 259 |
 | Odkaz na přečíslované ustanovení | 243 | 399 |
+| Chyba ve formulaci | 237 | 239 |
 | Odkaz na zrušený předpis | 96 | 2 253 |
+| Zastaralé ustanovení | 66 | 70 |
 | Odkaz na neexistující ustanovení | 56 | 68 |
 | Nepřesný odkaz | 54 | 142 |
 | Úřad, který už neexistuje | 47 | 47 |
+| Mezera v pravidlech | 39 | 40 |
 | Dvě ustanovení se stejným označením | 37 | 46 |
+| Rozpor dvou pravidel | 35 | 36 |
+| Pravidlo, které nelze použít | 29 | 29 |
+| Text říká opak zamýšleného | 27 | 27 |
 | Stát nebo společenství, které už neexistuje | 22 | 22 |
 | Zdvojené slovo | 20 | 20 |
 | Přeskočené číslo nebo písmeno | 14 | 19 |
 | Odkaz na ustanovení, které ještě neplatí | 9 | 9 |
+| Pojem vymezený dvakrát různě | 6 | 6 |
 | Měna, která už neplatí | 5 | 5 |
 | Zrušený zákon uvedený jménem | 5 | 5 |
+| Definice kruhem | 3 | 3 |
 | Chybné číslo předpisu | 1 | 19 |
 | Číslo předpisu, který neexistuje | 1 | 7 |
+| Chyba ve výpočtu nebo počtu | 1 | 1 |
 | Odkaz na předpis, který ještě není účinný | 0 | 1 |
 | Datum, které neexistuje | 0 | 1 |
 <!-- numbers:end -->
