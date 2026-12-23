@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Measure precision on a seeded random sample, stratified by family x basis x context.
+
+    python3 tools/precision.py draw --round first --seed 11 --size 210    choose faults, print what a judge needs
+    python3 tools/precision.py score --round fresh                        verdicts -> results/precision.json
+
+Verdicts live in review/precision-sample.jsonl, one line per judged fault: round, seed, id, family, kind, basis,
+context, act, path, verdict (correct | wrong | unclear), reason, judge. The judge is an AI model, not a lawyer.
+"""
+import argparse
+import collections
+import json
+import math
+import os
+import random
+import re
+
+import cite
+import esb
+import lawdb
+
+ROOT = lawdb.ROOT
+FAULTS = os.path.join(ROOT, "results/faults.jsonl")
+SAMPLE = os.path.join(ROOT, "review/precision-sample.jsonl")
+WEIGHT = {"operative": 3.0, "annex": 1.5}
+
+
+def load(path):
+    with open(path, encoding="utf-8") as fh:
+        return [json.loads(x) for x in fh if x.strip()]
+
+
+def key(f):
+    return f["family"], f["basis"], f["context"]
+
+
+def allocate(sizes, total, least=6):
+    """Every stratum gets a few; the rest goes by square root of size, operative text counting triple."""
+    n = {k: min(v, least) for k, v in sizes.items()}
+    while sum(n.values()) < min(total, sum(sizes.values())):
+        k = max((k for k in sizes if n[k] < sizes[k]), key=lambda k: math.sqrt(sizes[k]) * WEIGHT.get(k[2], 1) / (n[k] + 1))
+        n[k] += 1
+    return n
+
+
+def draw(round_name, seed, size):
+    # readings are judged by their own second reading, not here
+    faults = [f for f in load(FAULTS) if f["basis"] != "reading"]
+    judged = {(r["round"], r["id"]) for r in load(SAMPLE)} if os.path.exists(SAMPLE) else set()
+    earlier = {i for r, i in judged if r != round_name}
+    groups = collections.defaultdict(list)
+    for f in sorted(faults, key=lambda f: f["id"]):
+        groups[key(f)].append(f)
+    n = allocate({k: len(v) for k, v in groups.items()}, size)
+    rng = random.Random(seed)
+    out = []
+    for k in sorted(groups):
+        out += rng.sample(groups[k], n[k])
+    return out, {k: len(v) for k, v in groups.items()}, earlier
+
+
+def evidence(law, f):
+    """The citing words, what the target looks like today and what is known of its past."""
+    q, h = f["quote"], f["highlight"] or ""
+    i = max(0, q.find(h))
+    lines = [f"[{f['id']}] {f['kind']} {f['context']} {f['severity']} | {f['act']} {f['label']} | {f['act_title'][:70]}",
+             "   …" + q[max(0, i - 170):i].replace("\n", " / ") + "⟦" + h + "⟧" + q[i + len(h):i + len(h) + 110].replace("\n", " / ")]
+    t = law.by_citation.get(f.get("target_act") or "")
+    if f["family"] == "reference" and t and f.get("target_path"):
+        k = cite.cite_key(f["target_path"])
+        units, hist = law.units(t), law.history(t)
+        up = k
+        while up and up not in units:
+            up = up[:-1]
+        kids = [x[-1] for x in units.keys if len(x) == len(up) + 1 and x[:len(up)] == up][:28]
+        def words(x, n=90):
+            p = units.keys.get(x)
+            r = law.db.execute("select text from prov where act_id=? and path=?", (t, p[0])).fetchone() if p else None
+            return esb.clean(r[0])[:n].replace("\n", " ") if r else None
+        lines.append(f"   -> {f['target_act']} {law.acts[t].title[:60]} | {cite.label(k)} old {hist.first.get(k)}..{hist.last.get(k)} | there: {cite.label(up) or '-'} {words(up, 60) if up else ''} has {kids}")
+        for x in f.get("now_at", [])[:1]:
+            lines.append(f"      now {x}: {words(tuple(x.split('/')))} | under old number: {words(k)}")
+    lines.append("   = " + f["explain_cs"][:330])
+    return "\n".join(lines)
+
+
+def wilson(k, n, z=1.96):
+    if not n:
+        return None
+    p, d = k / n, 1 + z * z / n
+    c, r = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return [round(max(0, (c - r) / d), 4), round(min(1, (c + r) / d), 4)]
+
+
+def score(round_name):
+    rows = [r for r in load(SAMPLE) if r["round"] == round_name]
+    population = collections.Counter(key(f) for f in load(FAULTS) if f["basis"] != "reading")
+    strata = collections.defaultdict(collections.Counter)
+    kinds = collections.defaultdict(collections.Counter)
+    for r in rows:
+        strata[key(r)][r["verdict"]] += 1
+        kinds[r["kind"]][r["verdict"]] += 1
+    # share of correct findings in the whole published list: strata weighted by size
+    total = sum(population[k] for k in strata)
+    weighted = sum(population[k] * c["correct"] / sum(c.values()) for k, c in strata.items()) / total if total else None
+
+    def table(groups, names):
+        return [dict(zip(names, k if isinstance(k, tuple) else (k,)), sampled=sum(c.values()), correct=c["correct"], unclear=c["unclear"], interval=wilson(c["correct"], sum(c.values())))
+                for k, c in sorted(groups.items())]
+    out = [dict(r, population=population[r["family"], r["basis"], r["context"]]) for r in table(strata, ("family", "basis", "context"))]
+    return dict(rows=out, by_kind=table(kinds, ("kind",)), sampled=len(rows), correct=sum(c["correct"] for c in strata.values()), unclear=sum(c["unclear"] for c in strata.values()),
+                weighted=round(weighted, 4) if weighted is not None else None, seed=rows[0]["seed"] if rows else None)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["draw", "score"])
+    ap.add_argument("--round", default="fresh")
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--size", type=int, default=210)
+    args = ap.parse_args()
+    if args.action == "draw":
+        law = lawdb.Law()
+        chosen, sizes, earlier = draw(args.round, args.seed, args.size)
+        for f in chosen:
+            print(evidence(law, f))
+        return
+    r = score(args.round)
+    first = score("first") if args.round != "first" else None
+    n, k = r["sampled"], r["correct"]
+    out = dict(seed=r["seed"], sampled=n, correct=k, unclear=r["unclear"], interval=wilson(k, n), weighted_estimate=r["weighted"],
+               judge="AI model (Claude), not a lawyer",
+               method_cs=f"Náhodný vzorek {n} nálezů, vrstvený podle druhu, podkladu a místa v předpise. Vybral ho program až po poslední úpravě pravidel (semeno {r['seed']}). Každý nález posoudil jazykový model (AI), nikoli právník: přečetl "
+                         "odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
+               method_en=f"A random sample of {n} findings, stratified by family, basis and place in the act, drawn by a program after the last change of the rules (seed {r['seed']}). Each finding was judged by a language model (AI), not a lawyer, "
+                         "who read the citing text, the target act and its history. Unclear cases count as wrong. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
+               strata=r["rows"], by_kind=r["by_kind"])
+    if first:
+        out["tuning_sample"] = dict(seed=first["seed"], sampled=first["sampled"], correct=first["correct"], unclear=first["unclear"], interval=wilson(first["correct"], first["sampled"]),
+                                    strata=first["rows"], by_kind=first["by_kind"], note="drawn first and used to improve the rules; not a measure of the published list")
+    with open(os.path.join(ROOT, "results/precision.json"), "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print(f"{args.round}: {k}/{n} correct, {r['unclear']} unclear, 95% {wilson(k, n)}, weighted {r['weighted']}")
+    for x in r["rows"] + r["by_kind"]:
+        print("  ", x)
+
+
+if __name__ == "__main__":
+    main()
