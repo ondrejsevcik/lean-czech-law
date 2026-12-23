@@ -203,14 +203,24 @@ FAMILY = {"wrong_reference": "reference", "wording": "wording", "outdated": "out
 NORMAL = {"high", "medium", "low"}
 
 
+def public_note(note):
+    """The second reader's reason without the sentences that only speak about files of this repository."""
+    parts = re.split(r"(?<=[.!?)])\s+(?=[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ§„])", note or "")
+    kept = [p for p in parts if not re.search(r"faults\.jsonl|results/|review/|tools/|DUPLICITA|\b(?:ref|rea)-\d{4}-", p)]
+    return " ".join(kept) or None
+
+
 def reading_record(law, c, v):
     act_id = law.by_citation.get(c["act"]) or law.by_citation.get(c["act"] + " Sb.")
     if act_id is None:
         return None
     a = law.acts[act_id]
-    row = law.db.execute("select text, anchor, section, label from prov where act_id=? and path=?", (act_id, c["path"])).fetchone()
+    row = law.db.execute("select text, anchor, section, label, parent_id from prov where act_id=? and path=?", (act_id, c["path"])).fetchone()
     if row is None:
         return None
+    anchor, up = row[1], row[4]
+    while not anchor and up:                            # a place without its own anchor opens at the nearest one above
+        anchor, up = law.db.execute("select anchor, parent_id from prov where id=?", (up,)).fetchone()
     squash = lambda s: re.sub(r"\s+", " ", re.sub(r"\s*\[pozn\. [^\]]*\]", "", s or "")).strip()
     quotes = c.get("quotes") or []
     own = next((q["text"] for q in quotes if q.get("path") == c["path"] and q.get("act", c["act"]) == c["act"]), quotes[0]["text"] if quotes else None)
@@ -227,8 +237,8 @@ def reading_record(law, c, v):
                 act=a.citation, act_title=a.title, path=c["path"], label=c.get("label") or row[3], quote=quote, highlight=own if own in quote and own != quote else None,
                 target_act=(second or {}).get("act"), target_path=(second or {}).get("path"), broken_by=None, broken_on=None,
                 context={"prilohy": "annex", "ppc": "footnote", "novela": "amending"}.get(row[2], "operative"), severity=sev if sev in NORMAL else "medium",
-                explain_cs=v.get("corrected_explain_cs") or c["explain_cs"], explain_en=v.get("corrected_explain_en") or c["explain_en"], lean=None, url=law.url(a, row[1]),
-                quotes=quotes, second_reading=v.get("reason"), case_law_checked=False if unsearched else None)
+                explain_cs=v.get("corrected_explain_cs") or c["explain_cs"], explain_en=v.get("corrected_explain_en") or c["explain_en"], lean=None, url=law.url(a, anchor),
+                quotes=quotes, second_reading=public_note(v.get("reason")), case_law_checked=False if unsearched else None)
 
 
 # ---------------------------------------------------------------- output
