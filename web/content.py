@@ -1,0 +1,147 @@
+"""Labels and interface strings, always as (Czech, English). Numbers never appear here."""
+import re
+import unicodedata
+
+SITE = ("České právo v Leanu", "Czech Law in Lean")
+
+# slug per page: (Czech path, English path)
+PAGES = {
+    "home": ("", "en/"),
+    "faults": ("nalezy/", "en/faults/"),
+    "fault": ("nalez/", "en/fault/"),
+    "acts": ("predpisy/", "en/acts/"),
+    "act": ("predpis/", "en/act/"),
+    "rules": ("pravidla/", "en/rules/"),
+    "method": ("metodika/", "en/methodology/"),
+}
+NAV = [("faults", "Nálezy", "Faults"), ("acts", "Předpisy", "Acts"),
+       ("rules", "Pravidla", "Rules"), ("method", "Metodika", "Methodology")]
+
+FAMILY = {
+    "logic": ("Logika", "Logic"),
+    "reference": ("Odkazy", "References"),
+    "numbering": ("Číslování", "Numbering"),
+    "wording": ("Text", "Wording"),
+    "outdated": ("Zastaralé", "Outdated"),
+}
+FAMILY_LONG = {
+    "logic": ("Ustanovení, která si odporují, podmínky, které nelze splnit, a případy, na které předpis zapomněl.",
+              "Provisions that contradict each other, conditions nobody can meet, and cases the act leaves out."),
+    "reference": ("Odkazy na ustanovení nebo předpis, který neexistuje, byl zrušen nebo dostal jiné číslo.",
+                  "References to a provision or act that does not exist, was repealed or was renumbered."),
+    "numbering": ("Dvě ustanovení se stejným označením, vynechaná písmena a přeházené pořadí.",
+                  "Two provisions with the same label, skipped letters and labels out of order."),
+    "wording": ("Zdvojená slova, neukončené věty a zbytky po novelách.",
+                "Doubled words, unfinished sentences and leftovers of amendments."),
+    "outdated": ("Názvy úřadů, předpisů a pojmů, které už právo nezná.",
+                 "Names of authorities, acts and concepts the law no longer knows."),
+}
+BASIS = {
+    "proved": ("Dokázáno", "Proved"),
+    "mechanical": ("Strojová kontrola", "Mechanical check"),
+    "reading": ("Čtení", "Reading"),
+}
+BASIS_LONG = {
+    "proved": ("Jádro Leanu ověřilo větu, podle které nález plyne z dat e-Sbírky. Neplyne z ní, že se zákonodárce zmýlil.",
+               "The Lean kernel checked a theorem that the finding follows from the e-Sbírka data. It does not follow that the legislator erred."),
+    "mechanical": ("Nález vyhledal program podle pevného pravidla. Formální důkaz k němu není.",
+                   "A program found it by a fixed rule. There is no formal proof."),
+    "reading": ("Text přečetla umělá inteligence a nález potvrdilo druhé, nezávislé čtení. Je to názor na smysl textu, ne důkaz.",
+                "An AI read the text and a second, independent reading confirmed the finding. It is a view on what the text means, not a proof."),
+}
+SEVERITY = {"high": ("Vysoká", "High"), "medium": ("Střední", "Medium"), "low": ("Nízká", "Low")}
+SEVERITY_FULL = {"high": ("vysoká závažnost", "high severity"), "medium": ("střední závažnost", "medium severity"),
+                 "low": ("nízká závažnost", "low severity")}
+CONTEXT = {
+    "operative": ("Vlastní text", "Operative text"),
+    "annex": ("Příloha", "Annex"),
+    "footnote": ("Poznámka pod čarou", "Footnote"),
+    "transitional": ("Přechodné ustanovení", "Transitional provision"),
+    "amending": ("Novelizační bod", "Amending point"),
+    "historical": ("Historický předpis", "Historical act"),
+}
+STATUS = {"open": ("Trvá", "Open"), "confirmed": ("Potvrzeno", "Confirmed"), "fixed": ("Opraveno", "Fixed")}
+
+# Fallback names of fault kinds; results/summary.json "kinds" overrides them.
+KINDS = {}
+
+STRINGS = {
+    "loading": ("Načítám…", "Loading…"),
+    "searching": ("Prohledávám texty…", "Searching the texts…"),
+    "error": ("Data se nepodařilo načíst. Zkontrolujte připojení a zkuste stránku načíst znovu.",
+              "The data could not be loaded. Check your connection and reload the page."),
+    "none_faults": ("Těmto podmínkám neodpovídá žádný nález. Zkuste některý filtr zrušit.",
+                    "No fault matches these conditions. Try removing a filter."),
+    "none_acts": ("Žádný předpis neodpovídá hledání.", "No act matches the search."),
+    "range": ("{a}–{b} z {n}", "{a}–{b} of {n}"),
+    "prev": ("Předchozí", "Previous"),
+    "next": ("Další", "Next"),
+    "page_of": ("Strana {a} z {n}", "Page {a} of {n}"),
+    "pager": ("Stránkování", "Pagination"),
+    "remove": ("Zrušit filtr", "Remove filter"),
+    "in_act": ("Předpis: {x}", "Act: {x}"),
+    "broken_filter": ("Způsobila novela: {x}", "Caused by: {x}"),
+    "broken_by": ("rozbil předpis {x}", "broken by {x}"),
+    "since": ("od {x}", "since {x}"),
+    "no_id": ("V adrese chybí označení nálezu.", "The address does not name a fault."),
+    "no_fault": ("Nález {x} v datech není. Mohl být opraven nebo vyřazen při novém sestavení.",
+                 "There is no fault {x} in the data. It may have been fixed or dropped in a newer build."),
+    "no_act": ("Předpis {x} mezi účinnými předpisy není.", "Act {x} is not among the acts in force."),
+    "back": ("Všechny nálezy", "All faults"),
+    "back_acts": ("Všechny předpisy", "All acts"),
+    "d_quote": ("Znění podle e-Sbírky", "Wording in e-Sbírka, in the Czech original"),
+    "d_explain": ("V čem je problém", "What is wrong"),
+    "d_facts": ("Údaje o nálezu", "Details"),
+    "d_act": ("Předpis", "Act"),
+    "d_place": ("Ustanovení", "Provision"),
+    "d_target": ("Odkazuje na", "Refers to"),
+    "d_broken": ("Rozbila novela", "Broken by"),
+    "d_family": ("Druh", "Family"),
+    "d_severity": ("Závažnost", "Severity"),
+    "d_context": ("Kde v předpisu", "Where in the act"),
+    "d_basis": ("Jak to víme", "How we know"),
+    "d_status": ("Stav", "Status"),
+    "d_lean": ("Věta v Leanu", "Lean theorem"),
+    "d_id": ("Označení", "Identifier"),
+    "effective": ("účinnost {x}", "effective {x}"),
+    "unknown_break": ("Nezjištěno", "Not determined"),
+    "source": ("Otevřít v e-Sbírce", "Open in e-Sbírka"),
+    "copy": ("Kopírovat", "Copy"),
+    "copied": ("Zkopírováno", "Copied"),
+    "no_mark": ("Místo problému se v citaci nepodařilo přesně určit, proto není vyznačené.",
+                "The exact place of the problem could not be located in the quote, so it is not marked."),
+    "a_provs": ("Ustanovení", "Provisions"),
+    "a_refs": ("Odkazy", "References"),
+    "a_inrefs": ("Odkazuje sem", "Cited here"),
+    "a_faults": ("Nálezy", "Faults"),
+    "a_act": ("Předpis", "Act"),
+    "a_amending": ("novela", "amending act"),
+    "a_caused": ("Tento předpis svými změnami způsobil {n} v účinných předpisech.",
+                 "Amendments made by this act caused {n} in acts in force."),
+    "a_none": ("V tomto předpisu jsme nic nenašli. Neznamená to, že v něm žádná chyba není.",
+               "We found nothing in this act. That does not mean it has no faults."),
+    "a_filter": ("Filtrovat nálezy tohoto předpisu", "Filter the faults of this act"),
+    "a_not_in_force": ("Předpis není mezi účinnými předpisy v datech.", "The act is not among the acts in force in the data."),
+    "a_since": ("Účinnost od {x}", "In force since {x}"),
+    "theme_auto": ("Vzhled: podle systému", "Theme: system"),
+    "theme_light": ("Vzhled: světlý", "Theme: light"),
+    "theme_dark": ("Vzhled: tmavý", "Theme: dark"),
+}
+PLURALS = {
+    "fault": (("nález", "nálezy", "nálezů"), ("fault", "faults")),
+    "act": (("předpis", "předpisy", "předpisů"), ("act", "acts")),
+    "provision": (("ustanovení", "ustanovení", "ustanovení"), ("provision", "provisions")),
+    "reference": (("odkaz", "odkazy", "odkazů"), ("reference", "references")),
+    "theorem": (("věta", "věty", "vět"), ("theorem", "theorems")),
+}
+
+
+def fold(s):
+    """Lower case, no diacritics, single plain spaces. Must match fold() in assets/app.js."""
+    s = unicodedata.normalize("NFD", s.lower())
+    return re.sub(r"\s+", " ", "".join(c for c in s if not "\u0300" <= c <= "\u036f")).strip()
+
+
+def esbirka_url(act):
+    m = re.search(r"(\w+)/(\d+)/([^/]+)$", act["key"])
+    return f"https://www.e-sbirka.cz/{m[0]}" if m else None
