@@ -3,3 +3,4 @@ defaultTargets = ["CzLaw"]
 
 [[lean_lib]]
 name = "CzLaw"
+globs = ["CzLaw.*"]

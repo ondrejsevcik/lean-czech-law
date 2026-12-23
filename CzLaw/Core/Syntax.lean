@@ -175,9 +175,11 @@ def liftE (x : Except String α) : CommandElabM α :=
 
 def lines (s : String) : List String := (s.splitOn "\n").filter (!·.isEmpty)
 
-def define (n : Name) (type value : Expr) : CommandElabM Unit :=
+/-- Adds data without compiling it; Lean then treats it as noncomputable. -/
+def define (n : Name) (type value : Expr) : CommandElabM Unit := do
   liftCoreM <| addDecl <| .defnDecl
     { name := n, levelParams := [], type, value, hints := .abbrev, safety := .safe }
+  modifyEnv (addNoncomputable · n)
 
 def prove (n : Name) (type value : Expr) : CommandElabM Unit :=
   liftCoreM <| addDecl <| .thmDecl { name := n, levelParams := [], type, value }
