@@ -1,0 +1,424 @@
+{
+ "id": "trestni-zakonik",
+ "act": "40/2009 Sb.",
+ "title_cs": "Trestní zákoník",
+ "title_en": "Criminal Code",
+ "summary_cs": "Třídění trestných činů, hranice škody, zvyšování a snižování trestů, souběh, podmíněné odsouzení, přeměny trestů, promlčení, podmíněné propuštění a nová pravidla pro drogy a konopí od roku 2026.",
+ "summary_en": "Classes of offences, damage thresholds, raising and reducing sentences, several offences, suspended sentences, conversion of penalties, limitation periods, conditional release, and the rules on drugs and cannabis in force since 2026.",
+ "sections": [
+  "§ 14",
+  "§ 25",
+  "§ 34",
+  "§ 43",
+  "§ 53",
+  "§ 54",
+  "§ 55",
+  "§ 58",
+  "§ 59",
+  "§ 60",
+  "§ 61",
+  "§ 63",
+  "§ 65",
+  "§ 68",
+  "§ 69",
+  "§ 81",
+  "§ 82",
+  "§ 83",
+  "§ 88",
+  "§ 94",
+  "§ 108",
+  "§ 138",
+  "§ 140",
+  "§ 205",
+  "§ 206",
+  "§ 209",
+  "§ 282",
+  "§ 283",
+  "§ 283a",
+  "§ 284",
+  "§ 285"
+ ],
+ "theorems": [
+  {
+   "name": "CzLaw.Rules.CriminalCode.classify_correct",
+   "statement_cs": "Každý trestný čin patří právě do jedné ze tří tříd: přečin, zločin, který není zvlášť závažný, nebo zvlášť závažný zločin.",
+   "statement_en": "Every offence belongs to exactly one of three classes: misdemeanour (přečin), crime that is not particularly serious, or particularly serious crime.",
+   "quote": "Trestné činy se dělí na přečiny a zločiny.",
+   "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_1",
+   "label": "§ 14 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.particularly_serious_is_crime",
+   "statement_cs": "Zvlášť závažný zločin nikdy není zároveň přečinem.",
+   "statement_en": "A particularly serious crime is never a misdemeanour at the same time.",
+   "quote": "zvlášť závažnými zločiny jsou ty úmyslné trestné činy, na něž trestní zákon stanoví trest odnětí svobody s horní hranicí trestní sazby nejméně deset let",
+   "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_3",
+   "label": "§ 14 odst. 3"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.negligent_offence_with_fifteen_years_is_misdemeanour",
+   "statement_cs": "I čin se sazbou 8 až 15 let může být přečinem: nakládání se zvláštním štěpným materiálem z hrubé nedbalosti. Proto za něj zákon připouští i domácí vězení.",
+   "statement_en": "Even an offence with a range of 8 to 15 years can be a misdemeanour: handling special fissile material through gross negligence. The Code therefore allows even house arrest for it.",
+   "quote": "Přečiny jsou všechny nedbalostní trestné činy",
+   "path": "norma/cast_1/hlava_2/dil_1/par_14/odst_2",
+   "label": "§ 14 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.damage_mono",
+   "statement_cs": "Vyšší částka nikdy nevede k nižšímu stupni škody.",
+   "statement_en": "A larger amount never leads to a lower degree of damage.",
+   "quote": "škodou velkého rozsahu škoda dosahující částky nejméně 10 000 000 Kč",
+   "path": "norma/cast_1/hlava_8/par_138/odst_1/pism_e",
+   "label": "§ 138 odst. 1 písm. e)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.fraud_iff",
+   "statement_cs": "Podvod je trestným činem právě od škody 10 000 Kč.",
+   "statement_en": "Fraud is an offence exactly from damage of CZK 10,000.",
+   "quote": "škodou nikoli nepatrnou škoda dosahující částky nejméně 10 000 Kč",
+   "path": "norma/cast_1/hlava_8/par_138/odst_1/pism_a",
+   "label": "§ 138 odst. 1 písm. a)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.fraud_cliffs",
+   "statement_cs": "Jediná koruna mění sazbu: při škodě 9 999 Kč nejde o trestný čin, od 10 000 Kč hrozí až 2 roky, od 100 000 Kč 1 až 5 let, od 1 000 000 Kč 2 až 8 let, od 10 000 000 Kč 5 až 10 let.",
+   "statement_en": "A single crown changes the range: CZK 9,999 is no offence, from 10,000 up to 2 years, from 100,000 1 to 5 years, from 1,000,000 2 to 8 years, from 10,000,000 5 to 10 years.",
+   "quote": "Odnětím svobody na jeden rok až pět let bude pachatel potrestán, způsobí-li činem uvedeným v odstavci 1 větší škodu.",
+   "path": "norma/cast_2/hlava_5/par_209/odst_2",
+   "label": "§ 209 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.fraud_class",
+   "statement_cs": "Podvod je podle výše škody přečinem do 1 milionu Kč, pak zločinem a od 10 milionů Kč zvlášť závažným zločinem. Hranice 100 000 Kč zvedá sazbu, ale ne třídu.",
+   "statement_en": "By damage alone, fraud is a misdemeanour below CZK 1 million, then a crime, and from CZK 10 million a particularly serious crime. The CZK 100,000 threshold raises the range but not the class.",
+   "quote": "způsobí-li takovým činem značnou škodu",
+   "path": "norma/cast_2/hlava_5/par_209/odst_3/pism_d",
+   "label": "§ 209 odst. 3 písm. d)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.fraud_limitation",
+   "statement_cs": "Podvod se promlčí za 3 roky, od škody 100 000 Kč za 10 let a od 10 milionů Kč za 15 let. Na hranici 1 milionu se promlčecí doba nemění.",
+   "statement_en": "Fraud becomes time-barred after 3 years, from CZK 100,000 after 10 years and from CZK 10 million after 15 years. The CZK 1 million threshold does not change the period.",
+   "quote": "deset let, činí-li horní hranice trestní sazby odnětí svobody nejméně pět let",
+   "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1/pism_c",
+   "label": "§ 34 odst. 1 písm. c)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.upperHalf_valid",
+   "statement_cs": "Zvýšená sazba pro recidivistu nebo pro čin ve prospěch organizované zločinecké skupiny není nikdy prázdná, nezačíná níž než původní a nekončí nad 26 lety a 8 měsíci.",
+   "statement_en": "The raised range for a repeat offender or for organised crime is never empty, never starts below the ordinary one and never ends above 26 years and 8 months.",
+   "quote": "může soud uložit trest v horní polovině trestní sazby odnětí svobody stanovené v trestním zákoně, jejíž horní hranice se zvyšuje o jednu třetinu",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_59/odst_1",
+   "label": "§ 59 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.raised_above_twenty_iff",
+   "statement_cs": "Zvýšená horní hranice přesáhne 20 let právě tehdy, je-li původní vyšší než 15 let.",
+   "statement_en": "The raised upper limit exceeds 20 years exactly if the original one is above 15 years.",
+   "quote": "Horní hranice trestní sazby trestu odnětí svobody může po zvýšení podle odstavce 1 převyšovat dvacet let.",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_59/odst_2",
+   "label": "§ 59 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.only_fifteen_to_twenty_jumps",
+   "statement_cs": "Mezi 40 různými sazbami zvláštní části je jediná, u které zvýšená sazba leží celá nad původní: 15 až 20 let (například vražda podle § 140 odst. 3). Nejnižší trest je pak 20 let a 10 měsíců.",
+   "statement_en": "Among the 40 different ranges of the special part there is just one whose raised range lies entirely above the ordinary one: 15 to 20 years (for example murder under § 140(3)). The lowest sentence is then 20 years and 10 months.",
+   "quote": "Takovému pachateli soud uloží trest odnětí svobody v horní polovině takto stanovené trestní sazby odnětí svobody",
+   "path": "norma/cast_1/hlava_7/par_108/odst_1",
+   "label": "§ 108 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.both_raises_exceed_thirty_years",
+   "statement_cs": "Použije-li se zvýšení podle § 59 i § 108 zároveň, vychází z 20 let horní hranice přes 35 let. Strop 30 let se podle svých slov týká jen výjimečného trestu.",
+   "statement_en": "If the raises under § 59 and § 108 are both applied, 20 years become more than 35. By its words, the cap of 30 years covers only the exceptional sentence.",
+   "quote": "Při ukládání výjimečného trestu odnětí svobody nad dvacet až do třiceti let nesmí horní hranice převyšovat třicet let.",
+   "path": "norma/cast_1/hlava_7/par_108/odst_2",
+   "label": "§ 108 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.aggregate_valid",
+   "statement_cs": "Rozmezí úhrnného trestu není nikdy prázdné, i když se dolní hranice bere z jiného činu než horní. Nepřesáhne 20 let a není nižší než horní hranice kteréhokoli z činů.",
+   "statement_en": "The range of an aggregate sentence is never empty, although the lower limit may come from another offence than the upper one. It never exceeds 20 years and never falls below the upper limit of any single offence.",
+   "quote": "Jsou-li dolní hranice trestních sazeb odnětí svobody různé, je dolní hranicí úhrnného trestu nejvyšší z nich.",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1",
+   "label": "§ 43 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.aggregate_raise_helps_iff",
+   "statement_cs": "Zvýšení horní hranice při větším počtu trestných činů má účinek právě tehdy, je-li původní hranice pod 20 lety.",
+   "statement_en": "Raising the upper limit for a larger number of offences has an effect exactly if the original limit is below 20 years.",
+   "quote": "horní hranice trestní sazby odnětí svobody však nesmí ani po tomto zvýšení převyšovat dvacet let",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1",
+   "label": "§ 43 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.order_of_raises_matters",
+   "statement_cs": "Záleží na pořadí, v jakém se použije zvýšení za více činů (§ 43) a za recidivu (§ 59). Výsledky se liší právě u sazeb s horní hranicí od 12 let.",
+   "statement_en": "The order of the raise for several offences (§ 43) and for repeat offending (§ 59) matters. The results differ exactly for ranges with an upper limit of 12 years or more.",
+   "quote": "jde-li o vícečinný souběh většího počtu trestných činů, může soud pachateli uložit trest odnětí svobody v rámci trestní sazby, jejíž horní hranice se zvyšuje o jednu třetinu",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_1",
+   "label": "§ 43 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.cumulative_possible_iff",
+   "statement_cs": "Souhrnný trest jde uložit právě tehdy, když dřívější trest nepřesahuje horní hranici sazby pro souhrnný trest.",
+   "statement_en": "A cumulative sentence can be imposed exactly if the earlier sentence does not exceed the upper limit of the range for the cumulative one.",
+   "quote": "Souhrnný trest nesmí být mírnější než trest uložený rozsudkem dřívějším.",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_1/par_43/odst_2",
+   "label": "§ 43 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.reducedFloor_mono",
+   "statement_cs": "Nejnižší trest po mimořádném snížení neklesá s přísností činu: vyšší dolní hranice sazby nikdy nedá nižší minimum.",
+   "statement_en": "The lowest sentence after an extraordinary reduction never falls as offences get graver: a higher lower limit never gives a lower floor.",
+   "quote": "pod pět let, činí-li dolní hranice trestní sazby odnětí svobody alespoň dvanáct let",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_58/odst_5/pism_a",
+   "label": "§ 58 odst. 5 písm. a)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.suspendable_after_reduction_iff",
+   "statement_cs": "S mimořádným snížením podle § 58 odst. 1 až 4 lze dosáhnout podmíněného trestu právě u činů s dolní hranicí pod 12 let.",
+   "statement_en": "With an extraordinary reduction under § 58(1) to (4), a suspended sentence is within reach exactly for offences with a lower limit below 12 years.",
+   "quote": "pod tři léta, činí-li dolní hranice trestní sazby odnětí svobody alespoň osm let",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_58/odst_5/pism_b",
+   "label": "§ 58 odst. 5 písm. b)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.murder_suspension",
+   "statement_cs": "Text zákona nevylučuje podmíněný trest za vraždu podle § 140 odst. 1 (10 až 18 let), vylučuje ho ale za vraždu s rozmyslem podle odstavce 2 (12 až 20 let), není-li tu důvod ke snížení bez vázanosti dolní mezí.",
+   "statement_en": "The text does not rule out a suspended sentence for murder under § 140(1) (10 to 18 years). It does for premeditated murder under paragraph 2 (12 to 20 years), unless a ground for reduction without a floor applies.",
+   "quote": "Kdo jiného úmyslně usmrtí, bude potrestán odnětím svobody na deset až osmnáct let.",
+   "path": "norma/cast_2/hlava_1/dil_1/par_140/odst_1",
+   "label": "§ 140 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.probation_exists",
+   "statement_cs": "Pro každý trest, který lze podmíněně odložit, existuje zákonná zkušební doba a soud má vždy na výběr v rozpětí aspoň dvou let.",
+   "statement_en": "For every sentence that can be suspended there is a lawful probation period, and the court always has at least two years to choose from.",
+   "quote": "nikoliv však na dobu kratší, než je délka podmíněně odloženého trestu odnětí svobody",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_6/par_82/odst_1",
+   "label": "§ 82 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.extension_cliff",
+   "statement_cs": "Zkušební dobu stanovenou na 5 let nejde prodloužit. Plné prodloužení o 2 roky je možné právě do délky 3 let.",
+   "statement_en": "A probation period set at 5 years cannot be extended. The full extension of 2 years is available exactly up to a length of 3 years.",
+   "quote": "přiměřeně prodloužit zkušební dobu, ne však o více než dvě léta",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_6/par_83/odst_1/pism_b",
+   "label": "§ 83 odst. 1 písm. b)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.fine_beside_prison_iff",
+   "statement_cs": "Peněžitý trest se vedle vězení vejde právě tehdy, zbývá-li do horní hranice sazby aspoň 20 dnů. Vedle nejvyššího možného vězení tedy pokutu uložit nejde.",
+   "statement_en": "A fine fits next to a prison term exactly if at least 20 days remain below the upper limit. The maximum prison term therefore excludes a fine.",
+   "quote": "Počet denních sazeb nesmí však ani spolu s uloženým trestem odnětí svobody a náhradním trestem odnětí svobody za trest domácího vězení přesahovat horní hranici trestní sazby trestu odnětí svobody.",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_68/odst_3",
+   "label": "§ 68 odst. 3"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.converted_fine_within_limit",
+   "statement_cs": "Ani když odsouzený nic nezaplatí, nepřesáhne vězení spolu s přeměněným peněžitým trestem horní hranici sazby.",
+   "statement_en": "Even if nothing is paid, prison together with the converted fine never exceeds the upper limit of the range.",
+   "quote": "každá zcela nezaplacená částka odpovídající jedné denní sazbě se počítá za jeden den odnětí svobody",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_69/odst_2",
+   "label": "§ 69 odst. 2"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.converted_service_exceeds_limit",
+   "statement_cs": "U obecně prospěšných prací taková pojistka chybí. U činů se sazbou do 6 měsíců dá více než 180 neodpracovaných hodin delší vězení, než jaké lze za čin uložit; u ostatních sazeb zákona to nastat nemůže.",
+   "statement_en": "Community service has no such safeguard. For offences punishable by up to 6 months, more than 180 unserved hours give a longer prison term than the offence allows; for all other ranges of the Code this cannot happen.",
+   "quote": "přitom každá i jen započatá hodina nevykonaného trestu obecně prospěšných prací se počítá za jeden den odnětí svobody",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_65/odst_3",
+   "label": "§ 65 odst. 3"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.house_arrest_substitute_within_limit",
+   "statement_cs": "Náhradní trest za domácí vězení nikdy nepřesáhne jeden rok ani horní hranici sazby.",
+   "statement_en": "The substitute prison term for house arrest never exceeds one year or the upper limit of the range.",
+   "quote": "náhradní trest odnětí svobody nesmí přesahovat horní hranici trestní sazby trestu odnětí svobody",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_5/par_61/odst_1",
+   "label": "§ 61 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.excludes_iff_same_group",
+   "statement_cs": "Zákazy souběhu trestů tvoří tři skupiny (vězení, domácí vězení a obecně prospěšné práce; peněžitý trest a propadnutí celého majetku; zákaz pobytu a vyhoštění). Vylučují se právě dva různé tresty z téže skupiny.",
+   "statement_en": "The banned combinations of penalties form three groups (prison, house arrest and community service; fine and forfeiture of all property; residence ban and expulsion). Two penalties exclude each other exactly if they are different members of one group.",
+   "quote": "Nelze však uložit domácí vězení vedle odnětí svobody a obecně prospěšných prací, obecně prospěšné práce vedle odnětí svobody, peněžitý trest vedle propadnutí celého majetku a zákaz pobytu vedle vyhoštění.",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_4/par_53/odst_1",
+   "label": "§ 53 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.prosecutionLimit_mono",
+   "statement_cs": "Přísněji trestný čin se nikdy nepromlčí dřív než mírnější.",
+   "statement_en": "A more severely punishable offence never becomes time-barred sooner than a milder one.",
+   "quote": "Trestní odpovědnost za trestný čin zaniká uplynutím promlčecí doby, jež činí",
+   "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1",
+   "label": "§ 34 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.prosecutionLimit_covers_sentence_iff",
+   "statement_cs": "Promlčecí doba trestního stíhání je aspoň tak dlouhá jako nejvyšší trest právě u sazeb do 15 let. Loupež s následkem smrti (10 až 18 let) se promlčí za 15 let.",
+   "statement_en": "The limitation period for prosecution is at least as long as the maximum sentence exactly for upper limits up to 15 years. Robbery causing death (10 to 18 years) becomes time-barred after 15.",
+   "quote": "patnáct let, činí-li horní hranice trestní sazby odnětí svobody nejméně deset let",
+   "path": "norma/cast_1/hlava_4/dil_2/par_34/odst_1/pism_b",
+   "label": "§ 34 odst. 1 písm. b)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.executionLimit_covers_sentence_iff",
+   "statement_cs": "Výkon obyčejného trestu odnětí svobody se nepromlčí dřív, než by trest sám uplynul, právě u trestů do 20 let.",
+   "statement_en": "The execution of an ordinary prison sentence does not become time-barred before the sentence itself would end exactly for sentences up to 20 years.",
+   "quote": "dvacet let, jde-li o odsouzení k trestu odnětí svobody převyšujícímu deset let",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_9/par_94/odst_1/pism_b",
+   "label": "§ 94 odst. 1 písm. b)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.same_term_two_limits",
+   "statement_cs": "Výkon trestu 25 let se promlčí za 30 let, jde-li o výjimečný trest, ale už za 20 let, byl-li uložen mimořádným zvýšením.",
+   "statement_en": "The execution of a 25-year sentence becomes time-barred after 30 years if it is an exceptional sentence, but after 20 if it was imposed through an extraordinary increase.",
+   "quote": "Výjimečným trestem se rozumí jednak trest odnětí svobody nad dvacet až do třiceti let",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_4/par_54/odst_1",
+   "label": "§ 54 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.thirty_years_equals_life",
+   "statement_cs": "Z třicetiletého výjimečného trestu lze být podmíněně propuštěn po 20 letech, stejně jako z doživotí.",
+   "statement_en": "Release from an exceptional sentence of 30 years is possible after 20 years, the same as from a life sentence.",
+   "quote": "dvacet let, jde-li o pachatele odsouzeného k trestu odnětí svobody na doživotí",
+   "path": "norma/cast_1/hlava_5/dil_2/oddil_7/par_88/odst_2/pism_d",
+   "label": "§ 88 odst. 2 písm. d)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.release_list_misses_cannabis",
+   "statement_cs": "Drogový čin s následkem smrti má sazbu 8 až 18 let podle § 283 odst. 4 i podle § 283a odst. 8. Z osmnáctiletého trestu lze být propuštěn u prvního po 12 letech, u druhého (konopí) po 9 letech.",
+   "statement_en": "A drug offence causing death carries 8 to 18 years under both § 283(4) and § 283a(8). From an 18-year sentence release is possible after 12 years for the first and after 9 for the second (cannabis).",
+   "quote": "Odnětím svobody na osm až osmnáct let nebo propadnutím majetku bude pachatel potrestán",
+   "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_8",
+   "label": "§ 283a odst. 8"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.cannabis_stricter_iff",
+   "statement_cs": "Přesný výčet případů, kdy je dolní hranice sazby za obchod s konopím vyšší než za stejný obchod s jinou drogou: ve větším nebo značném rozsahu vůči dítěti od 15 let, a podle jednoho výkladu i jakékoli menší množství vůči dítěti mladšímu 15 let, vždy bez následku na zdraví, úmyslu získat značný prospěch a mezinárodní skupiny.",
+   "statement_en": "The exact list of cases in which the lower limit for a cannabis deal is higher than for the same deal with another drug: on a larger or considerable scale to a child of 15 or over and, on one reading, any smaller amount to a child under 15, always without harm to health, intended considerable gain or an international group.",
+   "quote": "ve větším rozsahu vůči dítěti nebo vůči dítěti mladšímu patnácti let",
+   "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_6/pism_a",
+   "label": "§ 283a odst. 6 písm. a)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.cannabis_to_child_example",
+   "statement_cs": "Prodej šestnáctiletému ve větším rozsahu: za pervitin 2 až 10 let, za konopí 5 až 10 let.",
+   "statement_en": "A sale to a 16-year-old on a larger scale: 2 to 10 years for methamphetamine, 5 to 10 years for cannabis.",
+   "quote": "ve větším rozsahu vůči dítěti nebo v množství větším než malém vůči dítěti mladšímu patnácti let",
+   "path": "norma/cast_2/hlava_7/dil_1/par_283/odst_2/pism_d",
+   "label": "§ 283 odst. 2 písm. d)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.second_alternative_void",
+   "statement_cs": "Vztahují-li se slova „ve větším rozsahu“ i na dítě mladší 15 let, nemá druhá část § 283a odst. 6 písm. a) žádný účinek, protože tentýž případ přísněji postihuje odstavec 7 písm. b).",
+   "statement_en": "If the words \"on a larger scale\" also cover a child under 15, the second part of § 283a(6)(a) has no effect, because paragraph 7(b) punishes the same case more severely.",
+   "quote": "spáchá-li takový čin ve větším rozsahu vůči dítěti mladšímu patnácti let",
+   "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_7/pism_b",
+   "label": "§ 283a odst. 7 písm. b)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.great_scale_classes",
+   "statement_cs": "Obchod s konopím ve velkém rozsahu mezi dospělými, bez úmyslu získat značný prospěch, je přečin. U jiných drog je to zvlášť závažný zločin.",
+   "statement_en": "Trading cannabis on a great scale among adults, without intending considerable gain, is a misdemeanour. With other drugs it is a particularly serious crime.",
+   "quote": "Odnětím svobody až na pět let bude pachatel potrestán, spáchá-li čin uvedený v odstavci 1",
+   "path": "norma/cast_2/hlava_7/dil_1/par_283a/odst_4",
+   "label": "§ 283a odst. 4"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.ownUse_free_iff",
+   "statement_cs": "Ustanovení § 285 o konopí pro vlastní potřebu se nepoužije právě do 5 rostlin, 200 g doma a 50 g jinde; všechny tři meze platí současně a nesčítají se.",
+   "statement_en": "The provision on cannabis for own use (§ 285) does not apply exactly up to 5 plants, 200 g at home and 50 g elsewhere; the three limits hold side by side and are not added up.",
+   "quote": "v celkovém množství větším než 200 g ve svém obydlí",
+   "path": "norma/cast_2/hlava_7/dil_1/par_285/odst_2/pism_a",
+   "label": "§ 285 odst. 2 písm. a)"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.home_possession_inversion",
+   "statement_cs": "Doslovně čteno hrozí za neoprávněné držení konopí nad malé množství, ale nejvýše 200 g doma, až 2 roky (§ 284), kdežto za 201 g jen 6 měsíců (§ 285).",
+   "statement_en": "Read literally, unlawful possession of cannabis above a small amount but at most 200 g at home carries up to 2 years (§ 284), while 201 g carry only 6 months (§ 285).",
+   "quote": "Kdo neoprávněně pro vlastní potřebu přechovává omamnou nebo psychotropní látku nebo jed v množství větším než malém, bude potrestán odnětím svobody až na dvě léta",
+   "path": "norma/cast_2/hlava_7/dil_1/par_284/odst_1",
+   "label": "§ 284 odst. 1"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.juvenile_valid",
+   "statement_cs": "Snížená sazba pro mladistvého není nikdy prázdná, dolní hranice je nejvýše 1 rok a horní nejvýše 5 let.",
+   "statement_en": "The reduced range for a juvenile is never empty; its lower limit is at most 1 year and its upper limit at most 5.",
+   "quote": "Trestní sazby odnětí svobody stanovené v trestním zákoníku se u mladistvých snižují na polovinu, přičemž však horní hranice trestní sazby nesmí převyšovat pět let a dolní hranice jeden rok.",
+   "path": "norma/cast_1/hlava_2/dil_6/par_31/odst_1",
+   "label": "§ 31 odst. 1",
+   "act": "218/2003"
+  },
+  {
+   "name": "CzLaw.Rules.CriminalCode.juvenile_limit_needs_unhalved_range",
+   "statement_cs": "Pětiletá promlčecí doba pro mladistvé dává smysl jen tehdy, počítá-li se s nesníženou sazbou trestního zákoníku. Ze snížené sazby by nepřipadala v úvahu nikdy.",
+   "statement_en": "The five-year limitation period for juveniles makes sense only if it refers to the unreduced range of the Criminal Code. With the reduced range it could never apply.",
+   "quote": "pět let, činí-li horní hranice trestní sazby odnětí svobody nejméně deset let",
+   "path": "norma/cast_1/hlava_2/dil_2/par_8/odst_1/pism_b",
+   "label": "§ 8 odst. 1 písm. b)",
+   "act": "218/2003"
+  }
+ ],
+ "findings": [
+  {
+   "kind": "possible_error",
+   "text_cs": "§ 283a odst. 6 písm. a): Novela účinná od roku 2026 měla konopí trestat mírněji než jiné drogy. Prodej ve větším nebo značném rozsahu dítěti od 15 let má ale u konopí sazbu 5 až 10 let, u ostatních drog 2 až 10 let (§ 283 odst. 2 písm. d). Pravděpodobné přehlédnutí zákonodárce; ověřeno pro všechny kombinace okolností v modelu při obou výkladech.",
+   "text_en": "§ 283a(6)(a): The amendment effective from 2026 was meant to punish cannabis less severely than other drugs. Yet a sale on a larger or considerable scale to a child of 15 or over carries 5 to 10 years for cannabis and 2 to 10 years for other drugs (§ 283(2)(d)). Probably an oversight of the legislator; checked for all combinations of circumstances in the model under both readings."
+  },
+  {
+   "kind": "possible_error",
+   "text_cs": "§ 283a odst. 6 písm. a) a odst. 7 písm. b) se překrývají. Buď se „vůči dítěti mladšímu patnácti let“ čte samostatně, a pak i nepatrné množství konopí znamená 5 až 10 let, zatímco u jiné drogy 1 až 5 let. Nebo se čte spolu s větším rozsahem, a pak jsou tato slova zbytečná. Ani jeden výklad nedává soustavu bez vady.",
+   "text_en": "§ 283a(6)(a) and (7)(b) overlap. Either \"to a child under fifteen\" is read on its own, and then even a tiny amount of cannabis means 5 to 10 years against 1 to 5 for another drug. Or it is read together with the larger scale, and then the words are superfluous. Neither reading gives a sound scale."
+  },
+  {
+   "kind": "possible_error",
+   "text_cs": "§ 88 odst. 2 písm. c): Ve výčtu činů, u kterých je třeba vykonat dvě třetiny trestu, je § 283 odst. 4, ale chybí nový § 283a odst. 8 se stejnou sazbou a stejným následkem. Zřejmě opomenutí při vložení § 283a, i když nelze vyloučit záměr.",
+   "text_en": "§ 88(2)(c): The list of offences for which two thirds of the sentence must be served contains § 283(4) but not the new § 283a(8), which has the same range and covers the same result. Apparently an omission when § 283a was inserted, although intent cannot be excluded."
+  },
+  {
+   "kind": "gap",
+   "text_cs": "§ 65 odst. 3: Přeměna obecně prospěšných prací na vězení není omezena horní hranicí sazby, jako je tomu u domácího vězení (§ 61 odst. 1) a peněžitého trestu (§ 68 odst. 3). U činů se sazbou do šesti měsíců může 300 hodin znamenat 300 dnů vězení. Jde o mezeru v textu; soud může přeměně předejít tím, že uloží méně hodin, a přeměna je jen možností.",
+   "text_en": "§ 65(3): The conversion of community service into prison is not capped by the range of the offence, as it is for house arrest (§ 61(1)) and fines (§ 68(3)). For offences punishable by up to six months, 300 hours can become 300 days. A gap in the text; the court can avoid it by imposing fewer hours, and the conversion is optional."
+  },
+  {
+   "kind": "open_question",
+   "text_cs": "§ 43, § 59 a § 108: Zákon neříká, v jakém pořadí se zvýšení používají, ani zda se sčítají. Pro horní hranici 12 let vychází 20 let, nebo 21 let a 4 měsíce. Současné použití § 59 a § 108 dává z 20 let přes 35 let. Je to otázka výkladu, ne prokázaná chyba.",
+   "text_en": "§ 43, § 59 and § 108: The Code does not say in which order the raises apply or whether they add up. An upper limit of 12 years becomes 20 years or 21 years and 4 months. Applying § 59 and § 108 together turns 20 years into more than 35. A question of interpretation, not a proven error."
+  },
+  {
+   "kind": "open_question",
+   "text_cs": "§ 54 odst. 1 a § 55 odst. 1: Podle definice je každý trest nad 20 do 30 let výjimečný. Zákon ale vedle něj počítá s tresty nad 20 let podle § 59 a § 108. Na tom, kam trest patří, závisí promlčení jeho výkonu (30, nebo 20 let) i zahlazení odsouzení (15, nebo 10 let).",
+   "text_en": "§ 54(1) and § 55(1): By definition every sentence over 20 and up to 30 years is exceptional. Yet the Code also provides for sentences over 20 years under § 59 and § 108. The label decides when execution becomes time-barred (30 or 20 years) and when the conviction can be expunged (15 or 10 years)."
+  },
+  {
+   "kind": "open_question",
+   "text_cs": "§ 43 odst. 1 a 2: Byl-li dřívější trest delší než 20 let podle § 59 nebo § 108, nemůže být souhrnný trest zároveň do stropu 20 let i ne mírnější než dřívější, ledaže se zvýšení použije znovu. Krajní případ.",
+   "text_en": "§ 43(1) and (2): If the earlier sentence exceeded 20 years under § 59 or § 108, a cumulative sentence cannot both respect the cap of 20 years and be no milder than the earlier one, unless the raise is applied again. A corner case."
+  },
+  {
+   "kind": "policy",
+   "text_cs": "§ 14 odst. 2: Přečinem je každý nedbalostní čin bez ohledu na sazbu, i 8 až 15 let podle § 282 odst. 2 při hrubé nedbalosti. To otevírá domácí vězení a obecně prospěšné práce. Důsledek jasného pravidla, ne chyba.",
+   "text_en": "§ 14(2): Every negligent offence is a misdemeanour whatever its range, even 8 to 15 years under § 282(2) in case of gross negligence. This opens house arrest and community service. A consequence of a clear rule, not an error."
+  },
+  {
+   "kind": "policy",
+   "text_cs": "§ 34: U činů s horní hranicí nad 15 let, u kterých nejde o vraždu ani o možnost výjimečného trestu, je promlčecí doba kratší než nejvyšší trest. Volba zákonodárce.",
+   "text_en": "§ 34: For offences with an upper limit above 15 years that are neither murder nor open to an exceptional sentence, the limitation period is shorter than the maximum sentence. A choice of the legislator."
+  },
+  {
+   "kind": "policy",
+   "text_cs": "§ 88 odst. 2: Třicetiletý trest a doživotí mají stejnou nejkratší dobu do podmíněného propuštění, 20 let. Rozdíl zůstává v tom, že u doživotí nejde propustit opětovně (§ 91 odst. 5) a že soud může podle § 54 odst. 4 dobu nezapočítat.",
+   "text_en": "§ 88(2): A 30-year sentence and a life sentence share the same earliest release, 20 years. The difference is that release from a life sentence is not possible a second time (§ 91(5)) and that the court may exclude time served under § 54(4)."
+  },
+  {
+   "kind": "confirmed_reading",
+   "text_cs": "§ 284 odst. 1 nevyjímá konopí, takže neoprávněné držení do 200 g doma je doslovně trestnější než držení většího množství podle § 285. Tentýž rozpor našlo nezávisle i čtení zákona v tomto projektu; smysl novely ukazuje, že § 285 má být zvláštní úpravou.",
+   "text_en": "§ 284(1) does not exempt cannabis, so by its words unlawful possession of up to 200 g at home is punished more severely than possession of more under § 285. The reading stage of this project found the same conflict independently; the purpose of the amendment suggests that § 285 is meant as the special rule."
+  }
+ ],
+ "assumptions_cs": "Tresty se počítají v měsících, peněžitý trest a přeměny ve dnech; šest měsíců je podle § 68 odst. 6 180 dnů, tento přepočet používáme obdobně i u obecně prospěšných prací. „Horní polovina“ zvýšené sazby začíná uprostřed mezi původní dolní a zvýšenou horní hranicí. Nejpřísněji trestný čin je ten s nejvyšší horní hranicí. „Větší počet“ činů ani „malé množství“ drogy zákon neurčuje číslem, proto jsou to vstupy modelu. Písmena uvnitř § 283 a § 283a bereme jako samostatné možnosti a § 283a jako zvláštní pravidlo pro konopí, i když v § 283a mezi písmeny chybí „nebo“. Seznam 40 sazeb zvláštní části vytáhl z textu program (755 výskytů); jeho úplnost Lean nedokazuje. Promlčení počítá jen délku doby, ne její začátek, stavení a přerušení, ani činy, které se nepromlčují (§ 35). Nemodelovali jsme uvážení soudu, polehčující a přitěžující okolnosti, ochranná opatření, zákazy a propadnutí, účastenství ani podrobnosti trestání mladistvých. Věta o modelu není právní rada.",
+ "assumptions_en": "Prison terms are counted in months, fines and conversions in days; six months are 180 days under § 68(6), and we use the same conversion by analogy for community service. The \"upper half\" of a raised range starts midway between the original lower and the raised upper limit. The most severely punishable offence is the one with the highest upper limit. The Code gives no number for a \"larger number\" of offences or a \"small amount\" of a drug, so these are inputs of the model. Letters within § 283 and § 283a are taken as separate alternatives and § 283a as the special rule for cannabis, although \"or\" is missing between the letters of § 283a. The list of 40 ranges of the special part was extracted from the text by a program (755 occurrences); Lean does not prove it complete. Limitation covers only the length of the period, not its start, suspension or interruption, nor offences that are never time-barred (§ 35). Left out: judicial discretion, mitigating and aggravating circumstances, protective measures, bans and forfeiture, participation, and the details of juvenile sentencing. A theorem about the model is not legal advice."
+}
