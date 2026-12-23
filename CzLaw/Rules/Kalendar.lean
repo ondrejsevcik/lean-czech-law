@@ -186,6 +186,138 @@ theorem plusMesicu_platne {d : Datum} (h : d.Platne) (n : Nat) : (d.plusMesicu n
     omega
   · exact Nat.min_le_right _ _
 
+/-! ### Měsíce jako jedna řada: `t = 12 · rok + měsíc − 1` -/
+
+/-- Pomocná definice: počet dnů před začátkem měsíce s pořadím `t`. -/
+def zacatekMesice (t : Nat) : Nat := dnuPredRokem (t / 12) + dnuPredMesicem (prestupny (t / 12)) (t % 12 + 1)
+
+/-- Pomocná definice: počet dnů měsíce s pořadím `t`. -/
+def delkaMesice (t : Nat) : Nat := dnuVMesici (prestupny (t / 12)) (t % 12 + 1)
+
+/-- Pomocná definice: pořadí měsíce, do kterého datum patří. -/
+def rada (d : Datum) : Nat := 12 * d.rok + (d.mesic - 1)
+
+theorem zacatekMesice_succ {t : Nat} (h : 12 ≤ t) :
+    zacatekMesice (t + 1) = zacatekMesice t + delkaMesice t := by
+  unfold zacatekMesice delkaMesice
+  by_cases hm : t % 12 = 11
+  · have e1 : (t + 1) / 12 = t / 12 + 1 := by omega
+    have e2 : (t + 1) % 12 = 0 := by omega
+    have := dnuPredRokem_succ (t / 12) (by omega)
+    rw [e1, e2, hm, this]
+    cases prestupny (t / 12) <;> simp [dnuPredMesicem, dnuVMesici]
+  · have e1 : (t + 1) / 12 = t / 12 := by omega
+    have e2 : (t + 1) % 12 = t % 12 + 1 := by omega
+    have := dnuPredMesicem_succ (prestupny (t / 12)) (m := t % 12 + 1) (by omega) (by omega)
+    rw [e1, e2, this]; omega
+
+theorem delkaMesice_meze (t : Nat) : 28 ≤ delkaMesice t ∧ delkaMesice t ≤ 31 := by
+  have h : t % 12 < 12 := Nat.mod_lt _ (by decide)
+  unfold delkaMesice
+  rcases mesic_cases (m := t % 12 + 1) (by omega) (by omega) with
+      h | h | h | h | h | h | h | h | h | h | h | h <;> rw [h] <;>
+    cases prestupny (t / 12) <;> decide
+
+/-- Dva po sobě jdoucí měsíce mají dohromady 59 až 62 dnů. -/
+theorem dva_mesice {t : Nat} (h : 12 ≤ t) :
+    59 ≤ delkaMesice t + delkaMesice (t + 1) ∧ delkaMesice t + delkaMesice (t + 1) ≤ 62 := by
+  have _ := h
+  by_cases h1 : t % 12 = 1
+  · have e : (t + 1) % 12 = 2 := by omega
+    have e' : (t + 1) / 12 = t / 12 := by omega
+    unfold delkaMesice; rw [e, h1, e']; cases prestupny (t / 12) <;> decide
+  · by_cases h2 : t % 12 = 0
+    · have e : (t + 1) % 12 = 1 := by omega
+      have e' : (t + 1) / 12 = t / 12 := by omega
+      unfold delkaMesice; rw [e, h2, e']; cases prestupny (t / 12) <;> decide
+    · have hx : ∀ s, s % 12 ≠ 1 → 30 ≤ delkaMesice s := by
+        intro s hs
+        have h : s % 12 < 12 := Nat.mod_lt _ (by decide)
+        unfold delkaMesice
+        rcases mesic_cases (m := s % 12 + 1) (by omega) (by omega) with
+            h | h | h | h | h | h | h | h | h | h | h | h <;> rw [h] <;>
+          first | omega | (cases prestupny (s / 12) <;> decide)
+      have := hx t h1
+      have := hx (t + 1) (by omega)
+      have := delkaMesice_meze t
+      have := delkaMesice_meze (t + 1)
+      omega
+
+theorem zacatekMesice_mono {s t : Nat} (h : 12 ≤ s) (hst : s ≤ t) : zacatekMesice s ≤ zacatekMesice t := by
+  induction t with
+  | zero => omega
+  | succ t ih =>
+    by_cases e : s = t + 1
+    · subst e; exact Nat.le_refl _
+    · have := zacatekMesice_succ (t := t) (by omega)
+      have := ih (by omega)
+      omega
+
+theorem poradi_rada {d : Datum} (h : d.Platne) :
+    d.poradi = zacatekMesice d.rada + d.den ∧ 12 ≤ d.rada ∧ 1 ≤ d.den ∧ d.den ≤ delkaMesice d.rada := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  have e1 : (12 * d.rok + (d.mesic - 1)) / 12 = d.rok := by omega
+  have e2 : (12 * d.rok + (d.mesic - 1)) % 12 + 1 = d.mesic := by omega
+  refine ⟨?_, ?_, h4, ?_⟩
+  · simp only [poradi, zacatekMesice, rada, e1, e2]
+  · simp only [rada]; omega
+  · simp only [delkaMesice, rada, e1, e2]; exact h5
+
+theorem plusMesicu_rada {d : Datum} (h : d.Platne) (n : Nat) :
+    (d.plusMesicu n).rada = d.rada + n ∧ (d.plusMesicu n).den = min d.den (delkaMesice (d.rada + n)) := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  have e1 : (12 * d.rok + (d.mesic - 1) + n) / 12 = d.rok + (d.mesic - 1 + n) / 12 := by omega
+  have e2 : (12 * d.rok + (d.mesic - 1) + n) % 12 = (d.mesic - 1 + n) % 12 := by omega
+  constructor
+  · simp only [plusMesicu, rada]; omega
+  · simp only [plusMesicu, delkaMesice, rada, e1, e2]
+
+/-- Číslo dne, na který připadne konec doby určené podle měsíců. -/
+theorem plusMesicu_poradi {d : Datum} (h : d.Platne) (n : Nat) :
+    (d.plusMesicu n).poradi = zacatekMesice (d.rada + n) + min d.den (delkaMesice (d.rada + n)) := by
+  have h1 := (poradi_rada (plusMesicu_platne h n)).1
+  have h2 := plusMesicu_rada h n
+  rw [h1, h2.1, h2.2]
+
+/-- Kdo začne počítat později, neskončí nikdy dříve (může však skončit týž den). -/
+theorem plusMesicu_mono {a b : Datum} (ha : a.Platne) (hb : b.Platne) (n : Nat)
+    (hab : a.poradi ≤ b.poradi) : (a.plusMesicu n).poradi ≤ (b.plusMesicu n).poradi := by
+  have pa := poradi_rada ha
+  have pb := poradi_rada hb
+  rw [plusMesicu_poradi ha, plusMesicu_poradi hb]
+  by_cases h1 : a.rada = b.rada
+  · rw [h1] at pa ⊢; omega
+  · by_cases h2 : a.rada < b.rada
+    · have := zacatekMesice_mono (s := a.rada + n + 1) (t := b.rada + n) (by omega) (by omega)
+      have := zacatekMesice_succ (t := a.rada + n) (by omega)
+      omega
+    · have := zacatekMesice_mono (s := b.rada + 1) (t := a.rada) (by omega) (by omega)
+      have := zacatekMesice_succ (t := b.rada) (by omega)
+      omega
+
+/-- Jeden měsíc je 28 až 31 dnů. -/
+theorem plusMesicu_jeden {d : Datum} (h : d.Platne) :
+    d.poradi + 28 ≤ (d.plusMesicu 1).poradi ∧ (d.plusMesicu 1).poradi ≤ d.poradi + 31 := by
+  have p := poradi_rada h
+  rw [plusMesicu_poradi h]
+  have := zacatekMesice_succ (t := d.rada) (by omega)
+  have := delkaMesice_meze d.rada
+  have := delkaMesice_meze (d.rada + 1)
+  omega
+
+/-- Dva měsíce jsou 59 až 62 dnů. -/
+theorem plusMesicu_dva {d : Datum} (h : d.Platne) :
+    d.poradi + 59 ≤ (d.plusMesicu 2).poradi ∧ (d.plusMesicu 2).poradi ≤ d.poradi + 62 := by
+  have p := poradi_rada h
+  rw [plusMesicu_poradi h]
+  have := zacatekMesice_succ (t := d.rada) (by omega)
+  have h2 := zacatekMesice_succ (t := d.rada + 1) (by omega)
+  have h3 := dva_mesice (t := d.rada) (by omega)
+  have h4 := dva_mesice (t := d.rada + 1) (by omega)
+  have := delkaMesice_meze d.rada
+  simp only [Nat.add_assoc, Nat.reduceAdd] at *
+  omega
+
 /-- Kontrola kalendáře na známých datech: 1. 1. 2026 je čtvrtek, 23. 12. 2026 středa. -/
 theorem kontrola_dnu : denVTydnu ⟨2026, 1, 1⟩ = 3 ∧ denVTydnu ⟨2026, 12, 23⟩ = 2 ∧
     denVTydnu ⟨2000, 2, 29⟩ = 1 := by decide

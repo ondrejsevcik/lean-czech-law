@@ -83,7 +83,7 @@ def check_lean(corpus, path, text):
         why = corpus.problem(m[1], m[2], m[3])
         if why:
             problems.append(f"{path}:{line(m.start())}: {why}")
-    if text.count("Zdroj: ") - text.count("`Zdroj:`") != count or len(re.findall(r"Text:\s*„", text)) != count:
+    if text.count("Zdroj: ") != count or len(re.findall(r"Text:\s*„", text)) != count:
         problems.append(f"{path}: a marker is incomplete ({count} complete ones)")
     for m in DEFINITION.finditer(text):
         doc = DOC.search(text, 0, m.start())
