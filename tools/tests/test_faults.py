@@ -34,6 +34,13 @@ class Parser(unittest.TestCase):
         "přílohy č. 3 k této vyhlášce": ["příloha č. 3"],
     }
 
+    def test_item_continues_the_line_above(self):
+        self.assertTrue(cite.opens_item("a) písm. c) lze uložit pokutu", 3))
+        self.assertFalse(cite.opens_item("a) podle písm. c) lze", 9))
+        self.assertTrue(cite.ends_with_unit("(2) Za přestupek podle odstavce 1"))
+        self.assertTrue(cite.ends_with_unit("(3) Za přestupek podle § 12 odst. 2 lze uložit"))
+        self.assertFalse(cite.ends_with_unit("(2) Za přestupek lze uložit pokutu do"))
+
     def test_units(self):
         for text, want in self.CASES.items():
             self.assertEqual(read(text), want, text)

@@ -341,6 +341,12 @@ class Refs:
         law = self.law
         what, value = cite.qualifier(text, ch.end, self.abbr)
         chain_act = None
+        if self.continues(r, text, ch):
+            self.count["skip:continues the citation in the line above"] += 1
+            for i, l in enumerate(links):
+                if l.start < ch.end and ch.start < l.end:
+                    done.update(x.id for x in by_link.get(i, ()))
+            return
         for c in ch.cites:
             idx = next((i for i, l in enumerate(links) if l.start < c.end and c.start < l.end and not l.text.startswith("[pozn")), None)
             if idx is not None:
@@ -404,6 +410,13 @@ class Refs:
                 self.count["text: act not certain"] += 1
                 continue
             self.unlinked(r, ctx, text, c, tgt, what, problems)
+
+    def continues(self, r, text, ch):
+        """Is it the end of a citation begun in the line above? "Za prestupek podle odstavce 1 / a) pism. c) lze ulozit pokutu":
+        the letter belongs to paragraph 1 there, although the link of e-Sbirka may lead to the paragraph it stands in."""
+        up = self.byid.get(r.parent)
+        return up is not None and ch.cites[0].segs[0][0] in ("pism", "bod") and cite.opens_item(text, ch.start) and \
+            cite.ends_with_unit(self.links_of(up)[0])
 
     # -- a citation that e-Sbirka linked
 

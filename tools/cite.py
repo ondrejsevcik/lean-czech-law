@@ -256,6 +256,16 @@ def clause(text, start, end):
     return a, m.start() if m else len(text)
 
 
+def opens_item(text, start):
+    """Is there nothing but the item's own mark, "a)" or "1.", before this place?"""
+    return re.fullmatch(r"\s*(?:\(?\w{1,3}[).])?\s*", text[:start]) is not None
+
+
+def ends_with_unit(text):
+    """Does a lead-in end with a citation of a section or a paragraph: "Za prestupek podle odstavce 1"?"""
+    return re.search(r"(?:§|\bodst(?:\.|avc\w*)|\bčl(?:\.|ánk\w*))\s*\d+\w*\s*(?:lze(?: uložit)?|se uloží|uloží)?\s*[:,]?\s*$", text) is not None
+
+
 def cite_key(path):
     """The way a unit is cited: path without layout levels and occurrence numbers."""
     return tuple(re.sub(r":\d+$", "", s) for s in path.split("/")
