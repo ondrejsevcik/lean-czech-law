@@ -73,3 +73,9 @@ Follow "Second reading" and the honesty rules. Start no subagents. You get batch
 in those batches. Assume each candidate is wrong and try to refute it from the law itself, its history and case law; reject what
 a careful Czech lawyer would shrug off. Set `duplicate_of` when the fault is already in `results/faults.jsonl`. Correct severity and any inaccurate
 or awkward Czech or English. Validate, commit only your own files. Report in at most 8 lines: confirmed / doubtful / rejected, patterns of failure.
+
+## Web search is exhausted (from batch 32 on)
+The session's shared search quota is used up. Do not call WebSearch. A direct page fetch of an official source (psp.cz, eur-lex.europa.eu,
+nalus.usoud.cz, ministry sites) is allowed when it decides the matter. For every `high`, `contradiction` or `gap` without a case-law search, set
+`case_law_checked: false` (first and second reader alike); the published finding says so. Second readers judge such claims more strictly:
+if case law could plausibly settle the point, the verdict is `doubtful`.
