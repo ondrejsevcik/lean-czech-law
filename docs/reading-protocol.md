@@ -48,3 +48,28 @@ file name. Coverage lines go to `review/first/coverage.b<N>.jsonl` so parallel r
 Printing with `show_act.py` into a file in your own scratch folder and paging through it with large pages keeps the reading cheap.
 When a reference fault is already in `results/faults.jsonl`, do not record it again. Commit with
 `git commit -m ... -- <your paths>` and retry if another agent holds the git lock.
+
+## Lessons from the pilot (binding for first readers)
+38 of 47 pilot candidates were confirmed. The others failed for these reasons, so before recording:
+1. Search `results/faults.jsonl` for the same place; never record a duplicate.
+2. For `contradiction` state both outcomes and why neither lex specialis nor lex posterior settles it. For `gap` follow the
+   fallback route to its end (general acts, decrees) and show that it fails too.
+3. For anything `high`, and for any `contradiction` or `gap`, make one web search for case law or commentary and record it in `checked`.
+   Never put private data in a search.
+4. For transitional rules check whether the event has already happened or the regulation has been issued.
+5. Prove wrong references by history (`amend`, `old_prov`, dump 004, preambles of implementing regulations) where possible, and name the
+   amendment that broke them.
+6. No "never" or "no rule exists" unless searched for. State consequences no more strongly than the text supports.
+7. `wording` only if the sentence is ungrammatical or misleads; anything obvious from context is `low`.
+8. Work in your OWN new folder `<scratchpad>/reader-b<N>/`; never write to the shared scratchpad root.
+
+## Standing brief for a first reader of batch N
+Follow this file and the honesty rules in `docs/DESIGN.md`. Start no subagents. Read batch N completely and in order. Validate with
+`tools/check_review.py`, commit only your own files. Report in at most 5 lines: anything not read, number of candidates by severity,
+the strongest one with its citation.
+
+## Standing brief for a second reader
+Follow "Second reading" and the honesty rules. Start no subagents. You get batch numbers; the candidates are in the files of the acts
+in those batches. Assume each candidate is wrong and try to refute it from the law itself, its history and case law; reject what
+a careful Czech lawyer would shrug off. Set `duplicate_of` when the fault is already in `results/faults.jsonl`. Correct severity and any inaccurate
+or awkward Czech or English. Validate, commit only your own files. Report in at most 8 lines: confirmed / doubtful / rejected, patterns of failure.
