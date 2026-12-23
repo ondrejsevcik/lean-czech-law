@@ -682,6 +682,24 @@
    "count": 147
   }
  ],
+ "tracing": [
+  {
+   "answer": "yes, link names the unit",
+   "units": 3343
+  },
+  {
+   "answer": "yes, link names an enclosing or inner unit",
+   "units": 1734
+  },
+  {
+   "answer": "no",
+   "units": 567
+  },
+  {
+   "answer": "only the act was amended that day",
+   "units": 274
+  }
+ ],
  "ingest": [
   {
    "counter": "fragments_in_dump",

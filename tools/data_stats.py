@@ -48,6 +48,15 @@ QUERIES = [
      "UNION ALL SELECT 'future_prov rows', count(*) FROM future_prov "
      "UNION ALL SELECT 'provisions in loaded texts with later effect', count(*) FROM prov, meta WHERE key='snapshot_date' AND eff_from>value",
      ["what", "count"]),
+    ("tracing", "Cited units gone from the version in force: does dump 007 name the amendment that removed them?",
+     "WITH g AS (SELECT DISTINCT r.tgt_act act, r.tgt_path path, date(o.last_seen,'+1 day') d FROM ref r "
+     "JOIN act t ON t.id=r.tgt_act JOIN old_prov o ON o.act_id=r.tgt_act AND o.path=r.tgt_path "
+     "WHERE r.tgt_prov IS NULL AND t.doc_id IS NOT NULL AND t.territory='CR'), "
+     "h AS (SELECT CASE WHEN EXISTS(SELECT 1 FROM amend m WHERE m.tgt_act=act AND m.effective_from=d AND m.src_path=path) "
+     "THEN 'yes, link names the unit' WHEN EXISTS(SELECT 1 FROM amend m WHERE m.tgt_act=act AND m.effective_from=d AND "
+     "(m.src_path LIKE path||'/%' OR path LIKE m.src_path||'/%')) THEN 'yes, link names an enclosing or inner unit' "
+     "WHEN EXISTS(SELECT 1 FROM amend m WHERE m.tgt_act=act AND m.effective_from=d) THEN 'only the act was amended that day' "
+     "ELSE 'no' END a FROM g) SELECT a, count(*) FROM h GROUP BY 1 ORDER BY 2 DESC", ["answer", "units"]),
     ("ingest", "Ingest counters", "SELECT substr(key,6), CAST(value AS INT) FROM meta WHERE key LIKE 'stat.%'", ["counter", "value"]),
 ]
 
