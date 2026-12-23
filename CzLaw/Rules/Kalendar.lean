@@ -318,6 +318,43 @@ theorem plusMesicu_dva {d : Datum} (h : d.Platne) :
   simp only [Nat.add_assoc, Nat.reduceAdd] at *
   omega
 
+/-- Rok od kteréhokoli data je 365 nebo 366 dnů. -/
+theorem plusLet_jeden {d : Datum} (h : d.Platne) :
+    d.poradi + 365 ≤ (d.plusLet 1).poradi ∧ (d.plusLet 1).poradi ≤ d.poradi + 366 := by
+  have p := poradi_rada h
+  have e : (d.plusLet 1).poradi = _ := plusMesicu_poradi h 12
+  rw [e]
+  have e1 : (d.rada + 12) / 12 = d.rada / 12 + 1 := by omega
+  have e2 : (d.rada + 12) % 12 = d.rada % 12 := by omega
+  have hr := dnuPredRokem_succ (d.rada / 12) (by omega)
+  have hm : d.rada % 12 < 12 := Nat.mod_lt _ (by decide)
+  have hp := prestupny_iff (d.rada / 12)
+  have hq := prestupny_iff (d.rada / 12 + 1)
+  have ex : ¬ (prestupny (d.rada / 12) = true ∧ prestupny (d.rada / 12 + 1) = true) := by
+    rw [hp, hq]; omega
+  simp only [zacatekMesice, delkaMesice, e1, e2] at p ⊢
+  rw [hr]
+  generalize dnuPredRokem (d.rada / 12) = y at *
+  generalize d.den = x at *
+  rcases mesic_cases (m := d.rada % 12 + 1) (by omega) (by omega) with
+      h | h | h | h | h | h | h | h | h | h | h | h <;> rw [h] at p ⊢ <;>
+    cases h1 : prestupny (d.rada / 12) <;> cases h2 : prestupny (d.rada / 12 + 1) <;>
+    simp only [h1, h2, dnuPredMesicem, dnuVMesici, ite_true, ite_false, Bool.false_eq_true] at p ex ⊢ <;>
+    first | omega | simp at ex
+
+/-- Hledání pracovního dne nikdy nevede zpět. -/
+theorem prvniPracovni_neklesa (n : Nat) : ∀ {d : Datum}, d.Platne → d.poradi ≤ (d.prvniPracovni n).poradi := by
+  induction n with
+  | zero => intro d _; exact Nat.le_refl _
+  | succ n ih =>
+    intro d h
+    unfold prvniPracovni
+    split
+    · exact Nat.le_refl _
+    · have := dalsi_platne h
+      have := ih this.1
+      omega
+
 /-- Kontrola kalendáře na známých datech: 1. 1. 2026 je čtvrtek, 23. 12. 2026 středa. -/
 theorem kontrola_dnu : denVTydnu ⟨2026, 1, 1⟩ = 3 ∧ denVTydnu ⟨2026, 12, 23⟩ = 2 ∧
     denVTydnu ⟨2000, 2, 29⟩ = 1 := by decide
