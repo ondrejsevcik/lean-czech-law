@@ -9,8 +9,11 @@
  },
  "text_references_loaded": 1936,
  "readings": {
-  "candidates": 47,
-  "waiting for the second reading": 47
+  "candidates": 801,
+  "confirmed": 715,
+  "rejected": 37,
+  "doubtful": 49,
+  "already found by program": 5
  },
  "counters": {
   "checked": 948836,

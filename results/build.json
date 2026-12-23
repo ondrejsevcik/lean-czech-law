@@ -1,0 +1,36 @@
+{
+ "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+ "clean": true,
+ "jobs": 6,
+ "wall_seconds": 239.5,
+ "modules_built": 530,
+ "peak_rss_sum_bytes": 10447241216,
+ "pauses": 0,
+ "source_bytes": 60247002,
+ "olean_bytes": 653633296,
+ "audit": {
+  "theorems": 59692,
+  "theorems_Core": 363,
+  "theorems_Corpus": 4,
+  "theorems_Data": 29750,
+  "theorems_Faults": 3043,
+  "theorems_References": 2,
+  "theorems_Refs": 21577,
+  "theorems_Rules": 4953,
+  "uses_Classical.choice": 1,
+  "uses_Quot.sound": 1,
+  "uses_propext": 1,
+  "modules": 551
+ },
+ "last_incremental": {
+  "wall_seconds": 1.1,
+  "modules_built": 0
+ },
+ "ok": true,
+ "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+ "theorems": 59692,
+ "sorry": 0,
+ "custom_axioms": 0,
+ "native_decide": 0,
+ "built_at": "2026-12-23T14:13:57Z"
+}

@@ -38,6 +38,7 @@ Order of a full run:
 | `severity` | `high`, `medium`, `low`; our estimate |
 | `explain_cs`, `explain_en`, `url`, `lean`, `proof` | explanation, link to e-Sbírka, theorem, hints for the Lean generator |
 | `quotes`, `second_reading` | readings only: all quoted places and the reason given by the second reader |
+| `case_law_checked` | readings only: `false` when a claim that case law could settle was made without a case-law search |
 
 ### Kinds
 

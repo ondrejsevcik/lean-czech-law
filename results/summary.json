@@ -18,90 +18,116 @@
   }
  },
  "faults": {
-  "total": 3597,
+  "total": 4307,
   "by_family": {
-   "reference": 3432,
-   "outdated": 79,
-   "numbering": 65,
-   "wording": 21
+   "reference": 3691,
+   "wording": 260,
+   "outdated": 149,
+   "logic": 142,
+   "numbering": 65
   },
   "by_basis": {
    "proved": 3043,
+   "reading": 710,
    "mechanical": 554
   },
   "by_severity": {
-   "low": 3104,
-   "medium": 453,
-   "high": 40
+   "low": 3535,
+   "medium": 710,
+   "high": 62
   },
   "by_context": {
-   "footnote": 2696,
-   "operative": 647,
-   "annex": 236,
+   "footnote": 2704,
+   "operative": 1311,
+   "annex": 270,
    "historical": 13,
-   "transitional": 3,
-   "amending": 2
+   "amending": 6,
+   "transitional": 3
   },
   "by_kind": {
    "repealed_act": 2253,
    "repealed_target": 534,
    "moved_target": 399,
+   "wrong_reference": 259,
+   "wording": 239,
    "incomplete_citation": 142,
+   "outdated": 70,
    "missing_target": 68,
    "abolished_authority": 47,
    "duplicate": 46,
+   "gap": 40,
+   "contradiction": 36,
+   "dead_rule": 29,
+   "opposite_meaning": 27,
    "abolished_state": 22,
    "doubled_word": 20,
    "numbering_gap": 19,
    "wrong_act_number": 19,
    "future_target": 9,
    "missing_act": 7,
+   "term_conflict": 6,
    "abolished_currency": 5,
    "repealed_code_name": 5,
+   "circular_definition": 3,
    "future_act": 1,
-   "impossible_date": 1
+   "impossible_date": 1,
+   "arithmetic": 1
   },
   "core": {
-   "total": 883,
-   "acts": 409,
+   "total": 1581,
+   "acts": 450,
    "by_family": {
-    "reference": 733,
-    "outdated": 79,
-    "numbering": 51,
-    "wording": 20
+    "reference": 988,
+    "wording": 257,
+    "outdated": 145,
+    "logic": 140,
+    "numbering": 51
    },
    "by_kind": {
     "repealed_target": 273,
+    "wrong_reference": 255,
     "moved_target": 243,
+    "wording": 237,
     "repealed_act": 96,
+    "outdated": 66,
     "missing_target": 56,
     "incomplete_citation": 54,
     "abolished_authority": 47,
+    "gap": 39,
     "duplicate": 37,
+    "contradiction": 35,
+    "dead_rule": 29,
+    "opposite_meaning": 27,
     "abolished_state": 22,
     "doubled_word": 20,
     "numbering_gap": 14,
     "future_target": 9,
+    "term_conflict": 6,
     "abolished_currency": 5,
     "repealed_code_name": 5,
+    "circular_definition": 3,
     "missing_act": 1,
-    "wrong_act_number": 1
+    "wrong_act_number": 1,
+    "arithmetic": 1
    },
    "by_severity": {
-    "medium": 453,
-    "low": 390,
-    "high": 40
+    "low": 811,
+    "medium": 708,
+    "high": 62
    }
   },
-  "acts": 1034,
+  "acts": 1053,
   "with_known_cause": 702,
   "read_from_text": 82
  },
  "readings": {
-  "candidates": 47,
-  "waiting for the second reading": 47
+  "candidates": 801,
+  "confirmed": 715,
+  "rejected": 37,
+  "doubtful": 49,
+  "already found by program": 5
  },
- "doubtful": 0,
+ "doubtful": 49,
  "kinds": {
   "missing_target": {
    "cs": "Odkaz na neexistující ustanovení",
@@ -170,6 +196,46 @@
   "repealed_code_name": {
    "cs": "Zrušený zákon uvedený jménem",
    "en": "Repealed code cited by name"
+  },
+  "contradiction": {
+   "cs": "Rozpor dvou pravidel",
+   "en": "Two rules that contradict each other"
+  },
+  "gap": {
+   "cs": "Mezera v pravidlech",
+   "en": "Gap in the rules"
+  },
+  "dead_rule": {
+   "cs": "Pravidlo, které nelze použít",
+   "en": "Rule that can never apply"
+  },
+  "circular_definition": {
+   "cs": "Definice kruhem",
+   "en": "Circular definition"
+  },
+  "term_conflict": {
+   "cs": "Pojem vymezený dvakrát různě",
+   "en": "Term defined twice in different ways"
+  },
+  "opposite_meaning": {
+   "cs": "Text říká opak zamýšleného",
+   "en": "Text says the opposite of what is meant"
+  },
+  "wrong_reference": {
+   "cs": "Odkaz na nesprávné ustanovení",
+   "en": "Reference to the wrong provision"
+  },
+  "arithmetic": {
+   "cs": "Chyba ve výpočtu nebo počtu",
+   "en": "Arithmetic or counting error"
+  },
+  "wording": {
+   "cs": "Chyba ve formulaci",
+   "en": "Wording error"
+  },
+  "outdated": {
+   "cs": "Zastaralé ustanovení",
+   "en": "Outdated provision"
   }
  },
  "featured": [

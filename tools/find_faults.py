@@ -170,7 +170,7 @@ def readings(law):
                         stats["unreadable lines"] += 1
                         print(f"warning: {path}:{n} is not JSON", file=sys.stderr)
     for name in sorted(os.listdir(first_dir)) if os.path.isdir(first_dir) else []:
-        if not name.endswith(".jsonl") or name == "coverage.jsonl":
+        if not name.endswith(".jsonl") or name.startswith("coverage"):
             continue
         candidates = list(lines(os.path.join(first_dir, name)))
         stats["candidates"] += len(candidates)
@@ -187,6 +187,9 @@ def readings(law):
             v = pile.pop(0)
             stats[v.get("verdict", "no verdict")] += 1
             if v.get("verdict") not in ("confirmed", "doubtful"):
+                continue
+            if v.get("duplicate_of"):  # the program had already found it
+                stats["already found by program"] += 1
                 continue
             rec = reading_record(law, c, v)
             if rec is None:
@@ -218,12 +221,14 @@ def reading_record(law, c, v):
     sev = v.get("corrected_severity") or c.get("severity")
     ident = "|".join((a.citation, c["path"], c["kind"], squash(own)[:80]))
     second = next((q for q in quotes if q.get("path") != c["path"]), None)
-    return dict(id=f"rea-{a.year}-{a.number}-{hashlib.sha256(ident.encode()).hexdigest()[:7]}", family=FAMILY.get(c["kind"], "logic"), kind=c["kind"], basis="reading", status="open",
+    kind = v.get("corrected_kind") or c["kind"]
+    unsearched = False in (c.get("case_law_checked"), v.get("case_law_checked"))
+    return dict(id=f"rea-{a.year}-{a.number}-{hashlib.sha256(ident.encode()).hexdigest()[:7]}", family=FAMILY.get(kind, "logic"), kind=kind, basis="reading", status="open",
                 act=a.citation, act_title=a.title, path=c["path"], label=c.get("label") or row[3], quote=quote, highlight=own if own in quote and own != quote else None,
                 target_act=(second or {}).get("act"), target_path=(second or {}).get("path"), broken_by=None, broken_on=None,
                 context={"prilohy": "annex", "ppc": "footnote", "novela": "amending"}.get(row[2], "operative"), severity=sev if sev in NORMAL else "medium",
                 explain_cs=v.get("corrected_explain_cs") or c["explain_cs"], explain_en=v.get("corrected_explain_en") or c["explain_en"], lean=None, url=law.url(a, row[1]),
-                quotes=quotes, second_reading=v.get("reason"))
+                quotes=quotes, second_reading=v.get("reason"), case_law_checked=False if unsearched else None)
 
 
 # ---------------------------------------------------------------- output
