@@ -1,0 +1,437 @@
+{
+ "id": "zakonik-prace",
+ "act": "262/2006 Sb.",
+ "title_cs": "Zákoník práce",
+ "title_en": "Labour Code",
+ "summary_cs": "Výpovědní a ochranná doba, odstupné, hromadné propouštění, zkušební doba, smlouvy na dobu určitou, pracovní doba, odpočinek, přesčasy, dovolená a dohody mimo pracovní poměr jako spustitelná pravidla s dokázanými vlastnostmi.",
+ "summary_en": "Notice and protected periods, severance pay, collective redundancies, probation, fixed-term contracts, working time, rest, overtime, leave and agreements outside employment as executable rules with proved properties.",
+ "sections": [
+  "§ 35",
+  "§ 39",
+  "§ 50",
+  "§ 51",
+  "§ 51a",
+  "§ 52",
+  "§ 53",
+  "§ 54",
+  "§ 55",
+  "§ 62",
+  "§ 67",
+  "§ 68",
+  "§ 75",
+  "§ 76",
+  "§ 77",
+  "§ 83",
+  "§ 88",
+  "§ 90",
+  "§ 92",
+  "§ 93",
+  "§ 212",
+  "§ 213",
+  "§ 216",
+  "§ 223",
+  "§ 271ca",
+  "§ 350a"
+ ],
+ "theorems": [
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_1_nebo_2",
+   "statement_cs": "Zákonná výpovědní doba je vždy jeden, nebo dva měsíce. Jeden měsíc platí jen pro výpověď zaměstnavatele podle § 52 písm. f), g) a h).",
+   "statement_en": "The statutory notice period is always one or two months. One month applies only to an employer's notice under § 52(f), (g) and (h).",
+   "quote": "Výpovědní doba činí nejméně 2 měsíce, s výjimkou výpovědi dané",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_ve_dnech",
+   "statement_cs": "Pro každé datum doručení trvá dvouměsíční výpovědní doba 60 až 63 dnů a jednoměsíční 29 až 32 dnů, včetně dne doručení.",
+   "statement_en": "For every delivery date, a two-month notice period lasts 60 to 63 days and a one-month period 29 to 32 days, counting the day of delivery.",
+   "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.vypovedni_doba_krajni_hodnoty",
+   "statement_cs": "Krajní délky skutečně nastávají: doručení 31. 12. 2026 dá 60 dnů, 1. 7. 2026 dá 63 dnů.",
+   "statement_en": "The extreme lengths do occur: delivery on 31 December 2026 gives 60 days, delivery on 1 July 2026 gives 63.",
+   "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.sjednana_doba_bez_horni_meze",
+   "statement_cs": "Dohodnout lze jakkoli dlouhou výpovědní dobu, § 51 nestanoví horní mez. Pod zákonné minimum jít nelze.",
+   "statement_en": "The parties may agree on a notice period of any length; § 51 sets no upper limit. They cannot go below the statutory minimum.",
+   "quote": "Písemnou dohodou mezi zaměstnavatelem a zaměstnancem lze prodloužit výpovědní dobu nebo změnit její běh.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.pozdejsi_doruceni_neskonci_drive",
+   "statement_cs": "Později doručená výpověď nikdy neskončí pracovní poměr dříve.",
+   "statement_en": "A notice delivered later never ends the employment earlier.",
+   "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.ctyri_doruceni_jeden_konec",
+   "statement_cs": "Výpovědi doručené 28., 29., 30. a 31. prosince 2026 končí všechny 28. února 2027.",
+   "statement_en": "Notices delivered on 28, 29, 30 and 31 December 2026 all end on 28 February 2027.",
+   "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.den_navic",
+   "statement_cs": "Patnáctidenní výpovědní doba trvá včetně dne doručení přesně 15 dnů, ale dvouměsíční má o den víc než dva kalendářní měsíce.",
+   "statement_en": "A fifteen-day notice period lasts exactly 15 days including the day of delivery, but a two-month period has one day more than two calendar months.",
+   "quote": "Výpovědní doba začíná dnem, v němž byla výpověď doručena druhé smluvní straně, a končí dnem, který se s tímto dnem číslem shoduje; není-li takový den v posledním měsíci, připadne konec výpovědní doby na poslední den měsíce.",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_1/par_51/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.ochranna_doba_skok",
+   "statement_cs": "Nemoc, která skončí den před koncem výpovědní doby, pracovní poměr neprodlouží vůbec. Trvá-li o jediný den déle, prodlouží ho o celou svou délku.",
+   "statement_en": "Sick leave that ends the day before the notice period expires does not extend the employment at all. If it lasts one day longer, it extends the employment by its whole length.",
+   "quote": "ochranná doba se do výpovědní doby nezapočítává",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_53/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.premisteni_rozpor_a_b",
+   "statement_cs": "Písmena a) a b) § 54 obě upravují přemístění zaměstnavatele a ve dvou ze čtyř možných situací dávají opačný výsledek.",
+   "statement_en": "Letters (a) and (b) of § 54 both govern relocation of the employer and give opposite results in two of the four possible situations.",
+   "quote": "pro organizační změny uvedené v § 52 písm. b); to neplatí v případě těhotné zaměstnankyně",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_b"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.premisteni_doslovne",
+   "statement_cs": "Stačí-li kterékoli písmeno § 54, zákaz výpovědi při přemístění chrání jen těhotné a rodiče, a to jen při přemístění v rámci sjednaného místa práce.",
+   "statement_en": "If any single letter of § 54 suffices, the ban on dismissal upon relocation protects only pregnant employees and parents, and only when the employer moves within the agreed place of work.",
+   "quote": "jestliže se zaměstnavatel přemísťuje v mezích místa (míst) výkonu práce",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_a"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.zruseni_zamestnavatele_prolomi_vse",
+   "statement_cs": "Ruší-li se zaměstnavatel, neplatí zákaz výpovědi pro nikoho, ani pro těhotnou zaměstnankyni.",
+   "statement_en": "When the employer is being closed down, the ban on dismissal protects no one, not even a pregnant employee.",
+   "quote": "pro organizační změny uvedené v § 52 písm. a) a b)",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54/pism_a"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.duvody_c_az_f_neprolomi",
+   "statement_cs": "Pro nadbytečnost, zdravotní důvody a nesplňování předpokladů nelze dát výpověď v ochranné době nikdy.",
+   "statement_en": "Redundancy, health reasons and failure to meet job requirements never allow notice during the protected period.",
+   "quote": "Zákaz výpovědi podle § 53 se nevztahuje na výpověď danou zaměstnanci",
+   "path": "norma/cast_2/hlava_4/dil_3/oddil_3/par_54"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.tehotna_okamzite_ne_vypovedi_ano",
+   "statement_cs": "Za nejtěžší porušení povinností nelze s těhotnou zaměstnankyní zrušit pracovní poměr okamžitě, výpověď z téhož důvodu jí však dát lze. Totéž platí v pozdější části rodičovské dovolené a u nikoho jiného.",
+   "statement_en": "For the gravest breach, a pregnant employee cannot be dismissed with immediate effect, yet she can be given notice for the same reason. The same holds in the later part of parental leave, and for nobody else.",
+   "quote": "Zaměstnavatel nesmí okamžitě zrušit pracovní poměr s těhotnou zaměstnankyní",
+   "path": "norma/cast_2/hlava_4/dil_4/par_55/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.odstupne_monotonni",
+   "statement_cs": "Delší pracovní poměr nikdy nevede k nižšímu odstupnému; ani započtení předchozího poměru ho nesníží.",
+   "statement_en": "Longer employment never leads to lower severance pay; nor does counting an earlier employment reduce it.",
+   "quote": "přísluší od zaměstnavatele při skončení pracovního poměru odstupné ve výši nejméně",
+   "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.odstupne_skoky",
+   "statement_cs": "Odstupné roste jen skokem: v den naplnění prvního roku z jednoho výdělku na dva, v den naplnění druhého roku ze dvou na tři.",
+   "statement_en": "Severance rises only in jumps: from one monthly wage to two on the day the first year is complete, and from two to three when the second is.",
+   "quote": "dvojnásobku jeho průměrného výdělku, jestliže jeho pracovní poměr u zaměstnavatele trval alespoň 1 rok a méně než 2 roky",
+   "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_b"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.odstupne_mozne_vyse",
+   "statement_cs": "Zákonné minimum odstupného je vždy nejvýše 6, nebo přesně 12 průměrných výdělků; nic mezi tím neexistuje.",
+   "statement_en": "The statutory minimum of severance is always at most 6, or exactly 12, average monthly wages; there is nothing in between.",
+   "quote": "odstupné ve výši nejméně dvanáctinásobku průměrného výdělku",
+   "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.odstupne_den_doruceni",
+   "statement_cs": "Při nástupu 1. 1. 2026 dá výpověď pro nadbytečnost doručená 30. 10. 2026 jeden výdělek, doručená o den později dva.",
+   "statement_en": "For employment from 1 January 2026, a redundancy notice delivered on 30 October 2026 yields one monthly wage; delivered a day later, two.",
+   "quote": "jestliže jeho pracovní poměr u zaměstnavatele trval alespoň 1 rok a méně než 2 roky",
+   "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_b"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.konto_dve_cteni",
+   "statement_cs": "V kontu pracovní doby dává obvyklé čtení 4 až 6 výdělků, doslovný součet všech částek 9. Rozdíl je vždy aspoň 3 výdělky.",
+   "statement_en": "Under a working time account the usual reading gives 4 to 6 wages, while literally adding all the amounts gives 9. The difference is always at least 3 wages.",
+   "quote": "součtu trojnásobku jeho průměrného výdělku a částek uvedených v písmenech a) až c)",
+   "path": "norma/cast_2/hlava_4/dil_8/par_67/odst_1/pism_d"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.zdravotni_duvod_vse_nebo_nic",
+   "statement_cs": "Kdo nesmí dál dělat svou práci kvůli pracovnímu úrazu, dostane 12 výdělků; kdo z jiných zdravotních příčin, nedostane ze zákona nic.",
+   "statement_en": "An employee who can no longer do the job because of a work injury receives 12 wages; one with any other medical cause receives nothing by law.",
+   "quote": "jednorázová náhrada ve výši dvanáctinásobku průměrného měsíčního výdělku",
+   "path": "norma/cast_11/hlava_3/dil_5/oddil_2/par_271ca/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.vraceni_meze",
+   "statement_cs": "Kdo se k zaměstnavateli vrátí hned druhý den, vrací celé odstupné; kdo po uplynutí doby, nic. Nikdo nevrací víc, než dostal.",
+   "statement_en": "An employee who returns the very next day repays the whole severance; one who returns after the period repays nothing. Nobody repays more than they received.",
+   "quote": "Poměrná část odstupného se stanoví podle počtu kalendářních dnů od nového nástupu do zaměstnání do uplynutí doby podle odstavce 1.",
+   "path": "norma/cast_2/hlava_4/dil_8/par_68/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.prah_neklesa",
+   "statement_cs": "Počet výpovědí potřebný pro hromadné propouštění s velikostí zaměstnavatele nikdy neklesá a pásma na sebe navazují.",
+   "statement_en": "The number of dismissals that counts as collective redundancy never falls as the employer grows, and the size bands join up.",
+   "quote": "10 % zaměstnanců u zaměstnavatele zaměstnávajícího od 101 do 300 zaměstnanců",
+   "path": "norma/cast_2/hlava_4/dil_6/par_62/odst_1/pism_b"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.prah_priklady",
+   "statement_cs": "S 19 zaměstnanci nejde o hromadné propouštění nikdy; s 20 je hranice 10 lidí, se 101 zaměstnancem 11, od 300 stále 30.",
+   "statement_en": "With 19 employees it is never a collective redundancy; with 20 the threshold is 10 people, with 101 it is 11, and from 300 up it stays at 30.",
+   "quote": "10 zaměstnancům u zaměstnavatele zaměstnávajícího od 20 do 100 zaměstnanců",
+   "path": "norma/cast_2/hlava_4/dil_6/par_62/odst_1/pism_a"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.polovina_rozhoduje",
+   "statement_cs": "Polovina sjednané doby omezí zkušební dobu jen u smluv kratších než 8 měsíců, u vedoucích kratších než 16 měsíců.",
+   "statement_en": "The half-of-the-term rule limits probation only for contracts shorter than 8 months, or 16 months for managers.",
+   "quote": "Zkušební doba nesmí být sjednána delší, než je polovina sjednané doby trvání pracovního poměru na dobu určitou.",
+   "path": "norma/cast_2/hlava_2/par_35/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.retezec_nejvyse_tri_a_devet_let",
+   "statement_cs": "V řetězci smluv na dobu určitou bez tříleté mezery jsou nejvýše 3 poměry a dohromady trvají nejvýše 9 let už podle první věty. Devítiletý strop proto něco mění jen u náhrad za rodiče a u smluv s mezerami.",
+   "statement_en": "A chain of fixed-term contracts without a three-year gap has at most 3 contracts and lasts at most 9 years in total by the first sentence alone. The nine-year cap therefore matters only for parental-leave cover and for contracts with gaps.",
+   "quote": "Pracovní poměr na dobu určitou smí být sjednán nejdéle na 3 roky a mezi týmiž smluvními stranami může být opakován nejvýše dvakrát",
+   "path": "norma/cast_2/hlava_2/par_39/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.mezera_uskodi",
+   "statement_cs": "Tři tříleté smlouvy těsně po sobě projdou; tytéž smlouvy s ročními mezerami ne, protože poslední končí 11 let po vzniku první.",
+   "statement_en": "Three three-year contracts back to back are lawful; the same contracts with one-year gaps are not, because the last ends 11 years after the first began.",
+   "quote": "nesmí přesáhnout 9 let ode dne vzniku prvního pracovního poměru na dobu určitou",
+   "path": "norma/cast_2/hlava_2/par_39/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.nahrada_devet_let",
+   "statement_cs": "Při náhradě za rodiče lze uzavřít devět ročních smluv po sobě, desátou už ne.",
+   "statement_en": "When covering for a parent on leave, nine one-year contracts in a row are lawful, a tenth is not.",
+   "quote": "může být pracovní poměr na dobu určitou sjednáván bez omezení počtu opakování podle věty první",
+   "path": "norma/cast_2/hlava_2/par_39/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.tri_roky_prace_tri_mezera",
+   "statement_cs": "Střídání tří let práce a tří let přestávky projde opakovaně; ověřeno pro 10 smluv za 57 let.",
+   "statement_en": "Alternating three years of work with three years off is lawful again and again; checked for 10 contracts over 57 years.",
+   "quote": "k předchozímu pracovnímu poměru na dobu určitou mezi týmiž smluvními stranami se nepřihlíží",
+   "path": "norma/cast_2/hlava_2/par_39/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.klouzave_cteni_vyprazdni_limit",
+   "statement_cs": "Kdyby se tříletá doba počítala pro každý dřívější poměr zvlášť, prošlo by deset samostatných tříletých smluv hned po sobě. Při obvyklém čtení neprojde už čtvrtá.",
+   "statement_en": "If the three years were counted separately for each earlier contract, ten separate three-year contracts in a row would be lawful. Under the usual reading even the fourth is not.",
+   "quote": "Jestliže od skončení předchozího pracovního poměru na dobu určitou uplynula doba 3 let, k předchozímu pracovnímu poměru na dobu určitou mezi týmiž smluvními stranami se nepřihlíží.",
+   "path": "norma/cast_2/hlava_2/par_39/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.max_12_hodin",
+   "statement_cs": "Dospělý s řádnými přestávkami a jedenáctihodinovým odpočinkem nemůže za 24 hodin odpracovat víc než 12 hodin, ani přesčas. Dvanáctihodinový limit směny tak plyne už z pravidel o přestávkách a odpočinku.",
+   "statement_en": "An adult with proper breaks and eleven hours of rest cannot work more than 12 hours in any 24, not even as overtime. The twelve-hour shift limit thus already follows from the rules on breaks and rest.",
+   "quote": "v trvání alespoň 11 hodin během 24 hodin po sobě jdoucích",
+   "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.nad_12_hodin_dve_poruseni",
+   "statement_cs": "Práce delší než 12 hodin s řádnými přestávkami nikdy neporuší jen limit směny: vždy chybí i plný denní odpočinek.",
+   "statement_en": "Work of more than 12 hours with proper breaks never breaches the shift limit alone: the full daily rest is always missing too.",
+   "quote": "Délka směny nesmí přesáhnout 12 hodin.",
+   "path": "norma/cast_4/hlava_2/dil_1/par_83/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.max_se_zkracenym_odpocinkem",
+   "statement_cs": "Se zkráceným odpočinkem lze za 24 hodin odpracovat nejvýše 15 hodin, při havárii nebo živelní události nejvýše 17.",
+   "statement_en": "With shortened rest at most 15 hours can be worked in 24, and at most 17 in an accident or natural disaster.",
+   "quote": "Odpočinek podle odstavce 1 může být zkrácen až na 8 hodin během 24 hodin po sobě jdoucích",
+   "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.meze_jsou_dosazitelne",
+   "statement_cs": "Meze 12, 15 a 17 hodin jsou přesné: pro každou existuje rozvrh, který jí dosáhne a dodrží přestávky i odpočinek.",
+   "statement_en": "The limits of 12, 15 and 17 hours are exact: for each there is a schedule that reaches it while keeping the breaks and the rest.",
+   "quote": "v trvání alespoň 11 hodin během 24 hodin po sobě jdoucích",
+   "path": "norma/cast_4/hlava_4/dil_1/par_90/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.tyden_max_72",
+   "statement_cs": "S plnými odpočinky lze v jednom týdnu odpracovat nejvýše 72 hodin, včetně přesčasů.",
+   "statement_en": "With full rest periods at most 72 hours can be worked in one week, overtime included.",
+   "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
+   "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.tyden_72_existuje",
+   "statement_cs": "Týden se 72 hodinami (šest dvanáctihodinových směn) pravidla o odpočinku dodrží.",
+   "statement_en": "A 72-hour week (six twelve-hour shifts) complies with the rules on rest.",
+   "quote": "poskytnout nepřetržitý odpočinek v trvání alespoň 24 hodin spolu s nepřetržitým denním odpočinkem podle § 90 odst. 1",
+   "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.tydenni_odpocinek_konzistentni",
+   "statement_cs": "Všechny čtyři výjimky pro týdenní odpočinek (70, 105, 140 a 210 hodin) vycházejí v průměru přesně na 35 hodin týdně, stejně jako základní pravidlo.",
+   "statement_en": "All four exceptions for weekly rest (70, 105, 140 and 210 hours) average exactly 35 hours a week, the same as the basic rule.",
+   "quote": "aby zaměstnanci byl poskytnut za období 2 týdnů nepřetržitý odpočinek v týdnu v délce alespoň 70 hodin",
+   "path": "norma/cast_4/hlava_4/dil_3/par_92/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.narizeny_nikdy_neprekroci_celkovy",
+   "statement_cs": "Kdo dodrží limit nařízených přesčasů, nemůže překročit celkový limit. Ten omezuje jen přesčasy dohodnuté.",
+   "statement_en": "Keeping within the limit on ordered overtime makes it impossible to exceed the overall limit, which therefore restricts only agreed overtime.",
+   "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+   "path": "norma/cast_4/hlava_5/par_93/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.osm_hodin_nejvyse_18_tydnu",
+   "statement_cs": "Plných osm hodin přesčas lze nařídit nejvýše v 18 týdnech roku.",
+   "statement_en": "The full eight hours of overtime can be ordered in at most 18 weeks of a year.",
+   "quote": "Nařízená práce přesčas nesmí u zaměstnance činit více než 8 hodin v jednotlivých týdnech a 150 hodin v kalendářním roce.",
+   "path": "norma/cast_4/hlava_5/par_93/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.sest_tydnu_po_72",
+   "statement_cs": "S dohodnutými přesčasy lze odpracovat šest týdnů po sobě po 72 hodinách a průměr za 26 týdnů zůstane dodržen.",
+   "statement_en": "With agreed overtime, six consecutive weeks of 72 hours are possible while the 26-week average is still met.",
+   "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+   "path": "norma/cast_4/hlava_5/par_93/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.prescas_rok_max_416",
+   "statement_cs": "Za 52 týdnů lze odpracovat nejvýše 416 hodin přesčas, ať se průměruje po 26, nebo podle kolektivní smlouvy po 52 týdnech.",
+   "statement_en": "At most 416 hours of overtime can be worked in 52 weeks, whether averaged over 26 weeks or, by collective agreement, over 52.",
+   "quote": "Celkový rozsah práce přesčas nesmí činit v průměru více než 8 hodin týdně v období, které může činit nejvýše 26 týdnů po sobě jdoucích.",
+   "path": "norma/cast_4/hlava_5/par_93/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dovolena_jeden_vzorec",
+   "statement_cs": "Pravidla pro část roku, celý rok a práci navíc dávají od čtvrtého odpracovaného týdne jeden společný vzorec bez skoků.",
+   "statement_en": "The rules for part of a year, a full year and extra work give one common formula without jumps from the fourth week worked.",
+   "quote": "Poměrná část dovolené činí za každou odpracovanou stanovenou týdenní pracovní dobu",
+   "path": "norma/cast_9/hlava_2/par_213/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dovolena_monotonni",
+   "statement_cs": "Víc odpracovaných týdnů nikdy neznamená kratší dovolenou.",
+   "statement_en": "More weeks worked never mean less leave.",
+   "quote": "Poměrná část dovolené činí za každou odpracovanou stanovenou týdenní pracovní dobu",
+   "path": "norma/cast_9/hlava_2/par_213/odst_4"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dovolena_priklady",
+   "statement_cs": "Při 40 hodinách týdně a čtyřtýdenní výměře: 3 týdny práce nedají žádnou dovolenou, 4 týdny 13 hodin, celý rok 160 hodin.",
+   "statement_en": "At 40 hours a week and four weeks' entitlement: 3 weeks of work give no leave, 4 weeks give 13 hours, a full year 160 hours.",
+   "quote": "konal u něho v příslušném kalendářním roce práci alespoň po dobu 4 týdnů",
+   "path": "norma/cast_9/hlava_2/par_213/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dvanacty_tyden_skok",
+   "statement_cs": "Kdo byl 20 týdnů nemocný a odpracoval 11 týdnů, má 34 hodin dovolené; s dvanáctým odpracovaným týdnem 99 hodin.",
+   "statement_en": "An employee who was ill for 20 weeks and worked 11 has 34 hours of leave; with a twelfth week worked, 99 hours.",
+   "quote": "odpracoval alespoň dvanáctinásobek stanovené týdenní pracovní doby",
+   "path": "norma/cast_9/hlava_4/dil_1/par_216/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.nemoc_nad_20_tydnu",
+   "statement_cs": "Nemoc nad 20 týdnů v roce už dovolenou nezvyšuje.",
+   "statement_en": "Illness beyond 20 weeks in a year adds no further leave.",
+   "quote": "Jen do výše dvacetinásobku stanovené týdenní pracovní doby",
+   "path": "norma/cast_9/hlava_4/dil_1/par_216/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.kraceni_dva_vyklady",
+   "statement_cs": "Doslovné znění se od výkladu, že krácení nesmí dovolenou zvýšit, liší právě u nároku kratšího než 2 týdny.",
+   "statement_en": "The literal wording differs from the reading that a reduction cannot increase leave exactly when the entitlement is below 2 weeks.",
+   "quote": "Při krácení dovolené musí být zaměstnanci, jehož pracovní poměr k témuž zaměstnavateli trval po celý kalendářní rok, poskytnuta dovolená alespoň v délce 2 týdnů.",
+   "path": "norma/cast_9/hlava_4/dil_6/par_223/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dpp_prelom_roku",
+   "statement_cs": "Limit dohody o provedení práce se s novým rokem obnoví: 300 hodin na konci jednoho roku a 300 na začátku dalšího projde.",
+   "statement_en": "The limit for an agreement to complete a job resets with the new year: 300 hours at the end of one year and 300 at the start of the next are allowed.",
+   "quote": "nesmí být větší než 300 hodin v kalendářním roce",
+   "path": "norma/cast_3/par_75/odst_1"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dpc_naraz_a_konec",
+   "statement_cs": "Roční dohoda o pracovní činnosti dovolí půl roku pracovat 40 hodin týdně a půl roku vůbec. Trvala-li by jen první půlrok, tatáž práce by limit překročila.",
+   "statement_en": "A one-year agreement to perform work allows 40 hours a week for half a year and none for the other half. If it covered only the first half, the same work would exceed the limit.",
+   "quote": "se posuzuje za celou dobu, na kterou byla dohoda o pracovní činnosti uzavřena, nejdéle však za období 52 týdnů",
+   "path": "norma/cast_3/par_76/odst_3"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dpc_max_1040",
+   "statement_cs": "Na dohodu o pracovní činnosti lze při čtyřicetihodinové týdenní době odpracovat nejvýše 1040 hodin za 52 týdnů.",
+   "statement_en": "Under an agreement to perform work at most 1040 hours can be worked in 52 weeks, given a 40-hour week.",
+   "quote": "v rozsahu překračujícím v průměru polovinu stanovené týdenní pracovní doby",
+   "path": "norma/cast_3/par_76/odst_2"
+  },
+  {
+   "name": "CzLaw.Rules.ZakonikPrace.dpp_dovolena",
+   "statement_cs": "Z dohody o provedení práce vzniká dovolená až od 80 odpracovaných hodin (7 hodin) a z plných 300 hodin je to 24 hodin.",
+   "statement_en": "An agreement to complete a job gives leave only from 80 hours worked (7 hours of leave), and the full 300 hours give 24 hours.",
+   "quote": "pro účely dovolené činí délka týdenní pracovní doby 20 hodin týdně",
+   "path": "norma/cast_3/par_77/odst_8"
+  }
+ ],
+ "findings": [
+  {
+   "text_cs": "Pravděpodobná legislativní vada: § 54 písm. a) i b) upravují výpověď při přemístění zaměstnavatele podle § 52 písm. b), každé s jinou výhradou. Při přemístění mimo sjednané místo písmeno a) výpověď těhotné dovoluje a písmeno b) nedovoluje; při přemístění v rámci místa je to u ostatních chráněných naopak. Podle e-Sbírky vložil písmeno b) zákon č. 365/2011 Sb. a písmeno a) zůstalo beze změny. Smyslu ochrany odpovídá číst výhrady společně, ale text to neříká.",
+   "text_en": "Probable drafting fault: letters (a) and (b) of § 54 both govern notice upon the employer's relocation under § 52(b), each with a different proviso. When the employer moves outside the agreed place, (a) allows notice to a pregnant employee and (b) does not; when it moves within the place, the reverse holds for other protected employees. According to e-Sbírka, letter (b) was inserted by Act No. 365/2011 and letter (a) was left unchanged. The purpose of the protection suggests reading the provisos together, but the text does not say so."
+  },
+  {
+   "text_cs": "Nejasné znění: § 67 odst. 1 písm. d) přičítá k trojnásobku výdělku „částky uvedené v písmenech a) až c)“. Tyto částky se navzájem vylučují, takže se míní jen ta, která odpovídá délce poměru (celkem 4 až 6 výdělků). Doslovný součet všech by dal 9.",
+   "text_en": "Unclear wording: § 67(1)(d) adds to three wages “the amounts stated in letters (a) to (c)”. Those amounts exclude one another, so only the one matching the length of employment is meant (4 to 6 wages in total). Literally adding all of them would give 9."
+  },
+  {
+   "text_cs": "Nejasné znění: poslední věta § 39 odst. 2 mluví o „předchozím“ poměru. Kdyby se tříletá doba posuzovala pro každý dřívější poměr zvlášť, tříleté smlouvy by šlo řetězit bez konce a oba limity by ztratily smysl. Model proto počítá mezeru jen od bezprostředně předchozího poměru.",
+   "text_en": "Unclear wording: the last sentence of § 39(2) speaks of the “previous” employment. If the three years were assessed for each earlier contract separately, three-year contracts could be chained without end and both limits would lose their meaning. The model therefore measures the gap only from the immediately preceding contract."
+  },
+  {
+   "text_cs": "Překryv pravidel, ne vada: u řetězce navazujících smluv plyne devítiletý strop z § 39 odst. 2 už z pravidla 3 roky a 2 opakování. Samostatný význam má u náhrad za rodiče a u smluv s mezerami, kde kratší než tříletá přestávka zaměstnavateli spíš uškodí.",
+   "text_en": "Overlap of rules, not a fault: for contracts that follow each other, the nine-year cap in § 39(2) already follows from the rule of 3 years and 2 repetitions. It has a meaning of its own for parental-leave cover and for contracts with gaps, where a break shorter than three years works against the employer."
+  },
+  {
+   "text_cs": "Doslovné znění vede k absurdnímu výsledku: podle § 223 odst. 3 musí po krácení zbýt aspoň 2 týdny dovolené. Kdo ale za rok získal jen 13 hodin a měl hodinu neomluvené absence, by doslova dostal 80 hodin. Rozumný výklad je, že krácení nárok nezvyšuje; text na nároky pod 2 týdny nemyslí.",
+   "text_en": "The literal wording leads to an absurd result: under § 223(3) at least 2 weeks of leave must remain after a reduction. An employee who earned only 13 hours in the year and had one hour of unexcused absence would literally receive 80 hours. The sensible reading is that a reduction does not increase the entitlement; the text does not consider entitlements below 2 weeks."
+  },
+  {
+   "text_cs": "Skok daný volbou zákonodárce: dvanáctý odpracovaný týden (§ 216 odst. 3) zvedne při 20 týdnech nemoci dovolenou ze 34 na 99 hodin. Jeden týden práce tak přidá 65 hodin dovolené.",
+   "text_en": "A cliff chosen by the legislator: with 20 weeks of illness, the twelfth week worked (§ 216(3)) raises leave from 34 to 99 hours. One week of work thus adds 65 hours of leave."
+  },
+  {
+   "text_cs": "Skok daný volbou zákonodárce: odstupné roste jen v den, kdy pracovní poměr dosáhne jednoho a dvou let. Protože se počítá i výpovědní doba, může o celém jednom výdělku rozhodnout, zda byla výpověď doručena o den dříve.",
+   "text_en": "A cliff chosen by the legislator: severance rises only on the days when employment reaches one and two years. Since the notice period counts too, a whole monthly wage can depend on whether notice was delivered a day earlier."
+  },
+  {
+   "text_cs": "Skok plynoucí z textu § 53 odst. 2: rozhoduje jen to, zda poslední den výpovědní doby spadá do ochranné doby. Padesátidenní nemoc uvnitř výpovědní doby nezmění nic; o den delší, která zasáhne její konec, ji prodlouží o 51 dnů.",
+   "text_en": "A cliff following from § 53(2): all that matters is whether the last day of the notice period falls into the protected period. Fifty days of illness inside the notice period change nothing; one day more, reaching its end, extends it by 51 days."
+  },
+  {
+   "text_cs": "Neobvyklé počítání, ne vada: výpovědní doba začíná dnem doručení a končí dnem téhož čísla (§ 51 odst. 1), trvá tedy o den déle než celé měsíce. Patnáctidenní doba podle § 51a a § 77 začíná také dnem doručení, ale den navíc nemá.",
+   "text_en": "An unusual way of counting, not a fault: the notice period starts on the day of delivery and ends on the day with the same number (§ 51(1)), so it lasts one day longer than whole months. The fifteen-day periods in §§ 51a and 77 also start on the day of delivery but have no extra day."
+  },
+  {
+   "text_cs": "Rozdílná ochrana, zřejmě záměr: těhotnou zaměstnankyni nelze pro zvlášť hrubé porušení propustit okamžitě (§ 55 odst. 2), ale výpověď z téhož důvodu dostat může (§ 54 písm. c), zatímco pro mírnější porušení ne (písm. d).",
+   "text_en": "Uneven protection, apparently intended: a pregnant employee cannot be dismissed with immediate effect for an especially gross breach (§ 55(2)), but can be given notice for it (§ 54(c)), while a lesser breach does not allow even notice (letter d)."
+  },
+  {
+   "text_cs": "Překryv pravidel, ne vada: u dospělých s běžným odpočinkem plyne nejvyšší délka směny 12 hodin už z povinných přestávek a z jedenáctihodinového odpočinku. Samostatný význam má § 83 odst. 1 jen tam, kde se odpočinek smí zkrátit.",
+   "text_en": "Overlap of rules, not a fault: for adults with normal rest, the twelve-hour maximum shift already follows from the mandatory breaks and the eleven hours of rest. § 83(1) matters on its own only where rest may be shortened."
+  },
+  {
+   "text_cs": "Volba zákonodárce: rozsah dohody o provedení práce se měří jen kalendářním rokem (§ 75), dohoda o pracovní činnosti průměrem za dobu dohody (§ 76). Práci lze proto soustředit kolem Nového roku nebo na začátek dohody.",
+   "text_en": "A choice of the legislator: an agreement to complete a job is measured only by the calendar year (§ 75), an agreement to perform work by the average over its term (§ 76). Work can therefore be concentrated around New Year or at the start of the agreement."
+  },
+  {
+   "text_cs": "Mezera ke zvážení: § 68 ukládá vrátit poměrnou část odstupného při návratu k zaměstnavateli v pracovním poměru nebo na dohodu o pracovní činnosti. Dohodu o provedení práce ani dvanáctinásobnou náhradu podle § 271ca nezmiňuje. Zda je to záměr, z textu nepoznáme.",
+   "text_en": "A gap worth considering: § 68 requires part of the severance to be repaid on return to the employer under an employment contract or an agreement to perform work. It mentions neither the agreement to complete a job nor the twelvefold compensation under § 271ca. The text does not show whether this is intended."
+  }
+ ],
+ "assumptions_cs": "Modelujeme jen zákonná minima a maxima, ne kolektivní smlouvy. Délku odstupného měříme od vzniku poměru k jeho poslednímu dni; započtený předchozí poměr přidáváme ve dnech a šestiměsíční mezeru neověřujeme. Smlouvy na dobu určitou počítáme v celých měsících a výjimky podle § 39 odst. 3, 4 a 6 vynecháváme. Zkušební dobu počítáme v polovinách měsíce, prodloužení o zameškané dny (§ 35 odst. 5) chybí. U pracovní doby předpokládáme dospělého zaměstnance, práci, kterou lze přerušit, a přestávky vcelku; 24 hodin pro odpočinek běží od začátku práce. Odpočinek zkrácený podle § 90 odst. 2 a 3 ověřujeme bez povinného dorovnání. U dovolené počítáme celé odpracované týdny a neměnnou pracovní dobu. Chybí mladiství, noční práce, pohotovost, zdravotnictví (§ 83a, 90b), dodatková dovolená, konec poměru podle § 51a odst. 1 a § 63 a příplatky.",
+ "assumptions_en": "We model only statutory minimums and maximums, not collective agreements. Length of employment for severance runs from its start to its last day; earlier employment that counts is added in days and the six-month gap is not checked. Fixed-term contracts are counted in whole months and the exceptions in § 39(3), (4) and (6) are left out. Probation is counted in half months; its extension by missed days (§ 35(5)) is missing. For working time we assume an adult employee, work that can be interrupted and undivided breaks; the 24 hours for rest run from the start of work. Rest shortened under § 90(2) and (3) is checked without the compensation the Act requires. For leave we count whole weeks worked and constant working hours. Young employees, night work, stand-by, health care (§§ 83a, 90b), additional leave, termination under § 51a(1) and § 63, and wage supplements are missing."
+}

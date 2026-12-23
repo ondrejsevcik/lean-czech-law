@@ -99,7 +99,7 @@ def theorems(root):
         with open(path, encoding="utf-8") as f:
             text = f.read()
         stack = []
-        for m in re.finditer(r"^(namespace|section|end)\b[ ]*([\w.']*)|" + THEOREM.pattern, text, re.M):
+        for m in re.finditer(r"^(namespace|section|mutual|end)\b[ ]*([\w.']*)|" + THEOREM.pattern, text, re.M):
             if m[3]:
                 names.add(".".join([s for s in stack if s] + [m[3]]))
             elif m[1] == "end":
