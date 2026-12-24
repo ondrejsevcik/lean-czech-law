@@ -79,3 +79,23 @@ The session's shared search quota is used up. Do not call WebSearch. A direct pa
 nalus.usoud.cz, ministry sites) is allowed when it decides the matter. For every `high`, `contradiction` or `gap` without a case-law search, set
 `case_law_checked: false` (first and second reader alike); the published finding says so. Second readers judge such claims more strictly:
 if case law could plausibly settle the point, the verdict is `doubtful`.
+
+## Evidence check of the high findings: `review/high/<batch>.jsonl`
+Agreement between models is not evidence (see the control in `results/precision.json`). This stage therefore asks for documents,
+not for opinions. One JSON line per finding of high severity, program findings included:
+
+- `id`, `act`; `verdict`: `stands` (the claim is true and the text really fails), `doubtful` (a serious reading or practice saves the text,
+  or the sources conflict), `withdrawn` (the claim is false or no careful lawyer would call it a fault)
+- `grade`: `document` (a document outside the provision itself shows the slip: the amending point that moved or dropped the text, the
+  explanatory report, the directive, a judgment, a later correction), `text` (the wording alone shows it), `interpretation` (it depends on a reading)
+- `severity`: `high` only if the fault can change who is punished or paid, how much, or what is allowed; otherwise `medium` or `low`
+- `evidence`: list of `{type, source, quote, shows_cs, shows_en}`. `type`: `amendment`, `earlier_text`, `current_text`, `future_text`, `report`, `eu_law`,
+  `case_law`, `commentary`, `authority`. For `amendment` and `current_text` give `act` and `path` instead of `source`; the quote must be an exact substring
+  of the clean text in the corpus. For everything else `source` is a URL that was really opened, and `quote` its exact words.
+- `searched`: the queries and sites tried for case law and commentary, also those without a result
+- `case_law`: `settles` | `touches` | `none_found`; `against`: the strongest argument against the finding, one or two sentences, in Czech
+- `fix`: null, or `{act, from, note}` when a promulgated amendment or a pending bill repairs it
+- `explain_cs`, `explain_en`: the final public explanation, 2 to 4 plain sentences, claiming nothing beyond the evidence
+- `effect_cs`, `effect_en`: one sentence: who is affected, and what happens to them if the text is applied as written
+
+`python3 tools/check_high.py` verifies the fields and every corpus quote.
