@@ -14,7 +14,7 @@ CORE = ("operative", "annex")
 # Read one by one against the text of both acts. An entry that is no longer in faults.jsonl stops the run.
 FEATURED = [
     ("275/2012 Sb.", "norma/cast_1/hlava_5/par_56/odst_1", "repealed_target"),
-    ("94/2021 Sb.", "norma/cast_1/par_10/odst_2/pism_c", "repealed_target"),
+    ("458/2000 Sb.", None, "missing_target"),
     ("273/2008 Sb.", None, "moved_target"),
     ("206/2015 Sb.", None, "missing_target"),
     ("191/1950 Sb.", None, "abolished_authority"),

@@ -1,13 +1,13 @@
 {
  "seed": 7411,
  "sampled": 215,
- "correct": 205,
+ "correct": 204,
  "unclear": 1,
  "interval": [
-  0.9165,
-  0.9745
+  0.910722,
+  0.971195
  ],
- "weighted_estimate": 0.9839,
+ "weighted_estimate": 0.982,
  "judge": "AI model (Claude), not a lawyer",
  "method_cs": "Náhodný vzorek 215 nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno 7411). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
  "method_en": "A random sample of 215 findings, stratified by family, basis and place in the act (seed 7411), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model (AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
@@ -20,7 +20,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ],
    "population": 1
@@ -33,8 +33,8 @@
    "correct": 5,
    "unclear": 0,
    "interval": [
-    0.4365,
-    0.9699
+    0.436491,
+    0.969947
    ],
    "population": 12
   },
@@ -46,8 +46,8 @@
    "correct": 16,
    "unclear": 0,
    "interval": [
-    0.7302,
-    0.9895
+    0.730175,
+    0.98954
    ],
    "population": 51
   },
@@ -59,7 +59,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ],
    "population": 1
@@ -72,7 +72,7 @@
    "correct": 6,
    "unclear": 0,
    "interval": [
-    0.6097,
+    0.609657,
     1
    ],
    "population": 9
@@ -85,8 +85,8 @@
    "correct": 16,
    "unclear": 1,
    "interval": [
-    0.584,
-    0.9193
+    0.583978,
+    0.919344
    ],
    "population": 70
   },
@@ -98,7 +98,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ],
    "population": 1
@@ -111,7 +111,7 @@
    "correct": 7,
    "unclear": 0,
    "interval": [
-    0.6457,
+    0.645661,
     1
    ],
    "population": 46
@@ -124,7 +124,7 @@
    "correct": 11,
    "unclear": 0,
    "interval": [
-    0.7412,
+    0.74116,
     1
    ],
    "population": 231
@@ -137,7 +137,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ],
    "population": 1
@@ -150,7 +150,7 @@
    "correct": 31,
    "unclear": 0,
    "interval": [
-    0.8897,
+    0.889741,
     1.0
    ],
    "population": 173
@@ -163,7 +163,7 @@
    "correct": 2,
    "unclear": 0,
    "interval": [
-    0.3424,
+    0.342372,
     1
    ],
    "population": 2
@@ -176,10 +176,10 @@
    "correct": 13,
    "unclear": 0,
    "interval": [
-    0.6212,
-    0.9626
+    0.621175,
+    0.96264
    ],
-   "population": 175
+   "population": 173
   },
   {
    "family": "reference",
@@ -189,7 +189,7 @@
    "correct": 38,
    "unclear": 0,
    "interval": [
-    0.9082,
+    0.908187,
     1
    ],
    "population": 2464
@@ -199,13 +199,13 @@
    "basis": "proved",
    "context": "operative",
    "sampled": 43,
-   "correct": 41,
+   "correct": 40,
    "unclear": 0,
    "interval": [
-    0.8454,
-    0.9872
+    0.813907,
+    0.975989
    ],
-   "population": 337
+   "population": 322
   },
   {
    "family": "wording",
@@ -215,7 +215,7 @@
    "correct": 6,
    "unclear": 0,
    "interval": [
-    0.6097,
+    0.609657,
     1
    ],
    "population": 6
@@ -228,7 +228,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ],
    "population": 1
@@ -241,7 +241,7 @@
    "correct": 8,
    "unclear": 0,
    "interval": [
-    0.6756,
+    0.675584,
     1
    ],
    "population": 14
@@ -254,8 +254,8 @@
    "correct": 9,
    "unclear": 0,
    "interval": [
-    0.523,
-    0.9486
+    0.523014,
+    0.948633
    ]
   },
   {
@@ -264,7 +264,7 @@
    "correct": 2,
    "unclear": 0,
    "interval": [
-    0.3424,
+    0.342372,
     1
    ]
   },
@@ -274,8 +274,8 @@
    "correct": 9,
    "unclear": 1,
    "interval": [
-    0.523,
-    0.9486
+    0.523014,
+    0.948633
    ]
   },
   {
@@ -284,7 +284,7 @@
    "correct": 14,
    "unclear": 0,
    "interval": [
-    0.7847,
+    0.784683,
     1
    ]
   },
@@ -294,7 +294,7 @@
    "correct": 16,
    "unclear": 0,
    "interval": [
-    0.8064,
+    0.806387,
     1
    ]
   },
@@ -304,7 +304,7 @@
    "correct": 2,
    "unclear": 0,
    "interval": [
-    0.3424,
+    0.342372,
     1
    ]
   },
@@ -314,7 +314,7 @@
    "correct": 1,
    "unclear": 0,
    "interval": [
-    0.2065,
+    0.206543,
     1
    ]
   },
@@ -324,7 +324,7 @@
    "correct": 15,
    "unclear": 0,
    "interval": [
-    0.7961,
+    0.796111,
     1
    ]
   },
@@ -334,8 +334,8 @@
    "correct": 4,
    "unclear": 0,
    "interval": [
-    0.3,
-    0.9032
+    0.299988,
+    0.903231
    ]
   },
   {
@@ -344,7 +344,7 @@
    "correct": 42,
    "unclear": 0,
    "interval": [
-    0.9162,
+    0.916198,
     1
    ]
   },
@@ -354,8 +354,8 @@
    "correct": 7,
    "unclear": 0,
    "interval": [
-    0.4526,
-    0.9368
+    0.452583,
+    0.936776
    ]
   },
   {
@@ -364,7 +364,7 @@
    "correct": 42,
    "unclear": 0,
    "interval": [
-    0.9162,
+    0.916198,
     1
    ]
   },
@@ -374,18 +374,18 @@
    "correct": 2,
    "unclear": 0,
    "interval": [
-    0.3424,
+    0.342372,
     1
    ]
   },
   {
    "kind": "repealed_target",
    "sampled": 37,
-   "correct": 35,
+   "correct": 34,
    "unclear": 0,
    "interval": [
-    0.823,
-    0.985
+    0.78699,
+    0.97204
    ]
   },
   {
@@ -394,7 +394,7 @@
    "correct": 5,
    "unclear": 0,
    "interval": [
-    0.5655,
+    0.565509,
     1
    ]
   }
@@ -438,8 +438,8 @@
    "correct": 189,
    "unclear": 4,
    "interval": [
-    0.852,
-    0.9337
+    0.851967,
+    0.933661
    ],
    "by_kind": [
     {
@@ -448,8 +448,8 @@
      "correct": 12,
      "unclear": 0,
      "interval": [
-      0.5481,
-      0.9295
+      0.548141,
+      0.929526
      ]
     },
     {
@@ -458,7 +458,7 @@
      "correct": 3,
      "unclear": 0,
      "interval": [
-      0.4385,
+      0.438494,
       1
      ]
     },
@@ -468,7 +468,7 @@
      "correct": 5,
      "unclear": 0,
      "interval": [
-      0.5655,
+      0.565509,
       1
      ]
     },
@@ -478,7 +478,7 @@
      "correct": 14,
      "unclear": 0,
      "interval": [
-      0.7847,
+      0.784683,
       1
      ]
     },
@@ -488,7 +488,7 @@
      "correct": 13,
      "unclear": 0,
      "interval": [
-      0.7719,
+      0.771898,
       1
      ]
     },
@@ -498,8 +498,8 @@
      "correct": 11,
      "unclear": 1,
      "interval": [
-      0.6461,
-      0.9851
+      0.646114,
+      0.985135
      ]
     },
     {
@@ -508,8 +508,8 @@
      "correct": 9,
      "unclear": 0,
      "interval": [
-      0.523,
-      0.9486
+      0.523014,
+      0.948633
      ]
     },
     {
@@ -518,8 +518,8 @@
      "correct": 45,
      "unclear": 3,
      "interval": [
-      0.7662,
-      0.945
+      0.766189,
+      0.94495
      ]
     },
     {
@@ -528,8 +528,8 @@
      "correct": 8,
      "unclear": 0,
      "interval": [
-      0.4902,
-      0.9433
+      0.490157,
+      0.943319
      ]
     },
     {
@@ -538,8 +538,8 @@
      "correct": 37,
      "unclear": 0,
      "interval": [
-      0.8311,
-      0.9858
+      0.831141,
+      0.985822
      ]
     },
     {
@@ -548,7 +548,7 @@
      "correct": 5,
      "unclear": 0,
      "interval": [
-      0.5655,
+      0.565509,
       1
      ]
     },
@@ -558,8 +558,8 @@
      "correct": 24,
      "unclear": 0,
      "interval": [
-      0.6545,
-      0.924
+      0.654512,
+      0.924023
      ]
     },
     {
@@ -568,7 +568,7 @@
      "correct": 3,
      "unclear": 0,
      "interval": [
-      0.4385,
+      0.438494,
       1
      ]
     }
@@ -582,8 +582,8 @@
    "correct": 205,
    "unclear": 1,
    "interval": [
-    0.9165,
-    0.9745
+    0.916513,
+    0.974543
    ],
    "by_kind": [
     {
@@ -592,8 +592,8 @@
      "correct": 13,
      "unclear": 0,
      "interval": [
-      0.6853,
-      0.9873
+      0.685307,
+      0.987278
      ]
     },
     {
@@ -602,7 +602,7 @@
      "correct": 2,
      "unclear": 0,
      "interval": [
-      0.3424,
+      0.342372,
       1
      ]
     },
@@ -612,8 +612,8 @@
      "correct": 7,
      "unclear": 0,
      "interval": [
-      0.5291,
-      0.9776
+      0.529105,
+      0.977583
      ]
     },
     {
@@ -622,7 +622,7 @@
      "correct": 14,
      "unclear": 0,
      "interval": [
-      0.7847,
+      0.784683,
       1
      ]
     },
@@ -632,7 +632,7 @@
      "correct": 17,
      "unclear": 0,
      "interval": [
-      0.8157,
+      0.815676,
       1
      ]
     },
@@ -642,7 +642,7 @@
      "correct": 3,
      "unclear": 0,
      "interval": [
-      0.4385,
+      0.438494,
       1
      ]
     },
@@ -652,7 +652,7 @@
      "correct": 1,
      "unclear": 0,
      "interval": [
-      0.2065,
+      0.206543,
       1
      ]
     },
@@ -662,7 +662,7 @@
      "correct": 18,
      "unclear": 0,
      "interval": [
-      0.8241,
+      0.824115,
       1
      ]
     },
@@ -672,8 +672,8 @@
      "correct": 10,
      "unclear": 0,
      "interval": [
-      0.552,
-      0.953
+      0.551964,
+      0.953036
      ]
     },
     {
@@ -682,8 +682,8 @@
      "correct": 32,
      "unclear": 1,
      "interval": [
-      0.8091,
-      0.9837
+      0.809061,
+      0.983718
      ]
     },
     {
@@ -692,8 +692,8 @@
      "correct": 6,
      "unclear": 0,
      "interval": [
-      0.4093,
-      0.9285
+      0.40927,
+      0.928522
      ]
     },
     {
@@ -702,7 +702,7 @@
      "correct": 48,
      "unclear": 0,
      "interval": [
-      0.9259,
+      0.925897,
       1.0
      ]
     },
@@ -712,7 +712,7 @@
      "correct": 2,
      "unclear": 0,
      "interval": [
-      0.3424,
+      0.342372,
       1
      ]
     },
@@ -722,8 +722,8 @@
      "correct": 28,
      "unclear": 0,
      "interval": [
-      0.7868,
-      0.9815
+      0.786762,
+      0.981523
      ]
     },
     {

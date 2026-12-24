@@ -471,7 +471,7 @@ def main():
             **(dict(effect=[typo(f["effect_cs"]), typo(f["effect_en"], "en")], against=f["against"], case_law=f["case_law"],
                     fix=f["fix"] and [typo(str(f["fix"]["act"])), f["fix"]["from"], f["fix"]["note"]],
                     evidence=[evidence(e) for e in f["evidence"]]) if f.get("evidence") else {}),
-            **(dict(quotes=f["_quotes"], second=f.get("second_reading"), second_lang=reader_lang(f.get("second_reading")),
+            **(dict(quotes=f["_quotes"], second=None if f.get("evidence") else f.get("second_reading"), second_lang=reader_lang(f.get("second_reading")),
                     no_case_law=f.get("case_law_checked") is False) if f["basis"] == "reading" else {}))
     for h, shard in shards.items():
         dump(data / f"d/{h}.json", shard)

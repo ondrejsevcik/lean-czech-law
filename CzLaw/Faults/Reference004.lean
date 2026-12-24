@@ -31,7 +31,6 @@ import CzLaw.Data.Sb2008_02
 import CzLaw.Data.Sb2009_02
 import CzLaw.Data.Sb2010_01
 import CzLaw.Data.Sb2011_01
-import CzLaw.Data.Sb2012_01
 import CzLaw.Data.Sb2012_03
 import CzLaw.Data.Sb2013_01
 import CzLaw.Data.Sb2014_01
@@ -46,69 +45,6 @@ import CzLaw.Data.Sb2023_02
 namespace CzLaw
 
 namespace Faults
-
-/-- 17/2012 Sb., § 35 odst. 4 Zákon o Celní správě České republiky.
-„(4) Úkonům uvedeným v odstavci 2 písm. c) nebo odstavci 3 je osoba povinna se podrobit, není-li to spojeno s nebezpečím pro její zdraví.“
--> 17/2012 Sb. par_35/odst_2/pism_c
-https://e-sbirka.gov.cz/sb/2012/17/2026-01-01#par_35-odst_4 -/
-theorem fault_ref_2012_17_e1da8ba :
-    MissingProvision a2012_17 (path% "norma/cast_3/hlava_4/§ 35/(4)")
-      a2012_17 (path% "§ 35/(2)/c)") :=
-  missingProvision_of_check a2012_17.wellFormed kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 2 Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„2) Opatření č. 13/99 Českého statistického úřadu ze dne 27. dubna 1999 k zavedení klasifikace územních statistických jednotek, vyhlášené v částce 33/1999 Sb.“
--> 33/1999 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_2 -/
-theorem fault_ref_1992_172_1a160cf :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_2")
-      "sb/1999/33" 20020501 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 1a Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„1a) § 3 vyhlášky č. 120/1979 Sb., o prostorové identifikaci informací.“
--> 120/1979 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_1a -/
-theorem fault_ref_1992_172_2a6a5c6 :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_1a")
-      "sb/1979/120" 20070101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 7a Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„7a) § 8 zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
--> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7a -/
-theorem fault_ref_1992_172_4b7b065 :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7a")
-      "sb/1976/50" 20070101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 7 Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„7) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
--> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7 -/
-theorem fault_ref_1992_172_60fc9a1 :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7")
-      "sb/1992/344" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 6 Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„6) Například zákon č. 367/1990 Sb., o obcích (obecní zřízení), zákon č. 425/1990 Sb., o okresních úřadech, úpravě jejich působnosti a o některých dalších opatřeních s tím souvisejících, zákon č. 266/1994 Sb., o dráhách, vyhláška č. 28/1967 Sb., kterou se stanoví pravidla pro styk drah s hornickou činností, zákon č. 151/2000 Sb., o telekomunikacích a o změně dalších zákonů, zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů, zákon č. 334/1992 Sb., o ochraně zemědělského půdního fondu, ve znění pozdějších předpisů, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), ve znění pozdějších předpisů, zákon č. 114/1992 Sb., o ochraně přírody a krajiny, ve znění pozdějších předpisů, zákon č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
--> 367/1990 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_6 -/
-theorem fault_ref_1992_172_826dea9 :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_6")
-      "sb/1990/367" 20001112 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 172/1992 Sb., pozn. pod čarou č. 7c Vyhláška Českého báňského úřadu o dobývacích prostorech.
-„7c) § 6 zákona č. 334/1992 Sb. § 5 a § 8 až 11 vyhlášky č. 13/1994 Sb., kterou se upravují některé podrobnosti ochrany zemědělského půdního fondu.“
--> 13/1994 Sb.
-https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7c -/
-theorem fault_ref_1992_172_8ed83f3 :
-    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7c")
-      "sb/1994/13" 20191115 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 172/1992 Sb., pozn. pod čarou č. 6 Vyhláška Českého báňského úřadu o dobývacích prostorech.
 „6) Například zákon č. 367/1990 Sb., o obcích (obecní zřízení), zákon č. 425/1990 Sb., o okresních úřadech, úpravě jejich působnosti a o některých dalších opatřeních s tím souvisejících, zákon č. 266/1994 Sb., o dráhách, vyhláška č. 28/1967 Sb., kterou se stanoví pravidla pro styk drah s hornickou činností, zákon č. 151/2000 Sb., o telekomunikacích a o změně dalších zákonů, zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů, zákon č. 334/1992 Sb., o ochraně zemědělského půdního fondu, ve znění pozdějších předpisů, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), ve znění pozdějších předpisů, zákon č. 114/1992 Sb., o ochraně přírody a krajiny, ve znění pozdějších předpisů, zákon č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
@@ -1845,6 +1781,69 @@ https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_11 -/
 theorem fault_ref_1997_201_43c1831 :
     RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_11")
       "sb/1949/92" 19991201 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/1997 Sb., pozn. pod čarou č. 7 Zákon o platu a některých dalších náležitostech státních zástupců.
+„7) § 37 a násl. zákona č. 60/1965 Sb., o prokuratuře, ve znění pozdějších předpisů.“
+-> 60/1965 Sb.
+https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_7 -/
+theorem fault_ref_1997_201_6d4bfb2 :
+    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_7")
+      "sb/1965/60" 19940101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/1997 Sb., pozn. pod čarou č. 12 Zákon o platu a některých dalších náležitostech státních zástupců.
+„12) Zákon č. 18/1992 Sb., o civilní službě, ve znění pozdějších předpisů.“
+-> 18/1992 Sb.
+https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_12 -/
+theorem fault_ref_1997_201_8c910a8 :
+    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_12")
+      "sb/1992/18" 20050101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/1997 Sb., pozn. pod čarou č. 15 Zákon o platu a některých dalších náležitostech státních zástupců.
+„15) § 20 odst. 1 a § 27a zákona č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění zákona č. 138/1995 Sb. § 29 zákona č. 172/1990 Sb., o vysokých školách.“
+-> 29/1984 Sb.
+https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_15 -/
+theorem fault_ref_1997_201_b052034 :
+    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_15")
+      "sb/1984/29" 20050101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/1997 Sb., pozn. pod čarou č. 18 Zákon o platu a některých dalších náležitostech státních zástupců.
+„18) § 16 a 17 zákona č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění zákona č. 40/1994 Sb. § 10a odst. 6 věta první nařízení vlády ČR č. 253/1992 Sb., ve znění pozdějších předpisů.“
+-> 253/1992 Sb.
+https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_18 -/
+theorem fault_ref_1997_201_b902c49 :
+    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_18")
+      "sb/1992/253" 20040101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/1997 Sb., pozn. pod čarou č. 14 Zákon o platu a některých dalších náležitostech státních zástupců.
+„14) Např. zákon č. 99/1948 Sb., o národním pojištění, ve znění pozdějších předpisů, zákon č. 58/1964 Sb., o zvýšení péče o těhotné ženy a matky, ve znění pozdějších předpisů, a zákoník práce.“
+-> 99/1948 Sb.
+https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_14 -/
+theorem fault_ref_1997_201_ce9e14c :
+    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_14")
+      "sb/1948/99" 19570101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/2002 Sb., pozn. pod čarou č. 15 Zákon o Úřadu pro zastupování státu ve věcech majetkových.
+„15) Zákon č. 36/1967 Sb., o znalcích a tlumočnících.“
+-> 36/1967 Sb.
+https://e-sbirka.gov.cz/sb/2002/201/2026-11-01#ppc_15 -/
+theorem fault_ref_2002_201_154f851 :
+    RepealedAct catalogue a2002_201 (path% "poznamkypodcarou/ppc_15")
+      "sb/1967/36" 20210101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 201/2002 Sb., pozn. pod čarou č. 14 Zákon o Úřadu pro zastupování státu ve věcech majetkových.
+„14) Zákon č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění pozdějších předpisů. Nařízení vlády č. 253/1992 Sb., o platových poměrech zaměstnanců orgánů státní správy, některých dalších orgánů a obcí, ve znění pozdějších předpisů.“
+-> 143/1992 Sb.
+https://e-sbirka.gov.cz/sb/2002/201/2026-11-01#ppc_14 -/
+theorem fault_ref_2002_201_a07df7e :
+    RepealedAct catalogue a2002_201 (path% "poznamkypodcarou/ppc_14")
+      "sb/1992/143" 20150701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

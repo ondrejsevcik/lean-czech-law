@@ -6,17 +6,20 @@ import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_03
 import CzLaw.Data.Sb1992_04
+import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1997_01
 import CzLaw.Data.Sb1999_01
 import CzLaw.Data.Sb1999_03
+import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2000_03
 import CzLaw.Data.Sb2001_01
 import CzLaw.Data.Sb2001_02
 import CzLaw.Data.Sb2001_03
+import CzLaw.Data.Sb2002_01
 import CzLaw.Data.Sb2002_03
 import CzLaw.Data.Sb2004_03
 import CzLaw.Data.Sb2004_05
@@ -39,69 +42,6 @@ import CzLaw.Data.Sb2021_03
 namespace CzLaw
 
 namespace Faults
-
-/-- 51/1989 Sb., pozn. pod čarou č. 11 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„11) § 6 odst. 3 písm. b) až d) zákona č. 61/1988 Sb. Vyhláška č. 447/2002 Sb., o hlášení závažných událostí a nebezpečných stavů, závažných provozních nehod (havárií), závažných pracovních úrazů a poruch technických zařízení. § 105 odst. 2 zákoníku práce. Nařízení vlády č. 201/2010 Sb., o způsobu evidence úrazů, hlášení a zasílání záznamu o úrazu.“
--> 201/2010 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_11 -/
-theorem fault_ref_1989_51_15e7560 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_11")
-      "sb/2010/201" 20260101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 4 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„4) Zákon č. 120/1962 Sb., o boji proti alkoholismu. § 135 odst. 2 písm. b) a odst. 3 zákoníku práce. Nařízení vlády České socialistické republiky č. 192/1988 Sb., o jedech a některých jiných látkách škodlivých zdraví.“
--> 120/1962 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_4 -/
-theorem fault_ref_1989_51_1aafbe2 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_4")
-      "sb/1962/120" 20100101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 13 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„13) Např. vyhláška ministerstva zdravotnictví č. 45/1966 Sb., o vytváření a ochraně zdravých životních podmínek, ve znění pozdějších předpisů, nařízení vlády ČSR č. 192/1988 Sb., vyhláška ministerstva zdravotnictví České socialistické republiky č. 59/1972 Sb., o ochraně zdraví před ionizujícím zářením, vyhláška ministerstva zdravotnictví České socialistické republiky č. 13/1977 Sb., o ochraně zdraví před nepříznivými účinky hluku a vibrací, směrnice ministerstva zdravotnictví České socialistické republiky č. 46/1978 Sbírky hygienických předpisů o hygienických požadavcích na pracovní prostředí (reg. v částce 21/1978 Sb.), ve znění pozdějších předpisů, směrnice hlavního hygienika ČSSR a Ústředního báňského úřadu č. 31/1966 Sbírky hygienických předpisů o ochraně zdraví pracujících před účinky škodlivé prašnosti v organizacích podléhajících hornímu zákonu (reg. v částce 8/1967 Sb.).“
--> 45/1966 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_13 -/
-theorem fault_ref_1989_51_21e86eb :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_13")
-      "sb/1966/45" 20010110 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 5 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„5) Zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon). Vyhláška Českého báňského úřadu č. 104/1988 Sb., o racionálním využívání výhradních ložisek, o povolování a ohlašování hornické činnosti a ohlašování činnosti prováděné hornickým způsobem.“
--> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_5 -/
-theorem fault_ref_1989_51_2205eb4 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_5")
-      "sb/1976/50" 20070101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 21 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„21) Vyhláška Českého úřadu bezpečnosti práce a Českého báňského úřadu č. 18/1987 Sb., kterou se stanoví požadavky na ochranu před výbuchy hořlavých plynů a par.“
--> 18/1987 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_21 -/
-theorem fault_ref_1989_51_2328772 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_21")
-      "sb/1987/18" 20040901 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 40 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„40) Vyhláška Českého úřadu bezpečnosti práce č. 88/1980 Sb., o bezpečnosti práce a technických zařízení při provozu silničních vozidel, ve znění vyhlášky ČÚBP č. 62/1981 Sb.“
--> 88/1980 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_40 -/
-theorem fault_ref_1989_51_309b1cd :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_40")
-      "sb/1980/88" 19910701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 51/1989 Sb., pozn. pod čarou č. 50 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
-„50) Bod 1.7.4 přílohy č. 1 nařízení vlády č. 176/2008 Sb., o technických požadavcích na strojní zařízení. Bod 1.0.6 přílohy č. 2 nařízení vlády č. 23/2003 Sb., kterým se stanoví technické požadavky na zařízení a ochranné systémy určené pro použití v prostředí s nebezpečím výbuchu.“
--> 23/2003 Sb.
-https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_50 -/
-theorem fault_ref_1989_51_4de0e50 :
-    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_50")
-      "sb/2003/23" 20160420 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 51/1989 Sb., pozn. pod čarou č. 41 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
 „41) Např. zákon č. 79/1957 Sb., o výrobě, rozvodu a spotřebě elektřiny (elektrizační zákon), zákon č. 135/1961 Sb., o pozemních komunikacích (silniční zákon), zákon č. 51/1964 Sb., o drahách, ve znění zákona č. 104/1974 Sb., zákon č. 110/1964 Sb., o telekomunikacích, zákon č. 138/1973 Sb., o vodách (vodní zákon).“
@@ -1839,6 +1779,69 @@ theorem fault_ref_1991_6_f1862e4 :
     MissingProvision a1991_6 (path% "prilohy/priloha_1/cl_4/6.")
       a1977_96 (path% "§ 21/(1)") :=
   missingProvision_of_check a1977_96.wellFormed kernel_true
+
+/-- 6/1991 Sb., pozn. pod čarou č. 4 Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
+„4) § 11 odst. 1 zákona č. 40/1956 Sb., o státní ochraně přírody.“
+-> 40/1956 Sb.
+https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#ppc_4 -/
+theorem fault_ref_1991_6_fdd68eb :
+    RepealedAct catalogue a1991_6 (path% "poznamkypodcarou/ppc_4")
+      "sb/1956/40" 19920601 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 6/1993 Sb., § 46 odst. 2 písm. c) Zákon České národní rady o České národní bance.
+„c) neinformuje Českou národní banku o odstranění nedostatku podle § 44a odst. 5.“
+-> 6/1993 Sb. par_44a/odst_5
+https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_c -/
+theorem fault_ref_1993_6_8bfd7a6 :
+    MissingProvision a1993_6 (path% "norma/cast_11/§ 46/(2)/c)")
+      a1993_6 (path% "§ 44a/(5)") :=
+  missingProvision_of_check a1993_6.wellFormed kernel_true
+
+/-- 6/1993 Sb., § 46 odst. 2 písm. b) Zákon České národní rady o České národní bance.
+„b) nesplní povinnost uloženou rozhodnutím o opatření k nápravě podle § 44a odst. 4, nebo“
+-> 6/1993 Sb. par_44a/odst_4
+https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_b -/
+theorem fault_ref_1993_6_c026808 :
+    MissingProvision a1993_6 (path% "norma/cast_11/§ 46/(2)/b)")
+      a1993_6 (path% "§ 44a/(4)") :=
+  missingProvision_of_check a1993_6.wellFormed kernel_true
+
+/-- 6/2002 Sb., pozn. pod čarou č. 11 Zákon o soudech, soudcích, přísedících a státní správě soudů a o změně některých dalších zákonů (zákon o soudech a soudcích).
+„11) Zákon č. 119/1992 Sb., o cestovních náhradách, ve znění pozdějších předpisů.“
+-> 119/1992 Sb.
+https://e-sbirka.gov.cz/sb/2002/6/2026-11-01#ppc_11 -/
+theorem fault_ref_2002_6_70e6fa8 :
+    RepealedAct catalogue a2002_6 (path% "poznamkypodcarou/ppc_11")
+      "sb/1992/119" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 60/2000 Sb., pozn. pod čarou č. 1 Zákon o ochraně olympijských symbolik.
+„1) Zákon č. 137/1995 Sb., o ochranných známkách, ve znění zákona č. 191/1999 Sb.“
+-> 137/1995 Sb.
+https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#ppc_1 -/
+theorem fault_ref_2000_60_0b73e80 :
+    RepealedAct catalogue a2000_60 (path% "poznamkypodcarou/ppc_1")
+      "sb/1995/137" 20040401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 60/2000 Sb., § 3 odst. 1 Zákon o ochraně olympijských symbolik.
+„(1) Jakékoliv užívání olympijských symbolik pro obchodní, reklamní nebo jiné obdobné účely je možné pouze na základě předchozího písemného zmocnění; tím nejsou dotčena ustanovení části třetí zákona č. 137/1995 Sb., o ochranných známkách, ve znění pozdějších předpisů. Písemné zmocnění může udělit oprávněné osobě Český olympijský výbor.“
+-> 137/1995 Sb.
+https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#par_3-odst_1 -/
+theorem fault_ref_2000_60_2ca270e :
+    RepealedAct catalogue a2000_60 (path% "norma/§ 3/(1)")
+      "sb/1995/137" 20040401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 60/2000 Sb., pozn. pod čarou č. 4 Zákon o ochraně olympijských symbolik.
+„4) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů.“
+-> 83/1990 Sb.
+https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#ppc_4 -/
+theorem fault_ref_2000_60_861d019 :
+    RepealedAct catalogue a2000_60 (path% "poznamkypodcarou/ppc_4")
+      "sb/1990/83" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults
 

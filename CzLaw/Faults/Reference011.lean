@@ -1,6 +1,5 @@
 import CzLaw.Data.Sb1963_01
 import CzLaw.Data.Sb1988_01
-import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
@@ -42,7 +41,6 @@ import CzLaw.Data.Sb2014_02
 import CzLaw.Data.Sb2015_03
 import CzLaw.Data.Sb2016_01
 import CzLaw.Data.Sb2016_04
-import CzLaw.Data.Sb2017_01
 import CzLaw.Data.Sb2018_01
 import CzLaw.Data.Sb2020_02
 import CzLaw.Data.Sb2021_03
@@ -55,69 +53,6 @@ import CzLaw.Data.Sb2025_03
 namespace CzLaw
 
 namespace Faults
-
-/-- 397/2009 Sb., pozn. pod čarou č. 11 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„11) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
--> 137/2006 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_11 -/
-theorem fault_ref_2009_397_c1caa6e :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_11")
-      "sb/2006/137" 20161001 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 10 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„10) Zákon č. 101/2000 Sb., ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_10 -/
-theorem fault_ref_2009_397_ebdc3b8 :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_10")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2016 Sb., pozn. pod čarou č. 6 Vyhláška o požadavcích na mléko a mléčné výrobky, mražené krémy a jedlé tuky a oleje.
-„6) Vyhláška č. 76/2003 Sb., kterou se stanoví požadavky pro přírodní sladidla, med, cukrovinky, kakaový prášek a směsi kakaa s cukrem, čokoládu a čokoládové bonbony, ve znění vyhlášky č. 43/2005 Sb.“
--> 76/2003 Sb.
-https://e-sbirka.gov.cz/sb/2016/397/2026-06-14#ppc_6 -/
-theorem fault_ref_2016_397_88d8205 :
-    RepealedAct catalogue a2016_397 (path% "poznamkypodcarou/ppc_6")
-      "sb/2003/76" 20260614 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 4/1994 Sb., pozn. pod čarou č. 5 Vyhláška Českého báňského úřadu, kterou se stanoví požadavky na provedení a stavbu objektů a zařízení pro rozvod a izolaci větrů a uzavírání důlních děl.
-„5) § 99 odst. 6 vyhlášky č. 22/1989 Sb.“
--> 22/1989 Sb. par_99/odst_6
-https://e-sbirka.gov.cz/sb/1994/4/2011-07-01#ppc_5 -/
-theorem fault_ref_1994_4_920194b :
-    MissingProvision a1994_4 (path% "poznamkypodcarou/ppc_5")
-      a1989_22 (path% "§ 99/(6)") :=
-  missingProvision_of_check a1989_22.wellFormed kernel_true
-
-/-- 4/2017 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní rezervace Lichnice a stanovení jejích bližších ochranných podmínek.
-„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2017/4/2017-01-15#ppc_1 -/
-theorem fault_ref_2017_4_2c91fe5 :
-    RepealedAct catalogue a2017_4 (path% "poznamkypodcarou/ppc_1")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 4/2017 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Lichnice a stanovení jejích bližších ochranných podmínek.
-„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů, a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon), ve znění pozdějších předpisů.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2017/4/2017-01-15#ppc_2 -/
-theorem fault_ref_2017_4_fec4360 :
-    RepealedAct catalogue a2017_4 (path% "poznamkypodcarou/ppc_2")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 40/1995 Sb., pozn. pod čarou č. 33 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
-„33) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
--> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_33 -/
-theorem fault_ref_1995_40_099155b :
-    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_33")
-      "sb/1967/71" 20060101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 40/1995 Sb., pozn. pod čarou č. 27 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
 „27) Zákon č. 288/1995 Sb., o střelných zbraních a střelivu (zákon o střelných zbraních), ve znění pozdějších předpisů.“
@@ -1855,6 +1790,69 @@ theorem fault_ref_2018_45_0384c27 :
     MissingProvision a2018_45 (path% "norma/§ 18")
       a1992_114 (path% "§ 42/(5)") :=
   missingProvision_of_check a1992_114.wellFormed kernel_true
+
+/-- 45/2018 Sb., pozn. pod čarou č. 1 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2018/45/2018-05-01#ppc_1 -/
+theorem fault_ref_2018_45_58f5ec6 :
+    RepealedAct catalogue a2018_45 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 45/2018 Sb., norma/frag_9110471 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
+„(K § 17 odst. 4, § 39 odst. 2, § 42 odst. 5, § 45c odst. 1, § 45e odst. 7 a § 47 odst. 3 zákona)“
+-> 114/1992 Sb. par_42/odst_5
+https://e-sbirka.gov.cz/sb/2018/45/2018-05-01 -/
+theorem fault_ref_2018_45_6e4b6a3 :
+    MissingProvision a2018_45 (path% "norma")
+      a1992_114 (path% "§ 42/(5)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
+
+/-- 45/2018 Sb., pozn. pod čarou č. 7 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
+„7) Zákon č. 309/1999 Sb., o Sbírce zákonů a o Sbírce mezinárodních smluv, ve znění pozdějších předpisů.“
+-> 309/1999 Sb.
+https://e-sbirka.gov.cz/sb/2018/45/2018-05-01#ppc_7 -/
+theorem fault_ref_2018_45_c307854 :
+    RepealedAct catalogue a2018_45 (path% "poznamkypodcarou/ppc_7")
+      "sb/1999/309" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 450/2005 Sb., pozn. pod čarou č. 16 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
+„16) § 3a odst. 5 vyhlášky č. 274/1998 Sb., o skladování a způsobu používání hnojiv, ve znění vyhlášky č. 353/2009 Sb.“
+-> 274/1998 Sb.
+https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_16 -/
+theorem fault_ref_2005_450_0c7d534 :
+    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_16")
+      "sb/1998/274" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 450/2005 Sb., pozn. pod čarou č. 2 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
+„2) Například zákon č. 356/2003 Sb., o chemických látkách a chemických přípravcích a o změně některých zákonů, ve znění zákona č. 186/2004 Sb., a vyhláška č. 232/2004 Sb., kterou se provádějí některá ustanovení zákona o chemických látkách a chemických přípravcích a o změně některých zákonů, týkající se klasifikace, balení a označování nebezpečných chemických látek a chemických přípravků.“
+-> 356/2003 Sb.
+https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_2 -/
+theorem fault_ref_2005_450_1322180 :
+    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_2")
+      "sb/2003/356" 20120101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 450/2005 Sb., pozn. pod čarou č. 5 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
+„5) § 3 zákona č. 62/1988 Sb., o geologických pracích a o Českém geologickém úřadu, ve znění zákona č. 543/1991 Sb., zákona č. 366/2000 Sb., zákona č. 18/2004 Sb. a zákona 3/2005 Sb. § 14, § 79 odst. 1 písm. d) a § 72 odst. 1 písm. i) zákona č. 185/2001 Sb., o odpadech a o změně některých dalších zákonů, ve znění zákona č. 477/2001 Sb., zákona č. 76/2002 Sb., zákona č. 275/2002 Sb., zákona č. 320/2002 Sb., zákona č. 356/2003 Sb., zákona č. 167/2004 Sb., zákona č. 188/2004 Sb., zákona č. 317/2004 Sb. a zákona č. 7/2005 Sb.“
+-> 185/2001 Sb.
+https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_5 -/
+theorem fault_ref_2005_450_215249e :
+    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_5")
+      "sb/2001/185" 20210101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 450/2005 Sb., pozn. pod čarou č. 3 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
+„3) § 23 zákona č. 356/2003 Sb. Vyhláška č. 231/2004 Sb., kterou se stanoví podrobný obsah bezpečnostního listu k nebezpečné chemické látce a chemickému přípravku.“
+-> 231/2004 Sb.
+https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_3 -/
+theorem fault_ref_2005_450_301b260 :
+    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_3")
+      "sb/2004/231" 20081101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults
 

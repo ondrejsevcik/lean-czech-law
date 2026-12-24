@@ -11,12 +11,10 @@ import CzLaw.Data.Sb1999_03
 import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2001_03
-import CzLaw.Data.Sb2001_04
 import CzLaw.Data.Sb2003_01
 import CzLaw.Data.Sb2004_02
 import CzLaw.Data.Sb2004_03
 import CzLaw.Data.Sb2005_01
-import CzLaw.Data.Sb2005_02
 import CzLaw.Data.Sb2006_03
 import CzLaw.Data.Sb2007_01
 import CzLaw.Data.Sb2008_02
@@ -45,69 +43,6 @@ import CzLaw.Data.Sb2025_02
 namespace CzLaw
 
 namespace Faults
-
-/-- 251/2005 Sb., pozn. pod čarou č. 61 Zákon o inspekci práce.
-„61) Nařízení vlády č. 28/2002 Sb., kterým se stanoví způsob organizace práce a pracovních postupů, které je zaměstnavatel povinen zajistit při práci v lese a na pracovištích obdobného charakteru.“
--> 28/2002 Sb.
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_61 -/
-theorem fault_ref_2005_251_3271d0f :
-    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_61")
-      "sb/2002/28" 20180101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 251/2005 Sb., pozn. pod čarou č. 40 Zákon o inspekci práce.
-„40) § 111 zákoníku práce. Nařízení vlády č. 567/2006 Sb., o minimální mzdě, nejnižších úrovních zaručené mzdy a o vymezení ztíženého pracovního prostředí a o výši příplatku ke mzdě za práci ve ztíženém pracovním prostředí, ve znění pozdějších předpisů.“
--> 567/2006 Sb.
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_40 -/
-theorem fault_ref_2005_251_93cafaf :
-    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_40")
-      "sb/2006/567" 20250101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 251/2005 Sb., pozn. pod čarou č. 12 Zákon o inspekci práce.
-„12) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_12 -/
-theorem fault_ref_2005_251_98aa4b0 :
-    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_12")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 251/2005 Sb., pozn. pod čarou č. 14 Zákon o inspekci práce.
-„14) Například nařízení vlády č. 11/2002 Sb., kterým se stanoví vzhled a umístění bezpečnostních značek a zavedení signálů.“
--> 11/2002 Sb.
-https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_14 -/
-theorem fault_ref_2005_251_b551449 :
-    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_14")
-      "sb/2002/11" 20171128 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 252/1997 Sb., pozn. pod čarou č. 19 Zákon o zemědělství.
-„19) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
--> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/1997/252/2026-01-01#ppc_19 -/
-theorem fault_ref_1997_252_9f42a0a :
-    RepealedAct catalogue a1997_252 (path% "poznamkypodcarou/ppc_19")
-      "sb/1992/344" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 252/1997 Sb., pozn. pod čarou č. 48 Zákon o zemědělství.
-„48) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/1997/252/2026-01-01#ppc_48 -/
-theorem fault_ref_1997_252_9f4b1be :
-    RepealedAct catalogue a1997_252 (path% "poznamkypodcarou/ppc_48")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 252/2004 Sb., Příloha č. 7 Vyhláška, kterou se stanoví hygienické požadavky na pitnou a teplou vodu a četnost a rozsah kontroly pitné vody.
-„*) Podle § 15 odst. 5 vyhlášky č. 428/2001 Sb.“
--> 428/2001 Sb. par_15/odst_5
-https://e-sbirka.gov.cz/sb/2004/252/2026-01-12 -/
-theorem fault_ref_2004_252_111c895 :
-    MissingProvision a2004_252 (path% "prilohy/priloha_7/frag_5920225")
-      a2001_428 (path% "§ 15/(5)") :=
-  missingProvision_of_check a2001_428.wellFormed kernel_true
 
 /-- 252/2004 Sb., pozn. pod čarou č. 3 Vyhláška, kterou se stanoví hygienické požadavky na pitnou a teplou vodu a četnost a rozsah kontroly pitné vody.
 „3) Vyhláška č. 275/2004 Sb., o požadavcích na jakost a zdravotní nezávadnost balených vod a o způsobu jejich úpravy, ve znění vyhlášky č. 404/2006 Sb.“
@@ -1844,6 +1779,69 @@ https://e-sbirka.gov.cz/sb/2005/28/2005-01-13#ppc_4 -/
 theorem fault_ref_2005_28_93ef37c :
     RepealedAct catalogue a2005_28 (path% "poznamkypodcarou/ppc_4")
       "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 28/2009 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
+„2) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_2 -/
+theorem fault_ref_2009_28_59da790 :
+    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 28/2009 Sb., pozn. pod čarou č. 3 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
+„3) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 344/1992 Sb.
+https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_3 -/
+theorem fault_ref_2009_28_c742dac :
+    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_3")
+      "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 28/2009 Sb., pozn. pod čarou č. 3 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
+„3) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_3 -/
+theorem fault_ref_2009_28_d728db3 :
+    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_3")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 280/1992 Sb., pozn. pod čarou č. 3 Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
+„3) § 3 zákona ČNR č. 550/1991 Sb.“
+-> 550/1991 Sb.
+https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_3 -/
+theorem fault_ref_1992_280_1c25e41 :
+    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_3")
+      "sb/1991/550" 19970401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 280/1992 Sb., § 10 odst. 2 písm. f) Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
+„f) zahájení zadávání podlimitních a nadlimitních veřejných zakázek na služby podle zákona o veřejných zakázkách [pozn. 24],“
+-> 137/2006 Sb.
+https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#par_10-odst_2-pism_f -/
+theorem fault_ref_1992_280_55751a1 :
+    RepealedAct catalogue a1992_280 (path% "norma/cast_2/§ 10/(2)/f)")
+      "sb/2006/137" 20161001 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 280/1992 Sb., pozn. pod čarou č. 24 Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
+„24) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
+-> 137/2006 Sb.
+https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_24 -/
+theorem fault_ref_1992_280_55c1533 :
+    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_24")
+      "sb/2006/137" 20161001 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 280/1992 Sb., pozn. pod čarou č. 5a Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
+„5a) § 38 odst. 4 zákona č. 199/1994 Sb., o zadávání veřejných zakázek, ve znění zákona č. 148/1996 Sb.“
+-> 199/1994 Sb.
+https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_5a -/
+theorem fault_ref_1992_280_b60a938 :
+    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_5a")
+      "sb/1994/199" 20040501 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

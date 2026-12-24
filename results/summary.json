@@ -11,35 +11,35 @@
   "not_certain": 32490,
   "unused_footnotes": 851,
   "deliberate": {
-   "transitional": 1905,
+   "transitional": 1943,
    "amending": 3607,
    "as_of": 8,
-   "historical": 44136
+   "historical": 44134
   }
  },
  "faults": {
-  "total": 5440,
+  "total": 5422,
   "by_family": {
-   "reference": 4094,
+   "reference": 4077,
    "wording": 578,
-   "logic": 424,
+   "logic": 423,
    "outdated": 279,
    "numbering": 65
   },
   "by_basis": {
-   "proved": 3041,
-   "reading": 1845,
+   "proved": 3024,
+   "reading": 1844,
    "mechanical": 554
   },
   "by_severity": {
-   "low": 4230,
-   "medium": 1147,
-   "high": 63
+   "low": 4238,
+   "medium": 1155,
+   "high": 29
   },
   "by_context": {
    "footnote": 2730,
-   "operative": 2368,
-   "annex": 315,
+   "operative": 2352,
+   "annex": 313,
    "historical": 13,
    "amending": 11,
    "transitional": 3
@@ -48,11 +48,11 @@
    "repealed_act": 2253,
    "wrong_reference": 664,
    "wording": 557,
-   "repealed_target": 532,
+   "repealed_target": 515,
    "moved_target": 399,
    "outdated": 200,
    "incomplete_citation": 142,
-   "gap": 129,
+   "gap": 128,
    "dead_rule": 101,
    "contradiction": 81,
    "missing_target": 68,
@@ -74,22 +74,22 @@
    "impossible_date": 1
   },
   "core": {
-   "total": 2683,
-   "acts": 680,
+   "total": 2665,
+   "acts": 679,
    "by_family": {
-    "reference": 1377,
+    "reference": 1360,
     "wording": 575,
-    "logic": 419,
+    "logic": 418,
     "outdated": 261,
     "numbering": 51
    },
    "by_kind": {
     "wrong_reference": 646,
     "wording": 555,
-    "repealed_target": 271,
+    "repealed_target": 254,
     "moved_target": 243,
     "outdated": 182,
-    "gap": 128,
+    "gap": 127,
     "dead_rule": 98,
     "repealed_act": 96,
     "contradiction": 80,
@@ -111,14 +111,22 @@
     "wrong_act_number": 1
    },
    "by_severity": {
-    "low": 1475,
-    "medium": 1145,
-    "high": 63
+    "low": 1483,
+    "medium": 1153,
+    "high": 29
    }
   },
-  "acts": 1178,
+  "acts": 1177,
   "with_known_cause": 700,
   "read_from_text": 82
+ },
+ "evidence": {
+  "checked": 63,
+  "stands_high": 29,
+  "lowered": 22,
+  "doubtful": 1,
+  "withdrawn": 11,
+  "document": 28
  },
  "readings": {
   "candidates": 2080,
@@ -127,7 +135,7 @@
   "rejected": 75,
   "already found by program": 7
  },
- "doubtful": 153,
+ "doubtful": 154,
  "kinds": {
   "missing_target": {
    "cs": "Odkaz na neexistující ustanovení",
@@ -240,7 +248,7 @@
  },
  "featured": [
   "ref-2012-275-62c3957",
-  "ref-2021-94-0762d9a",
+  "ref-2000-458-29e4db7",
   "ref-2008-273-d06b6fa",
   "ref-2015-206-cd01d3e",
   "out-1950-191-04c745c",

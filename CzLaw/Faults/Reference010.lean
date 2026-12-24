@@ -1,4 +1,5 @@
 import CzLaw.Data.Sb1988_01
+import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
@@ -33,6 +34,7 @@ import CzLaw.Data.Sb2013_04
 import CzLaw.Data.Sb2015_03
 import CzLaw.Data.Sb2016_03
 import CzLaw.Data.Sb2016_04
+import CzLaw.Data.Sb2017_01
 import CzLaw.Data.Sb2019_02
 import CzLaw.Data.Sb2020_02
 import CzLaw.Data.Sb2021_02
@@ -46,69 +48,6 @@ import CzLaw.Data.Sb2025_03
 namespace CzLaw
 
 namespace Faults
-
-/-- 361/2000 Sb., pozn. pod čarou č. 31 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„31) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
--> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_31 -/
-theorem fault_ref_2000_361_1975e46 :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_31")
-      "sb/1967/71" 20060101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., pozn. pod čarou č. 18a Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„18a) § 21 odst. 3 vyhlášky č. 341/2002 Sb., o schvalování technické způsobilosti a o technických podmínkách provozu vozidel na pozemních komunikacích, ve znění pozdějších předpisů.“
--> 341/2002 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_18a -/
-theorem fault_ref_2000_361_2946ac8 :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_18a")
-      "sb/2002/341" 20150101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., pozn. pod čarou č. 3 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„3) Zákon č. 328/1999 Sb., o občanských průkazech. Zákon č. 329/1999 Sb., o cestovních dokladech a o změně zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, (zákon o cestovních dokladech). Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů.“
--> 328/1999 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_3 -/
-theorem fault_ref_2000_361_2a22448 :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_3")
-      "sb/1999/328" 20220201 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., pozn. pod čarou č. 9d Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„9d) Zákon č. 185/2004 Sb., o Celní správě České republiky. Zákon č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů.“
--> 185/2004 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_9d -/
-theorem fault_ref_2000_361_5ca454a :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_9d")
-      "sb/2004/185" 20130101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., pozn. pod čarou č. 32 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„32) § 27a zákona č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění zákona č. 138/1995 Sb.“
--> 29/1984 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_32 -/
-theorem fault_ref_2000_361_88382d9 :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_32")
-      "sb/1984/29" 20050101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., pozn. pod čarou č. 35 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„35) § 12 odst. 2 zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění zákona č. 177/2001 Sb.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_35 -/
-theorem fault_ref_2000_361_8f7def0 :
-    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_35")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 361/2000 Sb., § 124a odst. 5 písm. b) Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
-„b) jejíž jednání mající znaky přestupku se neprojednává podle zákona o přestupcích.“
--> 200/1990 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#par_124a-odst_5-pism_b -/
-theorem fault_ref_2000_361_bb23330 :
-    RepealedAct catalogue a2000_361 (path% "norma/cast_1/hlava_6/§ 124a/(5)/b)")
-      "sb/1990/200" 20170701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 361/2000 Sb., pozn. pod čarou č. 6 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „6) Vyhláška č. 174/1994 Sb., kterou se stanoví obecné technické požadavky zabezpečující užívání staveb osobami s omezenou schopností pohybu a orientace.“
@@ -1846,6 +1785,69 @@ theorem fault_ref_2009_397_b8cd1af :
     MissingProvision a2009_397 (path% "poznamkypodcarou/ppc_1")
       a2000_365 (path% "§ 3/(2)") :=
   missingProvision_of_check a2000_365.wellFormed kernel_true
+
+/-- 397/2009 Sb., pozn. pod čarou č. 11 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
+„11) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
+-> 137/2006 Sb.
+https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_11 -/
+theorem fault_ref_2009_397_c1caa6e :
+    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_11")
+      "sb/2006/137" 20161001 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 397/2009 Sb., pozn. pod čarou č. 10 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
+„10) Zákon č. 101/2000 Sb., ve znění pozdějších předpisů.“
+-> 101/2000 Sb.
+https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_10 -/
+theorem fault_ref_2009_397_ebdc3b8 :
+    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_10")
+      "sb/2000/101" 20190424 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 397/2016 Sb., pozn. pod čarou č. 6 Vyhláška o požadavcích na mléko a mléčné výrobky, mražené krémy a jedlé tuky a oleje.
+„6) Vyhláška č. 76/2003 Sb., kterou se stanoví požadavky pro přírodní sladidla, med, cukrovinky, kakaový prášek a směsi kakaa s cukrem, čokoládu a čokoládové bonbony, ve znění vyhlášky č. 43/2005 Sb.“
+-> 76/2003 Sb.
+https://e-sbirka.gov.cz/sb/2016/397/2026-06-14#ppc_6 -/
+theorem fault_ref_2016_397_88d8205 :
+    RepealedAct catalogue a2016_397 (path% "poznamkypodcarou/ppc_6")
+      "sb/2003/76" 20260614 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 4/1994 Sb., pozn. pod čarou č. 5 Vyhláška Českého báňského úřadu, kterou se stanoví požadavky na provedení a stavbu objektů a zařízení pro rozvod a izolaci větrů a uzavírání důlních děl.
+„5) § 99 odst. 6 vyhlášky č. 22/1989 Sb.“
+-> 22/1989 Sb. par_99/odst_6
+https://e-sbirka.gov.cz/sb/1994/4/2011-07-01#ppc_5 -/
+theorem fault_ref_1994_4_920194b :
+    MissingProvision a1994_4 (path% "poznamkypodcarou/ppc_5")
+      a1989_22 (path% "§ 99/(6)") :=
+  missingProvision_of_check a1989_22.wellFormed kernel_true
+
+/-- 4/2017 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní rezervace Lichnice a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2017/4/2017-01-15#ppc_1 -/
+theorem fault_ref_2017_4_2c91fe5 :
+    RepealedAct catalogue a2017_4 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 4/2017 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Lichnice a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů, a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon), ve znění pozdějších předpisů.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2017/4/2017-01-15#ppc_2 -/
+theorem fault_ref_2017_4_fec4360 :
+    RepealedAct catalogue a2017_4 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 33 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„33) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
+-> 71/1967 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_33 -/
+theorem fault_ref_1995_40_099155b :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_33")
+      "sb/1967/71" 20060101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults
 

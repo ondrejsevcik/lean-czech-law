@@ -1,13 +1,11 @@
 import CzLaw.Data.Sb1963_01
 import CzLaw.Data.Sb1986_01
 import CzLaw.Data.Sb1992_02
-import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1995_02
 import CzLaw.Data.Sb1997_01
-import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1998_01
 import CzLaw.Data.Sb1998_02
 import CzLaw.Data.Sb1999_02
@@ -49,69 +47,6 @@ import CzLaw.Data.Sb2025_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 321/2004 Sb., pozn. pod čarou č. 131 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„131) Čl. 80 odst. 5 nařízení Evropského parlamentu a Rady (EU) č. 1308/2013. Čl. 11 nařízení Evropského parlamentu a Rady (EU) č. 882/2004 ze dne 29. dubna 2004 o úředních kontrolách za účelem ověření dodržování právních předpisů týkajících se krmiv a potravin a pravidel o zdraví zvířat a dobrých životních podmínkách zvířat, v platném znění. Čl. 15 odst. 2 nařízení Komise (ES) č. 606/2009. Vyhláška č. 211/2004 Sb., o metodách zkoušení a způsobu odběru a přípravy vzorků, ve znění pozdějších předpisů.“
--> 211/2004 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_131 -/
-theorem fault_ref_2004_321_324fb9b :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_131")
-      "sb/2004/211" 20160801 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 30 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„30) Vyhláška č. 210/2004 Sb., o podmínkách a požadavcích na provozní a osobní hygienu při výrobě potravin a jejich uvádění do oběhu s výjimkou prodeje, kromě potravin živočišného původu.“
--> 210/2004 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_30 -/
-theorem fault_ref_2004_321_32ef586 :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_30")
-      "sb/2004/210" 20060519 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 64 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„64) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů. § 20f a násl. občanského zákoníku, ve znění pozdějších předpisů.“
--> 83/1990 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_64 -/
-theorem fault_ref_2004_321_41d3aac :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_64")
-      "sb/1990/83" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 83 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„83) Zákon č. 250/2002 Sb., o rozpočtových pravidlech územních rozpočtů, ve znění pozdějších předpisů.“
--> 250/2002 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_83 -/
-theorem fault_ref_2004_321_429fbc0 :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_83")
-      "sb/2002/250" 20040501 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 17a Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„17a) § 3i písm. c) zákona č. 252/1997 Sb., o zemědělství, ve znění pozdějších předpisů.“
--> 252/1997 Sb. par_3i/pism_c
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_17a -/
-theorem fault_ref_2004_321_433e08c :
-    MissingProvision a2004_321 (path% "poznamkypodcarou/ppc_17a")
-      a1997_252 (path% "§ 3i/c)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 89 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„89) § 8 odst. 2 zákona č. 634/1992 Sb., o ochraně spotřebitele, ve znění pozdějších předpisů.“
--> 634/1992 Sb. par_8/odst_2
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_89 -/
-theorem fault_ref_2004_321_587600b :
-    MissingProvision a2004_321 (path% "poznamkypodcarou/ppc_89")
-      a1992_634 (path% "§ 8/(2)") :=
-  missingProvision_of_check a1992_634.wellFormed kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 35a Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„35a) Vyhláška č. 304/2004 Sb., kterou se stanoví druhy a podmínky použití přídatných a pomocných látek při výrobě potravin.“
--> 304/2004 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_35a -/
-theorem fault_ref_2004_321_5ab1e18 :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_35a")
-      "sb/2004/304" 20080215 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 321/2004 Sb., pozn. pod čarou č. 33 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
 „33) Vyhláška č. 335/1997 Sb., ve znění pozdějších předpisů.“
@@ -1848,6 +1783,69 @@ https://e-sbirka.gov.cz/sb/2023/360/2024-07-01#ppc_1 -/
 theorem fault_ref_2023_360_97d5738 :
     RepealedAct catalogue a2023_360 (path% "poznamkypodcarou/ppc_1")
       "sb/2014/181" 20251101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 31 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„31) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
+-> 71/1967 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_31 -/
+theorem fault_ref_2000_361_1975e46 :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_31")
+      "sb/1967/71" 20060101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 18a Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„18a) § 21 odst. 3 vyhlášky č. 341/2002 Sb., o schvalování technické způsobilosti a o technických podmínkách provozu vozidel na pozemních komunikacích, ve znění pozdějších předpisů.“
+-> 341/2002 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_18a -/
+theorem fault_ref_2000_361_2946ac8 :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_18a")
+      "sb/2002/341" 20150101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 3 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„3) Zákon č. 328/1999 Sb., o občanských průkazech. Zákon č. 329/1999 Sb., o cestovních dokladech a o změně zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, (zákon o cestovních dokladech). Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů.“
+-> 328/1999 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_3 -/
+theorem fault_ref_2000_361_2a22448 :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_3")
+      "sb/1999/328" 20220201 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 9d Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„9d) Zákon č. 185/2004 Sb., o Celní správě České republiky. Zákon č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů.“
+-> 185/2004 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_9d -/
+theorem fault_ref_2000_361_5ca454a :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_9d")
+      "sb/2004/185" 20130101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 32 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„32) § 27a zákona č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění zákona č. 138/1995 Sb.“
+-> 29/1984 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_32 -/
+theorem fault_ref_2000_361_88382d9 :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_32")
+      "sb/1984/29" 20050101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., pozn. pod čarou č. 35 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„35) § 12 odst. 2 zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění zákona č. 177/2001 Sb.“
+-> 101/2000 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_35 -/
+theorem fault_ref_2000_361_8f7def0 :
+    RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_35")
+      "sb/2000/101" 20190424 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 361/2000 Sb., § 124a odst. 5 písm. b) Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
+„b) jejíž jednání mající znaky přestupku se neprojednává podle zákona o přestupcích.“
+-> 200/1990 Sb.
+https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#par_124a-odst_5-pism_b -/
+theorem fault_ref_2000_361_bb23330 :
+    RepealedAct catalogue a2000_361 (path% "norma/cast_1/hlava_6/§ 124a/(5)/b)")
+      "sb/1990/200" 20170701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

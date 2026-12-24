@@ -1,0 +1,1087 @@
+{
+ "seed": 20261224,
+ "population": 1844,
+ "controls": 75,
+ "items": [
+  {
+   "n": 1,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2008-253-ae0063d"
+  },
+  {
+   "n": 2,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2000-458-13867a8"
+  },
+  {
+   "n": 3,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2023-424-b556df3"
+  },
+  {
+   "n": 4,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2002-76-f7ebe70"
+  },
+  {
+   "n": 5,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2012-201-0ed88e4"
+  },
+  {
+   "n": 6,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1988-61-3b8250e"
+  },
+  {
+   "n": 7,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2000-406-c5b9d09"
+  },
+  {
+   "n": 8,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1919-214-ee0e3f4"
+  },
+  {
+   "n": 9,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2012-89-dd8db86"
+  },
+  {
+   "n": 10,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2006-262-0e31344"
+  },
+  {
+   "n": 11,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1949-194-966963c"
+  },
+  {
+   "n": 12,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1992-592-dfa9fd5"
+  },
+  {
+   "n": 13,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1998-15-36f8053"
+  },
+  {
+   "n": 14,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1996-91-fe5735f"
+  },
+  {
+   "n": 15,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1998-167-4584dc0"
+  },
+  {
+   "n": 16,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1999-326-0c90768"
+  },
+  {
+   "n": 17,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2004-96-409ae2f"
+  },
+  {
+   "n": 18,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2012-73-b2f025e"
+  },
+  {
+   "n": 19,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2000-458-571de97"
+  },
+  {
+   "n": 20,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2000-247-65f2e33"
+  },
+  {
+   "n": 21,
+   "block": 1,
+   "group": "control",
+   "id": "no-2007-261-32"
+  },
+  {
+   "n": 22,
+   "block": 1,
+   "group": "control",
+   "id": "no-1950-191-16"
+  },
+  {
+   "n": 23,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2013-307-034362c"
+  },
+  {
+   "n": 24,
+   "block": 1,
+   "group": "control",
+   "id": "no-1997-49-61"
+  },
+  {
+   "n": 25,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2005-127-8e9ab00"
+  },
+  {
+   "n": 26,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2024-263-18c4c00"
+  },
+  {
+   "n": 27,
+   "block": 1,
+   "group": "control",
+   "id": "no-2006-340-44"
+  },
+  {
+   "n": 28,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2005-127-7179219"
+  },
+  {
+   "n": 29,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2013-240-07c7bbc"
+  },
+  {
+   "n": 30,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2022-65-bfc54ae"
+  },
+  {
+   "n": 31,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2004-634-9af8c07"
+  },
+  {
+   "n": 32,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2022-66-dfcc6ab"
+  },
+  {
+   "n": 33,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-1992-243-dd5970c"
+  },
+  {
+   "n": 34,
+   "block": 1,
+   "group": "control",
+   "id": "no-2022-362-50"
+  },
+  {
+   "n": 35,
+   "block": 1,
+   "group": "control",
+   "id": "no-2005-127-4"
+  },
+  {
+   "n": 36,
+   "block": 1,
+   "group": "finding",
+   "id": "rea-2017-370-58a9aba"
+  },
+  {
+   "n": 37,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1999-329-f3ef813"
+  },
+  {
+   "n": 38,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2010-132-80bc41b"
+  },
+  {
+   "n": 39,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1991-455-e730d92"
+  },
+  {
+   "n": 40,
+   "block": 2,
+   "group": "control",
+   "id": "no-1991-582-66"
+  },
+  {
+   "n": 41,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2008-125-eee887a"
+  },
+  {
+   "n": 42,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2006-108-9be3fb5"
+  },
+  {
+   "n": 43,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1994-266-cfff75b"
+  },
+  {
+   "n": 44,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2005-127-d4165e4"
+  },
+  {
+   "n": 45,
+   "block": 2,
+   "group": "control",
+   "id": "no-2009-40-54"
+  },
+  {
+   "n": 46,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2000-458-af8cefa"
+  },
+  {
+   "n": 47,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2000-458-ac17712"
+  },
+  {
+   "n": 48,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1993-96-71d1b58"
+  },
+  {
+   "n": 49,
+   "block": 2,
+   "group": "control",
+   "id": "no-2012-90-72"
+  },
+  {
+   "n": 50,
+   "block": 2,
+   "group": "control",
+   "id": "no-2025-288-41"
+  },
+  {
+   "n": 51,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1994-266-ec0f23f"
+  },
+  {
+   "n": 52,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2009-280-076088d"
+  },
+  {
+   "n": 53,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2013-186-c35cfd6"
+  },
+  {
+   "n": 54,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1994-200-8e77f33"
+  },
+  {
+   "n": 55,
+   "block": 2,
+   "group": "control",
+   "id": "no-2006-69-70"
+  },
+  {
+   "n": 56,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2011-373-319c2f2"
+  },
+  {
+   "n": 57,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1999-326-1edfb86"
+  },
+  {
+   "n": 58,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2012-165-77ed102"
+  },
+  {
+   "n": 59,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1992-592-eec9839"
+  },
+  {
+   "n": 60,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1995-89-163b9bd"
+  },
+  {
+   "n": 61,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2009-111-f5f48ee"
+  },
+  {
+   "n": 62,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2000-458-877aec6"
+  },
+  {
+   "n": 63,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1992-21-d030ab5"
+  },
+  {
+   "n": 64,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2004-256-61af0b2"
+  },
+  {
+   "n": 65,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2004-326-975f9df"
+  },
+  {
+   "n": 66,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1998-15-a54437c"
+  },
+  {
+   "n": 67,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2006-182-e540922"
+  },
+  {
+   "n": 68,
+   "block": 2,
+   "group": "control",
+   "id": "no-2015-374-51"
+  },
+  {
+   "n": 69,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2023-424-39ba72d"
+  },
+  {
+   "n": 70,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2002-201-a9b85d8"
+  },
+  {
+   "n": 71,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-2008-25-514b89b"
+  },
+  {
+   "n": 72,
+   "block": 2,
+   "group": "finding",
+   "id": "rea-1990-527-d2496b9"
+  },
+  {
+   "n": 73,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2021-250-a745183"
+  },
+  {
+   "n": 74,
+   "block": 3,
+   "group": "control",
+   "id": "no-2003-149-7"
+  },
+  {
+   "n": 75,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2006-262-32b3354"
+  },
+  {
+   "n": 76,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2011-427-a73a548"
+  },
+  {
+   "n": 77,
+   "block": 3,
+   "group": "control",
+   "id": "no-2003-361-49"
+  },
+  {
+   "n": 78,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1999-325-270d851"
+  },
+  {
+   "n": 79,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1997-252-dd09443"
+  },
+  {
+   "n": 80,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1997-77-2d25e51"
+  },
+  {
+   "n": 81,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2020-335-cb6c68e"
+  },
+  {
+   "n": 82,
+   "block": 3,
+   "group": "control",
+   "id": "no-2006-262-36"
+  },
+  {
+   "n": 83,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2012-85-67c940a"
+  },
+  {
+   "n": 84,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2004-561-7bba80d"
+  },
+  {
+   "n": 85,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2007-378-975c96a"
+  },
+  {
+   "n": 86,
+   "block": 3,
+   "group": "control",
+   "id": "no-1998-167-13"
+  },
+  {
+   "n": 87,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2004-235-2cee039"
+  },
+  {
+   "n": 88,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2004-235-43b462c"
+  },
+  {
+   "n": 89,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1992-21-fdd3445"
+  },
+  {
+   "n": 90,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2010-132-cc30af4"
+  },
+  {
+   "n": 91,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2025-288-1e3e1a9"
+  },
+  {
+   "n": 92,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2004-190-1f9327c"
+  },
+  {
+   "n": 93,
+   "block": 3,
+   "group": "control",
+   "id": "no-2023-416-56"
+  },
+  {
+   "n": 94,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2005-341-671fe8a"
+  },
+  {
+   "n": 95,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1999-169-77d1431"
+  },
+  {
+   "n": 96,
+   "block": 3,
+   "group": "control",
+   "id": "no-1992-229-24"
+  },
+  {
+   "n": 97,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1990-505-ac1c228"
+  },
+  {
+   "n": 98,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2013-240-3022272"
+  },
+  {
+   "n": 99,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2009-416-12b2d66"
+  },
+  {
+   "n": 100,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2020-541-70b36ba"
+  },
+  {
+   "n": 101,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1992-334-4e27b2a"
+  },
+  {
+   "n": 102,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2012-89-25c0e3d"
+  },
+  {
+   "n": 103,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2004-634-3da71c7"
+  },
+  {
+   "n": 104,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2014-247-e31e5c2"
+  },
+  {
+   "n": 105,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2000-207-e6ee9a2"
+  },
+  {
+   "n": 106,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2012-85-3351575"
+  },
+  {
+   "n": 107,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-2000-61-48cd239"
+  },
+  {
+   "n": 108,
+   "block": 3,
+   "group": "finding",
+   "id": "rea-1997-48-19d20f0"
+  },
+  {
+   "n": 109,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2005-289-eb9271c"
+  },
+  {
+   "n": 110,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2015-224-0e0b8a8"
+  },
+  {
+   "n": 111,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2009-277-45cd2e2"
+  },
+  {
+   "n": 112,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1994-71-cf7c1e3"
+  },
+  {
+   "n": 113,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2012-89-88bb62d"
+  },
+  {
+   "n": 114,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1992-114-bd734ab"
+  },
+  {
+   "n": 115,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2020-542-17fe2c4"
+  },
+  {
+   "n": 116,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2001-274-35cef97"
+  },
+  {
+   "n": 117,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2016-263-e75eb72"
+  },
+  {
+   "n": 118,
+   "block": 4,
+   "group": "control",
+   "id": "no-1992-539-63"
+  },
+  {
+   "n": 119,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2012-90-a55d7f8"
+  },
+  {
+   "n": 120,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2004-500-4448551"
+  },
+  {
+   "n": 121,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2012-91-a9feb28"
+  },
+  {
+   "n": 122,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2001-100-976eef6"
+  },
+  {
+   "n": 123,
+   "block": 4,
+   "group": "control",
+   "id": "no-2012-201-18"
+  },
+  {
+   "n": 124,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2000-258-ec378a9"
+  },
+  {
+   "n": 125,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1963-99-7c27a25"
+  },
+  {
+   "n": 126,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1995-289-ca1fea2"
+  },
+  {
+   "n": 127,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1992-21-6aba01e"
+  },
+  {
+   "n": 128,
+   "block": 4,
+   "group": "control",
+   "id": "no-1999-325-42"
+  },
+  {
+   "n": 129,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2021-283-ce84cf1"
+  },
+  {
+   "n": 130,
+   "block": 4,
+   "group": "control",
+   "id": "no-2004-256-29"
+  },
+  {
+   "n": 131,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2005-127-c158d2f"
+  },
+  {
+   "n": 132,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-1920-81-ae99478"
+  },
+  {
+   "n": 133,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2006-182-7f32a97"
+  },
+  {
+   "n": 134,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2011-427-8a8833e"
+  },
+  {
+   "n": 135,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2000-154-d448787"
+  },
+  {
+   "n": 136,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2024-90-a81c1bd"
+  },
+  {
+   "n": 137,
+   "block": 4,
+   "group": "control",
+   "id": "no-2006-262-33"
+  },
+  {
+   "n": 138,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2004-215-bf9d316"
+  },
+  {
+   "n": 139,
+   "block": 4,
+   "group": "control",
+   "id": "no-2000-258-30"
+  },
+  {
+   "n": 140,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2000-239-50fb3d0"
+  },
+  {
+   "n": 141,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2004-634-69c9b9f"
+  },
+  {
+   "n": 142,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2000-458-d8f3443"
+  },
+  {
+   "n": 143,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2000-156-a3ca104"
+  },
+  {
+   "n": 144,
+   "block": 4,
+   "group": "finding",
+   "id": "rea-2012-201-a1a3ed1"
+  },
+  {
+   "n": 145,
+   "block": 5,
+   "group": "control",
+   "id": "no-2025-288-40"
+  },
+  {
+   "n": 146,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2015-374-e213d0f"
+  },
+  {
+   "n": 147,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1992-21-5268b14"
+  },
+  {
+   "n": 148,
+   "block": 5,
+   "group": "control",
+   "id": "no-1991-549-65"
+  },
+  {
+   "n": 149,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2015-340-46bccb9"
+  },
+  {
+   "n": 150,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2012-383-4889609"
+  },
+  {
+   "n": 151,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2025-234-8070504"
+  },
+  {
+   "n": 152,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2000-361-48486d5"
+  },
+  {
+   "n": 153,
+   "block": 5,
+   "group": "control",
+   "id": "no-2017-65-69"
+  },
+  {
+   "n": 154,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1992-21-4287ff0"
+  },
+  {
+   "n": 155,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2000-158-a9df757"
+  },
+  {
+   "n": 156,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2022-375-d50a83d"
+  },
+  {
+   "n": 157,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2021-283-4c4459d"
+  },
+  {
+   "n": 158,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2012-496-4b0fdcf"
+  },
+  {
+   "n": 159,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1998-111-8e652f0"
+  },
+  {
+   "n": 160,
+   "block": 5,
+   "group": "control",
+   "id": "no-2001-254-27"
+  },
+  {
+   "n": 161,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1997-48-55f2c78"
+  },
+  {
+   "n": 162,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2020-541-0bda499"
+  },
+  {
+   "n": 163,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2013-104-d9e35f9"
+  },
+  {
+   "n": 164,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2006-182-c7349b0"
+  },
+  {
+   "n": 165,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2013-240-0a35305"
+  },
+  {
+   "n": 166,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2001-254-a40b24c"
+  },
+  {
+   "n": 167,
+   "block": 5,
+   "group": "control",
+   "id": "no-2008-485-60"
+  },
+  {
+   "n": 168,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2004-561-c456832"
+  },
+  {
+   "n": 169,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2013-240-5e53557"
+  },
+  {
+   "n": 170,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1992-592-e63d8f2"
+  },
+  {
+   "n": 171,
+   "block": 5,
+   "group": "control",
+   "id": "no-2006-262-35"
+  },
+  {
+   "n": 172,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2015-224-f9a1a5b"
+  },
+  {
+   "n": 173,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2021-297-bd96737"
+  },
+  {
+   "n": 174,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2005-412-d48225a"
+  },
+  {
+   "n": 175,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1961-141-957eadf"
+  },
+  {
+   "n": 176,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1997-48-4b74d86"
+  },
+  {
+   "n": 177,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2006-311-2c8683b"
+  },
+  {
+   "n": 178,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2009-277-9178ab4"
+  },
+  {
+   "n": 179,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-1997-48-a456ebc"
+  },
+  {
+   "n": 180,
+   "block": 5,
+   "group": "finding",
+   "id": "rea-2000-458-5f74a4f"
+  }
+ ]
+}

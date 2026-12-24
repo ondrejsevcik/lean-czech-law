@@ -5,7 +5,6 @@ import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1990_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
-import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1992_03
 import CzLaw.Data.Sb1992_04
@@ -53,69 +52,6 @@ import CzLaw.Data.Sb2025_04
 namespace CzLaw
 
 namespace Faults
-
-/-- 45/2018 Sb., pozn. pod čarou č. 1 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
-„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2018/45/2018-05-01#ppc_1 -/
-theorem fault_ref_2018_45_58f5ec6 :
-    RepealedAct catalogue a2018_45 (path% "poznamkypodcarou/ppc_1")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 45/2018 Sb., norma/frag_9110471 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
-„(K § 17 odst. 4, § 39 odst. 2, § 42 odst. 5, § 45c odst. 1, § 45e odst. 7 a § 47 odst. 3 zákona)“
--> 114/1992 Sb. par_42/odst_5
-https://e-sbirka.gov.cz/sb/2018/45/2018-05-01 -/
-theorem fault_ref_2018_45_6e4b6a3 :
-    MissingProvision a2018_45 (path% "norma")
-      a1992_114 (path% "§ 42/(5)") :=
-  missingProvision_of_check a1992_114.wellFormed kernel_true
-
-/-- 45/2018 Sb., pozn. pod čarou č. 7 Vyhláška o plánech péče, zásadách péče a podkladech k vyhlašování, evidenci a označování chráněných území.
-„7) Zákon č. 309/1999 Sb., o Sbírce zákonů a o Sbírce mezinárodních smluv, ve znění pozdějších předpisů.“
--> 309/1999 Sb.
-https://e-sbirka.gov.cz/sb/2018/45/2018-05-01#ppc_7 -/
-theorem fault_ref_2018_45_c307854 :
-    RepealedAct catalogue a2018_45 (path% "poznamkypodcarou/ppc_7")
-      "sb/1999/309" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 450/2005 Sb., pozn. pod čarou č. 16 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
-„16) § 3a odst. 5 vyhlášky č. 274/1998 Sb., o skladování a způsobu používání hnojiv, ve znění vyhlášky č. 353/2009 Sb.“
--> 274/1998 Sb.
-https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_16 -/
-theorem fault_ref_2005_450_0c7d534 :
-    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_16")
-      "sb/1998/274" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 450/2005 Sb., pozn. pod čarou č. 2 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
-„2) Například zákon č. 356/2003 Sb., o chemických látkách a chemických přípravcích a o změně některých zákonů, ve znění zákona č. 186/2004 Sb., a vyhláška č. 232/2004 Sb., kterou se provádějí některá ustanovení zákona o chemických látkách a chemických přípravcích a o změně některých zákonů, týkající se klasifikace, balení a označování nebezpečných chemických látek a chemických přípravků.“
--> 356/2003 Sb.
-https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_2 -/
-theorem fault_ref_2005_450_1322180 :
-    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_2")
-      "sb/2003/356" 20120101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 450/2005 Sb., pozn. pod čarou č. 5 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
-„5) § 3 zákona č. 62/1988 Sb., o geologických pracích a o Českém geologickém úřadu, ve znění zákona č. 543/1991 Sb., zákona č. 366/2000 Sb., zákona č. 18/2004 Sb. a zákona 3/2005 Sb. § 14, § 79 odst. 1 písm. d) a § 72 odst. 1 písm. i) zákona č. 185/2001 Sb., o odpadech a o změně některých dalších zákonů, ve znění zákona č. 477/2001 Sb., zákona č. 76/2002 Sb., zákona č. 275/2002 Sb., zákona č. 320/2002 Sb., zákona č. 356/2003 Sb., zákona č. 167/2004 Sb., zákona č. 188/2004 Sb., zákona č. 317/2004 Sb. a zákona č. 7/2005 Sb.“
--> 185/2001 Sb.
-https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_5 -/
-theorem fault_ref_2005_450_215249e :
-    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_5")
-      "sb/2001/185" 20210101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 450/2005 Sb., pozn. pod čarou č. 3 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
-„3) § 23 zákona č. 356/2003 Sb. Vyhláška č. 231/2004 Sb., kterou se stanoví podrobný obsah bezpečnostního listu k nebezpečné chemické látce a chemickému přípravku.“
--> 231/2004 Sb.
-https://e-sbirka.gov.cz/sb/2005/450/2014-09-01#ppc_3 -/
-theorem fault_ref_2005_450_301b260 :
-    RepealedAct catalogue a2005_450 (path% "poznamkypodcarou/ppc_3")
-      "sb/2004/231" 20081101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 450/2005 Sb., pozn. pod čarou č. 10 Vyhláška o náležitostech nakládání se závadnými látkami a náležitostech havarijního plánu, způsobu a rozsahu hlášení havárií, jejich zneškodňování a odstraňování jejich škodlivých následků.
 „10) § 10 vyhlášky č. 470/2001 Sb., kterou se stanoví seznam významných vodních toků a způsob provádění činností souvisejících se správou vodních toků, ve znění vyhlášky č. 333/2003 Sb.“
@@ -1852,6 +1788,69 @@ https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_53 -/
 theorem fault_ref_1989_51_077e424 :
     RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_53")
       "sb/2002/11" 20171128 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 11 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„11) § 6 odst. 3 písm. b) až d) zákona č. 61/1988 Sb. Vyhláška č. 447/2002 Sb., o hlášení závažných událostí a nebezpečných stavů, závažných provozních nehod (havárií), závažných pracovních úrazů a poruch technických zařízení. § 105 odst. 2 zákoníku práce. Nařízení vlády č. 201/2010 Sb., o způsobu evidence úrazů, hlášení a zasílání záznamu o úrazu.“
+-> 201/2010 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_11 -/
+theorem fault_ref_1989_51_15e7560 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_11")
+      "sb/2010/201" 20260101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 4 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„4) Zákon č. 120/1962 Sb., o boji proti alkoholismu. § 135 odst. 2 písm. b) a odst. 3 zákoníku práce. Nařízení vlády České socialistické republiky č. 192/1988 Sb., o jedech a některých jiných látkách škodlivých zdraví.“
+-> 120/1962 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_4 -/
+theorem fault_ref_1989_51_1aafbe2 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_4")
+      "sb/1962/120" 20100101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 13 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„13) Např. vyhláška ministerstva zdravotnictví č. 45/1966 Sb., o vytváření a ochraně zdravých životních podmínek, ve znění pozdějších předpisů, nařízení vlády ČSR č. 192/1988 Sb., vyhláška ministerstva zdravotnictví České socialistické republiky č. 59/1972 Sb., o ochraně zdraví před ionizujícím zářením, vyhláška ministerstva zdravotnictví České socialistické republiky č. 13/1977 Sb., o ochraně zdraví před nepříznivými účinky hluku a vibrací, směrnice ministerstva zdravotnictví České socialistické republiky č. 46/1978 Sbírky hygienických předpisů o hygienických požadavcích na pracovní prostředí (reg. v částce 21/1978 Sb.), ve znění pozdějších předpisů, směrnice hlavního hygienika ČSSR a Ústředního báňského úřadu č. 31/1966 Sbírky hygienických předpisů o ochraně zdraví pracujících před účinky škodlivé prašnosti v organizacích podléhajících hornímu zákonu (reg. v částce 8/1967 Sb.).“
+-> 45/1966 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_13 -/
+theorem fault_ref_1989_51_21e86eb :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_13")
+      "sb/1966/45" 20010110 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 5 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„5) Zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon). Vyhláška Českého báňského úřadu č. 104/1988 Sb., o racionálním využívání výhradních ložisek, o povolování a ohlašování hornické činnosti a ohlašování činnosti prováděné hornickým způsobem.“
+-> 50/1976 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_5 -/
+theorem fault_ref_1989_51_2205eb4 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_5")
+      "sb/1976/50" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 21 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„21) Vyhláška Českého úřadu bezpečnosti práce a Českého báňského úřadu č. 18/1987 Sb., kterou se stanoví požadavky na ochranu před výbuchy hořlavých plynů a par.“
+-> 18/1987 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_21 -/
+theorem fault_ref_1989_51_2328772 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_21")
+      "sb/1987/18" 20040901 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 40 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„40) Vyhláška Českého úřadu bezpečnosti práce č. 88/1980 Sb., o bezpečnosti práce a technických zařízení při provozu silničních vozidel, ve znění vyhlášky ČÚBP č. 62/1981 Sb.“
+-> 88/1980 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_40 -/
+theorem fault_ref_1989_51_309b1cd :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_40")
+      "sb/1980/88" 19910701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 51/1989 Sb., pozn. pod čarou č. 50 Vyhláška Českého báňského úřadu o bezpečnosti a ochraně zdraví při práci a bezpečnosti provozu při úpravě a zušlechťování nerostů.
+„50) Bod 1.7.4 přílohy č. 1 nařízení vlády č. 176/2008 Sb., o technických požadavcích na strojní zařízení. Bod 1.0.6 přílohy č. 2 nařízení vlády č. 23/2003 Sb., kterým se stanoví technické požadavky na zařízení a ochranné systémy určené pro použití v prostředí s nebezpečím výbuchu.“
+-> 23/2003 Sb.
+https://e-sbirka.gov.cz/sb/1989/51/2022-07-01#ppc_50 -/
+theorem fault_ref_1989_51_4de0e50 :
+    RepealedAct catalogue a1989_51 (path% "poznamkypodcarou/ppc_50")
+      "sb/2003/23" 20160420 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

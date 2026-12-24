@@ -3,11 +3,13 @@ import CzLaw.Data.Sb1977_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_02
+import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1993_02
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1995_03
+import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1998_02
 import CzLaw.Data.Sb1999_01
 import CzLaw.Data.Sb1999_02
@@ -24,7 +26,6 @@ import CzLaw.Data.Sb2005_02
 import CzLaw.Data.Sb2006_03
 import CzLaw.Data.Sb2007_01
 import CzLaw.Data.Sb2008_03
-import CzLaw.Data.Sb2009_01
 import CzLaw.Data.Sb2009_03
 import CzLaw.Data.Sb2010_02
 import CzLaw.Data.Sb2011_02
@@ -51,69 +52,6 @@ import CzLaw.Data.Sb2025_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 28/2009 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
-„2) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_2 -/
-theorem fault_ref_2009_28_59da790 :
-    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_2")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 28/2009 Sb., pozn. pod čarou č. 3 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
-„3) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
--> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_3 -/
-theorem fault_ref_2009_28_c742dac :
-    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_3")
-      "sb/1992/344" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 28/2009 Sb., pozn. pod čarou č. 3 Vyhláška o vyhlášení Národní přírodní rezervace Boubínský prales a stanovení jejích bližších ochranných podmínek.
-„3) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2009/28/2009-02-01#ppc_3 -/
-theorem fault_ref_2009_28_d728db3 :
-    RepealedAct catalogue a2009_28 (path% "poznamkypodcarou/ppc_3")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 280/1992 Sb., pozn. pod čarou č. 3 Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
-„3) § 3 zákona ČNR č. 550/1991 Sb.“
--> 550/1991 Sb.
-https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_3 -/
-theorem fault_ref_1992_280_1c25e41 :
-    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_3")
-      "sb/1991/550" 19970401 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 280/1992 Sb., § 10 odst. 2 písm. f) Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
-„f) zahájení zadávání podlimitních a nadlimitních veřejných zakázek na služby podle zákona o veřejných zakázkách [pozn. 24],“
--> 137/2006 Sb.
-https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#par_10-odst_2-pism_f -/
-theorem fault_ref_1992_280_55751a1 :
-    RepealedAct catalogue a1992_280 (path% "norma/cast_2/§ 10/(2)/f)")
-      "sb/2006/137" 20161001 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 280/1992 Sb., pozn. pod čarou č. 24 Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
-„24) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
--> 137/2006 Sb.
-https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_24 -/
-theorem fault_ref_1992_280_55c1533 :
-    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_24")
-      "sb/2006/137" 20161001 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 280/1992 Sb., pozn. pod čarou č. 5a Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
-„5a) § 38 odst. 4 zákona č. 199/1994 Sb., o zadávání veřejných zakázek, ve znění zákona č. 148/1996 Sb.“
--> 199/1994 Sb.
-https://e-sbirka.gov.cz/sb/1992/280/2026-01-01#ppc_5a -/
-theorem fault_ref_1992_280_b60a938 :
-    RepealedAct catalogue a1992_280 (path% "poznamkypodcarou/ppc_5a")
-      "sb/1994/199" 20040501 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 280/1992 Sb., pozn. pod čarou č. 9 Zákon České národní rady o resortních, oborových, podnikových a dalších zdravotních pojišťovnách.
 „9) Zákon č. 71/1967 Sb., o správním řízení (správní řád).“
@@ -1850,6 +1788,69 @@ https://e-sbirka.gov.cz/sb/2011/320/2011-12-01#ppc_1 -/
 theorem fault_ref_2011_320_d09e5bd :
     RepealedAct catalogue a2011_320 (path% "poznamkypodcarou/ppc_1")
       "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 131 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„131) Čl. 80 odst. 5 nařízení Evropského parlamentu a Rady (EU) č. 1308/2013. Čl. 11 nařízení Evropského parlamentu a Rady (EU) č. 882/2004 ze dne 29. dubna 2004 o úředních kontrolách za účelem ověření dodržování právních předpisů týkajících se krmiv a potravin a pravidel o zdraví zvířat a dobrých životních podmínkách zvířat, v platném znění. Čl. 15 odst. 2 nařízení Komise (ES) č. 606/2009. Vyhláška č. 211/2004 Sb., o metodách zkoušení a způsobu odběru a přípravy vzorků, ve znění pozdějších předpisů.“
+-> 211/2004 Sb.
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_131 -/
+theorem fault_ref_2004_321_324fb9b :
+    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_131")
+      "sb/2004/211" 20160801 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 30 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„30) Vyhláška č. 210/2004 Sb., o podmínkách a požadavcích na provozní a osobní hygienu při výrobě potravin a jejich uvádění do oběhu s výjimkou prodeje, kromě potravin živočišného původu.“
+-> 210/2004 Sb.
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_30 -/
+theorem fault_ref_2004_321_32ef586 :
+    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_30")
+      "sb/2004/210" 20060519 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 64 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„64) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů. § 20f a násl. občanského zákoníku, ve znění pozdějších předpisů.“
+-> 83/1990 Sb.
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_64 -/
+theorem fault_ref_2004_321_41d3aac :
+    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_64")
+      "sb/1990/83" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 83 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„83) Zákon č. 250/2002 Sb., o rozpočtových pravidlech územních rozpočtů, ve znění pozdějších předpisů.“
+-> 250/2002 Sb.
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_83 -/
+theorem fault_ref_2004_321_429fbc0 :
+    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_83")
+      "sb/2002/250" 20040501 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 17a Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„17a) § 3i písm. c) zákona č. 252/1997 Sb., o zemědělství, ve znění pozdějších předpisů.“
+-> 252/1997 Sb. par_3i/pism_c
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_17a -/
+theorem fault_ref_2004_321_433e08c :
+    MissingProvision a2004_321 (path% "poznamkypodcarou/ppc_17a")
+      a1997_252 (path% "§ 3i/c)") :=
+  missingProvision_of_check a1997_252.wellFormed kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 89 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„89) § 8 odst. 2 zákona č. 634/1992 Sb., o ochraně spotřebitele, ve znění pozdějších předpisů.“
+-> 634/1992 Sb. par_8/odst_2
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_89 -/
+theorem fault_ref_2004_321_587600b :
+    MissingProvision a2004_321 (path% "poznamkypodcarou/ppc_89")
+      a1992_634 (path% "§ 8/(2)") :=
+  missingProvision_of_check a1992_634.wellFormed kernel_true
+
+/-- 321/2004 Sb., pozn. pod čarou č. 35a Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
+„35a) Vyhláška č. 304/2004 Sb., kterou se stanoví druhy a podmínky použití přídatných a pomocných látek při výrobě potravin.“
+-> 304/2004 Sb.
+https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_35a -/
+theorem fault_ref_2004_321_5ab1e18 :
+    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_35a")
+      "sb/2004/304" 20080215 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

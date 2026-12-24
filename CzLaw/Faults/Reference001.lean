@@ -430,15 +430,6 @@ theorem fault_ref_1997_104_3fef972 :
       "sb/1992/244" 20040501 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 104/1997 Sb., Část 10 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
-„(K § 43 odst. 7 zákona)“
--> 13/1997 Sb. par_43/odst_7
-https://e-sbirka.gov.cz/sb/1997/104/2024-07-01 -/
-theorem fault_ref_1997_104_4437a45 :
-    MissingProvision a1997_104 (path% "norma/cast_10")
-      a1997_13 (path% "§ 43/(7)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
-
 /-- 104/1997 Sb., § 4 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
 „(k § 8 odst. 3 zákona)“
 -> 13/1997 Sb. par_8/odst_3
@@ -475,15 +466,6 @@ theorem fault_ref_1997_104_7d24257 :
       "sb/2001/369" 20091118 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 104/1997 Sb., Příloha č. 9 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
-„V souladu s § 43d zákona č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů, se s ohledem na vydání příkazu nebo oznámení zahájení řízení o přestupku podle § 42a odst. 2, § 42a odst. 3 nebo § 42b odst. 2 písm. a) až e) tohoto zákona zasílá tato informace, která je přílohou příkazu nebo oznámení.“
--> 13/1997 Sb. par_42a/odst_3
-https://e-sbirka.gov.cz/sb/1997/104/2024-07-01 -/
-theorem fault_ref_1997_104_9de7842 :
-    MissingProvision a1997_104 (path% "prilohy/priloha_9")
-      a1997_13 (path% "§ 42a/(3)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
-
 /-- 104/1997 Sb., pozn. pod čarou č. 8 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
 „8) Např. zákon č. 114/1992 Sb., o ochraně přírody a krajiny, zákon č. 244/1992 Sb., o posuzování vlivů na životní prostředí, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů.“
 -> 138/1973 Sb.
@@ -492,15 +474,6 @@ theorem fault_ref_1997_104_a61704b :
     RepealedAct catalogue a1997_104 (path% "poznamkypodcarou/ppc_8")
       "sb/1973/138" 20020101 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 104/1997 Sb., Příloha č. 9 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
-„V souladu s § 43d zákona č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů, se s ohledem na vydání příkazu nebo oznámení zahájení řízení o přestupku podle § 42a odst. 2, § 42a odst. 3 nebo § 42b odst. 2 písm. a) až e) tohoto zákona zasílá tato informace, která je přílohou příkazu nebo oznámení.“
--> 13/1997 Sb. par_42b/odst_2/pism_a
-https://e-sbirka.gov.cz/sb/1997/104/2024-07-01 -/
-theorem fault_ref_1997_104_e5f923f :
-    MissingProvision a1997_104 (path% "prilohy/priloha_9")
-      a1997_13 (path% "§ 42b/(2)/a)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
 
 /-- 104/1997 Sb., pozn. pod čarou č. 12 Vyhláška Ministerstva dopravy a spojů, kterou se provádí zákon o pozemních komunikacích.
 „12) Např. zákon č. 266/1994 Sb., o dráhách, zákon č. 222/1994 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o Státní energetické inspekci, zákon č. 138/1973 Sb., ve znění pozdějších předpisů, zákon č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů, zákon č. 110/1964 Sb., o telekomunikacích, ve znění pozdějších předpisů, zákon č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů, zákon č. 50/1976 Sb., ve znění pozdějších předpisů.“
@@ -1841,6 +1814,33 @@ https://e-sbirka.gov.cz/sb/1995/117/2026-09-01#ppc_19g -/
 theorem fault_ref_1995_117_6c42432 :
     RepealedAct catalogue a1995_117 (path% "poznamkypodcarou/ppc_19g")
       "sb/2002/362" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 117/2001 Sb., pozn. pod čarou č. 1 Zákon o veřejných sbírkách a o změně některých zákonů (zákon o veřejných sbírkách).
+„1) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů. Zákon č. 424/1991 Sb., o sdružování v politických stranách a v politických hnutích, ve znění pozdějších předpisů.“
+-> 83/1990 Sb.
+https://e-sbirka.gov.cz/sb/2001/117/2025-01-01#ppc_1 -/
+theorem fault_ref_2001_117_5183d74 :
+    RepealedAct catalogue a2001_117 (path% "poznamkypodcarou/ppc_1")
+      "sb/1990/83" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 117/2001 Sb., pozn. pod čarou č. 2 Zákon o veřejných sbírkách a o změně některých zákonů (zákon o veřejných sbírkách).
+„2) Zákon č. 308/1991 Sb., o svobodě náboženské víry a postavení církví a náboženských společností.“
+-> 308/1991 Sb.
+https://e-sbirka.gov.cz/sb/2001/117/2025-01-01#ppc_2 -/
+theorem fault_ref_2001_117_9a86ea7 :
+    RepealedAct catalogue a2001_117 (path% "poznamkypodcarou/ppc_2")
+      "sb/1991/308" 20020107 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 117/2016 Sb., pozn. pod čarou č. 2 Nařízení vlády o posuzování shody výrobků z hlediska elektromagnetické kompatibility při jejich dodávání na trh.
+„2) Nařízení vlády č. 426/2000 Sb., kterým se stanoví technické požadavky na rádiová a na telekomunikační koncová zařízení, ve znění pozdějších předpisů.“
+-> 426/2000 Sb.
+https://e-sbirka.gov.cz/sb/2016/117/2022-12-01#ppc_2 -/
+theorem fault_ref_2016_117_ad7214d :
+    RepealedAct catalogue a2016_117 (path% "poznamkypodcarou/ppc_2")
+      "sb/2000/426" 20170107 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

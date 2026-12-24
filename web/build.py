@@ -178,7 +178,7 @@ def home(s):
         (0, s.in_force, s.t("účinných předpisů", "acts in force"), s.href("acts")),
         (0, s.references, s.t("zkontrolovaných odkazů", "references checked"), s.href("method")),
         (0, n_op, s.t(plural(n_op, C.PLURALS["fault"][0]) + " ve vlastním textu předpisů", "faults in operative text"), s.href("faults", part="text")),
-        (1, high, s.t("z toho závažných, doložených dokumenty", "of them grave, backed by documents"), s.href("faults", part="grave")),
+        (1, high, s.t("z toho závažných, zvlášť ověřených", "of them grave, checked separately"), s.href("faults", part="grave")),
         (0, f["faults"] - n_op, s.t("drobností v poznámkách, přílohách a starých předpisech", "minor points in footnotes, annexes and old acts"), s.href("faults", part="tidy")),
     ]
     rows = "".join(f'<div{" class=sub" if sub else ""}><dt><a href="{h}">{esc(l)}</a></dt><dd>{s.n(v)}</dd></div>' for sub, v, l, h in ledger)
@@ -206,7 +206,7 @@ def home(s):
 </div>
 
 <section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of grave faults')}</h2><p><a href="{s.href('faults', part='grave')}">{s.t(f'Všechny závažné ({s.n(high)})', f'All grave faults ({s.n(high)})')}</a></p></div>
-<p class="intro">{s.t('Závažný je pro nás nález, který může změnit, kdo a kolik zaplatí nebo co je dovoleno. U každého jsme dohledali doklady a sepsali i to, co mluví proti. Právník je zatím neposoudil.', 'We call a fault grave if it can change who pays, how much, or what is allowed. For each one we looked up the documents and wrote down the case against it too. No lawyer has assessed them yet.')}</p>
+<p class="intro">{s.t('Závažný je pro nás nález, který může změnit, kdo a kolik zaplatí nebo co je dovoleno. Ke každému jsme hledali doklady i to, co mluví proti. Právník je zatím neposoudil.', 'We call a fault grave if it can change who pays, how much, or what is allowed. For each one we looked for documents and for the case against it. No lawyer has assessed them yet.')}</p>
 {'' if s.li == 0 else '<p class="small">Quotations are in the Czech original. The problem is marked in red; the explanation follows in English.</p>'}
 <ol class="faults">{''.join(s.fault_item(r) for r in f['featured'][s.lang])}</ol></section>
 {reading}

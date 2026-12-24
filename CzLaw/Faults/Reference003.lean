@@ -3,6 +3,7 @@ import CzLaw.Data.Sb1978_01
 import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
+import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
@@ -36,9 +37,7 @@ import CzLaw.Data.Sb2014_01
 import CzLaw.Data.Sb2015_01
 import CzLaw.Data.Sb2016_02
 import CzLaw.Data.Sb2017_01
-import CzLaw.Data.Sb2020_01
 import CzLaw.Data.Sb2020_03
-import CzLaw.Data.Sb2021_01
 import CzLaw.Data.Sb2022_01
 import CzLaw.Data.Sb2024_01
 
@@ -47,60 +46,6 @@ import CzLaw.Data.Sb2024_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 147/2008 Sb., pozn. pod čarou č. 8 Nařízení vlády o stanovení podmínek pro poskytování dotací na zachování hospodářského souboru lesního porostu v rámci opatření Natura 2000 v lesích.
-„8) Vyhláška č. 83/1996 Sb., o zpracování oblastních plánů rozvoje lesů a o vymezení hospodářských souborů. Vyhláška č. 298/2018 Sb., o zpracování oblastních plánů rozvoje lesů a o vymezení hospodářských souborů.“
--> 83/1996 Sb.
-https://e-sbirka.gov.cz/sb/2008/147/2024-03-01#ppc_8 -/
-theorem fault_ref_2008_147_ccd96b3 :
-    RepealedAct catalogue a2008_147 (path% "poznamkypodcarou/ppc_8")
-      "sb/1996/83" 20190101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 147/2014 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Ciboušov a stanovení jejích bližších ochranných podmínek.
-„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon).“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2014/147/2014-08-01#ppc_2 -/
-theorem fault_ref_2014_147_1687a32 :
-    RepealedAct catalogue a2014_147 (path% "poznamkypodcarou/ppc_2")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 147/2014 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Ciboušov a stanovení jejích bližších ochranných podmínek.
-„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2001 Sb.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2014/147/2014-08-01#ppc_1 -/
-theorem fault_ref_2014_147_4527b96 :
-    RepealedAct catalogue a2014_147 (path% "poznamkypodcarou/ppc_1")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 148/2003 Sb., pozn. pod čarou č. 3 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
-„3) Zákon č. 92/1996 Sb., o odrůdách, osivu a sadbě pěstovaných rostlin, ve znění pozdějších předpisů.“
--> 92/1996 Sb.
-https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_3 -/
-theorem fault_ref_2003_148_22149fc :
-    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_3")
-      "sb/1996/92" 20030830 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 148/2003 Sb., pozn. pod čarou č. 5 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
-„5) § 47 zákona č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
--> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_5 -/
-theorem fault_ref_2003_148_2d4f40e :
-    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_5")
-      "sb/1967/71" 20060101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 148/2003 Sb., pozn. pod čarou č. 4 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
-„4) Zákon č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů.“
--> 368/1992 Sb.
-https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_4 -/
-theorem fault_ref_2003_148_6a66e08 :
-    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_4")
-      "sb/1992/368" 20050116 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 148/2003 Sb., pozn. pod čarou č. 6 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
 „6) § 17 zákona č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů.“
@@ -1317,15 +1262,6 @@ theorem fault_ref_2005_160_89e4779 :
       a2000_365 (path% "§ 4/(1)/i)") :=
   missingProvision_of_check a2000_365.wellFormed kernel_true
 
-/-- 161/2020 Sb., § 1 odst. 1 Zákon o některých úpravách v oblasti zaměstnanosti v souvislosti s mimořádnými opatřeními při epidemii a o změně zákona č. 435/2004 Sb., o zaměstnanosti, ve znění pozdějších předpisů.
-„(1) Mimořádným opatřením při epidemii se pro účely tohoto zákona rozumí krizové opatření přijaté vládou České republiky v době nouzového stavu z důvodu ohrožení zdraví v souvislosti s prokázáním výskytu koronaviru /označovaný jako SARS CoV-2/ a mimořádné opatření vydané Ministerstvem zdravotnictví na základě § 69 odst. 1 písm. i), § 69 odst. 2 a § 80 odst. 1 písm. g) zákona o ochraně veřejného zdraví a o změně některých souvisejících zákonů a podle § 2 zákona č. 94/2021 Sb., o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů, k ochraně obyvatelstva a prevenci nebezpečí vzniku a rozšíření onemocnění COVID-19 způsobeného novým koronavirem, která se týkají zákazu volného pohybu osob na území České republiky, opatření v oblasti cest do a ze zahraničí, opatření na státních hranicích České republiky, opatření o zákazu kulturních, sportovních a dalších akcí, opatření v oblasti maloobchodu, opatření v oblasti školní docházky a vzdělávacích akcí a omezení v oblasti činnosti úřadů a samospráv.“
--> 94/2021 Sb. par_2
-https://e-sbirka.gov.cz/sb/2020/161/2021-02-27#par_1-odst_1 -/
-theorem fault_ref_2020_161_13dcd83 :
-    MissingProvision a2020_161 (path% "norma/cast_1/§ 1/(1)")
-      a2021_94 (path% "§ 2") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
 /-- 161/2022 Sb., § 5 odst. 1 Vyhláška o podrobnostech způsobu a formy oznámení o nařízení izolace nebo karanténního opatření.
 „(1) V rámci telefonního hovoru uskutečněného prostřednictvím mobilního telefonu nebo pevné linky podle § 1 písm. d) musí zaměstnanec orgánu ochrany veřejného zdraví“
 -> 161/2022 Sb. par_1/pism_d
@@ -1846,6 +1782,69 @@ https://e-sbirka.gov.cz/sb/2009/17/2009-02-01#ppc_9 -/
 theorem fault_ref_2009_17_c1db606 :
     RepealedAct catalogue a2009_17 (path% "poznamkypodcarou/ppc_9")
       "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 17/2012 Sb., § 35 odst. 4 Zákon o Celní správě České republiky.
+„(4) Úkonům uvedeným v odstavci 2 písm. c) nebo odstavci 3 je osoba povinna se podrobit, není-li to spojeno s nebezpečím pro její zdraví.“
+-> 17/2012 Sb. par_35/odst_2/pism_c
+https://e-sbirka.gov.cz/sb/2012/17/2026-01-01#par_35-odst_4 -/
+theorem fault_ref_2012_17_e1da8ba :
+    MissingProvision a2012_17 (path% "norma/cast_3/hlava_4/§ 35/(4)")
+      a2012_17 (path% "§ 35/(2)/c)") :=
+  missingProvision_of_check a2012_17.wellFormed kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 2 Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„2) Opatření č. 13/99 Českého statistického úřadu ze dne 27. dubna 1999 k zavedení klasifikace územních statistických jednotek, vyhlášené v částce 33/1999 Sb.“
+-> 33/1999 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_2 -/
+theorem fault_ref_1992_172_1a160cf :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_2")
+      "sb/1999/33" 20020501 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 1a Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„1a) § 3 vyhlášky č. 120/1979 Sb., o prostorové identifikaci informací.“
+-> 120/1979 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_1a -/
+theorem fault_ref_1992_172_2a6a5c6 :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_1a")
+      "sb/1979/120" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 7a Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„7a) § 8 zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
+-> 50/1976 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7a -/
+theorem fault_ref_1992_172_4b7b065 :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7a")
+      "sb/1976/50" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 7 Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„7) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 344/1992 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7 -/
+theorem fault_ref_1992_172_60fc9a1 :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7")
+      "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 6 Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„6) Například zákon č. 367/1990 Sb., o obcích (obecní zřízení), zákon č. 425/1990 Sb., o okresních úřadech, úpravě jejich působnosti a o některých dalších opatřeních s tím souvisejících, zákon č. 266/1994 Sb., o dráhách, vyhláška č. 28/1967 Sb., kterou se stanoví pravidla pro styk drah s hornickou činností, zákon č. 151/2000 Sb., o telekomunikacích a o změně dalších zákonů, zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů, zákon č. 334/1992 Sb., o ochraně zemědělského půdního fondu, ve znění pozdějších předpisů, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), ve znění pozdějších předpisů, zákon č. 114/1992 Sb., o ochraně přírody a krajiny, ve znění pozdějších předpisů, zákon č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
+-> 367/1990 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_6 -/
+theorem fault_ref_1992_172_826dea9 :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_6")
+      "sb/1990/367" 20001112 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 172/1992 Sb., pozn. pod čarou č. 7c Vyhláška Českého báňského úřadu o dobývacích prostorech.
+„7c) § 6 zákona č. 334/1992 Sb. § 5 a § 8 až 11 vyhlášky č. 13/1994 Sb., kterou se upravují některé podrobnosti ochrany zemědělského půdního fondu.“
+-> 13/1994 Sb.
+https://e-sbirka.gov.cz/sb/1992/172/2001-01-01#ppc_7c -/
+theorem fault_ref_1992_172_8ed83f3 :
+    RepealedAct catalogue a1992_172 (path% "poznamkypodcarou/ppc_7c")
+      "sb/1994/13" 20191115 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

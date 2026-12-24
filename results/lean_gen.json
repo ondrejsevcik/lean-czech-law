@@ -14,11 +14,11 @@
   "target provision is a 'zrušen' placeholder": 42,
   "target provision not found": 14593
  },
- "fault_theorems": 3041,
+ "fault_theorems": 3024,
  "faults_not_provable": 0,
  "source_bytes": {
   "Data": 36990134,
-  "Faults": 2061667,
+  "Faults": 2048248,
   "Refs": 20876872,
   "top": 16283
  },

@@ -46,33 +46,6 @@ namespace CzLaw
 
 namespace Faults
 
-/-- 117/2001 Sb., pozn. pod čarou č. 1 Zákon o veřejných sbírkách a o změně některých zákonů (zákon o veřejných sbírkách).
-„1) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů. Zákon č. 424/1991 Sb., o sdružování v politických stranách a v politických hnutích, ve znění pozdějších předpisů.“
--> 83/1990 Sb.
-https://e-sbirka.gov.cz/sb/2001/117/2025-01-01#ppc_1 -/
-theorem fault_ref_2001_117_5183d74 :
-    RepealedAct catalogue a2001_117 (path% "poznamkypodcarou/ppc_1")
-      "sb/1990/83" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 117/2001 Sb., pozn. pod čarou č. 2 Zákon o veřejných sbírkách a o změně některých zákonů (zákon o veřejných sbírkách).
-„2) Zákon č. 308/1991 Sb., o svobodě náboženské víry a postavení církví a náboženských společností.“
--> 308/1991 Sb.
-https://e-sbirka.gov.cz/sb/2001/117/2025-01-01#ppc_2 -/
-theorem fault_ref_2001_117_9a86ea7 :
-    RepealedAct catalogue a2001_117 (path% "poznamkypodcarou/ppc_2")
-      "sb/1991/308" 20020107 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 117/2016 Sb., pozn. pod čarou č. 2 Nařízení vlády o posuzování shody výrobků z hlediska elektromagnetické kompatibility při jejich dodávání na trh.
-„2) Nařízení vlády č. 426/2000 Sb., kterým se stanoví technické požadavky na rádiová a na telekomunikační koncová zařízení, ve znění pozdějších předpisů.“
--> 426/2000 Sb.
-https://e-sbirka.gov.cz/sb/2016/117/2022-12-01#ppc_2 -/
-theorem fault_ref_2016_117_ad7214d :
-    RepealedAct catalogue a2016_117 (path% "poznamkypodcarou/ppc_2")
-      "sb/2000/426" 20170107 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
 /-- 118/2006 Sb., pozn. pod čarou č. 1 Vyhláška, kterou se určují zastupitelské úřady, kterým budou při volbách do Poslanecké sněmovny hlasovací lístky dodány, a zastupitelské úřady, kterým bude hlasovací lístek zaslán k vytištění nebo rozmnožení přenosovou technikou.
 „1) § 38 odst. 5 zákona č. 247/1995 Sb., o volbách do Parlamentu České republiky a o změně a doplnění některých dalších zákonů, ve znění zákona č. 204/2000 Sb., zákona č. 171/2002 Sb. a zákona č. 230/2002 Sb.“
 -> 247/1995 Sb. par_38/odst_5
@@ -802,15 +775,6 @@ theorem fault_ref_1997_13_4fcdb17 :
       "sb/1964/40" 20140101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 13/1997 Sb., § 43a odst. 1 písm. b) Zákon o pozemních komunikacích.
-„b) v případě, že provozovatel tohoto vozidla je podezřelý ze spáchání přestupku uvedeného v § 42b odst. 1 písm. r) nebo § 42b odst. 2 písm. a) až e) a je důvodné podezření, že se bude vyhýbat řízení o přestupku nebo že by případné vymáhání uložené pokuty bylo spojeno s nepřiměřenými náklady, popřípadě nebylo vůbec možné.“
--> 13/1997 Sb. par_42b/odst_2/pism_a
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#par_41b-par_43a-odst_1-pism_b -/
-theorem fault_ref_1997_13_5a6daa6 :
-    MissingProvision a1997_13 (path% "norma/cast_9/§ 41b/§ 43a/(1)/b)")
-      a1997_13 (path% "§ 42b/(2)/a)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
-
 /-- 13/1997 Sb., pozn. pod čarou č. 1a Zákon o pozemních komunikacích.
 „1a) § 1 odst. 1 zákona č. 38/1995 Sb., o technických podmínkách provozu silničních vozidel na pozemních komunikacích. § 1 zákona č. 266/1994 Sb., o dráhách.“
 -> 38/1995 Sb.
@@ -820,15 +784,6 @@ theorem fault_ref_1997_13_86baa19 :
       "sb/1995/38" 20010701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 13/1997 Sb., § 43d odst. 1 Zákon o pozemních komunikacích.
-„(1) Pokud je podezřelým z přestupku podle § 42a odst. 2, § 42a odst. 3 nebo § 42b odst. 2 písm. a) až e) řidič nebo provozovatel vozidla, které je registrováno v jiném členském státě Evropské unie, zašle celní úřad této osobě spolu s oznámením o zahájení řízení nebo spolu s příkazem, který je vydáván jako první úkon v řízení, informační formulář v úředním jazyce tohoto členského státu Evropské unie; je-li známo, v jakém jazyce bylo osvědčení o registraci vozidla vydáno, zašle celní úřad informační formulář v tomto jazyce.“
--> 13/1997 Sb. par_42b/odst_2/pism_e
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#par_41b-par_43d-odst_1 -/
-theorem fault_ref_1997_13_9b72129 :
-    MissingProvision a1997_13 (path% "norma/cast_9/§ 41b/§ 43d/(1)")
-      a1997_13 (path% "§ 42b/(2)/e)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
-
 /-- 13/1997 Sb., pozn. pod čarou č. 11e Zákon o pozemních komunikacích.
 „11e) Vyhláška č. 197/2001 Sb., o způsobu vnějšího označení a odznacích celní správy, vzorech služebních stejnokrojů a zvláštním barevném provedení a označení služebních vozidel celní správy.“
 -> 197/2001 Sb.
@@ -837,15 +792,6 @@ theorem fault_ref_1997_13_9c27116 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_11e")
       "sb/2001/197" 20110701 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 13/1997 Sb., § 43 odst. 1 Zákon o pozemních komunikacích.
-„(1) Jde-li o přestupek podle § 42a odst. 1 písm. r) nebo § 42b odst. 1 písm. u), činí výměra pokuty 9 000 Kč za každou započatou tunu, která překračuje největší povolenou hmotnost vozidla nebo jízdní soupravy stanovenou zákonem o silničním provozu. Není-li nejvyšší povolená hmotnost vozidla nebo jízdní soupravy překročena o více než 500 kg, činí výměra pokuty 5 000 Kč. Bylo-li zjištěno překročení největší povolené hmotnosti vozidla i jízdní soupravy, určí se výměra pokuty podle největšího překročení. Bylo-li kontrolním vážením zjištěno nedodržení jiné hodnoty nebo podmínky stanovené zákonem o silničním provozu, věty první a druhá se nepoužijí. Výměra pokuty ukládané příkazem za přestupek podle § 42a odst. 1 písm. r) nebo § 42b odst. 1 písm. u) činí polovinu výměry pokuty podle věty první nebo druhé; v případě podání odporu není dotčena výše pokuty podle věty první nebo druhé.“
--> 13/1997 Sb. par_42b/odst_1/pism_u
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#par_41b-par_43-odst_1 -/
-theorem fault_ref_1997_13_ab35909 :
-    MissingProvision a1997_13 (path% "norma/cast_9/§ 41b/§ 43/(1)")
-      a1997_13 (path% "§ 42b/(1)/u)") :=
-  missingProvision_of_check a1997_13.wellFormed kernel_true
 
 /-- 13/1997 Sb., pozn. pod čarou č. 15 Zákon o pozemních komunikacích.
 „15) Např. zákon č. 222/1994 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o Státní energetické inspekci, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů, zákon č. 110/1964 Sb., o telekomunikacích, ve znění pozdějších předpisů, a zákon ČNR č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
@@ -1844,6 +1790,60 @@ https://e-sbirka.gov.cz/sb/2008/147/2024-03-01#ppc_15 -/
 theorem fault_ref_2008_147_5d6bfb2 :
     RepealedAct catalogue a2008_147 (path% "poznamkypodcarou/ppc_15")
       "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 147/2008 Sb., pozn. pod čarou č. 8 Nařízení vlády o stanovení podmínek pro poskytování dotací na zachování hospodářského souboru lesního porostu v rámci opatření Natura 2000 v lesích.
+„8) Vyhláška č. 83/1996 Sb., o zpracování oblastních plánů rozvoje lesů a o vymezení hospodářských souborů. Vyhláška č. 298/2018 Sb., o zpracování oblastních plánů rozvoje lesů a o vymezení hospodářských souborů.“
+-> 83/1996 Sb.
+https://e-sbirka.gov.cz/sb/2008/147/2024-03-01#ppc_8 -/
+theorem fault_ref_2008_147_ccd96b3 :
+    RepealedAct catalogue a2008_147 (path% "poznamkypodcarou/ppc_8")
+      "sb/1996/83" 20190101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 147/2014 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Ciboušov a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon).“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/147/2014-08-01#ppc_2 -/
+theorem fault_ref_2014_147_1687a32 :
+    RepealedAct catalogue a2014_147 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 147/2014 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Ciboušov a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2001 Sb.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/147/2014-08-01#ppc_1 -/
+theorem fault_ref_2014_147_4527b96 :
+    RepealedAct catalogue a2014_147 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2003 Sb., pozn. pod čarou č. 3 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
+„3) Zákon č. 92/1996 Sb., o odrůdách, osivu a sadbě pěstovaných rostlin, ve znění pozdějších předpisů.“
+-> 92/1996 Sb.
+https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_3 -/
+theorem fault_ref_2003_148_22149fc :
+    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_3")
+      "sb/1996/92" 20030830 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2003 Sb., pozn. pod čarou č. 5 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
+„5) § 47 zákona č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
+-> 71/1967 Sb.
+https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_5 -/
+theorem fault_ref_2003_148_2d4f40e :
+    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_5")
+      "sb/1967/71" 20060101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2003 Sb., pozn. pod čarou č. 4 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
+„4) Zákon č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů.“
+-> 368/1992 Sb.
+https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_4 -/
+theorem fault_ref_2003_148_6a66e08 :
+    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_4")
+      "sb/1992/368" 20050116 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

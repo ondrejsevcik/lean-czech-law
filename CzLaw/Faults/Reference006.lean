@@ -1,7 +1,6 @@
 import CzLaw.Data.Sb1963_01
 import CzLaw.Data.Sb1969_01
 import CzLaw.Data.Sb1985_01
-import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1993_01
@@ -15,13 +14,13 @@ import CzLaw.Data.Sb1998_02
 import CzLaw.Data.Sb1999_02
 import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2001_03
+import CzLaw.Data.Sb2001_04
 import CzLaw.Data.Sb2002_02
 import CzLaw.Data.Sb2003_01
 import CzLaw.Data.Sb2004_02
 import CzLaw.Data.Sb2004_03
 import CzLaw.Data.Sb2005_01
 import CzLaw.Data.Sb2005_02
-import CzLaw.Data.Sb2006_02
 import CzLaw.Data.Sb2006_03
 import CzLaw.Data.Sb2007_01
 import CzLaw.Data.Sb2007_02
@@ -47,69 +46,6 @@ import CzLaw.Data.Sb2025_02
 namespace CzLaw
 
 namespace Faults
-
-/-- 227/2006 Sb., pozn. pod čarou č. 1 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
-„1) § 27 a následující zákona č. 20/1966 Sb., o péči o zdraví lidu, ve znění zákona č. 227/2006 Sb.“
--> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_1 -/
-theorem fault_ref_2006_227_0702d82 :
-    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_1")
-      "sb/1966/20" 20120401 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 227/2006 Sb., pozn. pod čarou č. 7 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
-„7) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_7 -/
-theorem fault_ref_2006_227_881fdbe :
-    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_7")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 227/2006 Sb., pozn. pod čarou č. 6 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
-„6) § 6 odst. 1 písm. c) zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon).“
--> 455/1991 Sb. par_6/odst_1/pism_c
-https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_6 -/
-theorem fault_ref_2006_227_97abcf7 :
-    MissingProvision a2006_227 (path% "poznamkypodcarou/ppc_6")
-      a1991_455 (path% "§ 6/(1)/c)") :=
-  missingProvision_of_check a1991_455.wellFormed kernel_true
-
-/-- 227/2006 Sb., pozn. pod čarou č. 9 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
-„9) Zákon č. 552/1991 Sb., o státní kontrole, ve znění pozdějších předpisů.“
--> 552/1991 Sb.
-https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_9 -/
-theorem fault_ref_2006_227_e77368f :
-    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_9")
-      "sb/1991/552" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 228/2005 Sb., pozn. pod čarou č. 2 Zákon o kontrole obchodu s výrobky, jejichž držení se v České republice omezuje z bezpečnostních důvodů, a o změně některých zákonů.
-„2) Například zákon č. 119/2002 Sb., o střelných zbraních a střelivu a o změně zákona č. 156/2000 Sb., o ověřování střelných zbraní, střeliva a pyrotechnických předmětů a o změně zákona č. 288/1995 Sb., o střelných zbraních a střelivu (zákon o střelných zbraních), ve znění zákona č. 13/1998 Sb., a zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, a zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon), ve znění pozdějších předpisů, (zákon o zbraních), ve znění pozdějších předpisů.“
--> 119/2002 Sb.
-https://e-sbirka.gov.cz/sb/2005/228/2026-01-01#ppc_2 -/
-theorem fault_ref_2005_228_59503ca :
-    RepealedAct catalogue a2005_228 (path% "poznamkypodcarou/ppc_2")
-      "sb/2002/119" 20260101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 228/2005 Sb., pozn. pod čarou č. 12 Zákon o kontrole obchodu s výrobky, jejichž držení se v České republice omezuje z bezpečnostních důvodů, a o změně některých zákonů.
-„12) Zákon č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů.“
--> 283/1991 Sb.
-https://e-sbirka.gov.cz/sb/2005/228/2026-01-01#ppc_12 -/
-theorem fault_ref_2005_228_59b58ba :
-    RepealedAct catalogue a2005_228 (path% "poznamkypodcarou/ppc_12")
-      "sb/1991/283" 20090101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 228/2008 Sb., Příloha č. 2 Hlava 1 Část 4 Vyhláška o registraci léčivých přípravků.
-„Údaje a dokumenty přikládané k žádostem o registraci podle § 26 odst. 5 písm. i) bod 2. a 3. se předkládají v souladu s níže uvedenými požadavky.“
--> 378/2007 Sb. par_26/odst_5/pism_i/bod_3
-https://e-sbirka.gov.cz/sb/2008/228/2024-01-01 -/
-theorem fault_ref_2008_228_01c6ce3 :
-    MissingProvision a2008_228 (path% "prilohy/priloha_2/hlava_1/cast_4")
-      a2007_378 (path% "§ 26/(5)/i)/3.") :=
-  missingProvision_of_check a2007_378.wellFormed kernel_true
 
 /-- 228/2008 Sb., pozn. pod čarou č. 13a Vyhláška o registraci léčivých přípravků.
 „13a) Vyhláška č. 4/2008 Sb., kterou se stanoví druhy a podmínky použití přídatných látek a extrakčních rozpouštědel při výrobě potravin.“
@@ -1847,6 +1783,69 @@ theorem fault_ref_2005_251_26b03c9 :
     RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_10")
       "sb/2010/201" 20260101 :=
   repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 251/2005 Sb., pozn. pod čarou č. 61 Zákon o inspekci práce.
+„61) Nařízení vlády č. 28/2002 Sb., kterým se stanoví způsob organizace práce a pracovních postupů, které je zaměstnavatel povinen zajistit při práci v lese a na pracovištích obdobného charakteru.“
+-> 28/2002 Sb.
+https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_61 -/
+theorem fault_ref_2005_251_3271d0f :
+    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_61")
+      "sb/2002/28" 20180101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 251/2005 Sb., pozn. pod čarou č. 40 Zákon o inspekci práce.
+„40) § 111 zákoníku práce. Nařízení vlády č. 567/2006 Sb., o minimální mzdě, nejnižších úrovních zaručené mzdy a o vymezení ztíženého pracovního prostředí a o výši příplatku ke mzdě za práci ve ztíženém pracovním prostředí, ve znění pozdějších předpisů.“
+-> 567/2006 Sb.
+https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_40 -/
+theorem fault_ref_2005_251_93cafaf :
+    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_40")
+      "sb/2006/567" 20250101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 251/2005 Sb., pozn. pod čarou č. 12 Zákon o inspekci práce.
+„12) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
+-> 101/2000 Sb.
+https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_12 -/
+theorem fault_ref_2005_251_98aa4b0 :
+    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_12")
+      "sb/2000/101" 20190424 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 251/2005 Sb., pozn. pod čarou č. 14 Zákon o inspekci práce.
+„14) Například nařízení vlády č. 11/2002 Sb., kterým se stanoví vzhled a umístění bezpečnostních značek a zavedení signálů.“
+-> 11/2002 Sb.
+https://e-sbirka.gov.cz/sb/2005/251/2026-11-01#ppc_14 -/
+theorem fault_ref_2005_251_b551449 :
+    RepealedAct catalogue a2005_251 (path% "poznamkypodcarou/ppc_14")
+      "sb/2002/11" 20171128 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 252/1997 Sb., pozn. pod čarou č. 19 Zákon o zemědělství.
+„19) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 344/1992 Sb.
+https://e-sbirka.gov.cz/sb/1997/252/2026-01-01#ppc_19 -/
+theorem fault_ref_1997_252_9f42a0a :
+    RepealedAct catalogue a1997_252 (path% "poznamkypodcarou/ppc_19")
+      "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 252/1997 Sb., pozn. pod čarou č. 48 Zákon o zemědělství.
+„48) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
+-> 101/2000 Sb.
+https://e-sbirka.gov.cz/sb/1997/252/2026-01-01#ppc_48 -/
+theorem fault_ref_1997_252_9f4b1be :
+    RepealedAct catalogue a1997_252 (path% "poznamkypodcarou/ppc_48")
+      "sb/2000/101" 20190424 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 252/2004 Sb., Příloha č. 7 Vyhláška, kterou se stanoví hygienické požadavky na pitnou a teplou vodu a četnost a rozsah kontroly pitné vody.
+„*) Podle § 15 odst. 5 vyhlášky č. 428/2001 Sb.“
+-> 428/2001 Sb. par_15/odst_5
+https://e-sbirka.gov.cz/sb/2004/252/2026-01-12 -/
+theorem fault_ref_2004_252_111c895 :
+    MissingProvision a2004_252 (path% "prilohy/priloha_7/frag_5920225")
+      a2001_428 (path% "§ 15/(5)") :=
+  missingProvision_of_check a2001_428.wellFormed kernel_true
 
 end Faults
 

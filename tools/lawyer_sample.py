@@ -17,6 +17,9 @@ import sys
 import lawdb
 from precision import load, wilson
 
+sys.path.insert(0, os.path.join(lawdb.ROOT, "web"))
+from typo import path_label  # noqa: E402
+
 ROOT = lawdb.ROOT
 OUT = os.path.join(ROOT, "review/lawyer")
 BLOCKS, FINDINGS, CONTROLS = 5, 30, 6      # per block: 30 published findings and 6 rejected claims
@@ -56,7 +59,7 @@ def draw(seed):
         rng.shuffle(block)
         for group, f in block:
             n = len(items) + 1
-            places = [(q["act"].replace(" Sb.", "") + " Sb.", q["text"]) for q in f.get("quotes") or []] or [(f["act"], f["quote"])]
+            places = [(q["act"].replace(" Sb.", "") + " Sb. " + path_label(q["path"]), q["text"]) for q in f.get("quotes") or []] or [(f["act"], f["quote"])]
             items.append(dict(n=n, block=b + 1, act=f["act"], title=f["act_title"], label=f["label"], url=f["url"], explain=f["explain_cs"], places=places[:6]))
             key.append(dict(n=n, block=b + 1, group=group, id=f["id"]))
     os.makedirs(OUT, exist_ok=True)

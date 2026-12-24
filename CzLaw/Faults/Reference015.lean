@@ -27,7 +27,6 @@ import CzLaw.Data.Sb2013_01
 import CzLaw.Data.Sb2015_01
 import CzLaw.Data.Sb2016_01
 import CzLaw.Data.Sb2018_01
-import CzLaw.Data.Sb2021_01
 import CzLaw.Data.Sb2022_01
 import CzLaw.Data.Sb2023_01
 
@@ -36,69 +35,6 @@ import CzLaw.Data.Sb2023_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 74/2008 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní rezervace Hádecká planinka a stanovení jejích bližších ochranných podmínek.
-„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
--> 430/2006 Sb.
-https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_1 -/
-theorem fault_ref_2008_74_76ca654 :
-    RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_1")
-      "sb/2006/430" 20230701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 74/2008 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Hádecká planinka a stanovení jejích bližších ochranných podmínek.
-„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
--> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_2 -/
-theorem fault_ref_2008_74_b1a2e3d :
-    RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_2")
-      "sb/1992/344" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2001 Sb., pozn. pod čarou č. 3 Vyhláška Českého báňského úřadu, kterou se stanoví báňsko-technické podmínky pro zřizování, využití a ochranu důlních děl vybraných pro využití při krizových situacích pro uplatňování preventivních, technických a bezpečnostních opatření a provádění kontrol.
-„3) Například zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
--> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/2001/75/2001-02-23#ppc_3 -/
-theorem fault_ref_2001_75_bd25478 :
-    RepealedAct catalogue a2001_75 (path% "poznamkypodcarou/ppc_3")
-      "sb/1976/50" 20070101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 9 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„9) § 3 nařízení vlády č. 241/2004 Sb., o podmínkách provádění pomoci méně příznivým oblastem a oblastem s ekologickými omezeními.“
--> 241/2004 Sb.
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_9 -/
-theorem fault_ref_2007_75_2a55a85 :
-    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_9")
-      "sb/2004/241" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 25 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„25) § 170 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon).“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_25 -/
-theorem fault_ref_2007_75_39ea1ed :
-    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_25")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 35 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„35) Nařízení vlády č. 103/2003 Sb., o stanovení zranitelných oblastí a o používání a skladování hnojiv a statkových hnojiv, střídání plodin a provádění protierozních opatření v těchto oblastech, ve znění pozdějších předpisů.“
--> 103/2003 Sb.
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_35 -/
-theorem fault_ref_2007_75_4f3d2f2 :
-    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_35")
-      "sb/2003/103" 20120801 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 14 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„14) Například nařízení vlády č. 242/2004 Sb., o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívající v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření), ve znění pozdějších předpisů.“
--> 242/2004 Sb.
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_14 -/
-theorem fault_ref_2007_75_5a231e4 :
-    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_14")
-      "sb/2004/242" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 75/2007 Sb., § 8 odst. 5 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
 „(5) Provádí-li žadatel o platbu v méně příznivé oblasti, popřípadě oblasti Natura 2000 podle § 3, rozorání v souladu s § 3i písm. b) zákona (dále jen „obnova“) na půdním bloku, popřípadě jeho dílu, s kulturou travní porost, zajistí, aby nejpozději do 31. srpna kalendářního roku byl na příslušném půdním bloku, popřípadě jeho dílu, souvislý travní porost a“
@@ -1053,96 +989,6 @@ theorem fault_ref_2009_93_4e33c49 :
     RepealedAct catalogue a2009_93 (path% "poznamkypodcarou/ppc_22")
       "sb/2000/101" 20190424 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 94/2021 Sb., § 10 odst. 2 písm. c) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„c) 100 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. c), f), g), o), p), q), s) nebo t),“
--> 94/2021 Sb. par_2/odst_2/pism_c
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_10-odst_2-pism_c -/
-theorem fault_ref_2021_94_0762d9a :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 10/(2)/c)")
-      a2021_94 (path% "§ 2/(2)/c)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 10 odst. 2 písm. e) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„e) 10 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. h) nebo j),“
--> 94/2021 Sb. par_2/odst_2/pism_h
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_10-odst_2-pism_e -/
-theorem fault_ref_2021_94_0e202e9 :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 10/(2)/e)")
-      a2021_94 (path% "§ 2/(2)/h)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 9 odst. 1 písm. a) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„a) mimořádnými opatřeními podle § 2 odst. 2, nebo“
--> 94/2021 Sb. par_2/odst_2
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_9-odst_1-pism_a -/
-theorem fault_ref_2021_94_1cc91ed :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 9/(1)/a)")
-      a2021_94 (path% "§ 2/(2)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 10 odst. 2 písm. b) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„b) 200 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. d),“
--> 94/2021 Sb. par_2/odst_2/pism_d
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_10-odst_2-pism_b -/
-theorem fault_ref_2021_94_41ea238 :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 10/(2)/b)")
-      a2021_94 (path% "§ 2/(2)/d)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 11 odst. 2 písm. d) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„d) 10 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. h), j), l) nebo m), nebo n), nebo“
--> 94/2021 Sb. par_2/odst_2/pism_h
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_11-odst_2-pism_d -/
-theorem fault_ref_2021_94_7aaeefb :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 11/(2)/d)")
-      a2021_94 (path% "§ 2/(2)/h)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 10 odst. 2 písm. a) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„a) 600 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořádného opatření podle § 2 odst. 2 písm. i) došlo při poskytování zdravotních nebo sociálních služeb, nebo k), m) nebo r),“
--> 94/2021 Sb. par_2/odst_2/pism_a
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_10-odst_2-pism_a -/
-theorem fault_ref_2021_94_acdac5d :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 10/(2)/a)")
-      a2021_94 (path% "§ 2/(2)/a)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 11 odst. 2 písm. a) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„a) 200 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. a), b), e), i), pokud k nedodržení mimořádného opatření podle § 2 odst. 2 písm. i) došlo při poskytování zdravotních nebo sociálních služeb, nebo k), r) nebo u),“
--> 94/2021 Sb. par_2/odst_2/pism_a
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_11-odst_2-pism_a -/
-theorem fault_ref_2021_94_bc1cbd3 :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 11/(2)/a)")
-      a2021_94 (path% "§ 2/(2)/a)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 11 odst. 2 písm. c) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„c) 20 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. c), f) nebo g), o), p), q), s) nebo v),“
--> 94/2021 Sb. par_2/odst_2/pism_c
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_11-odst_2-pism_c -/
-theorem fault_ref_2021_94_d42ae7e :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 11/(2)/c)")
-      a2021_94 (path% "§ 2/(2)/c)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 13 odst. 1 Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„(1) K projednání návrhu podle soudního řádu správního na zrušení mimořádného opatření podle § 2 odst. 2 nebo mimořádných opatření podle § 69 odst. 1 písm. b) nebo i) zákona o ochraně veřejného zdraví ve stavu pandemické pohotovosti, jejichž účelem je likvidace epidemie COVID-19 nebo nebezpečí jejího opětovného vzniku, je příslušný Nejvyšší správní soud, pokud mimořádné opatření vydalo ministerstvo. V ostatních případech je k projednání návrhu příslušný krajský soud.“
--> 94/2021 Sb. par_2/odst_2
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_13-odst_1 -/
-theorem fault_ref_2021_94_e25a846 :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 13/(1)")
-      a2021_94 (path% "§ 2/(2)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
-
-/-- 94/2021 Sb., § 11 odst. 2 písm. b) Zákon o mimořádných opatřeních při epidemii onemocnění COVID-19 a o změně některých souvisejících zákonů.
-„b) 100 000 Kč, jde-li o nedodržení mimořádného opatření podle § 2 odst. 2 písm. d),“
--> 94/2021 Sb. par_2/odst_2/pism_d
-https://e-sbirka.gov.cz/sb/2021/94/2025-07-01#par_11-odst_2-pism_b -/
-theorem fault_ref_2021_94_e896bbb :
-    MissingProvision a2021_94 (path% "norma/cast_1/§ 11/(2)/b)")
-      a2021_94 (path% "§ 2/(2)/d)") :=
-  missingProvision_of_check a2021_94.wellFormed kernel_true
 
 /-- 95/2004 Sb., § 36a odst. 2 písm. f) Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
 „f) v rozporu s § 18 odst. 3 nepředá jinému akreditovanému zařízení kopie veškeré dokumentace vedené o účastníkovi specializačního vzdělávání,“

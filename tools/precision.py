@@ -91,7 +91,7 @@ def wilson(k, n, z=1.96):
         return None
     p, d = k / n, 1 + z * z / n
     c, r = p + z * z / (2 * n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
-    return [round(max(0, (c - r) / d), 4), round(min(1, (c + r) / d), 4)]
+    return [round(max(0, (c - r) / d), 6), round(min(1, (c + r) / d), 6)]
 
 
 def score(round_name):

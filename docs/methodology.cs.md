@@ -67,10 +67,10 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je nem
 | Zkontrolované odkazy | 950 772 |
 | z toho přečtené z textu | 1 936 |
 | Nejisté odkazy, nehlásíme | 32 490 |
-| Záměrné odkazy na staré právo | 49 656 |
-| Nálezy v textu a přílohách | 2 683 |
-| Všechny nálezy včetně poznámek pod čarou | 5 440 |
-| Správných ve vzorku | 205 / 215 (95,3 %; 95% interval 91,6 %–97,5 %) |
+| Záměrné odkazy na staré právo | 49 692 |
+| Nálezy v textu a přílohách | 2 665 |
+| Všechny nálezy včetně poznámek pod čarou | 5 422 |
+| Správných ve vzorku | 204 / 215 (94,9 %; 95% interval 91,1 %–97,1 %) |
 | Dvojí čtení: třetí model souhlasil (není to přesnost) | 119 / 120 |
 | Kontrola: týž postup schválil i dříve zamítnutá tvrzení | 13 / 18 |
 
@@ -78,10 +78,10 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je nem
 |---|---|---|
 | Odkaz na nesprávné ustanovení | 646 | 664 |
 | Chyba ve formulaci | 555 | 557 |
-| Odkaz na zrušené ustanovení | 271 | 532 |
+| Odkaz na zrušené ustanovení | 254 | 515 |
 | Odkaz na přečíslované ustanovení | 243 | 399 |
 | Zastaralé ustanovení | 182 | 200 |
-| Mezera v pravidlech | 128 | 129 |
+| Mezera v pravidlech | 127 | 128 |
 | Pravidlo, které nelze použít | 98 | 101 |
 | Odkaz na zrušený předpis | 96 | 2 253 |
 | Rozpor dvou pravidel | 80 | 81 |
@@ -111,6 +111,14 @@ Souhlas dvou modelů není důkaz. Nálezy, které měly mít vysokou závažnos
 který chybu způsobil, důvodovou zprávu, směrnici, rozsudek. Každou citaci z předpisů ověřil program znak po znaku. Ke každému nálezu je sepsáno i to, co mluví proti němu.
 
 <!-- evidence:begin -->
+| | |
+|---|---|
+| Zkontrolované nálezy | 63 |
+| Obstály s vysokou závažností | 29 |
+| z toho doložené jiným dokumentem než samotným ustanovením | 28 |
+| Obstály, ale závažnost jsme snížili | 22 |
+| Přesunuté mezi sporná místa | 1 |
+| Vyřazené | 11 |
 <!-- evidence:end -->
 
 Kontrola našla i chyby v našem programu. Data e-Sbírky například zařazují § 42b zákona č. 13/1997 Sb. pod § 41b, program ho proto pokládal za chybějící, a covidový zákon

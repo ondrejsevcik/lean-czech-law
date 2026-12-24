@@ -19,16 +19,16 @@ NAV = [("faults", "Nálezy", "Faults"), ("acts", "Předpisy", "Acts"),
        ("rules", "Pravidla", "Rules"), ("method", "Metodika", "Methodology")]
 
 # Faults the home page and README lead with: grave, in operative text, and clear to a reader without legal training.
-# Chosen by hand; each was read together with the reason of the second reader. Ids that disappear are replaced from summary.json.
+# Chosen by hand; each went through the evidence check. Ids that disappear are replaced from summary.json.
 LEAD = [
     "rea-1997-48-36c9692",   # fee for emergency care: the exemption names a benefit that was replaced
-    "rea-1992-114-7197069",  # levy for felling trees: the act setting its amount was never passed
-    "rea-2012-201-b524127",  # one offence, two different maximum fines
-    "rea-1998-111-09df3cf",  # waiting period hits those who left on their own, not those sanctioned
+    "ref-1997-49-1279fd4",   # flying without a licence: the top fine moved to it by a renumbering slip
+    "rea-2012-201-3ba79e2",  # two offences dropped out of the list of fines, against the government's own draft
     "rea-2009-40-e4c8625",   # the milder crime is never time-barred, the graver one is
+    "rea-1992-114-7197069",  # levy for felling trees: the act setting its amount was never passed
+    "rea-2000-258-18c11a5",  # no protective equipment: one offence, two maximum fines
     "rea-2011-427-1705252",  # the fine is said to stand in a subsection that has no amount
-    "rea-1992-246-47e7487",  # exempt from a certificate, yet it must be attached
-    "ref-2021-94-0762d9a",   # a proved one
+    "ref-2000-458-7cc6d24",  # a proved one
 ]
 
 FAMILY = {

@@ -3,7 +3,6 @@ import CzLaw.Data.Sb1986_01
 import CzLaw.Data.Sb1988_01
 import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1990_01
-import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
@@ -13,6 +12,7 @@ import CzLaw.Data.Sb1997_01
 import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2001_01
+import CzLaw.Data.Sb2001_02
 import CzLaw.Data.Sb2001_03
 import CzLaw.Data.Sb2002_01
 import CzLaw.Data.Sb2003_02
@@ -38,69 +38,6 @@ import CzLaw.Data.Sb2026_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 6/1991 Sb., pozn. pod čarou č. 4 Vyhláška ministerstva životního prostředí České republiky o zřízení státních přírodních rezervací Borek u Velhartic, Čtyři palice, Rejvíz, V rašelinách a jejich ochranných pásem a o zřízení státních přírodních rezervací Bukové kopce, Kokšín, Lopata, Lípa, Třímanské skály, Habrová seč, Žákova hora, Praděd a Suchý vrch.
-„4) § 11 odst. 1 zákona č. 40/1956 Sb., o státní ochraně přírody.“
--> 40/1956 Sb.
-https://e-sbirka.gov.cz/sb/1991/6/2014-01-01#ppc_4 -/
-theorem fault_ref_1991_6_fdd68eb :
-    RepealedAct catalogue a1991_6 (path% "poznamkypodcarou/ppc_4")
-      "sb/1956/40" 19920601 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 6/1993 Sb., § 46 odst. 2 písm. c) Zákon České národní rady o České národní bance.
-„c) neinformuje Českou národní banku o odstranění nedostatku podle § 44a odst. 5.“
--> 6/1993 Sb. par_44a/odst_5
-https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_c -/
-theorem fault_ref_1993_6_8bfd7a6 :
-    MissingProvision a1993_6 (path% "norma/cast_11/§ 46/(2)/c)")
-      a1993_6 (path% "§ 44a/(5)") :=
-  missingProvision_of_check a1993_6.wellFormed kernel_true
-
-/-- 6/1993 Sb., § 46 odst. 2 písm. b) Zákon České národní rady o České národní bance.
-„b) nesplní povinnost uloženou rozhodnutím o opatření k nápravě podle § 44a odst. 4, nebo“
--> 6/1993 Sb. par_44a/odst_4
-https://e-sbirka.gov.cz/sb/1993/6/2026-07-10#par_46-odst_2-pism_b -/
-theorem fault_ref_1993_6_c026808 :
-    MissingProvision a1993_6 (path% "norma/cast_11/§ 46/(2)/b)")
-      a1993_6 (path% "§ 44a/(4)") :=
-  missingProvision_of_check a1993_6.wellFormed kernel_true
-
-/-- 6/2002 Sb., pozn. pod čarou č. 11 Zákon o soudech, soudcích, přísedících a státní správě soudů a o změně některých dalších zákonů (zákon o soudech a soudcích).
-„11) Zákon č. 119/1992 Sb., o cestovních náhradách, ve znění pozdějších předpisů.“
--> 119/1992 Sb.
-https://e-sbirka.gov.cz/sb/2002/6/2026-11-01#ppc_11 -/
-theorem fault_ref_2002_6_70e6fa8 :
-    RepealedAct catalogue a2002_6 (path% "poznamkypodcarou/ppc_11")
-      "sb/1992/119" 20070101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2000 Sb., pozn. pod čarou č. 1 Zákon o ochraně olympijských symbolik.
-„1) Zákon č. 137/1995 Sb., o ochranných známkách, ve znění zákona č. 191/1999 Sb.“
--> 137/1995 Sb.
-https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#ppc_1 -/
-theorem fault_ref_2000_60_0b73e80 :
-    RepealedAct catalogue a2000_60 (path% "poznamkypodcarou/ppc_1")
-      "sb/1995/137" 20040401 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2000 Sb., § 3 odst. 1 Zákon o ochraně olympijských symbolik.
-„(1) Jakékoliv užívání olympijských symbolik pro obchodní, reklamní nebo jiné obdobné účely je možné pouze na základě předchozího písemného zmocnění; tím nejsou dotčena ustanovení části třetí zákona č. 137/1995 Sb., o ochranných známkách, ve znění pozdějších předpisů. Písemné zmocnění může udělit oprávněné osobě Český olympijský výbor.“
--> 137/1995 Sb.
-https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#par_3-odst_1 -/
-theorem fault_ref_2000_60_2ca270e :
-    RepealedAct catalogue a2000_60 (path% "norma/§ 3/(1)")
-      "sb/1995/137" 20040401 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2000 Sb., pozn. pod čarou č. 4 Zákon o ochraně olympijských symbolik.
-„4) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů.“
--> 83/1990 Sb.
-https://e-sbirka.gov.cz/sb/2000/60/2000-05-01#ppc_4 -/
-theorem fault_ref_2000_60_861d019 :
-    RepealedAct catalogue a2000_60 (path% "poznamkypodcarou/ppc_4")
-      "sb/1990/83" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 60/2006 Sb., pozn. pod čarou č. 1 Vyhláška o postupu při zjišťování psychické způsobilosti pedagogických pracovníků školských zařízení pro výkon ústavní výchovy nebo ochranné výchovy a školských zařízení pro preventivně výchovnou péči a o podrobnostech o školení osob žádajících o akreditaci k oprávnění zjišťovat psychickou způsobilost (vyhláška o psychické způsobilosti pedagogických pracovníků).
 „1) § 77 a 77a zákona č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů.“
@@ -1837,6 +1774,69 @@ https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_2 -/
 theorem fault_ref_2008_74_5441e88 :
     RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_2")
       "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 74/2008 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní rezervace Hádecká planinka a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_1 -/
+theorem fault_ref_2008_74_76ca654 :
+    RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 74/2008 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Hádecká planinka a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
+-> 344/1992 Sb.
+https://e-sbirka.gov.cz/sb/2008/74/2008-04-01#ppc_2 -/
+theorem fault_ref_2008_74_b1a2e3d :
+    RepealedAct catalogue a2008_74 (path% "poznamkypodcarou/ppc_2")
+      "sb/1992/344" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2001 Sb., pozn. pod čarou č. 3 Vyhláška Českého báňského úřadu, kterou se stanoví báňsko-technické podmínky pro zřizování, využití a ochranu důlních děl vybraných pro využití při krizových situacích pro uplatňování preventivních, technických a bezpečnostních opatření a provádění kontrol.
+„3) Například zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
+-> 50/1976 Sb.
+https://e-sbirka.gov.cz/sb/2001/75/2001-02-23#ppc_3 -/
+theorem fault_ref_2001_75_bd25478 :
+    RepealedAct catalogue a2001_75 (path% "poznamkypodcarou/ppc_3")
+      "sb/1976/50" 20070101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 9 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„9) § 3 nařízení vlády č. 241/2004 Sb., o podmínkách provádění pomoci méně příznivým oblastem a oblastem s ekologickými omezeními.“
+-> 241/2004 Sb.
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_9 -/
+theorem fault_ref_2007_75_2a55a85 :
+    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_9")
+      "sb/2004/241" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 25 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„25) § 170 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon).“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_25 -/
+theorem fault_ref_2007_75_39ea1ed :
+    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_25")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 35 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„35) Nařízení vlády č. 103/2003 Sb., o stanovení zranitelných oblastí a o používání a skladování hnojiv a statkových hnojiv, střídání plodin a provádění protierozních opatření v těchto oblastech, ve znění pozdějších předpisů.“
+-> 103/2003 Sb.
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_35 -/
+theorem fault_ref_2007_75_4f3d2f2 :
+    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_35")
+      "sb/2003/103" 20120801 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 14 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„14) Například nařízení vlády č. 242/2004 Sb., o podmínkách provádění opatření na podporu rozvoje mimoprodukčních funkcí zemědělství spočívající v ochraně složek životního prostředí (o provádění agroenvironmentálních opatření), ve znění pozdějších předpisů.“
+-> 242/2004 Sb.
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_14 -/
+theorem fault_ref_2007_75_5a231e4 :
+    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_14")
+      "sb/2004/242" 20240101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

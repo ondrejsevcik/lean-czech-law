@@ -1,6 +1,7 @@
 import CzLaw.Data.Sb1963_01
 import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1991_01
+import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1994_01
 import CzLaw.Data.Sb1994_02
@@ -8,7 +9,6 @@ import CzLaw.Data.Sb1995_02
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1996_02
 import CzLaw.Data.Sb1997_01
-import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1999_02
 import CzLaw.Data.Sb1999_03
 import CzLaw.Data.Sb2000_01
@@ -21,8 +21,11 @@ import CzLaw.Data.Sb2004_01
 import CzLaw.Data.Sb2004_02
 import CzLaw.Data.Sb2004_03
 import CzLaw.Data.Sb2005_01
+import CzLaw.Data.Sb2005_02
 import CzLaw.Data.Sb2006_01
 import CzLaw.Data.Sb2006_02
+import CzLaw.Data.Sb2007_02
+import CzLaw.Data.Sb2008_02
 import CzLaw.Data.Sb2009_02
 import CzLaw.Data.Sb2011_01
 import CzLaw.Data.Sb2012_04
@@ -39,69 +42,6 @@ import CzLaw.Data.Sb2025_02
 namespace CzLaw
 
 namespace Faults
-
-/-- 201/1997 Sb., pozn. pod čarou č. 7 Zákon o platu a některých dalších náležitostech státních zástupců.
-„7) § 37 a násl. zákona č. 60/1965 Sb., o prokuratuře, ve znění pozdějších předpisů.“
--> 60/1965 Sb.
-https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_7 -/
-theorem fault_ref_1997_201_6d4bfb2 :
-    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_7")
-      "sb/1965/60" 19940101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/1997 Sb., pozn. pod čarou č. 12 Zákon o platu a některých dalších náležitostech státních zástupců.
-„12) Zákon č. 18/1992 Sb., o civilní službě, ve znění pozdějších předpisů.“
--> 18/1992 Sb.
-https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_12 -/
-theorem fault_ref_1997_201_8c910a8 :
-    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_12")
-      "sb/1992/18" 20050101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/1997 Sb., pozn. pod čarou č. 15 Zákon o platu a některých dalších náležitostech státních zástupců.
-„15) § 20 odst. 1 a § 27a zákona č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění zákona č. 138/1995 Sb. § 29 zákona č. 172/1990 Sb., o vysokých školách.“
--> 29/1984 Sb.
-https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_15 -/
-theorem fault_ref_1997_201_b052034 :
-    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_15")
-      "sb/1984/29" 20050101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/1997 Sb., pozn. pod čarou č. 18 Zákon o platu a některých dalších náležitostech státních zástupců.
-„18) § 16 a 17 zákona č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění zákona č. 40/1994 Sb. § 10a odst. 6 věta první nařízení vlády ČR č. 253/1992 Sb., ve znění pozdějších předpisů.“
--> 253/1992 Sb.
-https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_18 -/
-theorem fault_ref_1997_201_b902c49 :
-    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_18")
-      "sb/1992/253" 20040101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/1997 Sb., pozn. pod čarou č. 14 Zákon o platu a některých dalších náležitostech státních zástupců.
-„14) Např. zákon č. 99/1948 Sb., o národním pojištění, ve znění pozdějších předpisů, zákon č. 58/1964 Sb., o zvýšení péče o těhotné ženy a matky, ve znění pozdějších předpisů, a zákoník práce.“
--> 99/1948 Sb.
-https://e-sbirka.gov.cz/sb/1997/201/2025-10-01#ppc_14 -/
-theorem fault_ref_1997_201_ce9e14c :
-    RepealedAct catalogue a1997_201 (path% "poznamkypodcarou/ppc_14")
-      "sb/1948/99" 19570101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/2002 Sb., pozn. pod čarou č. 15 Zákon o Úřadu pro zastupování státu ve věcech majetkových.
-„15) Zákon č. 36/1967 Sb., o znalcích a tlumočnících.“
--> 36/1967 Sb.
-https://e-sbirka.gov.cz/sb/2002/201/2026-11-01#ppc_15 -/
-theorem fault_ref_2002_201_154f851 :
-    RepealedAct catalogue a2002_201 (path% "poznamkypodcarou/ppc_15")
-      "sb/1967/36" 20210101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 201/2002 Sb., pozn. pod čarou č. 14 Zákon o Úřadu pro zastupování státu ve věcech majetkových.
-„14) Zákon č. 143/1992 Sb., o platu a odměně za pracovní pohotovost v rozpočtových a v některých dalších organizacích a orgánech, ve znění pozdějších předpisů. Nařízení vlády č. 253/1992 Sb., o platových poměrech zaměstnanců orgánů státní správy, některých dalších orgánů a obcí, ve znění pozdějších předpisů.“
--> 143/1992 Sb.
-https://e-sbirka.gov.cz/sb/2002/201/2026-11-01#ppc_14 -/
-theorem fault_ref_2002_201_a07df7e :
-    RepealedAct catalogue a2002_201 (path% "poznamkypodcarou/ppc_14")
-      "sb/1992/143" 20150701 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 201/2012 Sb., § 25 odst. 5 písm. b) Zákon o ochraně ovzduší.
 „b) 2 000 000 Kč, jde-li o přestupek podle odstavce 1 písm. q) nebo y), podle odstavce 2 písm. c) nebo h) nebo podle odstavce 3 písm. g), i) nebo o),“
@@ -1839,6 +1779,69 @@ theorem fault_ref_2015_226_971c550 :
     RepealedAct catalogue a2015_226 (path% "poznamkypodcarou/ppc_10")
       "sb/2001/185" 20210101 :=
   repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 227/2006 Sb., pozn. pod čarou č. 1 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
+„1) § 27 a následující zákona č. 20/1966 Sb., o péči o zdraví lidu, ve znění zákona č. 227/2006 Sb.“
+-> 20/1966 Sb.
+https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_1 -/
+theorem fault_ref_2006_227_0702d82 :
+    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_1")
+      "sb/1966/20" 20120401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 227/2006 Sb., pozn. pod čarou č. 7 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
+„7) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
+-> 101/2000 Sb.
+https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_7 -/
+theorem fault_ref_2006_227_881fdbe :
+    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_7")
+      "sb/2000/101" 20190424 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 227/2006 Sb., pozn. pod čarou č. 6 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
+„6) § 6 odst. 1 písm. c) zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon).“
+-> 455/1991 Sb. par_6/odst_1/pism_c
+https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_6 -/
+theorem fault_ref_2006_227_97abcf7 :
+    MissingProvision a2006_227 (path% "poznamkypodcarou/ppc_6")
+      a1991_455 (path% "§ 6/(1)/c)") :=
+  missingProvision_of_check a1991_455.wellFormed kernel_true
+
+/-- 227/2006 Sb., pozn. pod čarou č. 9 Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů.
+„9) Zákon č. 552/1991 Sb., o státní kontrole, ve znění pozdějších předpisů.“
+-> 552/1991 Sb.
+https://e-sbirka.gov.cz/sb/2006/227/2021-01-01#ppc_9 -/
+theorem fault_ref_2006_227_e77368f :
+    RepealedAct catalogue a2006_227 (path% "poznamkypodcarou/ppc_9")
+      "sb/1991/552" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 228/2005 Sb., pozn. pod čarou č. 2 Zákon o kontrole obchodu s výrobky, jejichž držení se v České republice omezuje z bezpečnostních důvodů, a o změně některých zákonů.
+„2) Například zákon č. 119/2002 Sb., o střelných zbraních a střelivu a o změně zákona č. 156/2000 Sb., o ověřování střelných zbraní, střeliva a pyrotechnických předmětů a o změně zákona č. 288/1995 Sb., o střelných zbraních a střelivu (zákon o střelných zbraních), ve znění zákona č. 13/1998 Sb., a zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, a zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon), ve znění pozdějších předpisů, (zákon o zbraních), ve znění pozdějších předpisů.“
+-> 119/2002 Sb.
+https://e-sbirka.gov.cz/sb/2005/228/2026-01-01#ppc_2 -/
+theorem fault_ref_2005_228_59503ca :
+    RepealedAct catalogue a2005_228 (path% "poznamkypodcarou/ppc_2")
+      "sb/2002/119" 20260101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 228/2005 Sb., pozn. pod čarou č. 12 Zákon o kontrole obchodu s výrobky, jejichž držení se v České republice omezuje z bezpečnostních důvodů, a o změně některých zákonů.
+„12) Zákon č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů.“
+-> 283/1991 Sb.
+https://e-sbirka.gov.cz/sb/2005/228/2026-01-01#ppc_12 -/
+theorem fault_ref_2005_228_59b58ba :
+    RepealedAct catalogue a2005_228 (path% "poznamkypodcarou/ppc_12")
+      "sb/1991/283" 20090101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 228/2008 Sb., Příloha č. 2 Hlava 1 Část 4 Vyhláška o registraci léčivých přípravků.
+„Údaje a dokumenty přikládané k žádostem o registraci podle § 26 odst. 5 písm. i) bod 2. a 3. se předkládají v souladu s níže uvedenými požadavky.“
+-> 378/2007 Sb. par_26/odst_5/pism_i/bod_3
+https://e-sbirka.gov.cz/sb/2008/228/2024-01-01 -/
+theorem fault_ref_2008_228_01c6ce3 :
+    MissingProvision a2008_228 (path% "prilohy/priloha_2/hlava_1/cast_4")
+      a2007_378 (path% "§ 26/(5)/i)/3.") :=
+  missingProvision_of_check a2007_378.wellFormed kernel_true
 
 end Faults
 
