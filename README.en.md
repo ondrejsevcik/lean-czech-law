@@ -102,7 +102,7 @@ without downloading the data.
 |---|---|
 | `CzLaw/` | acts, references, proofs of faults and executable rules in Lean |
 | `results/` | faults and summary figures |
-| `review/` | both readings with reasons and the judged sample |
+| `review/` | both readings with reasons, evidence for the grave findings and the samples |
 | `tools/` | download, checks, generators |
 | `web/` | bilingual website |
 
@@ -111,6 +111,17 @@ without downloading the data.
 The source is the [e-Sbírka open data](https://opendata.eselpoint.gov.cz/datove-sady-esbirka/) published by the Czech Ministry of the Interior. Texts of
 legislation are official works outside copyright under Czech law (§ 3(a) of Act No. 121/2000 Sb.). Consolidated texts in e-Sbírka are informative
 only; the binding text is the one promulgated in the Collection of Laws. This project does not speak for any authority.
+
+## Licence
+
+The code (`CzLaw/`, `tools/`, `web/`) is under the [MIT licence](LICENSE). The findings, explanations and documentation (`results/`, `review/`, `docs/`) are
+under [CC BY 4.0](LICENSE-DATA): share and adapt them, giving credit to “Czech Law in Lean” with a link. The texts of the acts are not ours and are not
+protected by copyright. The fonts in `web/assets/fonts` are under the SIL OFL.
+
+## Found a mistake?
+
+Open an issue and give the ID of the finding. A finding that does not hold will be corrected or dropped. For lawyers willing to measure the precision of the
+double reading there is a blind sample (in Czech), `review/lawyer/posudek.html`; just open it in a browser. Please do not look at `key.json` first.
 
 ## Prior work
 

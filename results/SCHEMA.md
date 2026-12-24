@@ -39,6 +39,7 @@ Order of a full run:
 | `explain_cs`, `explain_en`, `url`, `lean`, `proof` | explanation, link to e-Sbírka, theorem, hints for the Lean generator |
 | `quotes`, `second_reading` | readings only: all quoted places and the reason given by the second reader |
 | `case_law_checked` | readings only: `false` when a claim that case law could settle was made without a case-law search |
+| `evidence`, `grade`, `against`, `fix`, `effect_cs`, `effect_en`, `case_law` | only findings that went through the evidence check (`review/high/`, see `docs/reading-protocol.md`): documents with exact quotes, what kind of proof they are, the strongest counter-argument, a known repair, the practical effect, what the search for case law found |
 
 ### Kinds
 
@@ -59,4 +60,4 @@ Order of a full run:
 ## Severity
 `high`: a reference that leads nowhere inside a rule on offences or penalties. `medium`: the same in other operative text, a
 repealed act or an abolished body in operative text, two provisions with one designation. `low`: footnotes, annexes, notes that only
-name the enabling clause, imprecise citations, numbering and wording. Readings carry the grade given by the readers.
+name the enabling clause, imprecise citations, numbering and wording. Readings carry the grade given by the readers. The evidence check has the last word: only what it left as `high` is published as high.

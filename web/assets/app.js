@@ -51,6 +51,8 @@ function query(o) {
   return s ? '?' + s : '';
 }
 const url = (page, o = {}) => ROOT + S.pages[page] + query(o);
+// Footnotes, annexes and old acts have their own part of the list, so that they do not bury the rest.
+const PARTS = { grave: (s, c) => s === 0 && c === 0, text: (s, c) => c === 0, tidy: (s, c) => c !== 0, all: () => true };
 function go(o, push) {
   history[push ? 'pushState' : 'replaceState'](null, '', location.pathname + query(o));
   syncLang();
@@ -108,11 +110,13 @@ async function faultsPage(main) {
 
   function read() {
     const p = params(), o = { q: p.get('q') || '', act: p.get('act') || '', broken: p.get('broken') || '', sort: p.get('sort') || '', page: Math.max(1, parseInt(p.get('page')) || 1) };
+    // A bare address opens the operative text; an address with any filter means what it says.
+    o.part = Object.hasOwn(PARTS, p.get('part') || '') ? p.get('part') : [...p.keys()].length ? 'all' : 'text';
     for (const k of KEYS) o[k] = (p.get(k) || '').split(',').filter(v => enums[k].includes(v));
     if (!['act', 'recent'].includes(o.sort)) o.sort = '';
     return o;
   }
-  const write = o => ({ q: o.q, family: o.family, basis: o.basis, severity: o.severity, context: o.context, act: o.act, broken: o.broken, sort: o.sort, page: o.page > 1 ? o.page : '' });
+  const write = o => ({ part: o.part, q: o.q, family: o.family, basis: o.basis, severity: o.severity, context: o.context, act: o.act, broken: o.broken, sort: o.sort, page: o.page > 1 ? o.page : '' });
   function set(change, push = true) {
     state = { ...state, page: 1, ...change };
     go(write(state), push);
@@ -162,6 +166,9 @@ async function faultsPage(main) {
     $('.active', filters).textContent = active ? `(${active})` : '';
     $('.reset', main).hidden = !active && !o.q;
 
+    for (const a of main.querySelectorAll('[data-part]')) a.dataset.part === o.part ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+    const inPart = PARTS[o.part], sev = cols.severity, ctx = cols.context;
+
     let hit = null;
     if (o.q) {
       status.textContent = S.searching; list.setAttribute('aria-busy', 'true');
@@ -172,7 +179,7 @@ async function faultsPage(main) {
     const want = KEYS.map(k => o[k].length ? enums[k].map(v => o[k].includes(v)) : null);
     const tally = KEYS.map(k => enums[k].map(() => 0)), codes = KEYS.map(k => cols[k]), found = [];
     for (const i of order(o.sort)) {
-      if (hit && !hit[i]) continue;
+      if (hit && !hit[i] || !inPart(sev.charCodeAt(i) - 48, ctx.charCodeAt(i) - 48)) continue;
       if (actI !== -1 && core.act[i] !== actI || brokeI !== -1 && core.broke[i] !== brokeI) continue;
       let misses = 0, last = -1;
       for (let g = 0; g < 4; g++) if (want[g] && !want[g][codes[g].charCodeAt(i) - 48]) { misses++; last = g; }
@@ -229,6 +236,8 @@ async function faultsPage(main) {
     const b = e.target.closest('[data-clear]');
     if (b) { set({ [b.dataset.clear]: '' }); actInput.focus(); }
     if (e.target.closest('.reset')) { form.q.value = ''; set({ q: '', act: '', broken: '', family: [], basis: [], severity: [], context: [] }); form.q.focus(); }
+    const part = e.target.closest('[data-part]');
+    if (part && plain(e)) { e.preventDefault(); set({ part: part.dataset.part, severity: [], context: [] }); }
     const p = e.target.closest('[data-page]');
     if (p && plain(e)) { e.preventDefault(); set({ page: +p.dataset.page }); status.focus(); status.scrollIntoView(); }
   });
@@ -265,11 +274,17 @@ async function faultPage(main) {
     `<p><a class="button" href="${esc(f.url)}" rel="noopener">${esc(S.source)}</a></p></section>` +
     `<section aria-labelledby="h-e"><h2 id="h-e">${esc(S.d_explain)}</h2><p class="explain">${esc(f.explain[li])}</p>` +
     (f.no_case_law ? `<p class="warn">${esc(S.no_case_law)}</p>` : '') + `</section>` +
+    (f.effect ? `<section aria-labelledby="h-x"><h2 id="h-x">${esc(S.d_effect)}</h2><p>${esc(f.effect[li])}</p></section>` : '') +
+    (f.evidence ? `<section aria-labelledby="h-d"><h2 id="h-d">${esc(S.d_evidence)}</h2><ol class="places">${f.evidence.map(([type, name, href, text, ...shows]) =>
+      `<li><p class="place">${esc(S.evidence[type])}: ${href ? `<a href="${esc(href)}" rel="noopener">${esc(name)}</a>` : esc(name)}</p><blockquote lang="cs"><p>${law(text)}</p></blockquote><p>${esc(shows[li])}</p></li>`).join('')}</ol></section>` +
+      `<section aria-labelledby="h-g"><h2 id="h-g">${esc(S.d_against)}</h2>${LANG === 'en' ? `<p class="small">${esc(S.against_lang)}</p>` : ''}<p lang="cs">${law(f.against)}</p><p>${esc(S.case_law[f.case_law])}</p></section>` : '') +
+    (f.fix ? `<section aria-labelledby="h-o"><h2 id="h-o">${esc(S.d_fix)}</h2><p lang="cs">${esc(f.fix[0])}${f.fix[1] ? ', ' + esc(date(f.fix[1])) : ''}. ${esc(f.fix[2])}</p></section>` : '') +
     // The first quote alone is already marked in the text above; several places are worth seeing side by side.
     ((f.quotes || []).length > 1 ? `<section aria-labelledby="h-c"><h2 id="h-c">${esc(S.d_quotes)}</h2><ol class="places" lang="cs">${f.quotes.map(quotedPlace).join('')}</ol></section>` : '') +
     (f.second ? `<section aria-labelledby="h-s"><h2 id="h-s">${esc(S.d_second)}</h2>${LANG !== f.second_lang && LANG === 'en' ? `<p class="small">${esc(S.second_lang)}</p>` : ''}<p lang="${f.second_lang}">${law(f.second)}</p></section>` : '') +
     `<section aria-labelledby="h-b"><h2 id="h-b">${esc(S.d_basis)}</h2><p>${basisMark(f.basis)}</p><p>${esc(S.basis_long[f.basis])}</p></section>` +
-    `<section aria-labelledby="h-f" class="facts"><h2 id="h-f">${esc(S.d_facts)}</h2><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;
+    `<section aria-labelledby="h-f" class="facts"><h2 id="h-f">${esc(S.d_facts)}</h2><dl>${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>` +
+    (html.dataset.repo ? `<p class="report"><a href="${esc(`${html.dataset.repo}/issues/new?template=nalez.yml&title=${encodeURIComponent(`${f.act[1]}, ${f.label}`)}&nalez=${encodeURIComponent(id)}`)}" rel="noopener">${esc(S.report)}</a></p>` : '');
   body.addEventListener('click', async e => {
     const b = e.target.closest('[data-copy]');
     if (!b) return;

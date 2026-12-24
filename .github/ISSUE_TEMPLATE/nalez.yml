@@ -1,0 +1,19 @@
+name: Nález je špatně / A finding is wrong
+description: Nahlaste nález, který neplatí nebo je špatně vysvětlený. / Report a finding that is untrue or badly explained.
+body:
+  - type: input
+    id: nalez
+    attributes:
+      label: Označení nálezu / Finding ID
+      description: "Je na stránce nálezu dole. / At the bottom of the finding's page."
+      placeholder: rea-1997-48-36c9692
+    validations: {required: true}
+  - type: textarea
+    id: duvod
+    attributes:
+      label: Co je špatně / What is wrong
+      description: "Pomůže odkaz na ustanovení, rozsudek nebo důvodovou zprávu. / A link to a provision, judgment or explanatory report helps."
+    validations: {required: true}
+  - type: markdown
+    attributes:
+      value: "Nepište sem osobní údaje. Hlášení je veřejné a nejde o právní poradnu. / Please do not include personal data. Reports are public, and this is not legal advice."

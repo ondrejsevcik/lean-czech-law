@@ -105,6 +105,17 @@ Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je nem
 | Datum, které neexistuje | 0 | 1 |
 <!-- numbers:end -->
 
+## Doklady k závažným nálezům
+
+Souhlas dvou modelů není důkaz. Nálezy, které měly mít vysokou závažnost, proto prošly ještě jednou kontrolou, která nechtěla názor, ale doklady: novelizační bod,
+který chybu způsobil, důvodovou zprávu, směrnici, rozsudek. Každou citaci z předpisů ověřil program znak po znaku. Ke každému nálezu je sepsáno i to, co mluví proti němu.
+
+<!-- evidence:begin -->
+<!-- evidence:end -->
+
+Kontrola našla i chyby v našem programu. Data e-Sbírky například zařazují § 42b zákona č. 13/1997 Sb. pod § 41b, program ho proto pokládal za chybějící, a covidový zákon
+č. 94/2021 Sb. odkazuje na svá prošlá ustanovení záměrně. Obě příčiny jsme opravili v celém seznamu. Ani tuto kontrolu nedělal právník. Protokoly jsou v `review/high/`.
+
 ## Co neumíme
 
 - Kolik chyb nám uniklo, nevíme.

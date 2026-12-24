@@ -23,11 +23,12 @@ LANGS = ("cs", "en")
 
 class Site:
     def __init__(self, fig, base_url):
-        self.f, self.base = fig, base_url and base_url.rstrip("/") + "/"
+        self.f, self.base, self.repo = fig, base_url and base_url.rstrip("/") + "/", None
 
     # -- helpers bound to a language --
     def at(self, lang):
         s = Site(self.f, self.base)
+        s.repo = self.repo
         s.lang, s.li = lang, LANGS.index(lang)
         return s
 
@@ -61,7 +62,7 @@ class Site:
                        "The acts, faults and figures on this page are made up and serve development only."))
         links = "".join(f'<link rel="alternate" hreflang="{l}" href="{addr(p)}">' for l, p in others.items())
         doc = f"""<!DOCTYPE html>
-<html lang="{self.lang}" data-root="{self.root}" data-version="{self.f['version']}">
+<html lang="{self.lang}" data-root="{self.root}" data-version="{self.f['version']}"{f' data-repo="{esc(self.repo)}"' if self.repo else ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -93,6 +94,7 @@ class Site:
            'Consolidated texts in e-Sbírka are informative only; the binding wording is the one promulgated in the Collection of Laws. This site is not legal advice and does not speak for any authority.')}</p>
 <p>{self.t(f'Stav předpisů k {date(self.f["snapshot"], "cs")}. Zdroj: otevřená data e-Sbírky, Ministerstvo vnitra.',
            f'Law as of {date(self.f["snapshot"], "en")}. Source: e-Sbírka open data, Ministry of the Interior of the Czech Republic.')}</p>
+{f"""<p><a href="{esc(self.repo)}" rel="noopener">{self.t('Zdrojový kód a data', 'Source code and data')}</a> (MIT, CC BY 4.0)</p>""" if self.repo else ''}
 <p><button type="button" id="theme" hidden></button></p>
 </div></footer>
 </body>
@@ -175,9 +177,9 @@ def home(s):
     ledger = [
         (0, s.in_force, s.t("účinných předpisů", "acts in force"), s.href("acts")),
         (0, s.references, s.t("zkontrolovaných odkazů", "references checked"), s.href("method")),
-        (0, n_op, s.t(plural(n_op, C.PLURALS["fault"][0]) + " ve vlastním textu předpisů", "faults in operative text"), s.href("faults", context="operative")),
-        (1, high, s.t("z toho s vysokou závažností", "of them of high severity"), s.href("faults", context="operative", severity="high")),
-        (0, f["faults"], s.t("nálezů celkem, i s přílohami a poznámkami pod čarou", "faults in all, with annexes and footnotes"), s.href("faults")),
+        (0, n_op, s.t(plural(n_op, C.PLURALS["fault"][0]) + " ve vlastním textu předpisů", "faults in operative text"), s.href("faults", part="text")),
+        (1, high, s.t("z toho závažných, doložených dokumenty", "of them grave, backed by documents"), s.href("faults", part="grave")),
+        (0, f["faults"] - n_op, s.t("drobností v poznámkách, přílohách a starých předpisech", "minor points in footnotes, annexes and old acts"), s.href("faults", part="tidy")),
     ]
     rows = "".join(f'<div{" class=sub" if sub else ""}><dt><a href="{h}">{esc(l)}</a></dt><dd>{s.n(v)}</dd></div>' for sub, v, l, h in ledger)
 
@@ -200,10 +202,11 @@ def home(s):
 <h1 class="vh">{C.SITE[s.li]}</h1>
 <p class="lead">{s.t('V českých zákonech a vyhláškách hledáme chyby: odkazy, které nikam nevedou, pravidla, která si odporují, a pokuty, u kterých zákon zapomněl na částku.',
   'We look for faults in Czech statutes and decrees: references that lead nowhere, rules that contradict each other, and offences for which the act forgot to set the fine.')}</p>
-<div class="ledger"><dl>{rows}</dl><p class="small">{s.t(f'Stav k {date(f["snapshot"])}. Většina nálezů jsou zastaralé odkazy v poznámkách pod čarou, které nejsou závazné.' if f['counts']['context'].get('footnote', 0) * 2 > f['faults'] else f'Stav k {date(f["snapshot"])}.', f'As of {date(f["snapshot"], "en")}.' + (' Most faults are outdated references in footnotes, which are not binding.' if f['counts']['context'].get('footnote', 0) * 2 > f['faults'] else ''))}</p></div>
+<div class="ledger"><dl>{rows}</dl><p class="small">{s.t(f'Stav k {date(f["snapshot"])}. Poznámky pod čarou nejsou závazné, proto je počítáme zvlášť.', f'As of {date(f["snapshot"], "en")}. Footnotes are not binding, so we count them separately.')}</p></div>
 </div>
 
-<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of grave faults')}</h2><p><a href="{s.href('faults')}">{s.t('Prohlédnout všechny nálezy', 'Browse all faults')}</a></p></div>
+<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of grave faults')}</h2><p><a href="{s.href('faults', part='grave')}">{s.t(f'Všechny závažné ({s.n(high)})', f'All grave faults ({s.n(high)})')}</a></p></div>
+<p class="intro">{s.t('Závažný je pro nás nález, který může změnit, kdo a kolik zaplatí nebo co je dovoleno. U každého jsme dohledali doklady a sepsali i to, co mluví proti. Právník je zatím neposoudil.', 'We call a fault grave if it can change who pays, how much, or what is allowed. For each one we looked up the documents and wrote down the case against it too. No lawyer has assessed them yet.')}</p>
 {'' if s.li == 0 else '<p class="small">Quotations are in the Czech original. The problem is marked in red; the explanation follows in English.</p>'}
 <ol class="faults">{''.join(s.fault_item(r) for r in f['featured'][s.lang])}</ol></section>
 {reading}
@@ -245,8 +248,12 @@ def faults(s):
     nd = len(s.f["doubtful"][s.lang])
     doubt = f"""<p class="intro">{s.t('Místa, u kterých si ani druhý čtenář nebyl jistý, mezi nálezy nejsou.', 'Places where even the second reader was not sure are not among the faults.')} <a href="{s.href('doubtful')}">{s.t('Sporná místa', 'Doubtful places')} ({s.n(nd)})</a></p>
 """ if nd else ""
+    op = sum(s.f["operative"]["family"].values())
+    sizes = dict(grave=s.f["counts"]["severity"].get("high", 0), text=op, tidy=s.f["faults"] - op, all=s.f["faults"])
+    parts = "".join(f'<li><a href="{s.href("faults", part=k)}" data-part="{k}">{s.t(*v)} <span class="n">{s.n(sizes[k])}</span></a></li>' for k, v in C.PARTS.items())
     body = f"""
 <h1>{s.t('Nálezy', 'Faults')}</h1>
+<nav class="parts" aria-label="{s.t('Části seznamu', 'Parts of the list')}"><ul>{parts}</ul></nav>
 {doubt}<form class="search-form" role="search" action="">
 <div class="search"><label for="q">{s.t('Hledat v nálezech', 'Search the faults')}</label>
 <div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{s.t('slovo, § nebo číslo předpisu', 'Czech word, § or act number')}"><button>{s.t('Hledat', 'Search')}</button></div></div>
@@ -476,6 +483,14 @@ def method(s):
 <p>{T('Novely a zákony o státním rozpočtu nečteme.', 'We do not read amending acts and state budget acts.')} {T('Co druhý čtenář nepotvrdil ani nevyvrátil, je mezi', 'What the second reader neither confirmed nor refuted is listed among the')} <a href="{s.href('doubtful')}">{T('spornými místy', 'doubtful places')}</a> ({s.n(nd)}). {T('Kde podnět závisí na judikatuře a ta nebyla prohledána, je to u nálezu napsáno.', 'Where a claim depends on case law that was not searched, the fault says so.')}
 <a href="{s.href('acts', read=1)}">{T('Seznam přečtených zákonů', 'List of the statutes read')}</a></p>"""
 
+    evidence_html, e = "", sm.get("evidence")
+    if e:
+        ed = [(T("Zkontrolované nálezy", "Findings checked"), e["checked"]), (T("Obstály s vysokou závažností", "Stand with high severity"), e["stands_high"]),
+              (T("Obstály s nižší závažností", "Stand with lower severity"), e["lowered"]), (T("Přesunuté mezi sporná místa", "Moved to the doubtful places"), e["doubtful"]), (T("Vyřazené", "Withdrawn"), e["withdrawn"])]
+        evidence_html = f"""<p>{T('Souhlas dvou modelů není důkaz. Nálezy, které měly mít vysokou závažnost, proto prošly ještě kontrolou, která nechtěla názor, ale doklady: novelizační bod, který chybu způsobil, důvodovou zprávu, směrnici nebo rozsudek. U každého nálezu je i to, co mluví proti němu. Ani tuto kontrolu nedělal právník.',
+          'Two models agreeing is not proof. Findings meant to have high severity therefore went through a check that asked for documents, not opinions: the amending point that caused the fault, the explanatory report, the directive or a judgment. Each finding also states the case against it. This check was not done by a lawyer either.')}</p>
+<dl class="lines">{''.join(f'<div><dt>{k}</dt><dd>{s.n(v)}</dd></div>' for k, v in ed)}</dl>"""
+
     secs = [
         ("data", T("Odkud jsou data", "Where the data comes from"), f"""<p>{T(f'Pracujeme s otevřenými daty e-Sbírky, která zveřejňuje Ministerstvo vnitra. Bereme znění účinná k {date(f["snapshot"])}: {s.count(s.in_force, "act")} a {s.count(s.provisions, "provision")}.',
             f'We use the e-Sbírka open data published by the Ministry of the Interior. We take the wording in force on {date(f["snapshot"], "en")}: {s.count(s.in_force, "act")} and {s.count(s.provisions, "provision")}.')}</p>
@@ -495,6 +510,7 @@ def method(s):
         ("zamer", T("Záměrné odkazy na staré právo", "Deliberate references to old law"), f"""<p>{T('Odkaz na zrušené ustanovení nemusí být chyba. Přechodná ustanovení, novely a obraty jako „ve znění účinném do“ míří na starší právo záměrně. Takové odkazy rozlišujeme a počítáme zvlášť, nezamlčujeme je.',
             'A reference to a repealed provision need not be a mistake. Transitional provisions, amending acts and phrases such as “as in force until” point to older law on purpose. We classify and count these separately and do not leave them out silently.')}</p>{delib_html}"""),
         ("presnost", T("Přesnost", "Precision"), precision),
+        *([("doklady", T("Doklady k závažným nálezům", "Evidence for the grave findings"), evidence_html)] if evidence_html else []),
         ("lean", T("Ověření v Leanu", "Verification in Lean"), f"""<p>{T('Důkazy ověřuje jádro Leanu 4 bez dalších knihoven. Nepoužíváme vlastní axiomy ani zkratky, které by jádro obcházely.', 'The proofs are checked by the Lean 4 kernel without further libraries. We use no custom axioms and no shortcuts that bypass the kernel.')}</p>{build}"""),
         ("meze", T("Meze", "Limits"), f"""<ul>
 <li>{T('Úplná znění v e-Sbírce jsou informativní. Chyba může být v nich, a ne v zákoně.', 'Consolidated texts in e-Sbírka are informative. The mistake may be in them and not in the act.')}</li>
@@ -517,14 +533,22 @@ def strings(li):
     pick = lambda d: {k: typo(v[li], lang) for k, v in d.items()}  # noqa: E731
     return dict(pick(C.STRINGS), site=C.SITE[li], pages={k: v[li] for k, v in C.PAGES.items()}, months=MONTHS_EN,
                 family=pick(C.FAMILY), basis=pick(C.BASIS), basis_long=pick(C.BASIS_LONG), severity=pick(C.SEVERITY),
-                severity_full=pick(C.SEVERITY_FULL), context=pick(C.CONTEXT), status=pick(C.STATUS),
+                severity_full=pick(C.SEVERITY_FULL), evidence=pick(C.EVIDENCE), case_law=pick(C.CASE_LAW), context=pick(C.CONTEXT), status=pick(C.STATUS),
                 plurals={k: v[li] for k, v in C.PLURALS.items()})
+
+
+def origin():
+    """https address of the GitHub repository this copy was cloned from or is pushed to, if any."""
+    r = subprocess.run(["git", "-C", WEB, "remote", "get-url", "origin"], capture_output=True, text=True)
+    m = re.match(r"(?:https://(?:[^@/]*@)?|git@|ssh://git@)github\.com[:/]([\w.-]+/[\w.-]+?)(?:\.git)?/?$", r.stdout.strip())
+    return f"https://github.com/{m[1]}" if m else None
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixtures", action="store_true")
     ap.add_argument("--base-url")
+    ap.add_argument("--repo-url", help="address of the public repository; default: git remote origin. Without it there are no links for reporting mistakes")
     ap.add_argument("--serve", type=int, metavar="PORT")
     ap.add_argument("--pages-only", action="store_true", help="reuse the data from the last build")
     a = ap.parse_args()
@@ -546,6 +570,7 @@ def main():
             "window.S = " + json.dumps(strings(li), ensure_ascii=False) + ";\n", encoding="utf-8")
     fig["assets"] = hashlib.sha256(b"".join(p.read_bytes() for p in sorted((out / "assets").glob("*.*")))).hexdigest()[:10]
 
+    repo = a.repo_url or origin()
     n = 0
     mods = (fig["rules"] or {}).get("modules", [])
     if len({slug(m) for m in mods}) != len(mods):
@@ -554,7 +579,9 @@ def main():
         jobs = [(k, fn, ()) for k, fn in dict(home=home, faults=faults, fault=fault, acts=acts, act=act, rules=rules, method=method, doubtful=doubtful).items()]
         jobs += [("rules", rule_module, (m,)) for m in mods]
         for key, fn, args in jobs:
-            s = Site(fig, a.base_url).at(lang)
+            site = Site(fig, a.base_url)
+            site.repo = repo
+            s = site.at(lang)
             s.root = "../" * (C.PAGES[key][s.li].count("/") + len(args))
             path, doc = fn(s, *args)
             target = out / path / "index.html"

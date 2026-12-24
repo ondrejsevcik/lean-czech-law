@@ -100,7 +100,7 @@ i bez stahování dat.
 |---|---|
 | `CzLaw/` | předpisy, odkazy, důkazy nálezů a spustitelná pravidla v Leanu |
 | `results/` | nálezy a souhrnná čísla |
-| `review/` | obě čtení s důvody a posouzený vzorek |
+| `review/` | obě čtení s důvody, doklady k závažným nálezům a vzorky k posouzení |
 | `tools/` | stažení dat, kontroly, generování |
 | `web/` | dvojjazyčný web |
 
@@ -109,6 +109,17 @@ i bez stahování dat.
 Zdrojem jsou [otevřená data e-Sbírky](https://opendata.eselpoint.gov.cz/datove-sady-esbirka/), která zveřejňuje Ministerstvo vnitra. Texty právních
 předpisů jsou úřední díla, na která se autorské právo nevztahuje (§ 3 písm. a) zákona č. 121/2000 Sb.). Úplná znění v e-Sbírce jsou jen informativní,
 závazný je text vyhlášený ve Sbírce zákonů. Tento projekt nemluví za žádný úřad.
+
+## Licence
+
+Kód (`CzLaw/`, `tools/`, `web/`) je pod licencí [MIT](LICENSE). Nálezy, vysvětlení a dokumentace (`results/`, `review/`, `docs/`) jsou pod licencí
+[CC BY 4.0](LICENSE-DATA): můžete je šířit i upravovat, když uvedete „České právo v Leanu“ a odkaz. Texty zákonů nám nepatří a autorské právo se na ně
+nevztahuje. Písma ve `web/assets/fonts` mají licenci SIL OFL.
+
+## Našli jste chybu?
+
+Založte hlášení (Issue) a uveďte označení nálezu. Nález, který neobstojí, opravíme nebo vyřadíme. Právníkům, kteří by chtěli změřit přesnost
+nálezů z dvojího čtení, je určený slepý vzorek `review/lawyer/posudek.html`; stačí ho otevřít v prohlížeči. Do souboru `key.json` se před posouzením nedívejte.
 
 ## Na koho navazujeme
 

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Posouzení nálezů v českých zákonech</title>
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1b1b1b,#ececec);--bg:light-dark(#fff,#161616);--soft:light-dark(#f3f2ee,#242424);--line:light-dark(#c9c6bd,#4a4a4a);--accent:light-dark(#0b4f8a,#8cc3f2)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 7rem}h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.15rem;margin:0 0 .1rem}a{color:var(--accent)}
+article{border-top:2px solid var(--ink);padding:1.2rem 0 1.6rem;scroll-margin-top:1rem}.act{margin:0 0 .8rem;font-size:.92rem}
+blockquote{margin:.5rem 0;padding:.7rem .9rem;background:var(--soft);font-family:Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}blockquote b{display:block;font:600 .82rem system-ui}
+fieldset{border:0;padding:0;margin:1rem 0 .6rem}legend{font-weight:600;padding:0}label.o{display:block;padding:.4rem 0;min-height:2.6rem}input[type=radio]{width:1.15rem;height:1.15rem;vertical-align:-.15rem;margin-right:.5rem}
+textarea,input[type=text]{width:100%;font:inherit;padding:.5rem;background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+footer{position:fixed;inset:auto 0 0;background:var(--soft);border-top:1px solid var(--line);padding:.7rem 1rem;display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap}
+button{font:600 1rem system-ui;padding:.6rem 1rem;min-height:2.75rem;background:var(--ink);color:var(--bg);border:0;cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style></head><body><main>
+<h1>Posouzení nálezů v českých zákonech</h1>
+<p>Umělá inteligence četla účinné zákony a hledala v nich chyby: odkazy na nesprávné místo, rozpory, mezery, vadné věty. Potřebujeme vědět, jak často má pravdu. U každé položky proto posuďte jediné: <strong>platí to, co se tu tvrdí, a je to skutečná vada textu?</strong></p>
+<ul>
+<li><strong>Správně:</strong> tvrzení je pravdivé a pečlivý právník by v textu vadu viděl, i když ji výklad překlene nebo je drobná.</li>
+<li><strong>Nesprávně:</strong> tvrzení neplatí, věc řeší jiné ustanovení nebo ustálený výklad, anebo o vadu nejde.</li>
+<li><strong>Nelze rozhodnout:</strong> závisí na sporném výkladu nebo na zdroji, který nemáte.</li>
+</ul>
+<p>Mezi položkami jsou schválně i tvrzení, která jsme sami už vyřadili. Nejsou označená; posuzujte prosím každou zvlášť a přímo podle zákona. Rozhodné je znění účinné k 23. prosinci 2026.</p>
+<p>Položky jsou rozdělené do bloků. Každý dokončený blok má sám o sobě vypovídací hodnotu, nemusíte tedy udělat všechny. Odpovědi se ukládají jen ve vašem prohlížeči a nikam se neodesílají. Nakonec je uložte tlačítkem dole a soubor pošlete zpět.</p>
+<p><label>Vaše kvalifikace, bez jména (například „advokát, správní právo“)<br><input type="text" id="q" autocomplete="off"></label></p>
+<div id="list"></div></main>
+<footer><span id="state" role="status"></span><button id="next" type="button">Další bez odpovědi</button><button id="save" type="button">Uložit odpovědi do souboru</button></footer>
+<script>
+const D = /*DATA*/null, KEY = 'posudek-' + D.seed, box = document.getElementById('list'), $ = id => document.getElementById(id);
+let A = {}; try { A = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+A.a ??= {};
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(A)); } catch {} count(); };
+function count() {
+  const open = D.items.filter(i => !A.a[i.n]?.verdict), blocks = new Set(open.map(i => i.block));
+  $('state').textContent = `Hotovo ${D.items.length - open.length} z ${D.items.length}, celých bloků ${D.blocks - blocks.size} z ${D.blocks}`;
+  return open;
+}
+let block = 0;
+for (const i of D.items) {
+  if (i.block !== block) box.append(el('h1', `Blok ${block = i.block}`));
+  const s = el('article'); s.id = 'n' + i.n;
+  s.append(el('h2', `${i.n}. ${i.label}`));
+  const p = el('p', '', 'act'), a = el('a', i.act); a.href = i.url; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ' ' + i.title); s.append(p);
+  for (const [act, text] of i.places) { const q = el('blockquote'); q.append(el('b', act), text); s.append(q); }
+  s.append(el('p', i.explain));
+  const f = el('fieldset'); f.append(el('legend', 'Posouzení'));
+  for (const [v, t] of [['correct', 'Správně'], ['wrong', 'Nesprávně'], ['unclear', 'Nelze rozhodnout']]) {
+    const l = el('label', '', 'o'), r = el('input'); r.type = 'radio'; r.name = 'v' + i.n; r.checked = A.a[i.n]?.verdict === v;
+    r.onchange = () => { A.a[i.n] = { ...A.a[i.n], verdict: v }; keep(); }; l.append(r, t); f.append(l);
+  }
+  s.append(f);
+  const l = el('label', 'Důvod nebo poznámka (nepovinné)'), t = el('textarea'); t.rows = 2; t.value = A.a[i.n]?.note || '';
+  t.oninput = () => { A.a[i.n] = { ...A.a[i.n], note: t.value }; keep(); }; l.append(el('br'), t); s.append(l); box.append(s);
+}
+$('q').value = A.q || ''; $('q').oninput = e => { A.q = e.target.value; keep(); };
+$('next').onclick = () => { const i = count()[0]; if (i) { const s = $('n' + i.n); s.scrollIntoView(); s.querySelector('input').focus({ preventScroll: true }); } };
+$('save').onclick = () => {
+  const out = { seed: D.seed, qualification: A.q || '', answers: Object.entries(A.a).map(([n, x]) => ({ n: +n, verdict: x.verdict || '', note: x.note || '' })) };
+  const a = el('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = 'posudek-odpovedi.json'; a.click();
+};
+count();
+</script></body></html>

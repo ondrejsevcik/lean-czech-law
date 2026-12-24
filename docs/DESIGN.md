@@ -6,11 +6,11 @@ mirror (`README.en.md`). Code, identifiers, commit messages and this file are in
 ## Goal
 All acts of the Czech Sbírka zákonů in force on the snapshot date, as Lean 4 data; every reference
 checked; faults traced to the amendment that caused them; logic faults found by reading and confirmed
-by an independent second reading; executable rules for selected codes; Czech/English static website.
+by a separate second reading; executable rules for selected codes; Czech/English static website.
 
 ## Honesty rules (binding)
 1. Each finding has `basis`: `proved` (Lean kernel theorem from the data), `mechanical` (program check),
-   `reading` (AI reading, confirmed by a second independent reader). Never upgrade a basis.
+   `reading` (AI reading, confirmed by a second, separate reader). Never upgrade a basis.
 2. A proof shows that a finding follows from e-Sbírka data, not that the legislator erred. Say so publicly.
 3. Every finding quotes the source words verbatim and carries a link to e-Sbírka.
 4. Deliberate references to old law (transitional provisions, amending points, "ve znění účinném do",
@@ -87,7 +87,7 @@ annex)`, severity` (high | medium | low)`, explain_cs, explain_en, lean, url`.
 Families: `reference`, `numbering`, `wording`, `logic`, `outdated`.
 
 ## Engineering
-- Machine: 10 cores, 32 GB RAM, shared by several agents. Keep peak memory below ~12 GB per job and leave cores free.
+- Memory: keep the peak below ~12 GB per job and leave some cores free.
 - Make scripts fast: use parallel workers. Checks and tests should take about a minute at most. Run independent parts in parallel.
 - Lean toolchain: `leanprover/lean4:v4.35.0`, core only, no Mathlib. Shard generated files; no exponential elaboration.
 - Tests: `python3 -m unittest discover tools/tests`.

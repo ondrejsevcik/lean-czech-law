@@ -61,7 +61,7 @@ When a reference fault is already in `results/faults.jsonl`, do not record it ag
    amendment that broke them.
 6. No "never" or "no rule exists" unless searched for. State consequences no more strongly than the text supports.
 7. `wording` only if the sentence is ungrammatical or misleads; anything obvious from context is `low`.
-8. Work in your OWN new folder `<scratchpad>/reader-b<N>/`; never write to the shared scratchpad root.
+8. Keep temporary files in your own new folder outside the repository.
 
 ## Standing brief for a first reader of batch N
 Follow this file and the honesty rules in `docs/DESIGN.md`. Start no subagents. Read batch N completely and in order. Validate with
@@ -74,8 +74,8 @@ in those batches. Assume each candidate is wrong and try to refute it from the l
 a careful Czech lawyer would shrug off. Set `duplicate_of` when the fault is already in `results/faults.jsonl`. Correct severity and any inaccurate
 or awkward Czech or English. Validate, commit only your own files. Report in at most 8 lines: confirmed / doubtful / rejected, patterns of failure.
 
-## Web search is exhausted (from batch 32 on)
-The session's shared search quota is used up. Do not call WebSearch. A direct page fetch of an official source (psp.cz, eur-lex.europa.eu,
+## Readings without web search (from batch 32 on)
+No web search was available for these batches. A direct page fetch of an official source (psp.cz, eur-lex.europa.eu,
 nalus.usoud.cz, ministry sites) is allowed when it decides the matter. For every `high`, `contradiction` or `gap` without a case-law search, set
 `case_law_checked: false` (first and second reader alike); the published finding says so. Second readers judge such claims more strictly:
 if case law could plausibly settle the point, the verdict is `doubtful`.

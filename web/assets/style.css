@@ -259,3 +259,11 @@ blockquote.big{font-size:clamp(1.25rem,1.1rem + .7vw,1.6rem);line-height:1.55;ma
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media print{header.site nav,.lang,footer button,.filters,.search,.pager{display:none}}
+
+/* parts of the list of faults, and the link for corrections */
+.parts ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;margin:1rem 0 1.25rem;padding:0;list-style:none;border-bottom:1px solid var(--rule)}
+.parts a{display:block;padding:.65rem 0;text-decoration-color:transparent;border-bottom:3px solid transparent}
+.parts a:hover{text-decoration-color:currentColor}
+.parts a[aria-current]{font-weight:600;border-color:var(--ink)}
+.parts .n{font-variant-numeric:tabular-nums;font-weight:400}
+.report{margin-top:2.5rem}

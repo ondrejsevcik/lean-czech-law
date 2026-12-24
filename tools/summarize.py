@@ -47,6 +47,28 @@ def featured(faults):
     return out
 
 
+def evidence():
+    """What became of the findings that went through the evidence check (review/high)."""
+    folder, rows = os.path.join(ROOT, "review/high"), []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".jsonl"):
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                rows += [json.loads(x) for x in fh if x.strip()]
+    if not rows:
+        return None
+    n = collections.Counter(r["verdict"] if r["verdict"] != "stands" else "stands_high" if r["severity"] == "high" else "lowered" for r in rows)
+    return dict(checked=len(rows), **{k: n[k] for k in ("stands_high", "lowered", "doubtful", "withdrawn")},
+                document=sum(r["verdict"] == "stands" and r["severity"] == "high" and r["grade"] == "document" for r in rows))
+
+
+def evidence_lines(e, lang):
+    names = (("checked", "Zkontrolované nálezy", "Findings checked"), ("stands_high", "Obstály s vysokou závažností", "Stand with high severity"),
+             ("document", "z toho doložené jiným dokumentem než samotným ustanovením", "of these shown by a document other than the provision itself"),
+             ("lowered", "Obstály, ale závažnost jsme snížili", "Stand, but with lower severity"), ("doubtful", "Přesunuté mezi sporná místa", "Moved to the doubtful places"),
+             ("withdrawn", "Vyřazené", "Withdrawn"))
+    return "\n".join(["| | |", "|---|---|", *(f"| {cs if lang == 'cs' else en} | {e[k]} |" for k, cs, en in names)]) if e else ""
+
+
 def table(summary, lang):
     """The generated block of docs/methodology.*.md."""
     cs = lang == "cs"
@@ -82,8 +104,11 @@ def fill(summary):
             text = fh.read()
         a, b = "<!-- numbers:begin -->\n", "<!-- numbers:end -->"
         i, j = text.index(a) + len(a), text.index(b)
+        text = text[:i] + table(summary, lang) + "\n" + text[j:]
+        a, b = "<!-- evidence:begin -->\n", "<!-- evidence:end -->"
+        i, j = text.index(a) + len(a), text.index(b)
         with open(path, "w", encoding="utf-8") as fh:
-            fh.write(text[:i] + table(summary, lang) + "\n" + text[j:])
+            fh.write(text[:i] + evidence_lines(summary["evidence"], lang) + "\n" + text[j:])
 
 
 def main():
@@ -108,7 +133,7 @@ def main():
         faults=dict(total=len(faults), by_family=count("family"), by_basis=count("basis"), by_severity=count("severity"), by_context=count("context"), by_kind=count("kind"),
                     core=dict(total=len(core), acts=len({f["act"] for f in core}), by_family=count("family", core), by_kind=count("kind", core), by_severity=count("severity", core)),
                     acts=len({f["act"] for f in faults}), with_known_cause=sum(bool(f["broken_by"]) for f in faults), read_from_text=sum(f.get("read_from") == "text" for f in faults)),
-        readings=reads, doubtful=len(load("doubtful.jsonl", [])),
+        evidence=evidence(), readings=reads, doubtful=len(load("doubtful.jsonl", [])),
         kinds={k: dict(cs=v[0], en=v[1]) for k, v in explain.KINDS.items() if any(f["kind"] == k for f in faults)},
         featured=featured(faults),
         gaps=[

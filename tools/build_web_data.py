@@ -452,6 +452,14 @@ def main():
     places = Places(corpus, index)
     for f in faults + doubtful:
         f["_quotes"] = [places(q, taken) for q in f.get("quotes") or []]
+
+    def evidence(e):
+        if e.get("path"):
+            _, cit, where, href, _ = places(dict(act=e["act"], path=e["path"], text=""), taken)
+            name = ", ".join(x for x in (cit, where) if x)
+        else:
+            href, name = e["source"], re.sub(r"^https://(?:www\.)?([^/]+).*", r"\1", e["source"])
+        return [e["type"], name, href, e["quote"], typo(e["shows_cs"]), typo(e["shows_en"], "en")]
     for i, f in enumerate(faults):
         shards[fnv(f["id"]) % nd][f["id"]] = dict(
             {k: f.get(k) for k in ("family", "basis", "severity", "context", "status", "path", "lean", "url", "broken_on")},
@@ -460,6 +468,9 @@ def main():
             tact=[f["_tact"]["key"], typo(f["_tact"]["citation"]), typo(f["_tact"]["title"]),
                   int(f["_tact"]["key"] in taken)] if f["_tact"] else None,
             broke=[f["_broke"]["key"], typo(f["_broke"]["citation"]), typo(f["_broke"]["title"])] if f["_broke"] else None,
+            **(dict(effect=[typo(f["effect_cs"]), typo(f["effect_en"], "en")], against=f["against"], case_law=f["case_law"],
+                    fix=f["fix"] and [typo(str(f["fix"]["act"])), f["fix"]["from"], f["fix"]["note"]],
+                    evidence=[evidence(e) for e in f["evidence"]]) if f.get("evidence") else {}),
             **(dict(quotes=f["_quotes"], second=f.get("second_reading"), second_lang=reader_lang(f.get("second_reading")),
                     no_case_law=f.get("case_law_checked") is False) if f["basis"] == "reading" else {}))
     for h, shard in shards.items():
@@ -495,6 +506,7 @@ def main():
         faults=len(faults), acts=len(in_force), provisions=sum(x["provs"] for x in in_force),
         references=sum(x["refs"] for x in in_force), acts_with_faults=len(with_faults), highlighted=sum(bool(f["_span"]) for f in faults),
         precision=precision, precision_rows=precision_rows(precision), build=build, rules=rules, meta=meta,
+        grave={"cs": [row(f, 0, "cs") for f in faults if f["severity"] == "high"], "en": [row(f, 1, "en") for f in faults if f["severity"] == "high"]},
         featured={"cs": [row(f, 0, "cs") for f in featured], "en": [row(f, 1, "en") for f in featured]},
         rule_rows={"cs": {i: row(by_id[i], 0, "cs") for i in linked}, "en": {i: row(by_id[i], 1, "en") for i in linked}},
         detail_shards=nd, act_shards=ACT_SHARDS)

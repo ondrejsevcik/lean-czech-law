@@ -241,6 +241,37 @@ def reading_record(law, c, v):
                 quotes=quotes, second_reading=public_note(v.get("reason")), case_law_checked=False if unsearched else None)
 
 
+# ---------------------------------------------------------------- evidence check of the high findings
+
+def apply_evidence(faults, doubtful, folder=None):
+    """Take over review/high/*.jsonl: final severity, explanation, effect and documents; move doubtful ones, drop withdrawn ones."""
+    folder = folder or os.path.join(ROOT, "review/high")
+    checks = {}
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if name.endswith(".jsonl"):
+            with open(os.path.join(folder, name), encoding="utf-8") as fh:
+                checks.update((r["id"], r) for r in map(json.loads, filter(str.strip, fh)))
+    keep, moved, stats = [], [], collections.Counter()
+    for f in faults:
+        c = checks.pop(f["id"], None)
+        if c is None:
+            keep.append(f)
+            continue
+        stats[c["verdict"]] += 1
+        if c["verdict"] == "withdrawn":
+            continue
+        f.update(severity=c["severity"], explain_cs=c["explain_cs"], explain_en=c["explain_en"], effect_cs=c["effect_cs"], effect_en=c["effect_en"], grade=c["grade"],
+                 evidence=c["evidence"], against=c["against"], fix=c["fix"], case_law=c["case_law"], case_law_checked=True)
+        if c["verdict"] == "doubtful":
+            f.update(basis="mechanical" if f["basis"] == "proved" else f["basis"], second_reading=c["against"], quotes=f.get("quotes") or [])
+            moved.append(f)
+        else:
+            keep.append(f)
+    if checks:
+        stats["finding is gone"] = len(checks)
+    return keep, doubtful + moved, stats
+
+
 # ---------------------------------------------------------------- output
 
 def write_jsonl(path, rows):
@@ -313,11 +344,12 @@ def main():
     good, doubtful, reading_stats = readings(law)
     # a reading that found what a program already reports adds nothing
     faults += [r for r in good if r["id"] not in seen]
+    faults, doubtful, evidence_stats = apply_evidence(faults, doubtful)
     write_jsonl(os.path.join(OUT, "faults.jsonl"), faults)
     write_jsonl(os.path.join(OUT, "doubtful.jsonl"), doubtful)
     n = 0 if args.no_refs else load_text_refs(law, results)
     stats = dict(snapshot_date=law.snapshot, acts_scanned=len(ids), acts_historical=dict(collections.Counter(r["past"] for r in results if r["past"] and r["past"] != "other")),
-                 text_references_loaded=n, readings=dict(reading_stats), counters=dict(sorted(count.items())))
+                 text_references_loaded=n, readings=dict(reading_stats), evidence_check=dict(evidence_stats), counters=dict(sorted(count.items())))
     with open(os.path.join(OUT, "scan-stats.json"), "w", encoding="utf-8") as fh:
         json.dump(stats, fh, ensure_ascii=False, indent=1)
         fh.write("\n")

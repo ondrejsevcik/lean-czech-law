@@ -87,7 +87,33 @@ NATURE = {
 # Fallback names of fault kinds; results/summary.json "kinds" overrides them.
 KINDS = {}
 
+# Documents behind the findings that went through the evidence check (review/high).
+EVIDENCE = {
+    "amendment": ("Novelizační bod", "Amending point"), "earlier_text": ("Dřívější znění", "Earlier wording"), "current_text": ("Platné znění", "Current wording"),
+    "future_text": ("Budoucí znění", "Future wording"), "report": ("Důvodová zpráva nebo sněmovní tisk", "Explanatory report or parliamentary print"),
+    "eu_law": ("Právo EU", "EU law"), "case_law": ("Judikatura", "Case law"), "commentary": ("Odborný text", "Commentary"), "authority": ("Vyjádření úřadu", "Statement of an authority"),
+}
+CASE_LAW = {
+    "settles": ("Judikatura otázku řeší.", "Case law settles the question."),
+    "touches": ("Našli jsme jen judikaturu, která se otázky dotýká, ale neřeší ji.", "We found only case law that touches on the question without settling it."),
+    "none_found": ("Judikaturu k této otázce jsme hledali, ale nenašli. Neznamená to, že žádná není.", "We searched for case law on this question and found none. That does not mean there is none."),
+}
+
+# Parts of the list of faults; app.js filters by the same keys.
+PARTS = {
+    "grave": ("Závažné", "Grave"),
+    "text": ("Vlastní text předpisů", "Operative text"),
+    "tidy": ("Poznámky a přílohy", "Footnotes and annexes"),
+    "all": ("Všechno", "Everything"),
+}
+
 STRINGS = {
+    "report": ("Nahlásit, že je nález špatně", "Report that this finding is wrong"),
+    "d_effect": ("Co to znamená v praxi", "What it means in practice"),
+    "d_evidence": ("Doklady", "Evidence"),
+    "d_against": ("Co mluví proti", "The case against"),
+    "against_lang": ("", "The note is written in Czech."),
+    "d_fix": ("Oprava", "Repair"),
     "loading": ("Načítám…", "Loading…"),
     "searching": ("Prohledávám texty…", "Searching the texts…"),
     "error": ("Data se nepodařilo načíst. Zkontrolujte připojení a zkuste stránku načíst znovu.",

@@ -148,6 +148,10 @@ class Units:
                 if k[0].startswith("cl_") and len(k) > 1 and k[1].startswith("par_"):
                     self.keys[k[1:]].append(path)        # old acts: "čl. I § 48", cited as "§ 48"
                     self.below[k[1]].add(k[1:])
+                inner = max((i for i in range(1, len(k)) if k[i].startswith(("par_", "cl_")) and any(x.partition("_")[0] == k[i].partition("_")[0] for x in k[:i])), default=0)
+                if inner:                                # e-Sbirka files § 42b of Act 13/1997 under § 41b; it is cited as "§ 42b"
+                    self.keys[k[inner:]].append(path)
+                    self.below[k[inner]].add(k[inner:])
                 if kind == "priloha":
                     m = re.search(r"Příloha\s+č\.\s*(\d+[a-z]?)", re.sub("<[^>]*>", "", text or ""))
                     if m and k == (path.split("/")[-1].partition(":")[0],) and k[0] != f"priloha_{m[1]}":
