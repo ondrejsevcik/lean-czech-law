@@ -565,6 +565,7 @@ def main():
         if old.name != "data":
             shutil.rmtree(old) if old.is_dir() else old.unlink()
     shutil.copytree(WEB / "assets", out / "assets")
+    (out / ".nojekyll").touch()  # GitHub Pages serves the files as they are
     for li, lang in enumerate(LANGS):
         (out / f"assets/strings.{lang}.js").write_text(
             "window.S = " + json.dumps(strings(li), ensure_ascii=False) + ";\n", encoding="utf-8")
