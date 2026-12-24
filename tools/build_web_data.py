@@ -174,7 +174,7 @@ def load_acts(path, sample):
     for i, eli, cit, year, number, title, kind, vf, vt, status, role, veli, coll, terr in db.execute(
             f"SELECT id, eli, citation, year, number, title, kind, valid_from, valid_to, status, role, version_eli, {extra} FROM act"):
         m = re.match(r"\d+", number or "")
-        acts.append(dict(id=i, key=act_key(eli, cit), citation=cit or "", title=title or "", kind=kind or "",
+        acts.append(dict(id=i, key=act_key(eli, cit), citation=cit or "", title=content.act_title(title) or "", kind=kind or "",
                          valid_from=vf, valid_to=vt, status=status, role=role, version=veli, eli=eli,
                          listed=status == "in_force" and coll == "sb" and terr != "SR" and role != "other",
                          provs=provs.get(i, 0), refs=refs.get(i, 0), inrefs=inrefs.get(i, 0),
@@ -412,6 +412,7 @@ def main():
                 f.get("broken_on"), typo(f["_act"]["citation"]), typo(clip(f["_act"]["title"])), f["_act"]["key"],
                 int(f.get("case_law_checked") is False)]
 
+    nick = lambda x: content.NICKNAMES.get(x["citation"].replace(" Sb.", ""), "")  # noqa: E731
     # 1. Columns for filtering and sorting, loaded once.
     used = {}
     for f in faults:
@@ -423,7 +424,7 @@ def main():
     col = lambda k: "".join(str(ENUMS[k].index(f[k])) for f in faults)  # noqa: E731
     dump(data / "faults.json", dict(
         n=len(faults), row=ROW_SHARD, search=SEARCH_SHARD, enums=ENUMS, cols={k: col(k) for k in ENUMS},
-        acts=[[x["key"], typo(x["citation"]), typo(clip(x["title"])), int(x["key"] in taken)] for x in order],
+        acts=[[x["key"], typo(x["citation"]), typo(clip(x["title"])), int(x["key"] in taken), nick(x)] for x in order],
         act=[pos[f["_act"]["key"]] for f in faults], broke=[pos[f["_broke"]["key"]] if f["_broke"] else -1 for f in faults],
         on=[int((f.get("broken_on") or "0").replace("-", "")[:8] or 0) for f in faults]))
     # 2. Search text, loaded when someone searches.
@@ -477,7 +478,7 @@ def main():
         dump(data / f"d/{h}.json", shard)
     # 5. Acts.
     dump(data / "acts.json", [[x["key"], typo(x["citation"]), typo(clip(x["title"])), x["provs"], x["refs"],
-                               len(with_faults[x["key"]]), {"amending": 1, "other": 2}.get(x["role"], 0), read_state(x)[0], read_state(x)[1]] for x in pages])
+                               len(with_faults[x["key"]]), {"amending": 1, "other": 2}.get(x["role"], 0), read_state(x)[0], read_state(x)[1], nick(x)] for x in pages])
 
     # Figures for the pages rendered by web/build.py (not published itself).
     featured = pick_featured(faults, summary.get("featured"))

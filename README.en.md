@@ -102,7 +102,7 @@ without downloading the data.
 |---|---|
 | `CzLaw/` | acts, references, proofs of faults and executable rules in Lean |
 | `results/` | faults and summary figures |
-| `review/` | both readings with reasons, evidence for the grave findings and the samples |
+| `review/` | both readings with reasons, evidence for the serious findings and the samples |
 | `tools/` | download, checks, generators |
 | `web/` | bilingual website |
 

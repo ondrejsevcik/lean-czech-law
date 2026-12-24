@@ -69,6 +69,8 @@ class Site:
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
 <title>{full}</title>
 <meta name="description" content="{esc(desc or self.t('Chyby v účinných českých předpisech: odkazy, které nikam nevedou, rozpory a mezery. Část nálezů je dokázaná v Leanu 4.', 'Faults in Czech law in force: references that lead nowhere, contradictions and gaps. Some are proved in Lean 4.'))}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="{C.SITE[self.li]}"><meta property="og:title" content="{esc(full)}">
+<meta property="og:description" content="{esc(desc or self.t('Chyby v účinných českých předpisech: odkazy, které nikam nevedou, rozpory a mezery.', 'Faults in Czech law in force: references that lead nowhere, contradictions and gaps.'))}"><meta property="og:locale" content="{'cs_CZ' if self.lang == 'cs' else 'en_GB'}">
 <meta name="color-scheme" content="light dark">
 {'<meta name="robots" content="noindex">' if self.f['sample'] else ''}
 <link rel="canonical" href="{addr(path)}">{links}<link rel="alternate" hreflang="x-default" href="{addr(others['cs'])}">
@@ -116,7 +118,7 @@ class Site:
         return (f'<li class="fault"><div class="where"><h{level}><a href="{self.href("fault", id=fid)}"><span lang="cs">{esc(label)}</span>'
                 f'<span class="vh">, {esc(cit)}</span></a></h{level}><p class="act" lang="cs"><a href="{self.href("act", act=act)}">{esc(cit)}</a>'
                 f'<span class="title">{esc(title)}</span></p></div><div class="what"><p class="kind">{esc(kind)}</p>'
-                f'<blockquote lang="cs"><p>{quote(q)}</p></blockquote><p class="explain">{esc(explain)}</p><p class="meta">{"".join(bits)}</p></div></li>')
+                f'<p class="explain">{esc(explain)}</p><blockquote lang="cs"><p>{quote(q)}</p></blockquote><p class="meta">{"".join(bits)}</p></div></li>')
 
     def short(self, iso):
         y, m, d = iso[:4], int(iso[5:7]), int(iso[8:10])
@@ -178,7 +180,7 @@ def home(s):
         (0, s.in_force, s.t("účinných předpisů", "acts in force"), s.href("acts")),
         (0, s.references, s.t("zkontrolovaných odkazů", "references checked"), s.href("method")),
         (0, n_op, s.t(plural(n_op, C.PLURALS["fault"][0]) + " ve vlastním textu předpisů", "faults in operative text"), s.href("faults", part="text")),
-        (1, high, s.t("z toho závažných, zvlášť ověřených", "of them grave, checked separately"), s.href("faults", part="grave")),
+        (1, high, s.t("z toho závažných, zvlášť ověřených", "of them serious, checked separately"), s.href("faults", part="grave")),
         (0, f["faults"] - n_op, s.t("drobností v poznámkách, přílohách a starých předpisech", "minor points in footnotes, annexes and old acts"), s.href("faults", part="tidy")),
     ]
     rows = "".join(f'<div{" class=sub" if sub else ""}><dt><a href="{h}">{esc(l)}</a></dt><dd>{s.n(v)}</dd></div>' for sub, v, l, h in ledger)
@@ -197,16 +199,21 @@ def home(s):
 <section class="notice" aria-labelledby="h-r"><h2 id="h-r">{s.t('Čtení ještě pokračuje', 'The reading is still under way') if s.unread else s.t('Co jsme přečetli', 'What we have read')}</h2>
 <p>{s.reading_text()}</p><p><a href="{s.href('method')}#cteni">{s.t('Rozsah čtení podrobně', 'The extent of the reading in detail')}</a></p></section>
 """ if f["reading"] else ""
+    quick = ", ".join(f'<a href="{s.href("act", act=k)}">{s.t(cs, en)}</a>' for k, cs, en in (
+        ("sb/2006/262", "zákoník práce", "Labour Code"), ("sb/2012/89", "občanský zákoník", "Civil Code"), ("sb/2021/283", "stavební zákon", "Building Act"), ("sb/2000/361", "pravidla silničního provozu", "Road Traffic Act")))
     body = f"""
 <div class="hero">
-<h1 class="vh">{C.SITE[s.li]}</h1>
+<div><h1 class="vh">{C.SITE[s.li]}</h1>
 <p class="lead">{s.t('V českých zákonech a vyhláškách hledáme chyby: odkazy, které nikam nevedou, pravidla, která si odporují, a pokuty, u kterých zákon zapomněl na částku.',
   'We look for faults in Czech statutes and decrees: references that lead nowhere, rules that contradict each other, and offences for which the act forgot to set the fine.')}</p>
+<form class="search" role="search" action="{s.href('faults')}"><input type="hidden" name="part" value="text"><label for="q">{s.t('Co vás zajímá?', 'What are you looking for?')}</label>
+<div class="field"><input id="q" name="q" type="search" autocomplete="off" placeholder="{s.t('třeba pokuta nebo 262/2006', 'Czech word or 262/2006')}"><button>{s.t('Hledat', 'Search')}</button></div>
+<p class="quick">{s.t('Nebo rovnou', 'Or go straight to')}: {quick}</p></form></div>
 <div class="ledger"><dl>{rows}</dl><p class="small">{s.t(f'Stav k {date(f["snapshot"])}. Poznámky pod čarou nejsou závazné, proto je počítáme zvlášť.', f'As of {date(f["snapshot"], "en")}. Footnotes are not binding, so we count them separately.')}</p></div>
 </div>
 
-<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of grave faults')}</h2><p><a href="{s.href('faults', part='grave')}">{s.t(f'Všechny závažné ({s.n(high)})', f'All grave faults ({s.n(high)})')}</a></p></div>
-<p class="intro">{s.t('Závažný je pro nás nález, který může změnit, kdo a kolik zaplatí nebo co je dovoleno. Ke každému jsme hledali doklady i to, co mluví proti. Právník je zatím neposoudil.', 'We call a fault grave if it can change who pays, how much, or what is allowed. For each one we looked for documents and for the case against it. No lawyer has assessed them yet.')}</p>
+<section aria-labelledby="h-f"><div class="head"><h2 id="h-f">{s.t('Závažné nálezy na ukázku', 'A selection of serious faults')}</h2><p><a href="{s.href('faults', part='grave')}">{s.t(f'Všechny závažné ({s.n(high)})', f'All serious faults ({s.n(high)})')}</a></p></div>
+<p class="intro">{s.t('Závažný je pro nás nález, který může změnit, kdo a kolik zaplatí nebo co je dovoleno. Ke každému jsme hledali doklady i to, co mluví proti. Právník je zatím neposoudil.', 'We call a fault serious if it can change who pays, how much, or what is allowed. For each one we looked for documents and for the case against it. No lawyer has assessed them yet.')}</p>
 {'' if s.li == 0 else '<p class="small">Quotations are in the Czech original. The problem is marked in red; the explanation follows in English.</p>'}
 <ol class="faults">{''.join(s.fault_item(r) for r in f['featured'][s.lang])}</ol></section>
 {reading}
@@ -266,7 +273,7 @@ def faults(s):
 <p class="sort"><label for="sort">{s.t('Řadit podle', 'Sort by')}</label> <select id="sort" name="sort"><option value="">{s.t('závažnosti', 'severity')}</option><option value="recent">{s.t('nejnovější příčiny', 'most recent cause')}</option><option value="act">{s.t('předpisu', 'act')}</option></select></p></div>
 <div class="chips"></div><p class="clear"><button type="button" class="reset" hidden>{s.t('Zrušit hledání a filtry', 'Clear search and filters')}</button></p>
 <noscript><p class="note">{s.t('Seznam nálezů potřebuje zapnutý JavaScript.', 'The list of faults needs JavaScript.')}</p></noscript>
-<ol class="faults"></ol>
+<h2 class="vh">{s.t('Seznam', 'List')}</h2><ol class="faults"></ol>
 <nav class="pager" aria-label="{s.t('Stránkování', 'Pagination')}"></nav>
 </div></div></form>"""
     return s.page("faults", s.t("Nálezy", "Faults"), body, view="faults")
@@ -293,16 +300,18 @@ def doubtful(s):
         more = f"""<details class="more"><summary>{C.STRINGS['d_quotes'][s.li]} ({len(d['quotes'])})</summary><ol class="places" lang="cs">{''.join(map(place, d['quotes']))}</ol></details>""" if len(d["quotes"]) > 1 else ""
         return f"""<li class="fault" id="{esc(d['id'])}"><div class="where"><h2><a href="{esc(d['url'])}" rel="noopener" lang="cs">{esc(d['label'])}</a></h2>
 <p class="act" lang="cs"><a href="{s.href('act', act=key)}">{esc(cit)}</a><span class="title">{esc(title)}</span></p></div>
-<div class="what"><p class="kind">{esc(d['kind'])}?</p><blockquote lang="cs"><p>{quote(d['quote'])}</p></blockquote><p class="explain">{esc(d['explain'])}</p>
+<div class="what"><p class="kind">{esc(d['kind'])}?</p><p class="explain">{esc(d['explain'])}</p><blockquote lang="cs"><p>{quote(d['quote'])}</p></blockquote>
 <p class="why"><strong>{s.t('Proč je to sporné', 'Why it is doubtful')}{note}:</strong> <span lang="{d['second_lang']}">{esc(typo(d['second'], d['second_lang']))}</span></p>
 {f'<p class="warn">{C.STRINGS["no_case_law"][s.li]}</p>' if d['no_case_law'] else ''}{more}</div></li>"""
     body = f"""<p class="back"><a href="{s.href('faults')}">{C.STRINGS['back'][s.li]}</a></p>
 <h1>{s.t('Sporná místa', 'Doubtful places')}</h1>
 <p class="intro">{s.t('První čtenář tu viděl chybu, druhý ji nedokázal potvrdit ani vyvrátit. Do žádného počtu nálezů tato místa nevstupují. Někdy by stačila judikatura nebo důvodová zpráva, jindy jde o výklad, na kterém se lze rozumně neshodnout.',
    'The first reader saw a fault here; the second could neither confirm nor refute it. These places are not in any count of faults. Sometimes case law or an explanatory memorandum would settle the matter, sometimes it is a question on which reasonable readers can differ.')}</p>
-<p class="count intro">{s.t('Počet míst', 'Number of places')}: {s.n(len(items))}</p>
-<ol class="faults">{''.join(map(item, items)) or f'<li class="note">{s.t("Žádná sporná místa teď nejsou.", "There are no doubtful places at the moment.")}</li>'}</ol>"""
-    return s.page("doubtful", s.t("Sporná místa", "Doubtful places"), body)
+<form class="search-form" role="search" hidden><div class="search"><label for="q">{s.t('Hledat ve sporných místech', 'Search the doubtful places')}</label><div class="field"><input id="q" type="search" autocomplete="off" placeholder="{s.t('slovo, § nebo číslo předpisu', 'Czech word, § or act number')}"></div></div></form>
+<p class="count intro" role="status" tabindex="-1">{s.t('Počet míst', 'Number of places')}: {s.n(len(items))}</p>
+<ol class="faults">{''.join(map(item, items)) or f'<li class="note">{s.t("Žádná sporná místa teď nejsou.", "There are no doubtful places at the moment.")}</li>'}</ol>
+<p><button type="button" class="button show-more" hidden>{s.t('Zobrazit další', 'Show more')}</button></p>"""
+    return s.page("doubtful", s.t("Sporná místa", "Doubtful places"), body, view="doubtful")
 
 
 def acts(s):
@@ -510,7 +519,7 @@ def method(s):
         ("zamer", T("Záměrné odkazy na staré právo", "Deliberate references to old law"), f"""<p>{T('Odkaz na zrušené ustanovení nemusí být chyba. Přechodná ustanovení, novely a obraty jako „ve znění účinném do“ míří na starší právo záměrně. Takové odkazy rozlišujeme a počítáme zvlášť, nezamlčujeme je.',
             'A reference to a repealed provision need not be a mistake. Transitional provisions, amending acts and phrases such as “as in force until” point to older law on purpose. We classify and count these separately and do not leave them out silently.')}</p>{delib_html}"""),
         ("presnost", T("Přesnost", "Precision"), precision),
-        *([("doklady", T("Doklady k závažným nálezům", "Evidence for the grave findings"), evidence_html)] if evidence_html else []),
+        *([("doklady", T("Doklady k závažným nálezům", "Evidence for the serious findings"), evidence_html)] if evidence_html else []),
         ("lean", T("Ověření v Leanu", "Verification in Lean"), f"""<p>{T('Důkazy ověřuje jádro Leanu 4 bez dalších knihoven. Nepoužíváme vlastní axiomy ani zkratky, které by jádro obcházely.', 'The proofs are checked by the Lean 4 kernel without further libraries. We use no custom axioms and no shortcuts that bypass the kernel.')}</p>{build}"""),
         ("meze", T("Meze", "Limits"), f"""<ul>
 <li>{T('Úplná znění v e-Sbírce jsou informativní. Chyba může být v nich, a ne v zákoně.', 'Consolidated texts in e-Sbírka are informative. The mistake may be in them and not in the act.')}</li>
@@ -589,6 +598,12 @@ def main():
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(doc, encoding="utf-8")
             n += 1
+    if a.base_url:  # served at any depth, so it needs absolute addresses
+        s = Site(fig, a.base_url).at("cs")
+        s.root = s.base
+        _, doc = s.page("home", "Stránka nenalezena", f"""<h1>Stránka nenalezena</h1><p class="intro">Tahle adresa nikam nevede. Zkuste <a href="{s.href('faults')}">seznam nálezů</a> nebo <a href="{s.href('acts')}">seznam předpisů</a>.</p>
+<p class="intro" lang="en">Page not found. Try the <a href="{s.base}{C.PAGES['faults'][1]}">list of faults</a> or the <a href="{s.base}{C.PAGES['acts'][1]}">list of acts</a>.</p>""")
+        (out / "404.html").write_text(doc.replace('<meta name="color-scheme"', '<meta name="robots" content="noindex"><meta name="color-scheme"', 1), encoding="utf-8")
     print(f"{out.relative_to(WEB.parent)}: {n} pages")
     if a.serve:
         print(f"http://localhost:{a.serve}/")

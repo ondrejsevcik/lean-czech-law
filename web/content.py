@@ -101,14 +101,18 @@ CASE_LAW = {
 
 # Parts of the list of faults; app.js filters by the same keys.
 PARTS = {
-    "grave": ("Závažné", "Grave"),
-    "text": ("Vlastní text předpisů", "Operative text"),
-    "tidy": ("Poznámky a přílohy", "Footnotes and annexes"),
+    "grave": ("Závažné", "Serious"),
+    "text": ("V textu předpisů", "In the text of acts"),
+    "tidy": ("Drobnosti", "Minor"),
     "all": ("Všechno", "Everything"),
 }
 
 STRINGS = {
     "report": ("Nahlásit, že je nález špatně", "Report that this finding is wrong"),
+    "not_found": ("Nenalezeno", "Not found"),
+    "back_list": ("Zpět na seznam", "Back to the list"),
+    "elsewhere": ("Jinde v seznamu: {n}.", "Elsewhere in the list: {n}."),
+    "shown_of": ("Zobrazeno {a} z {n}", "Showing {a} of {n}"),
     "d_effect": ("Co to znamená v praxi", "What it means in practice"),
     "d_evidence": ("Doklady", "Evidence"),
     "d_against": ("Co mluví proti", "The case against"),
@@ -175,7 +179,7 @@ STRINGS = {
                  "Amendments made by this act caused {n} in acts in force."),
     "a_none": ("V tomto předpisu jsme nic nenašli. Neznamená to, že v něm žádná chyba není.",
                "We found nothing in this act. That does not mean it has no faults."),
-    "a_reading": ("Čtení", "Reading"),
+    "a_reading": ("Čtení umělou inteligencí", "AI reading"),
     "read_yes": ("Přečteno celé.", "Read in full."),
     "read_clean": ("Přečteno, bez nálezu.", "Read, nothing found."),
     "read_clean_more": ("Umělá inteligence přečetla celý předpis a čtením nevznikl žádný potvrzený nález.",
@@ -208,6 +212,21 @@ PLURALS = {
     "statute": (("zákon", "zákony", "zákonů"), ("statute", "statutes")),
     "observation": (("poznatek", "poznatky", "poznatků"), ("observation", "observations")),
 }
+
+
+# What people call an act when they look for it; searched together with its title.
+NICKNAMES = {
+    "235/2004": "zákon o DPH", "586/1992": "zákon o daních z příjmů daň z příjmu", "89/2012": "OZ NOZ", "90/2012": "ZOK zákon o obchodních korporacích", "262/2006": "ZP pracovní právo",
+    "40/2009": "TZ", "99/1963": "OSŘ", "141/1961": "trestní řád TŘ", "500/2004": "SŘ", "361/2000": "silniční zákon pravidla silničního provozu", "13/1997": "silniční zákon",
+    "455/1991": "živnostenský zákon", "2/1993": "Listina základních práv a svobod LZPS", "1/1993": "Ústava ČR", "187/2006": "nemocenská", "155/1995": "důchody", "117/1995": "přídavek na dítě rodičovský příspěvek",
+    "134/2016": "ZZVZ veřejné zakázky", "182/2006": "insolvence oddlužení", "106/1999": "stošestka informační zákon", "48/1997": "zdravotní pojištění", "326/1999": "cizinecký zákon", "561/2004": "školský zákon",
+}
+
+
+def act_title(title):
+    """The data call the Labour Code "Zákon zákoník práce"; people do not."""
+    m = re.match(r"Zákon ((?!o |kter)(?:\w+ ){0,2}(?:zákoník|řád|zákon)\b.*)", title or "", re.S)
+    return m[1][0].upper() + m[1][1:] if m else title
 
 
 def fold(s):

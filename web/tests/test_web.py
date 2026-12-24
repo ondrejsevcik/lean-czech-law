@@ -30,6 +30,13 @@ class Typography(unittest.TestCase):
         self.assertEqual(path_label("eli/x/cast_4/par_20/odst_1/pism_a"), f"§{NB}20 odst.{NB}1 písm.{NB}a)")
 
 
+class Titles(unittest.TestCase):
+    def test_codes_go_by_their_name(self):
+        for raw, shown in (("Zákon zákoník práce", "Zákoník práce"), ("Zákon občanský soudní řád", "Občanský soudní řád"),
+                           ("Zákon o trestním řízení soudním (trestní řád)", None), ("Zákon, kterým se mění zákon č. 1/2000 Sb.", None)):
+            self.assertEqual(C.act_title(raw), shown or raw)
+
+
 class Highlight(unittest.TestCase):
     def mark(self, **k):
         f = {**FAULT, **k}
