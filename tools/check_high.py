@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Check review/high/*.jsonl (docs/reading-protocol.md, evidence check) against the corpus and the list of findings.
+Records of findings that a later snapshot fixed or made obsolete (review/recheck) are history and only counted.
 
     python3 tools/check_high.py             all files
     python3 tools/check_high.py --missing   also list high findings that have no evidence check yet
@@ -11,6 +12,7 @@ import sqlite3
 import sys
 
 import esb
+import recheck
 from check_review import provision
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -53,25 +55,27 @@ def main(argv):
     db = sqlite3.connect(f"file:{os.path.join(esb.WORK, 'corpus.sqlite')}?mode=ro", uri=True)
     with open(os.path.join(ROOT, "results/faults.jsonl"), encoding="utf-8") as fh:
         known = {f["id"]: f for f in map(json.loads, fh)}
-    seen, bad = {}, 0
+    seen, bad, past = {}, 0, 0
+    settled = {i for i, r in recheck.load().items() if r["verdict"] in ("fixed", "obsolete")}
     for name in sorted(glob.glob(os.path.join(ROOT, "review/high/*.jsonl"))):
         with open(name, encoding="utf-8") as fh:
             for n, line in enumerate(fh, 1):
                 try:
                     rec = json.loads(line)
-                    errors = problems(rec, lambda a, p: provision(db, a, p))
-                except (ValueError, TypeError, AttributeError) as e:
+                    errors = [] if rec["id"] in settled else problems(rec, lambda a, p: provision(db, a, p))
+                    past += rec["id"] in settled
+                except (ValueError, TypeError, KeyError, AttributeError) as e:
                     rec, errors = {}, [f"malformed: {e!r}"]
                 if rec.get("id") in seen:
                     errors.append(f"second record for {rec['id']}")
                 seen[rec.get("id")] = rec
-                if rec.get("id") not in known and rec.get("verdict") == "stands":
+                if rec.get("id") not in known and rec.get("id") not in settled and rec.get("verdict") == "stands":
                     errors.append(f"{rec.get('id')} is not among the findings")
                 for e in errors:
                     print(f"{os.path.basename(name)}:{n}: {e}")
                 bad += bool(errors)
-    print(f"{len(seen)} records, {bad} with errors")
-    left = sorted(i for i, f in known.items() if f["severity"] == "high" and i not in seen)
+    print(f"{len(seen)} records, {bad} with errors, {past} fixed or obsolete since")
+    left = sorted(i for i, f in known.items() if f["severity"] == "high" and i not in seen and i not in settled)
     if left:
         print(f"{len(left)} high findings without an evidence check")
         if "--missing" in argv:
