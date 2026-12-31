@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esb  # noqa: E402
+import recheck  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = {"contradiction", "gap", "dead_rule", "circular_definition", "term_conflict", "opposite_meaning",
@@ -61,16 +62,30 @@ def check(db, rec, fields):
     return errors
 
 
+def settled(name):
+    """Records whose words need not be in the current law: turned down, found by a program anyway, or decided anew (review/recheck)."""
+    second = os.path.join(ROOT, "review/second", os.path.basename(name))
+    if not os.path.exists(second):
+        return set()
+    with open(second, encoding="utf-8") as f:
+        rows = [json.loads(x) for x in f if x.strip()]
+    return {(r.get("act"), r.get("path"), r.get("kind")) for r in rows if r.get("verdict") == "rejected" or r.get("duplicate_of")}
+
+
 def main(argv):
     files = argv or sorted(glob.glob(os.path.join(ROOT, "review", "first", "*.jsonl"))
                            + glob.glob(os.path.join(ROOT, "review", "second", "*.jsonl")))
     db = sqlite3.connect(f"file:{os.path.join(esb.WORK, 'corpus.sqlite')}?mode=ro", uri=True)
-    records = quotes = failed = 0
+    in_force = {c for c, in db.execute("SELECT citation FROM act WHERE status='in_force'")}
+    records = quotes = failed = earlier = 0
+    again = recheck.load()
+    places = {(r["act"].replace(" Sb.", ""), r.get("first_path")) for r in again.values() if r.get("first_path")}
     for name in files:
         if os.path.basename(name).startswith("coverage"):
             fields = COVERAGE
         else:
             fields = SECOND if os.path.basename(os.path.dirname(os.path.abspath(name))) == "second" else FIRST
+        done = settled(name)
         with open(name, encoding="utf-8") as f:
             for n, line in enumerate(f, 1):
                 if not line.strip():
@@ -82,10 +97,16 @@ def main(argv):
                     quotes += len(rec.get("quotes", []))
                 except (ValueError, KeyError, TypeError, AttributeError) as e:
                     errors = [f"malformed record: {e!r}"]
+                if errors and all(e.startswith(("no provision", "quote")) for e in errors):   # true of an earlier snapshot only
+                    cit = rec["act"].replace(" Sb.", "")
+                    if ((rec["act"], rec["path"], rec["kind"]) in done or cit + " Sb." not in in_force or (cit, rec["path"]) in places
+                            or fields is SECOND and (rec["verdict"] == "rejected" or rec.get("duplicate_of")) or fields is FIRST and recheck.reading_id(rec) in again):
+                        earlier += 1
+                        continue
                 for e in errors:
                     print(f"{name}:{n}: {e}")
                 failed += bool(errors)
-    print(f"{len(files)} files, {records} records, {quotes} quotes, {failed} records with errors")
+    print(f"{len(files)} files, {records} records, {quotes} quotes, {failed} records with errors, {earlier} about wording of an earlier snapshot, settled")
     return 1 if failed else 0
 
 

@@ -15,10 +15,10 @@ def usable():
         return False
     db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     meta = dict(db.execute("SELECT key, value FROM meta"))
-    return meta.get("snapshot_date") == "2026-12-23" and not meta.get("only")
+    return meta.get("snapshot_date") == "2027-01-01" and not meta.get("only")
 
 
-@unittest.skipUnless(usable(), "data/work/corpus.sqlite for 2026-12-23 is not built")
+@unittest.skipUnless(usable(), "data/work/corpus.sqlite for 2027-01-01 is not built")
 class Corpus(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

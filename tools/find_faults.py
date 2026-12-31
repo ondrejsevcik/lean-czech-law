@@ -23,6 +23,7 @@ import esb
 import explain
 import fault_scan
 import lawdb
+import recheck
 
 ROOT = lawdb.ROOT
 OUT = os.path.join(ROOT, "results")
@@ -158,7 +159,7 @@ def load_text_refs(law, results):
 def readings(law):
     """Confirmed findings of the two readings (docs/reading-protocol.md) and the doubtful ones."""
     first_dir, second_dir = os.path.join(ROOT, "review/first"), os.path.join(ROOT, "review/second")
-    good, doubtful, stats = [], [], collections.Counter()
+    good, doubtful, stats, decided = [], [], collections.Counter(), recheck.load()
 
     def lines(path):
         with open(path, encoding="utf-8") as fh:
@@ -191,12 +192,29 @@ def readings(law):
             if v.get("duplicate_of"):  # the program had already found it
                 stats["already found by program"] += 1
                 continue
-            rec = reading_record(law, c, v)
+            again, ident = decided.get(recheck.reading_id(c)), recheck.reading_id(c)
+            if again:                  # decided anew for a later snapshot (review/recheck)
+                stats[f"recheck: {again['verdict']}"] += 1
+                if again["verdict"] not in ("stands", "doubtful"):
+                    continue
+                if any(k in again for k in ("path", "quotes")):
+                    c = {k: x for k, x in c.items() if k != "label" or "path" not in again}
+                c = dict(c, **{k: again[k] for k in recheck.OVERRIDE if again.get(k)})
+                v = dict(v, verdict="confirmed" if again["verdict"] == "stands" else "doubtful",
+                         **{f"corrected_{k}": again[k] for k in ("severity", "explain_cs", "explain_en") if again.get(k)}, **({"reason": again["reason"]} if again["verdict"] == "doubtful" else {}))
+            if law.by_citation.get(cit(c["act"])) is None or law.acts[law.by_citation[cit(c["act"])]].status != "in_force":
+                stats["act no longer in force"] += 1
+                continue
+            rec = reading_record(law, c, v, ident)
             if rec is None:
                 stats["quote not found in the act"] += 1
                 continue
             (good if v["verdict"] == "confirmed" else doubtful).append(rec)
     return good, doubtful, stats
+
+
+def cit(act):
+    return act if "Sb." in act else act + " Sb."
 
 
 FAMILY = {"wrong_reference": "reference", "wording": "wording", "outdated": "outdated"}
@@ -210,7 +228,7 @@ def public_note(note):
     return " ".join(kept) or None
 
 
-def reading_record(law, c, v):
+def reading_record(law, c, v, ident):
     act_id = law.by_citation.get(c["act"]) or law.by_citation.get(c["act"] + " Sb.")
     if act_id is None:
         return None
@@ -221,19 +239,16 @@ def reading_record(law, c, v):
     anchor, up = row[1], row[4]
     while not anchor and up:                            # a place without its own anchor opens at the nearest one above
         anchor, up = law.db.execute("select anchor, parent_id from prov where id=?", (up,)).fetchone()
-    squash = lambda s: re.sub(r"\s+", " ", re.sub(r"\s*\[pozn\. [^\]]*\]", "", s or "")).strip()
-    quotes = c.get("quotes") or []
-    own = next((q["text"] for q in quotes if q.get("path") == c["path"] and q.get("act", c["act"]) == c["act"]), quotes[0]["text"] if quotes else None)
+    squash, quotes, own = recheck.squash, c.get("quotes") or [], recheck.own_quote(c)
     full = esb.clean(row[0])
     if not own or squash(own) not in squash(full) and not any(squash(q["text"]) for q in quotes):
         return None
     quote = full if len(full) <= 3000 and squash(own) in squash(full) else own
     sev = v.get("corrected_severity") or c.get("severity")
-    ident = "|".join((a.citation, c["path"], c["kind"], squash(own)[:80]))
     second = next((q for q in quotes if q.get("path") != c["path"]), None)
     kind = v.get("corrected_kind") or c["kind"]
     unsearched = False in (c.get("case_law_checked"), v.get("case_law_checked"))
-    return dict(id=f"rea-{a.year}-{a.number}-{hashlib.sha256(ident.encode()).hexdigest()[:7]}", family=FAMILY.get(kind, "logic"), kind=kind, basis="reading", status="open",
+    return dict(id=ident, family=FAMILY.get(kind, "logic"), kind=kind, basis="reading", status="open",
                 act=a.citation, act_title=a.title, path=c["path"], label=c.get("label") or row[3], quote=quote, highlight=own if own in quote and own != quote else None,
                 target_act=(second or {}).get("act"), target_path=(second or {}).get("path"), broken_by=None, broken_on=None,
                 context={"prilohy": "annex", "ppc": "footnote", "novela": "amending"}.get(row[2], "operative"), severity=sev if sev in NORMAL else "medium",

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build data/work/corpus.sqlite from the e-Sbirka dumps. Schema: docs/DESIGN.md.
 
-    python3 tools/ingest.py [--snapshot 2026-12-23] [--workers 7] [--only 262/2006,89/2012] [--out PATH]
+    python3 tools/ingest.py [--snapshot 2027-01-01] [--workers 7] [--only 262/2006,89/2012] [--out PATH]
 
 --only restricts provisions, references and old provisions to a few acts (the act catalogue stays full).
 """
@@ -23,7 +23,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import esb  # noqa: E402
 
-DEFAULT_SNAPSHOT = "2026-12-23"
+DEFAULT_SNAPSHOT = "2027-01-01"
 IRI = "esel-esb:"
 SECTIONS = {"poznamkypodcarou": "ppc", "priloha": "prilohy"}
 KNOWN_SECTIONS = {"prefix", "norma", "novela", "prilohy", "zaver", "postfix"}

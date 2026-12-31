@@ -99,3 +99,21 @@ not for opinions. One JSON line per finding of high severity, program findings i
 - `effect_cs`, `effect_en`: one sentence: who is affected, and what happens to them if the text is applied as written
 
 `python3 tools/check_high.py` verifies the fields and every corpus quote.
+
+## Recheck after a new snapshot: `review/recheck/<snapshot>.b<batch>.jsonl`
+First and second readings are history and are never edited. When the law changes, `tools/compare_corpora.py` lists what changed and
+`tools/recheck.py plan` lists the findings whose quoted text, section or named sections were touched. One line per listed finding:
+- `id`, `act`, `snapshot`, `first_path` (the path given in the list), `reason` (what was compared, one or two sentences, Czech)
+- `verdict`: `stands`; `fixed` (new law repaired it; `fixed_by` = citation of the amending act); `obsolete` (the provision is gone or was
+  rewritten, so the question no longer arises; also with `fixed_by`); `rejected` (it was never right); `doubtful`
+- for `stands` and `doubtful`, when the words, the place or the explanation no longer fit today's law: `path`, `label`, `quotes` (complete new list,
+  exact), `severity`, `explain_cs`, `explain_en`. Leave out what did not change. An explanation must not call something future that has begun.
+`python3 tools/recheck.py check` verifies the file.
+
+## Batches of a new snapshot (from batch 167)
+`review/batches.json` lists new acts under `acts` (read in full) and changed acts under `changed` (read every changed provision, with as much of the
+rest of the act as is needed to judge it: definitions, cited sections, penalties for changed duties, transitional provisions). The changes are in
+`data/work/changes/diff/<number>-<year>.txt` (`~` altered, `+` added, `-` removed). Ask above all: do references into and out of the changed
+part still fit, do penalty lists still match the duties, are there leftovers of the old regime, does the transitional rule leave a hole.
+Record only faults present in the law now in force. File names always carry the batch: `review/first/<number>-<year>.b<N>.jsonl`.
+In the coverage line of a changed act write `range: "changes 2027-01-01"`.

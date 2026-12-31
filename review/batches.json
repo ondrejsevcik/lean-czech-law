@@ -5194,5 +5194,759 @@
     "range": "all"
    }
   ]
+ },
+ {
+  "batch": 167,
+  "snapshot": "2027-01-01",
+  "chars": 207466,
+  "acts": [],
+  "changed": [
+   {
+    "act": "283/2021",
+    "title": "Zákon stavební zákon",
+    "chars": 207466
+   }
+  ]
+ },
+ {
+  "batch": 168,
+  "snapshot": "2027-01-01",
+  "chars": 169096,
+  "acts": [],
+  "changed": [
+   {
+    "act": "114/1992",
+    "title": "Zákon České národní rady o ochraně přírody a krajiny",
+    "chars": 143571
+   },
+   {
+    "act": "20/1987",
+    "title": "Zákon České národní rady o státní památkové péči",
+    "chars": 22757
+   },
+   {
+    "act": "263/2016",
+    "title": "Zákon atomový zákon",
+    "chars": 1756
+   },
+   {
+    "act": "246/1992",
+    "title": "Zákon České národní rady na ochranu zvířat proti týrání",
+    "chars": 1012
+   }
+  ]
+ },
+ {
+  "batch": 169,
+  "snapshot": "2027-01-01",
+  "chars": 156917,
+  "acts": [],
+  "changed": [
+   {
+    "act": "235/2004",
+    "title": "Zákon o dani z přidané hodnoty",
+    "chars": 42013
+   },
+   {
+    "act": "586/1992",
+    "title": "Zákon České národní rady o daních z příjmů",
+    "chars": 43505
+   },
+   {
+    "act": "155/1995",
+    "title": "Zákon o důchodovém pojištění",
+    "chars": 15414
+   },
+   {
+    "act": "589/1992",
+    "title": "Zákon České národní rady o pojistném na sociální zabezpečení a příspěvku na státní politiku zaměstnanosti",
+    "chars": 2773
+   },
+   {
+    "act": "582/1991",
+    "title": "Zákon České národní rady o organizaci a provádění sociálního zabezpečení",
+    "chars": 8602
+   },
+   {
+    "act": "338/1992",
+    "title": "Zákon České národní rady o dani z nemovitých věcí",
+    "chars": 1746
+   },
+   {
+    "act": "261/2007",
+    "title": "Zákon o stabilizaci veřejných rozpočtů",
+    "chars": 3251
+   },
+   {
+    "act": "353/2003",
+    "title": "Zákon o spotřebních daních",
+    "chars": 552
+   },
+   {
+    "act": "456/2011",
+    "title": "Zákon o Finanční správě České republiky",
+    "chars": 2711
+   },
+   {
+    "act": "17/2012",
+    "title": "Zákon o Celní správě České republiky",
+    "chars": 662
+   },
+   {
+    "act": "218/2000",
+    "title": "Zákon o rozpočtových pravidlech a o změně některých souvisejících zákonů (rozpočtová pravidla)",
+    "chars": 16396
+   },
+   {
+    "act": "219/2000",
+    "title": "Zákon o majetku České republiky a jejím vystupování v právních vztazích",
+    "chars": 1934
+   },
+   {
+    "act": "250/2000",
+    "title": "Zákon o rozpočtových pravidlech územních rozpočtů",
+    "chars": 1628
+   },
+   {
+    "act": "117/1995",
+    "title": "Zákon o státní sociální podpoře",
+    "chars": 7340
+   },
+   {
+    "act": "118/2000",
+    "title": "Zákon o ochraně zaměstnanců při platební neschopnosti zaměstnavatele a o změně některých zákonů",
+    "chars": 840
+   },
+   {
+    "act": "323/2025",
+    "title": "Zákon o jednotném měsíčním hlášení zaměstnavatele",
+    "chars": 109
+   },
+   {
+    "act": "151/2025",
+    "title": "Zákon o dávce státní sociální pomoci",
+    "chars": 3069
+   },
+   {
+    "act": "435/2004",
+    "title": "Zákon o zaměstnanosti",
+    "chars": 4372
+   }
+  ]
+ },
+ {
+  "batch": 170,
+  "snapshot": "2027-01-01",
+  "chars": 159588,
+  "acts": [],
+  "changed": [
+   {
+    "act": "634/1992",
+    "title": "Zákon o ochraně spotřebitele",
+    "chars": 61689
+   },
+   {
+    "act": "458/2000",
+    "title": "Zákon o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o změně některých zákonů (energetický zákon)",
+    "chars": 32425
+   },
+   {
+    "act": "165/2012",
+    "title": "Zákon o podporovaných zdrojích energie a o změně některých zákonů",
+    "chars": 11533
+   },
+   {
+    "act": "249/2025",
+    "title": "Zákon o urychlení využívání některých obnovitelných zdrojů energie a o změně souvisejících zákonů (zákon o urychlení využívání obnovitelných zdrojů energie)",
+    "chars": 12068
+   },
+   {
+    "act": "201/2012",
+    "title": "Zákon o ochraně ovzduší",
+    "chars": 12993
+   },
+   {
+    "act": "406/2000",
+    "title": "Zákon o hospodaření energií",
+    "chars": 2948
+   },
+   {
+    "act": "416/2009",
+    "title": "Zákon o urychlení výstavby strategicky významné infrastruktury",
+    "chars": 22851
+   },
+   {
+    "act": "22/1997",
+    "title": "Zákon o technických požadavcích na výrobky a o změně a doplnění některých zákonů",
+    "chars": 3081
+   }
+  ]
+ },
+ {
+  "batch": 171,
+  "snapshot": "2027-01-01",
+  "chars": 123849,
+  "acts": [],
+  "changed": [
+   {
+    "act": "254/2001",
+    "title": "Zákon o vodách a o změně některých zákonů (vodní zákon)",
+    "chars": 30486
+   },
+   {
+    "act": "100/2001",
+    "title": "Zákon o posuzování vlivů na životní prostředí a o změně některých souvisejících zákonů (zákon o posuzování vlivů na životní prostředí)",
+    "chars": 16529
+   },
+   {
+    "act": "44/1988",
+    "title": "Zákon o ochraně a využití nerostného bohatství (horní zákon)",
+    "chars": 16253
+   },
+   {
+    "act": "61/1988",
+    "title": "Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě",
+    "chars": 6374
+   },
+   {
+    "act": "289/1995",
+    "title": "Zákon o lesích a o změně a doplnění některých zákonů (lesní zákon)",
+    "chars": 7643
+   },
+   {
+    "act": "334/1992",
+    "title": "Zákon České národní rady o ochraně zemědělského půdního fondu",
+    "chars": 7741
+   },
+   {
+    "act": "503/2012",
+    "title": "Zákon o Státním pozemkovém úřadu a o změně některých souvisejících zákonů",
+    "chars": 6235
+   },
+   {
+    "act": "224/2015",
+    "title": "Zákon o prevenci závažných havárií způsobených vybranými nebezpečnými chemickými látkami nebo chemickými směsmi a o změně zákona č. 634/2004 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o prevenci závažných havárií)",
+    "chars": 5639
+   },
+   {
+    "act": "541/2020",
+    "title": "Zákon o odpadech",
+    "chars": 4954
+   },
+   {
+    "act": "139/2002",
+    "title": "Zákon o pozemkových úpravách a pozemkových úřadech a o změně zákona č. 229/1991 Sb., o úpravě vlastnických vztahů k půdě a jinému zemědělskému majetku, ve znění pozdějších předpisů",
+    "chars": 3572
+   },
+   {
+    "act": "258/2000",
+    "title": "Zákon o ochraně veřejného zdraví a o změně některých souvisejících zákonů",
+    "chars": 7875
+   },
+   {
+    "act": "13/1997",
+    "title": "Zákon o pozemních komunikacích",
+    "chars": 3918
+   },
+   {
+    "act": "184/2006",
+    "title": "Zákon o odnětí nebo omezení vlastnického práva k pozemku nebo ke stavbě (zákon o vyvlastnění)",
+    "chars": 876
+   },
+   {
+    "act": "274/2001",
+    "title": "Zákon o vodovodech a kanalizacích pro veřejnou potřebu a o změně některých zákonů (zákon o vodovodech a kanalizacích)",
+    "chars": 697
+   },
+   {
+    "act": "62/1988",
+    "title": "Zákon České národní rady o geologických pracích",
+    "chars": 582
+   },
+   {
+    "act": "266/1994",
+    "title": "Zákon o dráhách",
+    "chars": 1037
+   },
+   {
+    "act": "361/2000",
+    "title": "Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu)",
+    "chars": 539
+   },
+   {
+    "act": "56/2001",
+    "title": "Zákon o podmínkách provozu vozidel na pozemních komunikacích",
+    "chars": 1404
+   },
+   {
+    "act": "114/1995",
+    "title": "Zákon o vnitrozemské plavbě",
+    "chars": 385
+   },
+   {
+    "act": "49/1997",
+    "title": "Zákon o civilním letectví",
+    "chars": 1110
+   }
+  ]
+ },
+ {
+  "batch": 172,
+  "snapshot": "2027-01-01",
+  "chars": 104266,
+  "acts": [],
+  "changed": [
+   {
+    "act": "89/2012",
+    "title": "Zákon občanský zákoník",
+    "chars": 15491
+   },
+   {
+    "act": "141/1961",
+    "title": "Zákon o trestním řízení soudním (trestní řád)",
+    "chars": 23433
+   },
+   {
+    "act": "301/2000",
+    "title": "Zákon o matrikách, jménu a příjmení a o změně některých souvisejících zákonů",
+    "chars": 23312
+   },
+   {
+    "act": "269/1994",
+    "title": "Zákon o rejstříku trestů a evidenci přestupků",
+    "chars": 14727
+   },
+   {
+    "act": "218/2003",
+    "title": "Zákon o odpovědnosti mládeže za protiprávní činy a o soudnictví ve věcech mládeže a o změně některých zákonů (zákon o soudnictví ve věcech mládeže)",
+    "chars": 5196
+   },
+   {
+    "act": "182/2006",
+    "title": "Zákon o úpadku a způsobech jeho řešení (insolvenční zákon)",
+    "chars": 4456
+   },
+   {
+    "act": "359/1999",
+    "title": "Zákon o sociálně-právní ochraně dětí",
+    "chars": 4522
+   },
+   {
+    "act": "455/1991",
+    "title": "Zákon o živnostenském podnikání (živnostenský zákon)",
+    "chars": 9449
+   },
+   {
+    "act": "262/2006",
+    "title": "Zákon zákoník práce",
+    "chars": 138
+   },
+   {
+    "act": "150/2002",
+    "title": "Zákon soudní řád správní",
+    "chars": 203
+   },
+   {
+    "act": "292/2013",
+    "title": "Zákon o zvláštních řízeních soudních",
+    "chars": 209
+   },
+   {
+    "act": "257/2016",
+    "title": "Zákon o spotřebitelském úvěru",
+    "chars": 3130
+   }
+  ]
+ },
+ {
+  "batch": 173,
+  "snapshot": "2027-01-01",
+  "chars": 183502,
+  "acts": [
+   {
+    "act": "328/2025",
+    "title": "Zákon o výzkumu, vývoji, inovacích a transferu znalostí",
+    "range": "all"
+   }
+  ],
+  "changed": [
+   {
+    "act": "130/2002",
+    "title": "Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací)",
+    "chars": 1438
+   },
+   {
+    "act": "341/2005",
+    "title": "Zákon o veřejných výzkumných institucích",
+    "chars": 11313
+   },
+   {
+    "act": "111/1998",
+    "title": "Zákon o vysokých školách a o změně a doplnění dalších zákonů (zákon o vysokých školách)",
+    "chars": 1764
+   },
+   {
+    "act": "227/2006",
+    "title": "Zákon o výzkumu na lidských embryonálních kmenových buňkách a souvisejících činnostech a o změně některých souvisejících zákonů",
+    "chars": 327
+   },
+   {
+    "act": "283/1992",
+    "title": "Zákon České národní rady o Akademii věd České republiky",
+    "chars": 637
+   },
+   {
+    "act": "561/2004",
+    "title": "Zákon o předškolním, základním, středním, vyšším odborném a jiném vzdělávání (školský zákon)",
+    "chars": 3643
+   },
+   {
+    "act": "563/2004",
+    "title": "Zákon o pedagogických pracovnících a o změně některých zákonů",
+    "chars": 3156
+   },
+   {
+    "act": "179/2006",
+    "title": "Zákon o ověřování a uznávání výsledků dalšího vzdělávání a o změně některých zákonů (zákon o uznávání výsledků dalšího vzdělávání)",
+    "chars": 4652
+   }
+  ]
+ },
+ {
+  "batch": 174,
+  "snapshot": "2027-01-01",
+  "chars": 161151,
+  "acts": [
+   {
+    "act": "330/2025",
+    "title": "Zákon o správě informací o stavbě a vystavěném prostředí a o změně některých dalších zákonů",
+    "range": "all"
+   },
+   {
+    "act": "231/2025",
+    "title": "Zákon o řízení a kontrole veřejných financí",
+    "range": "all"
+   },
+   {
+    "act": "180/2026",
+    "title": "Zákon o evidenci tržeb a o změně některých dalších zákonů",
+    "range": "all"
+   }
+  ],
+  "changed": []
+ },
+ {
+  "batch": 175,
+  "snapshot": "2027-01-01",
+  "chars": 185915,
+  "acts": [
+   {
+    "act": "86/1937",
+    "title": "Zákon o drahách (železniční zákon).",
+    "range": "all"
+   }
+  ],
+  "changed": []
+ },
+ {
+  "batch": 176,
+  "snapshot": "2027-01-01",
+  "chars": 188782,
+  "acts": [
+   {
+    "act": "156/1925",
+    "title": "Zákon podle kterého nabývá stát drah zaručených státem anebo zemí Českou.",
+    "range": "all"
+   },
+   {
+    "act": "71/1924",
+    "title": "Zákon o výkupu místní dráhy v údolí Borže.",
+    "range": "all"
+   },
+   {
+    "act": "125/1929",
+    "title": "Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Srbů, Chorvatů a Slovinců ze dne 7. listopadu 1928 o úpravě vzájemných pohledávek a dluhů, vzniklých před 26. únorem 1919 ve starých korunách rakousko-uherských mezi věřiteli nebo dlužníky československými a srbochorvatskoslovinskými.",
+    "range": "all"
+   },
+   {
+    "act": "118/1929",
+    "title": "Zákon, kterým se provádí třetí dodatečný zápis k úmluvě mezi Československou republikou a republikou Rakouskou ze dne 18. června 1924 o úpravě závazků v rakousko-uherských korunách.",
+    "range": "all"
+   },
+   {
+    "act": "66/1935",
+    "title": "Zákon, jímž se propůjčuje vnitrostátní účinnost III. části úmluvy mezi republikou Československou a královstvím Rumunským ze dne 22. prosince 1930 o vzájemné podpoře při celním řízení, při zamezování, stíhání, trestání přestupků celních předpisů a o vzájemné právní pomoci v celních trestních věcech (celní kartel).",
+    "range": "all"
+   },
+   {
+    "act": "59/1930",
+    "title": "Zákon, kterým se provádí úmluva mezi Rakouskem, Italií, Rumunskem, královstvím Srbů, Chorvatů a Slovinců a Československem ze dne 30. listopadu 1923 a dodatečná úmluva mezi Československem a Rakouskem ze dne 3. února 1929 o úpravě pensí zemských, obecních a okresních.",
+    "range": "all"
+   },
+   {
+    "act": "72/1935",
+    "title": "Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Rumunským ze dne 22. prosince 1930 o rozdělení majetků správních obvodů (žup, měst, obcí a okresů) rozdělených státní hranicí.",
+    "range": "all"
+   },
+   {
+    "act": "74/1935",
+    "title": "Zákon o provádění mezinárodních plavebních úmluv, týkajících se Dunaje a Labe.",
+    "range": "all"
+   },
+   {
+    "act": "205/1936",
+    "title": "Ústavní zákon o úpravě státních hranic s Německem.",
+    "range": "all"
+   },
+   {
+    "act": "99/1935",
+    "title": "Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Rumunským ze dne 5. prosince 1930 o úpravě dluhů a pohledávek ve starých korunách rakousko-uherských mezi věřiteli nebo dlužníky československými a dlužníky nebo věřiteli rumunskými.",
+    "range": "all"
+   }
+  ],
+  "changed": []
+ },
+ {
+  "batch": 177,
+  "snapshot": "2027-01-01",
+  "chars": 45104,
+  "acts": [],
+  "changed": [
+   {
+    "act": "108/2006",
+    "title": "Zákon o sociálních službách",
+    "chars": 2993
+   },
+   {
+    "act": "109/2002",
+    "title": "Zákon o výkonu ústavní výchovy nebo ochranné výchovy ve školských zařízeních a o preventivně výchovné péči ve školských zařízeních a o změně dalších zákonů",
+    "chars": 444
+   },
+   {
+    "act": "128/2000",
+    "title": "Zákon o obcích (obecní zřízení)",
+    "chars": 506
+   },
+   {
+    "act": "129/2000",
+    "title": "Zákon o krajích (krajské zřízení)",
+    "chars": 506
+   },
+   {
+    "act": "131/2000",
+    "title": "Zákon o hlavním městě Praze",
+    "chars": 713
+   },
+   {
+    "act": "133/1985",
+    "title": "Zákon České národní rady o požární ochraně",
+    "chars": 2959
+   },
+   {
+    "act": "134/2016",
+    "title": "Zákon o zadávání veřejných zakázek",
+    "chars": 2635
+   },
+   {
+    "act": "159/2006",
+    "title": "Zákon o střetu zájmů",
+    "chars": 211
+   },
+   {
+    "act": "166/1999",
+    "title": "Zákon o veterinární péči a o změně některých souvisejících zákonů (veterinární zákon)",
+    "chars": 2389
+   },
+   {
+    "act": "170/2018",
+    "title": "Zákon o distribuci pojištění a zajištění",
+    "chars": 812
+   },
+   {
+    "act": "175/2025",
+    "title": "Zákon o poskytování některých opatření v podpoře bydlení (zákon o podpoře bydlení)",
+    "chars": 589
+   },
+   {
+    "act": "197/2022",
+    "title": "Zákon o zvláštních postupech v oblasti územního plánování a stavebního řádu v souvislosti s ozbrojeným konfliktem na území Ukrajiny vyvolaným invazí vojsk Ruské federace",
+    "chars": 441
+   },
+   {
+    "act": "198/2002",
+    "title": "Zákon o dobrovolnické službě a o změně některých zákonů (zákon o dobrovolnické službě)",
+    "chars": 819
+   },
+   {
+    "act": "2/1969",
+    "title": "Zákon České národní rady  o zřízení ministerstev a jiných ústředních orgánů státní správy České socialistické republiky",
+    "chars": 2188
+   },
+   {
+    "act": "200/1994",
+    "title": "Zákon o zeměměřictví a o změně a doplnění některých zákonů souvisejících s jeho zavedením",
+    "chars": 487
+   },
+   {
+    "act": "211/2000",
+    "title": "Zákon o Státním fondu podpory investic",
+    "chars": 223
+   },
+   {
+    "act": "215/2004",
+    "title": "Zákon o úpravě některých vztahů v oblasti veřejné podpory a o změně zákona o podpoře výzkumu a vývoje",
+    "chars": 128
+   },
+   {
+    "act": "222/1999",
+    "title": "Zákon o zajišťování obrany České republiky",
+    "chars": 644
+   },
+   {
+    "act": "239/2000",
+    "title": "Zákon o integrovaném záchranném systému a o změně některých zákonů",
+    "chars": 2543
+   },
+   {
+    "act": "240/2013",
+    "title": "Zákon o investičních společnostech a investičních fondech",
+    "chars": 648
+   },
+   {
+    "act": "247/1995",
+    "title": "Zákon o volbách do Parlamentu České republiky a o změně a doplnění některých dalších zákonů",
+    "chars": 998
+   },
+   {
+    "act": "247/2014",
+    "title": "Zákon o poskytování služby péče o dítě v dětské skupině a o změně souvisejících zákonů",
+    "chars": 2087
+   },
+   {
+    "act": "248/2000",
+    "title": "Zákon o podpoře regionálního rozvoje",
+    "chars": 212
+   },
+   {
+    "act": "256/2000",
+    "title": "Zákon o Státním zemědělském intervenčním fondu a o změně některých dalších zákonů (zákon o Státním zemědělském intervenčním fondu)",
+    "chars": 568
+   },
+   {
+    "act": "256/2001",
+    "title": "Zákon o pohřebnictví a o změně některých zákonů",
+    "chars": 1263
+   },
+   {
+    "act": "256/2004",
+    "title": "Zákon o podnikání na kapitálovém trhu",
+    "chars": 114
+   },
+   {
+    "act": "263/2024",
+    "title": "Zákon o veřejných kulturních institucích a o změně souvisejících zákonů (zákon o veřejných kulturních institucích)",
+    "chars": 0
+   },
+   {
+    "act": "31/2025",
+    "title": "Zákon o implementaci předpisů Evropské unie v oblasti digitalizace finančního trhu (zákon o digitalizaci finančního trhu)",
+    "chars": 615
+   },
+   {
+    "act": "326/2004",
+    "title": "Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů",
+    "chars": 444
+   },
+   {
+    "act": "329/2011",
+    "title": "Zákon o poskytování dávek osobám se zdravotním postižením a o změně souvisejících zákonů",
+    "chars": 336
+   },
+   {
+    "act": "340/2006",
+    "title": "Zákon o činnosti institucí zaměstnaneckého penzijního pojištění",
+    "chars": 169
+   },
+   {
+    "act": "341/2011",
+    "title": "Zákon o Generální inspekci bezpečnostních sborů a o změně souvisejících zákonů",
+    "chars": 0
+   },
+   {
+    "act": "360/1992",
+    "title": "Zákon České národní rady  o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon)",
+    "chars": 293
+   },
+   {
+    "act": "37/2021",
+    "title": "Zákon o evidenci skutečných majitelů",
+    "chars": 137
+   },
+   {
+    "act": "370/2017",
+    "title": "Zákon o platebním styku",
+    "chars": 504
+   },
+   {
+    "act": "372/2011",
+    "title": "Zákon o zdravotních službách a podmínkách jejich poskytování (zákon o zdravotních službách)",
+    "chars": 2741
+   },
+   {
+    "act": "377/2005",
+    "title": "Zákon o doplňkovém dohledu nad bankami, spořitelními a úvěrními družstvy, pojišťovnami a obchodníky s cennými papíry ve finančních konglomerátech a o změně některých dalších zákonů (zákon o finančních konglomerátech)",
+    "chars": 0
+   },
+   {
+    "act": "47/2002",
+    "title": "Zákon o podpoře malého a středního podnikání a o změně zákona č. 2/1969 Sb., o zřízení ministerstev a jiných ústředních orgánů státní správy České republiky, ve znění pozdějších předpisů",
+    "chars": 931
+   },
+   {
+    "act": "499/2004",
+    "title": "Zákon o archivnictví a spisové službě a o změně některých zákonů",
+    "chars": 278
+   },
+   {
+    "act": "58/1995",
+    "title": "Zákon o pojišťování a financování vývozu se státní podporou",
+    "chars": 1009
+   },
+   {
+    "act": "6/1993",
+    "title": "Zákon České národní rady o České národní bance",
+    "chars": 168
+   },
+   {
+    "act": "634/2004",
+    "title": "Zákon o správních poplatcích",
+    "chars": 4005
+   },
+   {
+    "act": "67/2013",
+    "title": "Zákon, kterým se upravují některé otázky související s poskytováním plnění spojených s užíváním bytů a nebytových prostorů v domě s byty",
+    "chars": 761
+   },
+   {
+    "act": "89/1995",
+    "title": "Zákon o státní statistické službě",
+    "chars": 290
+   },
+   {
+    "act": "91/2022",
+    "title": "Zákon o panevropském osobním penzijním produktu a o změně souvisejících zákonů (zákon o panevropském osobním penzijním produktu)",
+    "chars": 193
+   },
+   {
+    "act": "95/2004",
+    "title": "Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta",
+    "chars": 2201
+   },
+   {
+    "act": "96/2004",
+    "title": "Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních)",
+    "chars": 1909
+   }
+  ]
  }
 ]
