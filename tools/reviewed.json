@@ -1,5 +1,5 @@
 {
- "note": "Decisions made by reading single cases (AI model, not a lawyer). They only take findings away. one_off_acts: acts in force on paper whose task ended long ago or that settle past wrongs; old law and old names are meant there. old_acts_cited_on_purpose: 'citing act -> repealed act' where the text names the old act deliberately. old_names_used_on_purpose: 'act: name id' likewise for names of bodies and currencies. provisions_cited_on_purpose: 'citing act -> cited act section'. It also holds cases where another act is meant.",
+ "note": "Decisions made by reading single cases (AI model, not a lawyer). They only take findings away. one_off_acts: acts in force on paper whose task ended long ago or that settle past wrongs; old law and old names are meant there. old_acts_cited_on_purpose: 'citing act -> repealed act' where the text names the old act deliberately. old_names_used_on_purpose: 'act: name id' likewise for names of bodies and currencies. provisions_cited_on_purpose: 'citing act -> cited act section'. It also holds cases where another act is meant. numbers_left_out_on_purpose: 'act path' of a missing designation that is no slip.",
  "one_off_acts": {
   "107/1991 Sb.": "settlement of 1990 exchange-rate differences",
   "427/1990 Sb.": "small privatisation, auctions ended 1993",
@@ -22,7 +22,8 @@
   "31/2010 Sb.": "conversion of old specialisations",
   "288/1990 Sb.": "reorganisation of ministries in 1990",
   "428/2012 Sb.": "settlement of church property",
-  "15/1993 Sb.": "takeover of federal bodies in 1993"
+  "15/1993 Sb.": "takeover of federal bodies in 1993",
+  "233/2020 Sb.": "COVID-19 measure: dates of selection procedures up to 31 July 2020"
  },
  "old_acts_cited_on_purpose": {
   "565/1990 Sb. -> 72/1994 Sb.": "units created under the old act still exist, the old act is meant (see § 3063 of the Civil Code)",
@@ -88,5 +89,9 @@
   "79/2007 Sb. -> 252/1997 Sb. par_86": "the quoted question means Act 326/2004",
   "31/2001 Sb. -> 31/2001 Sb. priloha_10": "Annex 10 of the Geneva Convention is meant",
   "31/2001 Sb. -> 31/2001 Sb. priloha_9": "annex of the Convention is meant"
+ },
+ "numbers_left_out_on_purpose": {
+  "156/2008 Sb. norma/cast_1/hlava_2/dil_2/par_15/odst_3/pism_c/bod_8": "field codes of the EU driver qualification card (Directive 2003/59/EC, Annex II); code 8, the address, is optional",
+  "100/1945 Sb. norma/oddil_4/par_39": "Act 114/1948 renumbered section 29 to 39 and Act 106/1950 repealed it; e-Sbirka does not show this in the older versions"
  }
 }

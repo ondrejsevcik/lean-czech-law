@@ -129,6 +129,13 @@ def plural(n, one, few, many):
     return f"{n} {one if n == 1 else few if n < 5 else many}"
 
 
+def amender(act):
+    """What changed the law: an amendment or a ruling of the Constitutional Court. (nominative, its verb ending, "removed by …")"""
+    if act.kind == "NALEZ":
+        return f"nález Ústavního soudu č. {act.citation}", "", f"Constitutional Court ruling No. {act.citation}"
+    return f"novela č. {act.citation}", "a", f"amendment No. {act.citation}"
+
+
 def reference(f, acts):
     kind, src = f["kind"], acts[f["act_id"]]
     tgt = acts.get(f.get("target_act"))
@@ -161,25 +168,46 @@ def reference(f, acts):
         if f.get("placeholder"):
             a, b = "Z tohoto ustanovení zbylo jen označení a slovo „zrušeno“.", "Only its number and the word “repealed” are left."
             if by and on:
-                a, b = f"{a} Zrušila je novela provedená předpisem č. {by.citation} s účinností od {day(on, 'cs')}.", f"{b} It was repealed by {named(by, 0, 'en')} with effect from {day(on, 'en')}."
+                who, _, who_en = amender(by)
+                a = f"{a} " + (f"Zrušil ho {who}" if by.kind == "NALEZ" else f"Zrušila je novela provedená předpisem č. {by.citation}") + f" s účinností od {day(on, 'cs')}."
+                b = f"{b} It was repealed by {who_en if by.kind == 'NALEZ' else named(by, 0, 'en')} with effect from {day(on, 'en')}."
             return f"{head_cs} {a}", f"{head_en} {b}"
         w = "tato ustanovení nejsou" if many else "toto ustanovení není"
+        lost, gone = f.get("lost_on"), f.get("gone_on")
+        if f.get("present"):                                 # the number was given to another rule
+            return (f"{head_cs} Ustanovení, na které text mířil, ale od {day(lost, 'cs')} neplatí. Pod tímto číslem je dnes jiné ustanovení.",
+                    f"{head_en} But the provision meant has been gone since {day(lost, 'en')}. Another provision now stands under that number.")
+        more_cs = more_en = ""
+        if lost:
+            later = lost > (on or gone or "9")                # it lived on under another number for a while
+            more_cs = f" Pravidlo, na které text mířil, {'dostalo jiné označení a ' if later else ''}neplatí od {day(lost, 'cs')}."
+            more_en = f" The rule that was meant {'got another number and ' if later else ''}has been gone since {day(lost, 'en')}."
         if by and on:
-            return (f"{head_cs} Od {day(on, 'cs')} tam {w}: odstranila {'je' if many else 'ho'} novela č. {by.citation}. Odkaz v textu zůstal.",
-                    f"{head_en} {'They have' if many else 'It has'} been gone since {day(on, 'en')}, removed by amendment No. {by.citation}. The reference stayed in the text.")
-        gone = f.get("gone_on")
+            who, a, who_en = amender(by)
+            if f.get("removed"):
+                return (f"{head_cs} Od {day(on, 'cs')} tam {w}: odstranil{a} {'je' if many else 'ho'} {who}. Odkaz v textu zůstal.{more_cs}",
+                        f"{head_en} {'They have' if many else 'It has'} been gone since {day(on, 'en')}, removed by {who_en}. The reference stayed in the text.{more_en}")
+            return (f"{head_cs} Od {day(on, 'cs')} tam {w}. {who[0].upper() + who[1:]} toto místo změnil{a}, odkaz v textu zůstal.{more_cs}",
+                    f"{head_en} {'They have' if many else 'It has'} not been there since {day(on, 'en')}, when {who_en} changed this place. The reference stayed in the text.{more_en}")
         if gone:
-            return (f"{head_cs} Od {day(gone, 'cs')} tam {w}, odkaz v textu přesto je.",
-                    f"{head_en} {'They have' if many else 'It has'} been gone since {day(gone, 'en')}, yet the text still refers to {'them' if many else 'it'}.")
+            return (f"{head_cs} Od {day(gone, 'cs')} tam {w}, odkaz v textu přesto je.{more_cs}",
+                    f"{head_en} {'They have' if many else 'It has'} {'been gone' if f.get('removed', True) else 'not been there'} since {day(gone, 'en')}, yet the text still refers to {'them' if many else 'it'}.{more_en}")
         return f"{head_cs} V účinném znění tam {w}.", f"{head_en} {'They are' if many else 'It is'} not in the text in force."
     if kind == "moved_target":
         news = [k for k in f.get("news") or [] if k]
-        to_cs, to_en = short_list(news, cs, "a"), short_list(news, en, "and")
-        if f["proved"]:
-            rest_cs, rest_en = "Pod číslem uvedeným v textu už žádné ustanovení není.", "Nothing is left under the number given in the text."
-        else:
+        rest_cs = rest_en = ""
+        if f.get("present", not f["proved"]):
             rest_cs, rest_en = "Pod číslem uvedeným v textu je dnes jiné ustanovení.", "Another provision now stands under the number given in the text."
+        elif f.get("present", False) is not None:
+            rest_cs, rest_en = "Pod číslem uvedeným v textu už žádné ustanovení není.", "Nothing is left under the number given in the text."
         gone = on or f.get("gone_on")
+        if not news:                                         # renumbered, and then the words were replaced or repealed
+            lost = f.get("lost_on")
+            since_cs, since_en = (f"od {day(gone, 'cs')} " if gone else ""), (f" from {day(gone, 'en')}" if gone else "")
+            end_cs, end_en = (f"od {day(lost, 'cs')} neplatí", f"has been gone since {day(lost, 'en')}") if lost else ("dostalo podstatně jiné znění", "has substantially different wording today")
+            return (f"{head_cs} Ustanovení, na které text mířil, však bylo {since_cs}přečíslováno a {end_cs}. {rest_cs}",
+                    f"{head_en} But the provision meant was renumbered{since_en} and {end_en}. {rest_en}")
+        to_cs, to_en = short_list(news, cs, "a"), short_list(news, en, "and")
         if by and on:
             return (f"{head_cs} Novela č. {by.citation} ale ustanovení od {day(on, 'cs')} přečíslovala a tento obsah má dnes označení {to_cs}. {rest_cs}",
                     f"{head_en} Amendment No. {by.citation} renumbered the provisions from {day(on, 'en')}, and this content is now {to_en}. {rest_en}")
@@ -283,4 +311,4 @@ def other(f, acts):
 
 
 def explain(f, acts):
-    return tuple(re.sub(r"(Sb|m\. s|…)\.\.", r"\1.", re.sub(r"…\.", "…", s)) for s in (reference if f["family"] == "reference" else other)(f, acts))
+    return tuple(re.sub(r"(Sb|m\. s|…)\.\.", r"\1.", re.sub(r"…\.", "…", s)).strip() for s in (reference if f["family"] == "reference" else other)(f, acts))

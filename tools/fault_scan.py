@@ -9,6 +9,7 @@ import os
 import re
 
 import cite
+import old_texts
 import wording
 from cite import cite_key, segs_key
 from lawdb import DEAD, ROOT, version_date
@@ -649,17 +650,100 @@ class Refs:
         if f"{self.a.citation} -> {t.citation} {key[0]}" in REVIEWED["provisions_cited_on_purpose"]:
             self.count["deliberate:transitional"] += 1
             return
-        k = (t.id, key[:1], kind)
+        if kind in ("repealed_target", "moved_target", "incomplete_citation") and not kw.get("placeholder"):
+            found = self.verify(r, text, c, t, key, kind, proved, kw)
+            if found is None:
+                return
+            kind, proved, kw = found
+        k = (t.id, key[:1], kind, kind == "moved_target" and kw.get("new_key") is None)
         if k in problems:
             p = problems[k]
             if key not in p["keys"]:
                 p["keys"].append(key)
                 p["news"].append(kw.get("new_key"))
+                same = all(p.get(x) == kw.get(x) for x in ("broken_by", "broken_on", "gone_on"))
+                if not same:                            # no common story: say only that they are not there
+                    p.update(broken_by=None, broken_on=None, gone_on=None)
+                for x in ("removed", "lost_on", "present"):
+                    if p.get(x) != kw.get(x):
+                        p[x] = None
             return
         path = "/".join(key)
         problems[k] = dict(family="reference", kind=kind, src=r.id, path=r.path, anchor=r.anchor, label=self.label(r), quote=text,
                            context=local, **spot(text, c.start, c.end), target_act=t.id, target_path=path, keys=[key],
                            news=[kw.pop("new_key", None)], proved=proved, **kw)
+
+    def verify(self, r, text, c, t, key, kind, proved, kw):
+        """Compare the texts of all versions: what did the unit say when the citation was written, and where is that text today?
+        Returns (kind, proved, details) of the finding, None when the text meant still has the number cited."""
+        law, units, h, past, own = self.law, self.law.units(t.id), self.law.history(t.id), self.law.past(t.id), self.law.past(self.a.id)
+        present, alone = key in units and key not in units.dead, units.near(key)[0] is None
+        kw = dict(kw, present=present)
+        if past is None:
+            self.count["unverified: old texts not loaded"] += 1
+            return kind, proved, kw
+        a = max(0, c.start - 30)
+        while a > 0 and not text[a - 1].isspace():
+            a -= 1
+        n = own.written(text[a:c.end], r.text) if own else None
+        n, valid = past.start(key, own.versions[n].start if n is not None else self.source_dates(r)[0])
+        if n is None:
+            self.count["unverified: no version has the unit"] += 1
+            return kind, proved, kw
+        if kind == "incomplete_citation" and not valid:
+            return kind, proved, kw                         # the unit had gone before the citation was written
+        meant = past.track(key, n, h)
+        last = max(m for m in range(len(past.versions)) if past.text(key, m) is not None)
+        end = past.track(key, last, h) if not present else None   # what became of the unit that had this number last
+        day = past.versions[last + 1].start if not present and last + 1 < len(past.versions) else None
+        lives = meant.state == "here" and meant.key in units and meant.key not in units.dead
+        if lives and meant.key == key:
+            self.count["skip:the text meant still has the number cited"] += 1
+            return None
+        if kind == "incomplete_citation" and lives and key[:len(meant.key)] == meant.key:
+            return kind, proved, kw                         # "§ 11 odst. 1" is now the whole § 11: the explanation says so
+        if lives and meant.key != key and not meant.reworded:
+            date = self.left(key, meant)
+            novel = self.mover(h, key, date)
+            new = dict(new_key=meant.key, present=present, **(dict(broken_by=novel, broken_on=date) if novel and valid else dict(gone_on=date)))
+            self.count["successor verified by its text"] += 1
+            return "moved_target", not present and alone, new
+        if kind == "incomplete_citation" and (end is None or meant.state != "gone" and any(
+                old_texts.same(past.text(key, n), past.text(k, len(past.versions) - 1) or ()) for k in kw.get("choices") or [kw["new_key"]])):
+            return kind, proved, kw                         # a reader finds the same rule one level away
+        self.count["no successor: " + (meant.state if meant.state != "here" else "worded anew")] += 1
+        lost = meant.date if meant.state == "gone" else None
+        if present:
+            if lost is None and not (meant.steps and meant.reworded):
+                return kind, proved, dict(kw, unsure=True)
+            date = self.left(key, meant) if meant.steps else lost
+            return ("moved_target" if meant.steps else "repealed_target"), False, dict(gone_on=date, lost_on=lost, present=True)
+        if kind != "repealed_target":
+            novel = self.mover(h, key, day)
+            kw = dict(broken_by=novel, broken_on=day) if novel and valid else dict(gone_on=day)
+        kw.pop("new_key", None)
+        on = kw.get("broken_on") or kw.get("gone_on")
+        instr = {x[1] for x in h.removed.get(on, ()) if x[0] == key}
+        removed = end is not None and end.state == "gone" and end.date == on or instr == {"ZRUSCAST"}
+        return "repealed_target", alone, dict(kw, removed=removed, present=False, lost_on=lost if lost and lost != on else None)
+
+    @staticmethod
+    def left(key, track):
+        """The last day on which the text gave up the number cited."""
+        was, out = [key] + [k for _, k in track.steps], None
+        for (date, new), old in zip(track.steps, was):
+            if old == key:
+                out = date
+        return out
+
+    @staticmethod
+    def mover(h, key, date):
+        """The one act that touched the unit, or the unit around it, on that day."""
+        for n in range(len(key), 0, -1):
+            acts = {x[2] for x in h.removed.get(date, ()) if x[0] == key[:n]}
+            if acts:
+                return acts.pop() if len(acts) == 1 else None
+        return None
 
     def unparsed(self, r, ctx, text, links, by_link, x, problems):
         """Links to parts, titles and chapters, and link texts the parser does not read."""
@@ -903,6 +987,12 @@ def printed(r):
     return re.sub(r"<[^>]*>|[\s().]*$", "", (m[1] or m[2]) if m else "").strip("( ")
 
 
+def in_quotes(rows, first, r):
+    """Does r stand inside a quotation („…“) that was opened after `first`?"""
+    between = "".join(x.text or "" for x in rows if first.ord <= x.ord < r.ord)
+    return between.count("„") > between.count("“") + between.count("”")
+
+
 def numbering(law, a, rows, ctx, out, count):
     gaps = []
     kids = collections.defaultdict(list)
@@ -923,6 +1013,9 @@ def numbering(law, a, rows, ctx, out, count):
                 first = seen[name]
                 if printed(first) != printed(r):
                     count["same path, other number printed"] += 1
+                    continue
+                if in_quotes(rows, first, r):
+                    count["skip:designation in the quoted wording of another act"] += 1
                     continue
                 if (head, kind) in twice:
                     continue
@@ -958,6 +1051,9 @@ def numbering(law, a, rows, ctx, out, count):
                     count["skip:designation printed, but not a unit in the data"] += 1
                     continue
                 if law.db.execute("select 1 from future_prov where act_id=? and path=?", (a.id, f"{head}/{kind}_{g}")).fetchone():
+                    continue
+                if f"{a.citation} {head}/{kind}_{g}" in REVIEWED["numbers_left_out_on_purpose"]:
+                    count["skip:gap explained in reviewed.json"] += 1
                     continue
                 if key in hist.first or key in hist.last or key in hist.touched:
                     count["gap explained by history"] += 1

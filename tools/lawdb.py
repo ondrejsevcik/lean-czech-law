@@ -6,6 +6,7 @@ import os
 import re
 import sqlite3
 
+import old_texts
 from cite import cite_key, stem
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -40,8 +41,11 @@ def version_date(eli):
 
 
 def named(key):
-    """The key and, where e-Sbirka files a section under another one ("par_2/par_7"), also the key it is cited by."""
-    inner = max((i for i in range(1, len(key)) if key[i].startswith(("par_", "cl_")) and any(x.partition("_")[0] == key[i].partition("_")[0] for x in key[:i])), default=0)
+    """The key and, where e-Sbirka files a section under another one ("par_2/par_7") or under the letter of a heading ("pism_a/par_4"),
+    also the key it is cited by."""
+    kinds = [s.partition("_")[0] for s in key]
+    over = lambda i: {kinds[i]} if kinds[0] == "priloha" else {kinds[i], "odst", "pism", "bod"}
+    inner = max((i for i in range(1, len(key)) if kinds[i] in ("par", "cl") and over(i) & set(kinds[:i])), default=0)
     return [k for k in (key, key[inner:] if inner else ()) if k]
 
 
@@ -235,6 +239,7 @@ class Law:
                     self.names[stem(m[1])].add(a.id)
         self.history = functools.lru_cache(400)(lambda i: History(self.db, i, self.snapshot))
         self.units = functools.lru_cache(400)(lambda i: Units(self.db, i))
+        self.old = old_texts.OldTexts() if old_texts.fresh(self.db) else None
 
         self.numbers = collections.defaultdict(list)     # "262" -> acts with that number, for misprints
         for a in self.acts.values():
@@ -260,6 +265,10 @@ class Law:
         best.sort(reverse=True)
         return best[0][1] if best and (len(best) == 1 or best[0][0] > best[1][0]) else None
 
+    def past(self, act_id):
+        """All versions of an act (old_texts.Past), None when they are not loaded."""
+        return self.old.act(act_id) if self.old else None
+
     def text(self, act_id, key):
         """Raw text of a unit with everything below it."""
         paths = self.units(act_id).keys.get(key)
@@ -283,6 +292,8 @@ class Law:
         """A forked worker needs its own connection."""
         self.db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
         self.db.execute("pragma mmap_size=3000000000")
+        if self.old:
+            self.old.db = None
 
     def url(self, act, anchor=None):
         v = (act.version_eli or act.eli).replace("eli/cz/", "", 1)

@@ -23,6 +23,7 @@ import esb
 import explain
 import fault_scan
 import lawdb
+import old_texts
 import recheck
 
 ROOT = lawdb.ROOT
@@ -30,6 +31,7 @@ OUT = os.path.join(ROOT, "results")
 LAW = None
 CHECK = {"missing_target": "missing_provision", "repealed_target": "missing_provision", "moved_target": "missing_provision", "future_target": "missing_provision",
          "repealed_act": "repealed_act", "future_act": "future_act", "missing_act": "missing_act", "duplicate": "duplicate", "numbering_gap": "numbering_gap"}
+GONE = ("repealed_target", "moved_target", "incomplete_citation")
 PENALTY = re.compile(r"přestup|pokut|Kč, jde-li|trestn|sankc|odejm|propadn", re.I)
 HEADING = re.compile(r"^\W*[Kk]e?\s+(?:§|čl)")
 
@@ -93,8 +95,11 @@ def finish(law, f):
     tgt = acts.get(f.get("target_act"))
     by = acts.get(f.get("broken_by"))
     path = "" if f["path"].startswith("prefix") else f["path"]
-    ident = "|".join(str(x) for x in (a.citation, f["path"], f["kind"], tgt.citation if tgt else f.get("target_cit"), f.get("target_path") or f.get("name") or f.get("word"), f.get("context")))
-    out = dict(id=f"{f['family'][:3]}-{a.year}-{a.number}-{hashlib.sha256(ident.encode()).hexdigest()[:7]}", family=f["family"], kind=f["kind"],
+
+    def ident(kind, place):
+        words = "|".join(str(x) for x in (a.citation, f["path"], kind, tgt.citation if tgt else f.get("target_cit"), place, f.get("context")))
+        return f"{f['family'][:3]}-{a.year}-{a.number}-{hashlib.sha256(words.encode()).hexdigest()[:7]}"
+    out = dict(id=ident(f["kind"], f.get("target_path") or f.get("name") or f.get("word")), family=f["family"], kind=f["kind"],
                basis="proved" if f["proved"] else "mechanical", status="open", act=a.citation, act_title=a.title, path=f["path"], label=f["label"], quote=quote,
                highlight=f["highlight"] if f["highlight"] and f["highlight"] in quote else None, target_act=tgt.citation if tgt and f["family"] == "reference" else f.get("target_cit"),
                target_path=f.get("target_path") if f["family"] == "reference" else None, broken_by=by.citation if by else None, broken_on=f.get("broken_on") if by else None,
@@ -111,6 +116,8 @@ def finish(law, f):
         out["meant_act"] = acts[f["meant"]].citation
     if f.get("origin") == "text":
         out["read_from"] = "text"
+    if f["kind"] in GONE:                    # the ids the same citation has when it is judged differently; not published
+        out["other_ids"] = [ident(kind, "/".join(key)) for key in f["keys"] for kind in GONE]
     if f.get("lost_link"):
         out["lost_link"] = True              # only for told_by_reading; not published
     if f["proved"]:
@@ -277,6 +284,12 @@ def apply_evidence(faults, doubtful, folder=None):
             with open(os.path.join(folder, name), encoding="utf-8") as fh:
                 checks.update((r["id"], r) for r in map(json.loads, filter(str.strip, fh)))
     keep, moved, stats = [], [], collections.Counter()
+    have = {f["id"] for f in faults}
+    for f in faults:                         # a citation checked before keeps its id and its evidence when the program now says "renumbered", not "gone"
+        old = next((i for i in f.pop("other_ids", ()) if i in checks and i not in have), None)
+        if old and f["id"] not in checks:
+            have.add(old)
+            f["id"] = old
     for f in faults:
         c = checks.pop(f["id"], None)
         if c is None:
@@ -340,6 +353,9 @@ def main():
     args = ap.parse_args()
     t0 = time.time()
     LAW = law = lawdb.Law()
+    if not args.apply_lean_map and law.old is None:
+        old_texts.build(law.db, workers=args.jobs)
+        law.old = old_texts.OldTexts()
     if args.apply_lean_map:
         return apply_lean_map(law)
     if args.act:

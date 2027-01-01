@@ -28,6 +28,14 @@ class Evidence(unittest.TestCase):
         self.assertEqual([(f["id"], f["basis"], f["second_reading"]) for f in doubt], [("b", "mechanical", "proti")])
         self.assertEqual(stats["withdrawn"], 1)
 
+    def test_evidence_follows_a_citation_that_is_judged_differently(self):
+        faults = [dict(id="new", other_ids=["new", "a"], basis="proved", severity="high", explain_cs="old"), dict(id="d", other_ids=["d", "x"], basis="proved", severity="low", explain_cs="old")]
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "A.jsonl"), "w") as fh:
+                fh.write(json.dumps(REC) + "\n")
+            keep, _, _ = find_faults.apply_evidence(faults, [], d)
+        self.assertEqual([(f["id"], f["severity"], "other_ids" in f) for f in keep], [("a", "medium", False), ("d", "low", False)])
+
     def test_only_finished_blocks_count(self):
         key = dict(seed=1, population=9, items=[dict(n=n, block=(n + 1) // 2, group="finding" if n % 2 else "control", id=str(n)) for n in range(1, 7)])
         r = lawyer_sample.score(dict(seed=1, answers=[dict(n=n, verdict=v) for n, v in ((1, "correct"), (2, "wrong"), (3, "wrong"), (4, "correct"), (5, "correct"))]), key)

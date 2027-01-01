@@ -71,7 +71,7 @@ _ITEM = {"par": re.compile(r"\d{1,4}(?:[a-z]{1,2}| [b-hjl-npqrtw-y](?=[ ,.;]|$))
          "priloha": re.compile(r"\d{1,4}[a-z]?(?![\w/])")}
 _SEP = re.compile(r"\s*(?:,\s*(?:a|nebo|anebo|popřípadě|případně|resp\.)\s+(?:až\s+)?|,|\s(?:a|i|nebo|anebo|či|popřípadě|případně|jakož i|a/nebo|resp\.)\s)\s*")
 _RANGE = re.compile(r"\s*(?:až|[-–—])\s*")
-_JOIN = re.compile(r"\s*(?:,|;|\s(?:a|i|nebo|anebo|či|jakož i|a/nebo|jakož)\s)\s*(?:(?:nebo|a|i|popřípadě|případně|též|také|dále)\s+)?(?:(?:podle|dle|v|ve|z|ze|s|k|na|ustanovení)\s+){0,2}")
+_JOIN = re.compile(r"\s*,?\s+(?:s výjimkou|kromě|vyjma)\s+(?=(?:ustanovení\s+)?(?:odst|pís|bod))(?:ustanovení\s+)?|\s*(?:,|;|\s(?:a|i|nebo|anebo|či|jakož i|a/nebo|jakož)\s)\s*(?:(?:nebo|a|i|popřípadě|případně|též|také|dále)\s+)?(?:(?:podle|dle|v|ve|z|ze|s|k|na|ustanovení)\s+){0,2}")
 _TAIL = re.compile(r"(?:\s*,?\s*(?:(?:větě|věty|věta|větou|větu|vět)\s+(?:před středníkem|za středníkem|\w+)(?:\s+a\s+(?:druh|třet|čtvrt|pát|posledn)\w+)?"
                    r"|(?:část|části)\s+věty\s+(?:před|za|první|druhé|třetí)\s*\w*|a\s+(?:násl\.|následující\w*)|(?:návětí|úvodní část\w*)(?:\s+ustanovení)?))+")
 _NOT_ITEM = re.compile(r"\s*(?:\d{3}\b|dn[íůey]|měsíc|let\b|rok|hodin|minut|Kč|korun|%|procent|osob|krát|m²|km|kg|cm|mm|týdn|pracovní|kalendářní|člen|x\b|[A-ZÁČĎÉÍŇÓŘŠŤÚŽ][a-zá-ž])")

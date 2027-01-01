@@ -11,6 +11,7 @@ import cite  # noqa: E402
 import explain  # noqa: E402
 import fault_scan  # noqa: E402
 import lawdb  # noqa: E402
+import old_texts  # noqa: E402
 import precision  # noqa: E402
 import wording  # noqa: E402
 
@@ -34,6 +35,7 @@ class Parser(unittest.TestCase):
         "v bodě 16, 60 000 Kč": ["bod 16"],
         "§ 11 odst. 1, 4 a § 13 a 14": ["§ 11 odst. 1", "§ 11 odst. 4", "§ 13", "§ 14"],
         "přílohy č. 3 k této vyhlášce": ["příloha č. 3"],
+        "podle § 23 odst. 1 s výjimkou písmen b) a c) zákona": ["§ 23 odst. 1", "§ 23 odst. 1 písm. b)", "§ 23 odst. 1 písm. c)"],
     }
 
     def test_item_continues_the_line_above(self):
@@ -95,6 +97,8 @@ class Snapshot2027(unittest.TestCase):
         self.assertEqual(lawdb.named(("par_2", "par_7", "odst_1")), [("par_2", "par_7", "odst_1"), ("par_7", "odst_1")])
         self.assertEqual(lawdb.named(("par_2", "odst_1")), [("par_2", "odst_1")])
         self.assertEqual(lawdb.named(()), [])
+        self.assertEqual(lawdb.named(("pism_a", "par_4", "odst_1")), [("pism_a", "par_4", "odst_1"), ("par_4", "odst_1")])
+        self.assertEqual(lawdb.named(("priloha_1", "bod_2", "par_4")), [("priloha_1", "bod_2", "par_4")])
 
     def test_section_written_anew_ends_the_trail(self):
         db = sqlite3.connect(":memory:")
@@ -120,7 +124,7 @@ class Snapshot2027(unittest.TestCase):
         rows = [fault_scan.ROW(i, 0, i, path, None, path.rpartition("/")[2].partition("_")[0], label, text, None, "norma", eff, None) for i, (path, label, text, eff) in enumerate(rows, 1)]
         law = types.SimpleNamespace(snapshot="2027-01-01", units=lambda _: set(units), history=lambda _: types.SimpleNamespace(first={}, last={}, touched=set()),
                                     printed_inside=lambda *_: False, db=types.SimpleNamespace(execute=lambda *_: types.SimpleNamespace(fetchone=lambda: None)))
-        fault_scan.numbering(law, types.SimpleNamespace(id=1), rows, collections.defaultdict(lambda: "operative"), out, count)
+        fault_scan.numbering(law, types.SimpleNamespace(id=1, citation="1/2000 Sb."), rows, collections.defaultdict(lambda: "operative"), out, count)
         return [f["kind"] for f in out]
 
     def test_wording_of_a_later_date_is_no_duplicate(self):
@@ -132,6 +136,77 @@ class Snapshot2027(unittest.TestCase):
         rows = [("norma/par_127", "§ 127", "§ 127.", None), ("norma/par_136", "§ 136", "§ 136.", None)]
         self.assertEqual(self.numbering(rows), ["numbering_gap"])
         self.assertEqual(self.numbering(rows, {(f"par_{n}",) for n in range(128, 136)}), [])
+
+
+class Successors(unittest.TestCase):
+    """Where the text went that a citation meant when it was written (sample of 1 January 2027)."""
+    BAN = "Pojišťovna nesmí zřizovat zdravotnické zařízení ani podnikat s prostředky plynoucími z pojištění."
+    FINE = "Pokutu uloženou podle tohoto zákona je pojišťovna povinna hradit z prostředků provozního fondu."
+    BOARD = "Složení, působnost a způsob volby orgánů stanoví statut, který schvaluje Poslanecká sněmovna."
+
+    def past(self, *versions):
+        """versions: (first day, {path: text})"""
+        days = [v[0] for v in versions]
+        rows = [(path, 1 << n, text) for n, (_, units) in enumerate(versions) for path, text in units.items()]
+        return old_texts.Past(list(zip(days, days[1:] + ["9999-12-31"])), rows)
+
+    def history(self, *rows):
+        db = sqlite3.connect(":memory:")
+        db.execute("create table old_prov(act_id, path, first_seen, last_seen)")
+        db.execute("create table amend(effective_from, instr, novel_act, src_path, tgt_path, tgt_act)")
+        db.executemany("insert into amend values (?,?,?,?,?,1)", rows)
+        return lawdb.History(db, 1, "2027-01-01")
+
+    def unit(self, n):
+        return f"norma/par_7/odst_{n}"
+
+    def test_renumbered_twice_by_one_act_is_not_removed(self):
+        past = self.past(("2014-01-01", {self.unit(1): self.BOARD, self.unit(4): self.FINE, self.unit(6): self.BAN}), ("2026-01-01", {self.unit(1): self.BOARD, self.unit(3): self.BAN}))
+        h = self.history(("2026-01-01", "UPRAVUJE", 9, self.unit(6), None), ("2026-01-01", "ZRUSCAST", 9, self.unit(4), None))
+        self.assertEqual(past.track(("par_7", "odst_6"), 0, h), old_texts.Track("here", ("par_7", "odst_3"), [("2026-01-01", ("par_7", "odst_3"))], None, None))
+        self.assertEqual(past.track(("par_7", "odst_4"), 0, h)[::3], ("gone", "2026-01-01"))
+
+    def test_number_passed_on_to_another_rule(self):
+        past = self.past(("2003-01-01", {self.unit(12): self.BAN}), ("2006-01-01", {self.unit(11): self.BAN, self.unit(12): self.FINE}), ("2025-01-01", {self.unit(9): self.BAN, self.unit(11): self.FINE}))
+        h = self.history(*(("2006-01-01", "UPRAVUJE", 8, self.unit(12), self.unit(11)), ("2025-01-01", "UPRAVUJE", 9, self.unit(11), self.unit(9)), ("2025-01-01", "UPRAVUJE", 9, self.unit(12), self.unit(11))))
+        self.assertEqual(past.track(("par_7", "odst_12"), 0, h).key, ("par_7", "odst_9"))       # written in 2003: the ban
+        self.assertEqual(past.track(("par_7", "odst_12"), 1, h).key, ("par_7", "odst_11"))      # written in 2006: the fine
+
+    def test_rule_replaced_after_the_renumbering(self):
+        past = self.past(("2004-01-01", {self.unit(2): self.BAN}), ("2016-01-01", {self.unit(2): self.BOARD, self.unit(3): self.BAN}), ("2025-01-01", {self.unit(2): self.BOARD, self.unit(3): "Na poskytnutí prostředků není právní nárok."}))
+        h = self.history(("2016-01-01", "UPRAVUJE", 8, self.unit(2), self.unit(3)), ("2025-01-01", "UPRAVUJE", 9, self.unit(3), self.unit(3)))
+        self.assertEqual(past.track(("par_7", "odst_2"), 0, h).reworded, "2025-01-01")
+
+    def test_last_paragraph_loses_its_number(self):
+        past = self.past(("2004-01-01", {self.unit(1): self.BAN, self.unit(2): self.FINE}), ("2016-01-01", {"norma/par_7/frag_1": self.BAN}))
+        self.assertEqual(past.track(("par_7", "odst_1"), 0, self.history()).key, ("par_7",))
+
+    def test_when_the_citation_was_written(self):
+        past = self.past(("2003-01-01", {self.unit(1): "Postupuje se podle § 9 odst. 1 zákona."}), ("2010-01-01", {self.unit(1): 'Postupuje se podle <a data-odkaz-id="1">§ 9 odst. 2</a> zákona.'}), ("2020-01-01", {self.unit(2): "Postupuje se podle § 9 odst. 2 zákona."}))
+        self.assertEqual(past.written("podle § 9 odst. 2", "Postupuje se podle § 9 odst. 2 zákona."), 1)
+        self.assertIsNone(past.written("podle § 8", "Postupuje se podle § 8 zákona."))
+        self.assertEqual(past.start(("par_7", "odst_1"), "2021-01-01"), (1, False))
+
+    def test_wording(self):
+        act = lambda i, kind, cit: types.SimpleNamespace(id=i, kind=kind, citation=cit, title="", title_cit="")
+        acts = {1: act(1, "ZAKON", "451/1991 Sb."), 2: act(2, "NALEZ", "n127/1992 Sb."), 3: act(3, "ZAKON", "289/2025 Sb.")}
+        f = dict(family="reference", kind="repealed_target", act_id=1, target_act=1, keys=[("par_12",)], broken_by=2, broken_on="1992-12-15", removed=True, context="operative", proved=True)
+        cs, en = explain.explain(f, acts)
+        self.assertIn("odstranil ho nález Ústavního soudu č. n127/1992 Sb.", cs)
+        self.assertIn("removed by Constitutional Court ruling No. n127/1992 Sb.", en)
+        cs, en = explain.explain(dict(f, broken_by=3, removed=False), acts)
+        self.assertNotIn("odstranil", cs)
+        self.assertNotIn("removed", en)
+        cs, _ = explain.explain(dict(f, kind="moved_target", news=[None], present=True, broken_by=None, gone_on="2016-01-01"), acts)
+        self.assertIn("přečíslováno a dostalo podstatně jiné znění", cs)
+
+
+class QuotedList(unittest.TestCase):
+    def test_list_inside_a_quotation(self):
+        row = lambda n, text: types.SimpleNamespace(ord=n, text=text)
+        rows = [row(1, "1. § 3;"), row(2, "písm. b) zní: „při jiných družstvech"), row(3, "1. ze založení 200 Kčs,"), row(4, "2. po založení 2 Kčs“"), row(5, "1. jiný seznam")]
+        self.assertTrue(fault_scan.in_quotes(rows, rows[0], rows[2]))
+        self.assertFalse(fault_scan.in_quotes(rows, rows[0], rows[4]))
 
 
 class Context(unittest.TestCase):
@@ -157,6 +232,10 @@ class Wording(unittest.TestCase):
         self.assertTrue(self.twice("vydaných standardním standardním fondem"))
         self.assertFalse(self.twice("ochranné zařízení zařízení bránící vzniku úrazů"))
         self.assertFalse(self.twice("nedohodnou-li se se zaměstnavatelem"))
+
+    def test_judge_handed_over_to_a_court(self):
+        self.assertTrue(wording.COURT.search("dává souhlas k odevzdání zadrženého soudce Ústavního soudu"))
+        self.assertFalse(wording.COURT.search("rozhodnutí okresního soudu"))
 
     def test_months(self):
         self.assertEqual(wording.DAYS["června"], 30)

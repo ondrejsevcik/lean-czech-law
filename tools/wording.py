@@ -13,6 +13,7 @@ FUNCTION = {"podle", "a", "na", "do", "v", "ve", "o", "u", "je", "že", "z", "ze
             "vydáno", "společně", "soudu", "bodů", "bodu", "odstavce", "písmene"}
 ADJECTIVE = re.compile(r"\w{4,}(?:ního|ního|ných|ních|ším|ších|dním|ským|ského|ckého|ckým|ních)$")
 TWICE = re.compile(r"(?<![\w.,;:–\-|/=^_+*])([^\W\d_]+) \1(?![\w\-|/=^_+*]|\.\w| ?[=|])")
+COURT = re.compile(r"\b(?:odevzdán\w*|předán\w*|návrh\w*|žádost\w*|oznámen\w*)\b[^.;,]{0,60}\b[Ss]oud(?:ce|ců|kyně|kyň) (?:\w+ho ){1,2}soudu$")   # "k odevzdání soudce Ústavního soudu soudu"
 
 # --- dates
 DAYS = dict(ledna=31, února=29, března=31, dubna=30, května=31, června=30, července=31, srpna=31, září=30, října=31, listopadu=30, prosince=31)
@@ -60,6 +61,8 @@ def scan(law, a, rows, ctx, links_of, out, count, past, codes=()):
             plain = links_of(r)[0]
             for m in TWICE.finditer(plain):
                 w = m[1].lower()
+                if w == "soudu" and COURT.search(plain[:m.end(1)]):
+                    continue
                 if (w in FUNCTION or ADJECTIVE.match(w)) and "math" not in r.text and not (len(w) == 1 and re.match(r"\s*(?:[a-z]\b|pro výpočet|\))", plain[m.end():])):
                     emit("wording", "doubled_word", plain, m.start(), m.end(), "operative" if r.section == "prefix" else context if context != "unused" else "footnote", word=m[1])
             for m in DATE.finditer(plain):
