@@ -129,5 +129,3 @@ nálezů z dvojího čtení, je určený slepý vzorek `review/lawyer/posudek.ht
 - [darwin/lean-cz-taxes](https://github.com/darwin/lean-cz-taxes): spustitelný model českých daní a pojistného
 - [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law): právo Spojených států v Leanu, předloha uspořádání tohoto projektu
 - [MartinMikusat/lean-slovak-law](https://github.com/MartinMikusat/lean-slovak-law): slovenské právo v Leanu
-
-Vytvořeno v [T3 Code](https://t3.codes).

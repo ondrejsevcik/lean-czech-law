@@ -131,5 +131,3 @@ double reading there is a blind sample (in Czech), `review/lawyer/posudek.html`;
 - [darwin/lean-cz-taxes](https://github.com/darwin/lean-cz-taxes): an executable model of Czech taxes and insurance contributions
 - [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law): the law of the United States in Lean, the model for the layout of this project
 - [MartinMikusat/lean-slovak-law](https://github.com/MartinMikusat/lean-slovak-law): Slovak law in Lean
-
-Created in [T3 Code](https://t3.codes).
