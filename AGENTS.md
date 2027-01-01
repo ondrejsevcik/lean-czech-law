@@ -89,6 +89,12 @@ python3 tools/check_rule_quotes.py && python3 tools/merge_rules.py --check && py
 They are independent, so run them in parallel. After a change in Lean or in the data, also run `tools/build_lean.py` (it includes the
 axiom audit) and `tools/audit_data.py`. Run what your change touches, and say what you could not run.
 
+## Publishing the website
+
+The site at https://ondrejsevcik.github.io/lean-czech-law/ is the content of `web/build/site` on the branch `gh-pages`, never edited by hand.
+Publish only when asked: build with `python3 web/build.py --base-url https://ondrejsevcik.github.io/lean-czech-law/`, add an empty
+`.nojekyll`, and push the folder as a commit on `gh-pages`.
+
 ## New snapshot of the law
 
 1. Copy `data/work/corpus.sqlite` and `results/` into a folder outside git, here `OLD_DIR`, for example under `data/work/`.

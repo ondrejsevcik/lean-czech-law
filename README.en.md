@@ -1,6 +1,6 @@
 # Czech Law in Lean
 
-[Česky](README.md)
+**[Browse the findings on the website](https://ondrejsevcik.github.io/lean-czech-law/en/)** · [Česky](README.md)
 
 We look for faults in Czech law in force: references that lead nowhere, rules that contradict each other, and offences for which
 the act forgot to set the fine. The structure and references of all acts of the Collection of Laws in force are written here in the proof language

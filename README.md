@@ -1,6 +1,6 @@
 # České právo v Leanu
 
-[English](README.en.md)
+**[Prohlédnout nálezy na webu](https://ondrejsevcik.github.io/lean-czech-law/)** · [English](README.en.md)
 
 Hledáme chyby v účinných českých předpisech: odkazy, které nikam nevedou, pravidla, která si odporují, a pokuty, u kterých
 zákon zapomněl na částku. Strukturu a odkazy všech účinných předpisů Sbírky zákonů jsme převedli do dokazovacího jazyka
