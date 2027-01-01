@@ -27,12 +27,16 @@ def text(db, act_id):
     return {p: (label, esb.clean(t or "")) for p, label, t in db.execute("select path, label, text from prov where act_id=? order by ord", (act_id,))}
 
 
+def raw(db, act_id):
+    return db.execute("select path, text from prov where act_id=? order by ord", (act_id,)).fetchall()
+
+
 def compare(old, new):
     a, b = acts(old), acts(new)
     changed = {}
     for c in sorted(a.keys() & b.keys()):
-        if a[c]["version"] == b[c]["version"]:
-            continue
+        if a[c]["version"] == b[c]["version"] and raw(old, a[c]["id"]) == raw(new, b[c]["id"]):
+            continue                                        # e-Sbírka sometimes corrects a text without a new version
         x, y = text(old, a[c]["id"]), text(new, b[c]["id"])
         d = [p for p in y if p not in x or x[p][1] != y[p][1]]
         gone = [p for p in x if p not in y]

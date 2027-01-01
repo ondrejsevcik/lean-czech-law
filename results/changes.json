@@ -2,9 +2,9 @@
  "old_date": "2026-12-23",
  "new_date": "2027-01-01",
  "acts": {
-  "began": 120,
-  "ended": 42,
-  "changed": 220
+  "began": 119,
+  "ended": 43,
+  "changed": 226
  },
  "faults_before": 5422,
  "faults_now": 5427,
