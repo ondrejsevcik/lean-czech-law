@@ -39,14 +39,20 @@ def version_date(eli):
     return d if re.fullmatch(r"\d{4}-\d\d-\d\d", d) and d > "0001" else ""
 
 
+def named(key):
+    """The key and, where e-Sbirka files a section under another one ("par_2/par_7"), also the key it is cited by."""
+    inner = max((i for i in range(1, len(key)) if key[i].startswith(("par_", "cl_")) and any(x.partition("_")[0] == key[i].partition("_")[0] for x in key[:i])), default=0)
+    return [k for k in (key, key[inner:] if inner else ()) if k]
+
+
 class History:
     """What happened to the units of one act. Units are named by their citation key (see cite.cite_key)."""
 
     def __init__(self, db, act_id, snapshot):
+        self.snapshot = snapshot
         self.first, self.last = {}, {}
         for path, first, last in db.execute("select path, first_seen, last_seen from old_prov where act_id=?", (act_id,)):
-            k = cite_key(path)
-            if k:
+            for k in named(cite_key(path)):
                 self.first[k] = min(first or "9", self.first.get(k, "9"))
                 self.last[k] = max(last or "", self.last.get(k, ""))
         self.moves = collections.defaultdict(dict)       # date -> {old key: (new key, amending act)}
@@ -55,10 +61,13 @@ class History:
         self.changed = {}                                # key -> last date its text was touched
         clash = set()
         self.touched = set()                             # every unit any amendment names
+        self.anew = collections.defaultdict(set)         # section or article -> dates on which it was written anew as a whole ("§ 20 zní")
         for date, instr, novel, src, tgt in db.execute(
                 "select effective_from, instr, novel_act, src_path, tgt_path from amend where tgt_act=?", (act_id,)):
             a, b = self.unit(src), self.unit(tgt)
-            self.touched.update((a, b))
+            self.touched.update((*named(a), *named(b)))
+            if date and a and a == b and instr == "UPRAVUJE" and a[-1].startswith(("par_", "cl_")) and "/frag" not in src + tgt:
+                self.anew[a].add(date)
             if not date or date > snapshot:
                 continue
             if a:
@@ -104,6 +113,10 @@ class History:
                     key = new
         return out
 
+    def rewritten(self, key, after):
+        """Was the section around the unit written anew after that date? Its paragraphs then have no known successor."""
+        return any(after < d <= self.snapshot for n in range(1, len(key)) for d in self.anew.get(key[:n], ()))
+
     def remover(self, key):
         """(date, amending act) that ended a unit which is gone, or (date, None) when the data does not say."""
         last = self.last.get(key)
@@ -148,10 +161,9 @@ class Units:
                 if k[0].startswith("cl_") and len(k) > 1 and k[1].startswith("par_"):
                     self.keys[k[1:]].append(path)        # old acts: "čl. I § 48", cited as "§ 48"
                     self.below[k[1]].add(k[1:])
-                inner = max((i for i in range(1, len(k)) if k[i].startswith(("par_", "cl_")) and any(x.partition("_")[0] == k[i].partition("_")[0] for x in k[:i])), default=0)
-                if inner:                                # e-Sbirka files § 42b of Act 13/1997 under § 41b; it is cited as "§ 42b"
-                    self.keys[k[inner:]].append(path)
-                    self.below[k[inner]].add(k[inner:])
+                for cited in named(k)[1:]:               # e-Sbirka files § 42b of Act 13/1997 under § 41b; it is cited as "§ 42b"
+                    self.keys[cited].append(path)
+                    self.below[cited[0]].add(cited)
                 if kind == "priloha":
                     m = re.search(r"Příloha\s+č\.\s*(\d+[a-z]?)", re.sub("<[^>]*>", "", text or ""))
                     if m and k == (path.split("/")[-1].partition(":")[0],) and k[0] != f"priloha_{m[1]}":

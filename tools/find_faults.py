@@ -111,6 +111,8 @@ def finish(law, f):
         out["meant_act"] = acts[f["meant"]].citation
     if f.get("origin") == "text":
         out["read_from"] = "text"
+    if f.get("lost_link"):
+        out["lost_link"] = True              # only for told_by_reading; not published
     if f["proved"]:
         proof = {"check": "repealed_provision" if f.get("placeholder") else CHECK[f["kind"]]}
         if f["kind"] == "duplicate":
@@ -256,6 +258,14 @@ def reading_record(law, c, v, ident):
                 quotes=quotes, second_reading=public_note(v.get("reason")), case_law_checked=False if unsearched else None)
 
 
+def told_by_reading(law, f, good):
+    """Does a confirmed reading of the same place already name the unit that is gone?"""
+    key, units = cite.cite_key(f["target_path"]), law.units(law.by_citation[f["target_act"]])
+    gone = next((s for n, s in enumerate(key, 1) if key[:n] not in units), key[-1]).partition("_")
+    rx = re.compile(rf"(?<!\w){gone[2]}\)" if gone[0] == "pism" else rf"(?<!\w){gone[2]}(?!\w)")
+    return any(g["act"] == f["act"] and (g["path"] + "/").startswith(f["path"] + "/") | (f["path"] + "/").startswith(g["path"] + "/") and rx.search(g["explain_cs"]) for g in good)
+
+
 # ---------------------------------------------------------------- evidence check of the high findings
 
 def apply_evidence(faults, doubtful, folder=None):
@@ -357,6 +367,8 @@ def main():
             seen[rec["id"]] = 1
             faults.append(rec)
     good, doubtful, reading_stats = readings(law)
+    # a target that e-Sbirka no longer links is often found by a reading too, and that says more
+    faults = [f for f in faults if not (f.pop("lost_link", False) and told_by_reading(law, f, good))]
     # a reading that found what a program already reports adds nothing
     faults += [r for r in good if r["id"] not in seen]
     faults, doubtful, evidence_stats = apply_evidence(faults, doubtful)

@@ -46,17 +46,17 @@ class Corpus(unittest.TestCase):
              "(2) Parlament je tvořen dvěma komorami, a to Poslaneckou sněmovnou a Senátem."),
             ("23/2008 Sb.", "par_1-odst_1", "(1) Tato vyhláška stanoví technické podmínky požární ochrany pro "
                                             "navrhování, provádění a užívání stavby."),
-            ("395/1992 Sb.", "pril_2", "Příloha č. II vyhlášky ministerstva životního prostředí ČR č. 395/1992 Sb."),
+            ("395/1992 Sb.", "pril_4", "Příloha č. IV vyhlášky ministerstva životního prostředí ČR č. 395/1992 Sb."),
         ]:
             self.assertEqual(self.text(citation, anchor), text)
 
     def test_versions_and_status(self):
         for citation, status, version in [
-            ("262/2006 Sb.", "in_force", "eli/cz/sb/2006/262/2026-11-01"),
-            ("416/2009 Sb.", "in_force", "eli/cz/sb/2009/416/2026-12-01"),
-            ("320/2001 Sb.", "in_force", "eli/cz/sb/2001/320/2025-01-01"),
+            ("262/2006 Sb.", "in_force", "eli/cz/sb/2006/262/2027-01-01"),
+            ("416/2009 Sb.", "in_force", "eli/cz/sb/2009/416/2027-01-01"),
+            ("231/2025 Sb.", "in_force", "eli/cz/sb/2025/231/2027-01-01"),
             ("499/2006 Sb.", "repealed", None), ("331/2004 Sb.", "repealed", None),
-            ("218/2002 Sb.", "repealed", None), ("231/2025 Sb.", "not_yet", None), ("63/2024 Sb.", "in_force", None),
+            ("218/2002 Sb.", "repealed", None), ("320/2001 Sb.", "repealed", None), ("300/2025 Sb.", "not_yet", None), ("63/2024 Sb.", "in_force", None),
         ]:
             self.assertEqual(self.one("SELECT status, version_eli FROM act WHERE citation=?", citation),
                              (status, version), citation)

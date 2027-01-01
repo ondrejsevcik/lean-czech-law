@@ -1,7 +1,9 @@
 """Fault stage: citation parser, act resolution, renumbering, wording checks, sampling. No corpus needed."""
 import collections
 import os
+import sqlite3
 import sys
+import types
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -84,6 +86,52 @@ class Renumbering(unittest.TestCase):
     def test_rewritten_unit_is_not_followed(self):
         h = self.history([("2012-01-01", ("par_5",), ("par_6",))], [("2011-01-01", ("par_5",))])
         self.assertIsNone(h.follow(("par_5",), "2009"))
+
+
+class Snapshot2027(unittest.TestCase):
+    """Mistakes found when the findings new on 1 January 2027 were judged."""
+
+    def test_section_filed_under_another(self):
+        self.assertEqual(lawdb.named(("par_2", "par_7", "odst_1")), [("par_2", "par_7", "odst_1"), ("par_7", "odst_1")])
+        self.assertEqual(lawdb.named(("par_2", "odst_1")), [("par_2", "odst_1")])
+        self.assertEqual(lawdb.named(()), [])
+
+    def test_section_written_anew_ends_the_trail(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("create table old_prov(act_id, path, first_seen, last_seen)")
+        db.execute("create table amend(effective_from, instr, novel_act, src_path, tgt_path, tgt_act)")
+        db.execute("insert into old_prov values (1, 'norma/par_2/par_7', '1994-12-30', '2015-09-30')")
+        db.executemany("insert into amend values (?, 'UPRAVUJE', ?, ?, ?, 1)", [
+            ("2005-01-01", 7, "norma/par_20/odst_3", "norma/par_20/odst_5"), ("2018-01-01", 8, "norma/par_20", "norma/par_20"), ("2030-01-01", 9, "norma/par_21", "norma/par_21")])
+        h = lawdb.History(db, 1, "2027-01-01")
+        self.assertEqual(h.follow(("par_20", "odst_3"), "2003-01-01"), [("2005-01-01", 7, ("par_20", "odst_5"))])
+        self.assertTrue(h.rewritten(("par_20", "odst_5"), "2005-01-01"))
+        self.assertFalse(h.rewritten(("par_20", "odst_5"), "2018-01-01"))
+        self.assertFalse(h.rewritten(("par_21", "odst_1"), "2018-01-01"))      # not yet
+        self.assertIn(("par_7",), h.last)
+
+    def test_common_words(self):
+        said = "přírodní stanoviště v zájmu Evropských společenství stanovené podle § 3 odst. 1 písm. m)"
+        self.assertEqual(fault_scan.longest_run(said, "<var>j)</var> přírodní stanoviště v zájmu Evropských společenství (dále jen"), 6)
+        self.assertLess(fault_scan.longest_run(said, "m) Natura 2000 je celistvá evropská soustava území"), 4)
+
+    def numbering(self, rows, units=()):
+        out, count = [], collections.Counter()
+        rows = [fault_scan.ROW(i, 0, i, path, None, path.rpartition("/")[2].partition("_")[0], label, text, None, "norma", eff, None) for i, (path, label, text, eff) in enumerate(rows, 1)]
+        law = types.SimpleNamespace(snapshot="2027-01-01", units=lambda _: set(units), history=lambda _: types.SimpleNamespace(first={}, last={}, touched=set()),
+                                    printed_inside=lambda *_: False, db=types.SimpleNamespace(execute=lambda *_: types.SimpleNamespace(fetchone=lambda: None)))
+        fault_scan.numbering(law, types.SimpleNamespace(id=1), rows, collections.defaultdict(lambda: "operative"), out, count)
+        return [f["kind"] for f in out]
+
+    def test_wording_of_a_later_date_is_no_duplicate(self):
+        now, later = ("norma/par_50/odst_1", "odst. 1", "<var>(1)</var> Nelze-li ověřit", None), ("norma/par_50/odst_1:2", "odst. 1", "<var>(1)</var> Poskytovatel ověří")
+        self.assertEqual(self.numbering([now, (*later, "2028-01-01")]), [])
+        self.assertEqual(self.numbering([now, (*later, None)]), ["duplicate"])
+
+    def test_gap_filled_elsewhere(self):
+        rows = [("norma/par_127", "§ 127", "§ 127.", None), ("norma/par_136", "§ 136", "§ 136.", None)]
+        self.assertEqual(self.numbering(rows), ["numbering_gap"])
+        self.assertEqual(self.numbering(rows, {(f"par_{n}",) for n in range(128, 136)}), [])
 
 
 class Context(unittest.TestCase):

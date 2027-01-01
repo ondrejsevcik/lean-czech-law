@@ -349,6 +349,10 @@ class Refs:
             return
         for c in ch.cites:
             idx = next((i for i, l in enumerate(links) if l.start < c.end and c.start < l.end and not l.text.startswith("[pozn")), None)
+            lost = idx is not None and parse_text and not by_link.get(idx)
+            if lost:
+                self.count["link whose target e-Sbirka took out, read as text"] += 1
+                idx = None
             if idx is not None:
                 rows = [x for x in by_link.get(idx, ()) if x.tgt_path is not None]
                 if not rows or rows[0].tgt_act is None:
@@ -396,6 +400,8 @@ class Refs:
                 tgt = value
             elif what == "same":
                 tgt = chain_act
+            elif what is None and lost and chain_act:       # "§ 17 odst. 2 písm. b), d) a f)": the others still lead somewhere
+                tgt = chain_act
             elif what is None and (r.section in ("norma", "zaver") or rel):
                 other = lambda x: cite.OTHER_ACT.search(re.sub(cite.SELF.pattern, " ", x, flags=re.I))
                 if not other(rest) and (rel or not other(before[-90:])):
@@ -409,7 +415,7 @@ class Refs:
             if tgt is None:
                 self.count["text: act not certain"] += 1
                 continue
-            self.unlinked(r, ctx, text, c, tgt, what, problems)
+            self.unlinked(r, ctx, text, c, tgt, what, problems, lost)
 
     def continues(self, r, text, ch):
         """Is it the end of a citation begun in the line above? "Za prestupek podle odstavce 1 / a) pism. c) lze ulozit pokutu":
@@ -431,6 +437,11 @@ class Refs:
             return
         units = law.units(t.id)
         explicit = c.segs[0][0] in ("par", "cl", "priloha")
+        if not explicit and t.id == self.a.id and (row or rows[0]).tgt_prov is None:
+            here, linked = self.full_key(r, c.segs), cite_key((row or rows[0]).tgt_path)
+            if linked and here in units and here not in units.dead and len(here) > len(linked) and here[0] == linked[0] and set(linked) <= set(here):
+                self.count["valid"] += 1                  # "podle písmene a)" stands in the same paragraph; the link is older than the paragraphs
+                return
         shape = lambda k: tuple(s.partition("_")[0] for s in k)
         r0 = cite_key((row or rows[0]).tgt_path)
         if not r0:
@@ -482,18 +493,20 @@ class Refs:
             # the same must follow from the day the citing words were written, else the link itself was set too late
             written = max(self.source_dates(r))
             since = h.follow(full, written) if written >= date else path
-            if since is not None and written >= date and (not since or since[-1][2] != r0):
+            # a link kept from an older version names the number of that time; the unit may have moved on since
+            leads = lambda p: bool(p) and (p[-1][2] == r0 if now else r0 in [q[2] for q in p])
+            if since is not None and written >= date and not leads(since):
                 self.count["skip:link and history disagree"] += 1
                 if full not in units:
                     self.missing(r, ctx, text, c, t, full, None, problems)
                 return
             begin = h.follow(full, self.source_dates(r)[0])
-            if begin is not None and (not begin or begin[-1][2] != r0):
+            if begin is not None and not leads(begin):
                 self.count["skip:link and history disagree"] += 1
                 if full not in units:
                     self.missing(r, ctx, text, c, t, full, None, problems)
                 return
-            if path and (path[-1][2] == r0 if now else r0 in [p[2] for p in path]):
+            if leads(path):
                 return self.moved(r, ctx, text, c, t, full, path, problems, tracked=now)
         if full not in units and row is None:
             return self.missing(r, ctx, text, c, t, full, None, problems)
@@ -528,6 +541,13 @@ class Refs:
             return
         new = path[-1][2]
         units = self.law.units(t.id)
+        if self.law.history(t.id).rewritten(new, path[-1][0]):
+            if key not in units:
+                return self.missing(r, ctx, text, c, t, key, None, problems)
+            new = self.successor(r, text, c, t, key)
+            if new is None:
+                self.count["skip:renumbered, then the whole section was written anew"] += 1
+                return
         a, b = cite.clause(text, c.start, c.end)
         here, there = fit(text[a:b], self.law.text(t.id, key)), fit(text[a:b], self.law.text(t.id, new))
         if key in units and here > there + (tracked and 1 or 0):
@@ -537,6 +557,15 @@ class Refs:
             return self.missing(r, ctx, text, c, t, key, None, problems) if key not in units else None
         self.problem(r, ctx, text, c, t, key, "moved_target", problems, new_key=new, broken_by=novel, broken_on=date,
                      proved=key not in units and units.near(key)[0] is None)
+
+    def successor(self, r, text, c, t, key):
+        """In a section written anew only the words tell where the cited rule went: the one unit beside `key` whose own words
+        ("přírodní stanoviště v zájmu Evropských společenství") the citing sentence repeats."""
+        a, b = cite.clause(text, c.start, c.end)
+        runs = sorted(((longest_run(text[a:b], self.law.text(t.id, k)), k) for k in self.law.units(t.id).below[key[0]] if len(k) == len(key) and k[:-1] == key[:-1]), reverse=True)
+        if runs and runs[0][0] >= 4 and runs[0][1] != key and (len(runs) == 1 or runs[0][0] > runs[1][0]):
+            return runs[0][1]
+        return None
 
     # -- not there
 
@@ -581,6 +610,9 @@ class Refs:
                 key = next(k for k in units.dead if key[:len(k)] == k)
                 why = "placeholder"
         first, _ = self.source_dates(r)
+        if "" < (h.last.get(key) or "") < (t.valid_from or "") and why != "placeholder":
+            self.count["skip:target takes effect later than the rest of its act"] += 1       # printed, never yet in force
+            return
         if key in h.last or why == "placeholder":
             date, novel = h.remover(key)
             path = h.follow(key, prev(prev(h.last[key]) or "")) or [] if key in h.last and h.last[key] else []
@@ -642,7 +674,7 @@ class Refs:
 
     # -- a citation without a link
 
-    def unlinked(self, r, ctx, text, c, tgt, what, problems):
+    def unlinked(self, r, ctx, text, c, tgt, what, problems, lost=False):
         law, t = self.law, self.law.acts[tgt]
         if t.status != "in_force" or t.territory == "SR":
             self.count["text: target act not in force"] += 1
@@ -683,7 +715,7 @@ class Refs:
             before = set(problems)
             self.missing(r, ctx, text, c, t, key, None, problems)
             for k in set(problems) - before:
-                problems[k]["origin"] = "text"
+                problems[k].update(origin="text", lost_link=lost)
         else:
             self.count["text: not found, act not certain"] += 1
 
@@ -802,6 +834,16 @@ def fit(sentence, target):
     return len(set(content_words(re.sub(r"<[^>]*>", " ", sentence))) & set(content_words(re.sub(r"<[^>]*>", " ", target[:900])[:500])))
 
 
+def longest_run(sentence, target):
+    """The longest run of words that both texts have in common."""
+    x, y = (re.findall(r"\w+", re.sub(r"<[^>]*>", " ", z).lower()) for z in (sentence, target))
+    best, row = 0, [0] * (len(y) + 1)
+    for w in x:
+        row = [0] + [row[j] + 1 if w == v else 0 for j, v in enumerate(y)]
+        best = max(best, max(row))
+    return best
+
+
 def content_words(s):
     return [w[:5] for w in cite.stem(s) if len(w) > 3 and w not in STOP]
 
@@ -873,6 +915,9 @@ def numbering(law, a, rows, ctx, out, count):
     for (head, kind), group in kids.items():
         seen = {}
         for last, r in group:
+            if r.eff and r.eff > law.snapshot:            # the wording of a later date, filed beside the present one
+                count["skip:unit not yet effective"] += 1
+                continue
             name = re.sub(r":\d+$", "", last.partition("_")[2])
             if name in seen:
                 first = seen[name]
@@ -906,6 +951,9 @@ def numbering(law, a, rows, ctx, out, count):
             r = group[i - 1][1]
             for g in gone:
                 key = cite_key(f"{head}/{kind}_{g}")
+                if key in law.units(a.id):
+                    count["skip:unit filed elsewhere in the act"] += 1       # § 128 of Act 86/1937 is filed under § 127
+                    continue
                 if law.printed_inside(a.id, key):
                     count["skip:designation printed, but not a unit in the data"] += 1
                     continue
