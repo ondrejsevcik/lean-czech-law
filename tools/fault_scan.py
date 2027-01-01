@@ -664,7 +664,7 @@ class Refs:
                 same = all(p.get(x) == kw.get(x) for x in ("broken_by", "broken_on", "gone_on"))
                 if not same:                            # no common story: say only that they are not there
                     p.update(broken_by=None, broken_on=None, gone_on=None)
-                for x in ("removed", "lost_on", "present"):
+                for x in ("removed", "lost_on", "present", "late", "replaced_on"):
                     if p.get(x) != kw.get(x):
                         p[x] = None
             return
@@ -686,7 +686,7 @@ class Refs:
         while a > 0 and not text[a - 1].isspace():
             a -= 1
         n = own.written(text[a:c.end], r.text) if own else None
-        n, valid = past.start(key, own.versions[n].start if n is not None else self.source_dates(r)[0])
+        n, valid = past.start(key, max(own.versions[n].start if n is not None else self.source_dates(r)[0], self.as_amended(text, c, t, key)))
         if n is None:
             self.count["unverified: no version has the unit"] += 1
             return kind, proved, kw
@@ -702,18 +702,20 @@ class Refs:
             return None
         if kind == "incomplete_citation" and lives and key[:len(meant.key)] == meant.key:
             return kind, proved, kw                         # "§ 11 odst. 1" is now the whole § 11: the explanation says so
-        if lives and meant.key != key and not meant.reworded:
+        if lives and meant.key != key and not meant.reworded and not meant.replaced:
             date = self.left(key, meant)
             novel = self.mover(h, key, date)
-            new = dict(new_key=meant.key, present=present, **(dict(broken_by=novel, broken_on=date) if novel and valid else dict(gone_on=date)))
+            new = dict(new_key=meant.key, present=present, late=not valid, **(dict(broken_by=novel, broken_on=date) if novel and valid else dict(gone_on=date)))
             self.count["successor verified by its text"] += 1
             return "moved_target", not present and alone, new
         if kind == "incomplete_citation" and (end is None or meant.state != "gone" and any(
                 old_texts.same(past.text(key, n), past.text(k, len(past.versions) - 1) or ()) for k in kw.get("choices") or [kw["new_key"]])):
             return kind, proved, kw                         # a reader finds the same rule one level away
         self.count["no successor: " + (meant.state if meant.state != "here" else "worded anew")] += 1
-        lost = meant.date if meant.state == "gone" else None
+        lost = meant.date if meant.state == "gone" and not meant.replaced else None
         if present:
+            if meant.replaced and meant.steps:
+                return "moved_target", False, dict(gone_on=self.left(key, meant), replaced_on=meant.replaced, present=True)
             if lost is None and not (meant.steps and meant.reworded):
                 return kind, proved, dict(kw, unsure=True)
             date = self.left(key, meant) if meant.steps else lost
@@ -721,11 +723,28 @@ class Refs:
         if kind != "repealed_target":
             novel = self.mover(h, key, day)
             kw = dict(broken_by=novel, broken_on=day) if novel and valid else dict(gone_on=day)
+        elif not valid and day:
+            kw = dict(gone_on=day, late=True)
         kw.pop("new_key", None)
         on = kw.get("broken_on") or kw.get("gone_on")
-        instr = {x[1] for x in h.removed.get(on, ()) if x[0] == key}
-        removed = end is not None and end.state == "gone" and end.date == on or instr == {"ZRUSCAST"}
+        removed = end is not None and end.state == "gone" and end.date == on
         return "repealed_target", alone, dict(kw, removed=removed, present=False, lost_on=lost if lost and lost != on else None)
+
+    def as_amended(self, text, c, t, key):
+        """Day from which the target is as the citation names it: "zákona č. 325/1999 Sb., …, ve znění zákona č. 427/2010 Sb." means
+        the wording after that amendment, even where it took effect later than the citing act. "" when it did not touch the cited section."""
+        after = re.split(r"§|;|\bčl\.", text[c.end:c.end + 900])[0]
+        at = after.find(t.citation.replace(" Sb.", ""))
+        m = at >= 0 and re.search(r"ve znění (?=zákon|nařízení|vyhlášky|č\.)", after[at:])
+        if not m:
+            return ""
+        days = []
+        for cit in re.findall(r"\b\d+/\d{4}", after[at + m.end():]):
+            novel = self.law.by_citation.get(cit + " Sb.")
+            for day, *paths in self.law.db.execute("select distinct effective_from, src_path, tgt_path from amend where tgt_act=? and novel_act=?", (t.id, novel)):
+                if day and day <= self.law.snapshot and any((self.law.history(t.id).unit(p) or ())[:1] == key[:1] for p in paths):
+                    days.append(day)
+        return max(days, default="")
 
     @staticmethod
     def left(key, track):

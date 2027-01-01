@@ -177,6 +177,40 @@ class Successors(unittest.TestCase):
         h = self.history(("2016-01-01", "UPRAVUJE", 8, self.unit(2), self.unit(3)), ("2025-01-01", "UPRAVUJE", 9, self.unit(3), self.unit(3)))
         self.assertEqual(past.track(("par_7", "odst_2"), 0, h).reworded, "2025-01-01")
 
+    def test_rule_replaced_before_the_renumbering(self):
+        past = self.past(("1999-01-01", {self.unit(3): self.BAN}), ("2001-01-01", {self.unit(3): self.FINE}), ("2003-01-01", {self.unit(2): self.FINE, self.unit(3): self.BOARD}))
+        h = self.history(("2003-01-01", "UPRAVUJE", 8, self.unit(3), self.unit(2)))
+        self.assertEqual(past.track(("par_7", "odst_3"), 0, h).replaced, "2001-01-01")         # the fine has moved, not the ban that was meant
+        self.assertIsNone(past.track(("par_7", "odst_3"), 1, h).replaced)
+
+    def test_definition_worded_anew_elsewhere_is_not_repealed(self):
+        old, new = "portálem veřejné správy informační systém usnadňující veřejnosti dálkový přístup;", "Portálem veřejné správy je systém zajišťující komunikaci s orgány."
+        past = self.past(("2007-01-01", {self.unit(1): self.BAN, self.unit(2): old}), ("2011-01-01", {self.unit(1): self.BAN, "norma/par_9/odst_1": new}))
+        h = self.history(("2011-01-01", "ZRUSCAST", 8, self.unit(2), None))
+        self.assertEqual(past.track(("par_7", "odst_2"), 0, h).state, "unknown")
+        self.assertIsNone(old_texts.term(old_texts.words("Ministerstvo zdravotnictví stanoví vyhláškou podrobnosti.")))
+
+    def test_neighbour_with_the_closing_words_of_the_list(self):
+        end = " Příslušným úřadem je obecní úřad obce s rozšířenou působností podle místa podnikání na území České republiky."
+        a, b = "splňuje podmínky uvedené v § 2e odst. 1,", "prokáže odbornou způsobilost vzděláním."
+        past = self.past(("2005-01-01", {"norma/par_7/pism_a": a, "norma/par_7/pism_b": b + end}), ("2007-01-01", {"norma/par_7/pism_a": a + end}))
+        self.assertIsNone(past.track(("par_7", "pism_b"), 0, self.history()).key)
+
+    def test_citation_written_in_the_closest_provision(self):
+        aid, teeth = "Hradí se zdravotnické prostředky v rozsahu a za podmínek uvedených v příloze č. 3 zákona.", "Hradí se stomatologické výrobky v rozsahu a za podmínek uvedených v příloze č. {} zákona."
+        past = self.past(("2019-01-01", {self.unit(1): aid, self.unit(2): teeth.format(4)}), ("2026-01-01", {self.unit(2): teeth.format(3)}))
+        self.assertEqual(past.written("uvedených v příloze č. 3", teeth.format(3)), 1)
+
+    def test_target_as_amended_by_an_act_in_force_later(self):
+        db = sqlite3.connect(":memory:")
+        db.execute("create table amend(effective_from, novel_act, src_path, tgt_path, tgt_act)")
+        db.executemany("insert into amend values (?,8,?,?,1)", [("2011-01-01", "norma/par_2", None), ("2011-05-01", None, "norma/par_59/odst_4")])
+        s = types.SimpleNamespace(law=types.SimpleNamespace(db=db, by_citation={"427/2010 Sb.": 8}, snapshot="2027-01-01", history=lambda _: lawdb.History))
+        t, c = types.SimpleNamespace(id=1, citation="325/1999 Sb."), types.SimpleNamespace(end=12)
+        text = "§ 59 odst. 4 zákona č. 325/1999 Sb., ve znění pozdějších předpisů, (zákon o azylu), ve znění zákona č. 427/2010 Sb."
+        self.assertEqual(fault_scan.Refs.as_amended(s, text, c, t, ("par_59", "odst_4")), "2011-05-01")
+        self.assertEqual(fault_scan.Refs.as_amended(s, text[:36], c, t, ("par_59", "odst_4")), "")
+
     def test_last_paragraph_loses_its_number(self):
         past = self.past(("2004-01-01", {self.unit(1): self.BAN, self.unit(2): self.FINE}), ("2016-01-01", {"norma/par_7/frag_1": self.BAN}))
         self.assertEqual(past.track(("par_7", "odst_1"), 0, self.history()).key, ("par_7",))
@@ -199,6 +233,9 @@ class Successors(unittest.TestCase):
         self.assertNotIn("removed", en)
         cs, _ = explain.explain(dict(f, kind="moved_target", news=[None], present=True, broken_by=None, gone_on="2016-01-01"), acts)
         self.assertIn("přečíslováno a dostalo podstatně jiné znění", cs)
+        cs, en = explain.explain(dict(f, kind="moved_target", news=[("par_3",)], present=False, broken_by=None, gone_on="2016-01-01", late=True), acts)
+        self.assertIn("The content that had this number before is now Section 3.", en)
+        self.assertNotIn("přečíslováno", cs)
 
 
 class QuotedList(unittest.TestCase):

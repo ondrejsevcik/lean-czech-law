@@ -23,10 +23,11 @@ PATH = os.path.join(esb.WORK, "old-texts.sqlite")
 HIER, TEXT = esb.field("znění-fragment-hierarchie-hex"), esb.field("fragment-text")
 CTX = {}
 Version = collections.namedtuple("Version", "start end")
-Track = collections.namedtuple("Track", "state key steps date reworded")
+Track = collections.namedtuple("Track", "state key steps date reworded replaced", defaults=(None,))
 """state: here (key = where the text stands today) | gone (date = first day without it) | unknown (date = where the trail ends);
 steps: [(date, key from then on)]; reworded: the last day on which other words took the place
-of the text under its new number. Words replaced under the number cited are another matter: the citation then means the new ones."""
+of the text under its new number. Words replaced under the number cited are another matter: the citation then means the new ones,
+but they are not the rule it was written for, so from the day `replaced` on nothing is said about where "the rule meant" went."""
 
 
 # ---------------------------------------------------------------- build
@@ -154,6 +155,11 @@ def pairs_alike(a, b):
     return alike(tuple(zip(a, a[1:])), tuple(zip(b, b[1:])))
 
 
+def term(text):
+    """The term a unit defines ("portálem veřejné správy informační systém …"), as the first two words in the instrumental; else None."""
+    return text[:2] if text and len(text) > 4 and re.search(r"(?:em|[íý]m|ou|mi)$", text[0]) else None
+
+
 def same(a, b):
     """Is it still the same rule after a renumbering? Alike, or about the same term ("statkovým hnojivem …")."""
     return alike(a, b) >= 0.35 or a[:2] == b[:2] or len(a) < 4
@@ -167,11 +173,12 @@ class Past:
         from lawdb import History, named
         self.versions = [Version(*v) for v in versions]
         self.sections = collections.defaultdict(list)          # first element of the key -> rows
-        self.rows = []
+        self.rows, self.words = [], []
         for path, seen, text in rows:
             section = path.partition("/")[0]
             whole = cite.cite_key(path) if section == "poznamkypodcarou" else History.unit(path)
             self.rows.append((whole, seen, text))
+            self.words.append(None)                            # filled when asked for
             if section == "poznamkypodcarou":
                 continue
             for k in named(whole):
@@ -208,7 +215,7 @@ class Past:
 
     def track(self, key, n, history):
         """Follow the text of a unit from version n to the last one."""
-        steps, now, reworded = [], self.text(key, n), None
+        steps, now, reworded, replaced = [], self.text(key, n), None, None
         if now is None:
             return Track("unknown", None, steps, None, None)
         for m in range(n + 1, len(self.versions)):
@@ -220,15 +227,17 @@ class Past:
             if state != "here":
                 if any(alike(now, self.text(key, k)) >= 0.9 for k in range(m + 1, len(self.versions))):
                     continue                               # a version with only a part of the act, or a repeal taken back
-                return Track(state, None, steps, date, reworded)
+                return Track(state, None, steps, date, reworded, replaced)
             if goes != key:
                 steps.append((date, goes))
                 if not same(now, self.text(goes, m)):
                     reworded = date
             elif steps and alike(now, there) < (0.25 if len(now) >= 8 else 0.7):
                 reworded = date
+            elif not steps and len(now) >= 8 and now[:2] != there[:2] and alike(now, there) < 0.35 and pairs_alike(now, there) < 0.15:
+                replaced = date
             key, now = goes, self.text(goes, m)
-        return Track("here", key, steps, None, reworded)
+        return Track("here", key, steps, None, reworded, replaced)
 
     def step(self, key, now, there, m, date, history):
         """Where is the text `now` of unit `key` in version m? `there`: the text under the same number in that version."""
@@ -238,7 +247,8 @@ class Past:
         if said != key:                                        # the consolidation data name the new number
             text = self.text(said, m)
             like = alike(now, text)
-            if text and (like >= 0.35 or like >= here or len(now) < 4):
+            other = bool(text) and like < 0.35 and len(now) >= 6 and now[:2] != text[:2] and alike(self.text(said, m - 1), text) >= 0.6
+            if text and not other and (like >= 0.35 or like >= here or len(now) < 4):   # `other`: the rule that had this number before
                 return "here", said
         rows = [r for r in history.removed.get(date, ()) if r[0] == key]
         left = any(r[1] == "ZRUSCAST" for r in rows) or any(r[1] == "ZRUSCAST" and len(r[0]) < len(key) and key[:len(r[0])] == r[0] for r in history.removed.get(date, ()))
@@ -250,9 +260,13 @@ class Past:
             return "here", best
         if here >= 0.5:
             return "here", key
+        if now[:2] != (there or ())[:2]:
+            goes = self.defined(key, now, m)
+            if goes:
+                return "here", goes
         if left and score < 0.4 or there is None and score < 0.3 and len(now) >= 6:
             own = {r[1] for r in rows} == {"ZRUSCAST"}         # "odstavec 3 se zrušuje"
-            return ("unknown" if not own and len(now) >= 6 and self.elsewhere(key, now, m) else "gone"), None
+            return ("unknown" if self.term_elsewhere(now, m) or not own and len(now) >= 6 and self.elsewhere(key, now, m) else "gone"), None
         if there is not None and not dead and not off:
             return "here", key                                 # worded anew under the same number
         return "unknown", None
@@ -279,12 +293,25 @@ class Past:
         text = self.text(place, m)
         if len(key) == 1 and now[:2] != text[:2] and pairs_alike(now, text) < 0.75:
             return top, None                               # two whole sections share many words without being the same rule
+        if place in old and old[place][:5] == text[:5] and now[:3] != text[:3]:
+            return top, None                               # the unit that had this number before, now with the closing words of the list
         rival = max((alike(t, text) for k, t in old.items() if k != key and k[-1].partition("_")[0] == kind and len(k) == len(key)), default=0)
         return (top, None) if rival > top + 0.02 else (top, place)
 
     def elsewhere(self, key, now, m):
-        """Did something similar appear in another section on that day? Then the unit cannot be called repealed."""
-        return any(alike(now, t) >= 0.5 for top in self.sections if top != key[0] for _, t in self.fresh(top, key[-1].partition("_")[0], m))
+        """Did something similar, or a definition of the same term, appear elsewhere on that day? Then the unit cannot be called repealed."""
+        return self.term_elsewhere(now, m) or any(alike(now, t) >= 0.5 for top in self.sections if top != key[0] for _, t in self.fresh(top, key[-1].partition("_")[0], m))
+
+    def term_elsewhere(self, now, m):
+        return term(now) is not None and any(t[:2] == now[:2] for top in self.sections for kind in ("odst", "pism") for _, t in self.fresh(top, kind, m))
+
+    def defined(self, key, now, m):
+        """The unit beside `key` that begins with the same three words ("příležitostná osobní silniční doprava …") and shares some of
+        the rest: a definition worded anew and moved. None when there are more of them."""
+        kind, old, new = key[-1].partition("_")[0], self.units(key[0], m - 1), self.units(key[0], m)
+        place = lambda units: [k for k, t in units.items() if k[:-1] == key[:-1] and k[-1].startswith(kind + "_") and t[:3] == now[:3]]
+        found = place(new)
+        return found[0] if len(now) >= 6 and len(found) == 1 and place(old) == [key] and alike(now, new[found[0]]) >= 0.3 else None
 
     def fresh(self, top, kind, m):
         """Units of a section whose text was not there, under that number, in the version before."""
@@ -296,14 +323,30 @@ class Past:
                 yield k, t
 
     def written(self, phrase, whole):
-        """Number of the first version in which a provision like `whole` contains the phrase; None when there is none."""
+        """Number of the first version in which a provision like `whole` contains the phrase; None when there is none.
+        A version where a provision still closer to `whole` lacks the phrase does not count: that one is the citing provision."""
         phrase, whole, first = re.sub(r"\s+", " ", phrase).strip(), words(whole), None
         rare = max(re.findall(r"\w+", phrase) or [""], key=len)
-        for _, seen, text in self.rows:
+        for i, (_, seen, text) in enumerate(self.rows):
             n = (seen & -seen).bit_length() - 1
-            if (first is None or n < first) and rare in (text or "") and alike(words(text), whole) >= 0.5 and phrase in plain(text):
-                first = n
+            if (first is None or n < first) and rare in (text or ""):
+                like = alike(self.row_words(i), whole)
+                if like < 0.5 or phrase not in plain(text):
+                    continue
+                if like < 0.9:
+                    for j, (_, other, t) in enumerate(self.rows):
+                        if other & seen and alike(self.row_words(j), whole) > like + 0.02 and phrase not in plain(t):
+                            seen &= ~other
+                    if not seen:
+                        continue
+                    n = (seen & -seen).bit_length() - 1
+                first = n if first is None else min(first, n)
         return first
+
+    def row_words(self, i):
+        if self.words[i] is None:
+            self.words[i] = words(self.rows[i][2])
+        return self.words[i]
 
 
 class OldTexts:

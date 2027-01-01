@@ -191,7 +191,7 @@ def reference(f, acts):
                     f"{head_en} {'They have' if many else 'It has'} not been there since {day(on, 'en')}, when {who_en} changed this place. The reference stayed in the text.{more_en}")
         if gone:
             return (f"{head_cs} Od {day(gone, 'cs')} tam {w}, odkaz v textu přesto je.{more_cs}",
-                    f"{head_en} {'They have' if many else 'It has'} {'been gone' if f.get('removed', True) else 'not been there'} since {day(gone, 'en')}, yet the text still refers to {'them' if many else 'it'}.{more_en}")
+                    f"{head_en} {'They have' if many else 'It has'} {'been gone' if f.get('removed', True) else 'not been there'} since {day(gone, 'en')}, yet the text {'' if f.get('late') else 'still '}refers to {'them' if many else 'it'}.{more_en}")
         return f"{head_cs} V účinném znění tam {w}.", f"{head_en} {'They are' if many else 'It is'} not in the text in force."
     if kind == "moved_target":
         news = [k for k in f.get("news") or [] if k]
@@ -201,6 +201,9 @@ def reference(f, acts):
         elif f.get("present", False) is not None:
             rest_cs, rest_en = "Pod číslem uvedeným v textu už žádné ustanovení není.", "Nothing is left under the number given in the text."
         gone = on or f.get("gone_on")
+        if not news and f.get("replaced_on"):                # the number was given to another rule, which was then renumbered
+            return (f"{head_cs} Toto místo ale od {day(f['replaced_on'], 'cs')} dostalo jiný obsah a později se číslování změnilo. {rest_cs}",
+                    f"{head_en} But that place was given different content from {day(f['replaced_on'], 'en')}, and the numbering changed later. {rest_en}")
         if not news:                                         # renumbered, and then the words were replaced or repealed
             lost = f.get("lost_on")
             since_cs, since_en = (f"od {day(gone, 'cs')} " if gone else ""), (f" from {day(gone, 'en')}" if gone else "")
@@ -211,6 +214,9 @@ def reference(f, acts):
         if by and on:
             return (f"{head_cs} Novela č. {by.citation} ale ustanovení od {day(on, 'cs')} přečíslovala a tento obsah má dnes označení {to_cs}. {rest_cs}",
                     f"{head_en} Amendment No. {by.citation} renumbered the provisions from {day(on, 'en')}, and this content is now {to_en}. {rest_en}")
+        if f.get("late") and gone and not f.get("present"):  # the citing words are younger: say what is certain
+            return (f"{head_cs} Od {day(gone, 'cs')} tam ale {'taková ustanovení nejsou' if many else 'takové ustanovení není'}. Obsah, který {'tato označení měla' if many else 'toto označení mělo'} předtím, má dnes označení {to_cs}.",
+                    f"{head_en} But {'they have' if many else 'it has'} not been there since {day(gone, 'en')}. The content that had {'these numbers' if many else 'this number'} before is now {to_en}.")
         since_cs = f" (od {day(gone, 'cs')})" if gone else ""
         since_en = f" (since {day(gone, 'en')})" if gone else ""
         return (f"{head_cs} Ustanovení však bylo přečíslováno a dnes má označení {to_cs}{since_cs}. {rest_cs}",
