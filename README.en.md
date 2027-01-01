@@ -74,7 +74,8 @@ contain a mistake. For the executable rules, Lean checks theorems about our tran
 No lawyer has assessed the faults, and they are not legal advice.
 
 Details: [methodology](docs/methodology.en.md), [what changed on 1 January 2027](docs/changes.en.md), [what exactly is proved](docs/lean.md),
-[reading protocol](docs/reading-protocol.md), [description of the result files](results/SCHEMA.md).
+[reading protocol](docs/reading-protocol.md), [description of the result files](results/SCHEMA.md),
+[instructions for AI agents](AGENTS.md).
 
 ## How to rebuild everything
 

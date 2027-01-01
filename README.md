@@ -72,7 +72,8 @@ chybu. U spustitelných pravidel Lean ověřuje věty o našem přepisu, ne to, 
 právník a nejsou právní radou.
 
 Podrobnosti: [metodika](docs/methodology.cs.md), [co se změnilo k 1. lednu 2027](docs/changes.cs.md), [co přesně je dokázáno](docs/lean.md) (anglicky),
-[postup čtení](docs/reading-protocol.md) (anglicky), [popis souborů s výsledky](results/SCHEMA.md) (anglicky).
+[postup čtení](docs/reading-protocol.md) (anglicky), [popis souborů s výsledky](results/SCHEMA.md) (anglicky),
+[pokyny pro AI agenty](AGENTS.md) (anglicky).
 
 ## Jak si vše sestavit znovu
 
