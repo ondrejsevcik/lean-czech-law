@@ -91,15 +91,16 @@ class Honesty(unittest.TestCase):
 
 
 class Reading(unittest.TestCase):
-    """Coverage from a tiny review/ folder: one act read and judged, one read by the first reader only, one half read, one unread."""
+    """Coverage from a tiny review/ folder: one act read and judged, one read by the first reader only, one half read, one unread,
+    one repealed since, one whose later changes are unread."""
 
     def test_coverage(self):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             db = sqlite3.connect(d / "c.sqlite")
-            db.executescript("CREATE TABLE act(id, citation); CREATE TABLE prov(act_id, ord, kind, num, section, text);")
-            for i, cit in enumerate(("1/2000 Sb.", "2/2000 Sb.", "3/2000 Sb.", "4/2000 Sb.", "5/2000 Sb.")):
-                db.execute("INSERT INTO act VALUES (?,?)", (i, cit))
+            db.executescript("CREATE TABLE act(id, citation, status); CREATE TABLE prov(act_id, ord, kind, num, section, text);")
+            for i, cit in enumerate(("1/2000 Sb.", "2/2000 Sb.", "3/2000 Sb.", "4/2000 Sb.", "5/2000 Sb.", "6/2000 Sb.", "7/2000 Sb.")):
+                db.execute("INSERT INTO act VALUES (?,?,?)", (i, cit, "repealed" if cit == "6/2000 Sb." else "in_force"))
                 db.executemany("INSERT INTO prov VALUES (?,?,?,?,?,?)", [
                     (i, 0, "frag", None, "prefix", "ab"), (i, 1, "par", "1", "norma", "<b>abc</b>"), (i, 2, "par", "2", "norma", "abcde")])
             db.commit()
@@ -109,7 +110,10 @@ class Reading(unittest.TestCase):
                 (d / name).write_text("".join(json.dumps(x) + "\n" for x in rows))
             (d / "batches.json").write_text(json.dumps([
                 dict(batch=1, acts=[dict(act="1/2000", range="all"), dict(act="2/2000", range="all"), dict(act="3/2000", range="§ 2 – end")]),
-                dict(batch=2, acts=[dict(act="3/2000", range="§ 1 – § 1"), dict(act="4/2000", range="all")])]))
+                dict(batch=2, acts=[dict(act="3/2000", range="§ 1 – § 1"), dict(act="4/2000", range="all"), dict(act="6/2000", range="all"), dict(act="7/2000", range="all")]),
+                dict(batch=3, acts=[], changed=[dict(act="1/2000", chars=4), dict(act="7/2000", chars=3)])]))
+            write("first/coverage.b2.jsonl", [dict(act="7/2000", read_fully=True)])
+            write("first/coverage.b3.jsonl", [dict(act="1/2000", read_fully=True)])
             write("first/coverage.b1.jsonl", [dict(act=a, read_fully=True) for a in ("1/2000", "2/2000 Sb.", "3/2000")])
             write("first/coverage.jsonl", [dict(act="5/2000 Sb.", read_fully=True)])
             write("first/1-2000.jsonl", [dict(path="p", kind="gap")] * 2)
@@ -118,8 +122,9 @@ class Reading(unittest.TestCase):
             got = reading.coverage(d, d / "c.sqlite")
         self.assertEqual({k: (a["state"], a["judged"], a["read_chars"]) for k, a in got["acts"].items()}, {
             "1/2000": ("all", True, 10), "2/2000": ("all", False, 10), "3/2000": ("part", False, 5),
-            "4/2000": ("none", False, 0), "5/2000": ("all", True, 10)})
-        self.assertEqual(got["total"], dict(acts=5, chars=50, read_chars=35, candidates=3, waiting=1, read=3, part=1, judged=2, judged_chars=20, images=0))
+            "4/2000": ("none", False, 0), "5/2000": ("all", True, 10), "7/2000": ("part", False, 7)})
+        self.assertEqual(got["total"], dict(acts=6, chars=60, read_chars=42, candidates=3, waiting=1, read=3, part=2, judged=2, judged_chars=20, images=0,
+                                             unread=["3/2000", "4/2000", "7/2000"]))
 
     def test_language_of_the_note(self):
         self.assertEqual(B.reader_lang("Ověřeno, že odkaz míří jinam."), "cs")
