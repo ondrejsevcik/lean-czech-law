@@ -49,6 +49,16 @@ def part_sizes(db, cit, starts):
     return size
 
 
+def unread_text(acts, lang):
+    """One sentence on the statutes nobody could read, because e-Sbírka has no text of them yet."""
+    if not acts:
+        return ""
+    joined = ", ".join(acts[:-1]) + (" a " if lang == "cs" else " and ") + acts[-1] if len(acts) > 1 else acts[0]
+    if lang == "cs":
+        return f"Nepřečtený zákon č. {joined} Sb. nemá v e-Sbírce text." if len(acts) == 1 else f"Nepřečtené zákony č. {joined} Sb. zatím nemají v e-Sbírce text."
+    return f"The statute not read, No. {joined}, has no text in e-Sbírka." if len(acts) == 1 else f"The statutes not read, Nos. {joined}, have no text in e-Sbírka yet."
+
+
 def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
     batches = json.loads((review / "batches.json").read_text(encoding="utf-8"))
     acts = {}

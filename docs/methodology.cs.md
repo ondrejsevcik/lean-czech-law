@@ -24,7 +24,9 @@ Důkaz říká, že nález plyne z dat e-Sbírky. Neříká, že zákonodárce u
    - byl a zmizel: *zrušené ustanovení*;
    - novela ho přečíslovala: *přečíslované ustanovení*. Hlásíme to i tehdy, když pod starým číslem dnes stojí něco jiného.
 4. Novelu a datum uvádíme jen tehdy, když data o konsolidaci ukazují na jediný předpis a odkazující text je starší než ona.
-5. Přečíslování hlásíme, jen když odkazující ustanovení od té doby nikdo neměnil a když text neodpovídá lépe tomu, co je pod číslem dnes.
+5. U přečíslovaného ustanovení sledujeme jeho text všemi zněními předpisu ode dne, kdy odkaz vznikl. Když texty nedokazují nástupce ani zrušení,
+   nález říká jen to, že číslo už nevede na ustanovení, které bylo míněno.
+6. Přečíslování hlásíme, jen když odkazující ustanovení od té doby nikdo neměnil a když text neodpovídá lépe tomu, co je pod číslem dnes.
 
 **Zrušený předpis** hlásíme jednou za předpis a uvádíme počet míst. Nehlásíme novely vyjmenované po „ve znění“, předpisy uvedené v názvu
 jiného předpisu, obecné opisy („zákon upravující …“) a názvy, které má i dnes účinný předpis.
@@ -48,61 +50,63 @@ zařadili až po přečtení; seznam s důvody je v `tools/reviewed.json`.
 ## Jak přesné to je
 
 Vzorek vybírá program náhodně, zvlášť z každé skupiny nálezů. Každý nález posuzuje jazykový model (AI), **ne právník**. Čte
-odkazující text, cílový předpis a jeho historii. Dva vzorky posloužily k opravě pravidel. Zveřejněné číslo pochází ze třetího. Nejasné případy
+odkazující text, cílový předpis a jeho historii. Tři vzorky posloužily k opravě pravidel. Zveřejněné číslo pochází ze
+čtvrtého, vylosovaného z dat k 1. lednu 2027. Co ukázal, jsme pak opravili v celém seznamu; číslo zůstává tak, jak vyšlo. Nejasné případy
 počítáme jako chybné. Verdikty s důvody jsou v `review/precision-sample.jsonl`.
 
 Posuzovatel vidí stejná data jako program, a může tak přehlédnout stejnou chybu. Stalo se to: písmeno i) vedou data často jako
 prostý text a my jsme je považovali za chybějící. Odhalila to až pozdější kontrola celého seznamu. Pravidlo jsme opravili a verdikty ve vzorcích
 změnili na chybné.
 
+**Nový stav práva.** Když data posuneme k pozdějšímu dni, každý nález z dvojího čtení, jehož citovaných slov, paragrafu nebo zmíněných paragrafů se
+změna dotkla, posoudíme znovu a přečteme nové a změněné zákony. Rozhodnutí jsou v `review/recheck/`, souhrn v [přehledu změn](changes.cs.md).
+
 **Nálezy z dvojího čtení** takto změřené nemáme. Třetí model sice souhlasil téměř se vším ve vzorku, při kontrole ale schválil i většinu tvrzení,
 která druhý čtenář zamítl. Jeho souhlas proto nevydáváme za přesnost. Verdikty jsou v `review/precision-readings.jsonl`. Tyto nálezy berte jako
 podněty, které má ověřit právník.
 
 <!-- numbers:begin -->
-Stav k 23. prosince 2026. Čísla doplňuje `tools/summarize.py`, ručně je neměňte.
+Stav k 1. ledna 2027. Čísla doplňuje `tools/summarize.py`, ručně je neměňte.
 
 | | |
 |---|---|
-| Zkontrolované odkazy | 950 772 |
-| z toho přečtené z textu | 1 936 |
-| Nejisté odkazy, nehlásíme | 32 490 |
-| Záměrné odkazy na staré právo | 49 692 |
-| Nálezy v textu a přílohách | 2 665 |
-| Všechny nálezy včetně poznámek pod čarou | 5 422 |
-| Správných ve vzorku | 204 / 215 (94,9 %; 95% interval 91,1 %–97,1 %) |
+| Zkontrolované odkazy | 952 389 |
+| z toho přečtené z textu | 2 417 |
+| Nejisté odkazy, nehlásíme | 33 441 |
+| Záměrné odkazy na staré právo | 50 439 |
+| Nálezy v textu a přílohách | 2 666 |
+| Všechny nálezy včetně poznámek pod čarou | 5 427 |
+| Správných ve vzorku | 201 / 215 (93,5 %; 95% interval 89,4 %–96,1 %) |
 | Dvojí čtení: třetí model souhlasil (není to přesnost) | 119 / 120 |
 | Kontrola: týž postup schválil i dříve zamítnutá tvrzení | 13 / 18 |
 
 | Druh | text a přílohy | celkem |
 |---|---|---|
-| Odkaz na nesprávné ustanovení | 646 | 664 |
-| Chyba ve formulaci | 555 | 557 |
-| Odkaz na zrušené ustanovení | 254 | 515 |
-| Odkaz na přečíslované ustanovení | 243 | 399 |
-| Zastaralé ustanovení | 182 | 200 |
-| Mezera v pravidlech | 127 | 128 |
-| Pravidlo, které nelze použít | 98 | 101 |
-| Odkaz na zrušený předpis | 96 | 2 253 |
-| Rozpor dvou pravidel | 80 | 81 |
-| Text říká opak zamýšleného | 68 | 68 |
-| Odkaz na neexistující ustanovení | 56 | 68 |
-| Nepřesný odkaz | 54 | 142 |
-| Úřad, který už neexistuje | 47 | 47 |
-| Dvě ustanovení se stejným označením | 37 | 46 |
+| Odkaz na nesprávné ustanovení | 637 | 656 |
+| Chyba ve formulaci | 575 | 578 |
+| Odkaz na přečíslované ustanovení | 318 | 554 |
+| Odkaz na zrušené ustanovení | 190 | 449 |
+| Zastaralé ustanovení | 182 | 201 |
+| Mezera v pravidlech | 134 | 135 |
+| Pravidlo, které nelze použít | 102 | 106 |
+| Odkaz na zrušený předpis | 98 | 2 256 |
+| Rozpor dvou pravidel | 83 | 85 |
+| Text říká opak zamýšleného | 67 | 67 |
+| Odkaz na neexistující ustanovení | 54 | 65 |
+| Úřad, který už neexistuje | 46 | 46 |
+| Dvě ustanovení se stejným označením | 35 | 42 |
 | Pojem vymezený dvakrát různě | 29 | 29 |
+| Nepřesný odkaz | 26 | 42 |
 | Stát nebo společenství, které už neexistuje | 22 | 22 |
-| Zdvojené slovo | 20 | 20 |
-| Přeskočené číslo nebo písmeno | 14 | 19 |
-| Odkaz na ustanovení, které ještě neplatí | 9 | 9 |
+| Zdvojené slovo | 19 | 19 |
+| Přeskočené číslo nebo písmeno | 12 | 15 |
+| Odkaz na ustanovení, které ještě neplatí | 11 | 11 |
 | Chyba ve výpočtu nebo počtu | 8 | 8 |
-| Definice kruhem | 8 | 8 |
+| Definice kruhem | 7 | 7 |
 | Měna, která už neplatí | 5 | 5 |
 | Zrušený zákon uvedený jménem | 5 | 5 |
-| Chybné číslo předpisu | 1 | 19 |
 | Číslo předpisu, který neexistuje | 1 | 7 |
-| Odkaz na předpis, který ještě není účinný | 0 | 1 |
-| Datum, které neexistuje | 0 | 1 |
+| Chybné číslo předpisu | 0 | 17 |
 <!-- numbers:end -->
 
 ## Doklady k závažným nálezům
@@ -113,12 +117,12 @@ který chybu způsobil, důvodovou zprávu, směrnici, rozsudek. Každou citaci 
 <!-- evidence:begin -->
 | | |
 |---|---|
-| Zkontrolované nálezy | 63 |
-| Obstály s vysokou závažností | 29 |
-| z toho doložené jiným dokumentem než samotným ustanovením | 28 |
-| Obstály, ale závažnost jsme snížili | 22 |
-| Přesunuté mezi sporná místa | 1 |
-| Vyřazené | 11 |
+| Zkontrolované nálezy | 69 |
+| Obstály s vysokou závažností | 30 |
+| z toho doložené jiným dokumentem než samotným ustanovením | 29 |
+| Obstály, ale závažnost jsme snížili | 25 |
+| Přesunuté mezi sporná místa | 2 |
+| Vyřazené | 12 |
 <!-- evidence:end -->
 
 Kontrola našla i chyby v našem programu. Data e-Sbírky například zařazují § 42b zákona č. 13/1997 Sb. pod § 41b, program ho proto pokládal za chybějící, a covidový zákon

@@ -73,7 +73,7 @@ It is not proved that the legislator erred, that a provision is void, or that we
 contain a mistake. For the executable rules, Lean checks theorems about our transcription, not that the transcription matches the act.
 No lawyer has assessed the faults, and they are not legal advice.
 
-Details: [methodology](docs/methodology.en.md), [what exactly is proved](docs/lean.md),
+Details: [methodology](docs/methodology.en.md), [what changed on 1 January 2027](docs/changes.en.md), [what exactly is proved](docs/lean.md),
 [reading protocol](docs/reading-protocol.md), [description of the result files](results/SCHEMA.md).
 
 ## How to rebuild everything
@@ -83,7 +83,7 @@ You need Python 3, [Lean 4](https://lean-lang.org) (the version is set by `lean-
 ```sh
 # 1. e-Sbírka data; --snapshot is the day whose wording in force is taken
 python3 tools/fetch.py
-python3 tools/ingest.py --snapshot 2026-12-23
+python3 tools/ingest.py --snapshot 2027-01-01
 
 # 2. faults and proofs
 python3 tools/find_faults.py && python3 tools/gen_lean.py && python3 tools/build_lean.py

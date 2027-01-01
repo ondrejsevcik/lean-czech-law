@@ -14,6 +14,7 @@ from urllib.parse import quote as urlquote
 WEB = Path(__file__).resolve().parent
 sys.path[:0] = [str(WEB), str(WEB.parent / "tools")]
 import content as C  # noqa: E402
+import reading  # noqa: E402
 from build_web_data import wilson  # noqa: E402
 from typo import typo, num, pct, plural, date, path_label, MONTHS_EN, NB  # noqa: E402
 
@@ -152,9 +153,9 @@ class Site:
             return ""
         share = pct(r["read_chars"] / r["chars"], self.lang)
         if not self.unread:
-            return self.t(f"Umělá inteligence přečetla {self.n(r['read'])} z {self.n(r['acts'])} účinných zákonů. Novely a zákony o státním rozpočtu nečetla. Zbývající zákon č. 220/2026 Sb. nemá v e-Sbírce text. V {self.n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky. "
+            return self.t(f"Umělá inteligence přečetla {self.n(r['read'])} z {self.n(r['acts'])} účinných zákonů. Novely a zákony o státním rozpočtu nečetla. {reading.unread_text(r['unread'], 'cs')} V {self.n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky. "
                           "Podněty posoudilo druhé čtení. Vyhlášky a nařízení vlády zkontroloval jen program.",
-                          f"An AI has read {self.n(r['read'])} of {self.n(r['acts'])} statutes in force, leaving out amending acts and state budget acts. The remaining one, Act No. 220/2026, has no text in e-Sbírka. In {self.n(r['images'])} statutes, annexes that the data hold only as images were not read. "
+                          f"An AI has read {self.n(r['read'])} of {self.n(r['acts'])} statutes in force, leaving out amending acts and state budget acts. {reading.unread_text(r['unread'], 'en')} In {self.n(r['images'])} statutes, annexes that the data hold only as images were not read. "
                           "A second reading judged what the first one found. Decrees and government regulations were checked by a program only.")
         return self.t(f"Umělá inteligence zatím přečetla {self.count(r['read'], 'statute')} z celkových {self.n(r['acts'])}, tedy {share} jejich textu; začala nejdelšími. "
                       "Ostatní zákony, vyhlášky a nařízení vlády zkontroloval jen program. Rozpory a mezery v pravidlech program nepozná, proto jich zatím ukazujeme méně, než jich v zákonech nejspíš je.",

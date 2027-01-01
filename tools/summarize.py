@@ -3,6 +3,7 @@
 import collections
 import json
 import os
+import re
 
 import explain
 import lawdb
@@ -23,7 +24,6 @@ FEATURED = [
     ("262/2006 Sb.", None, "moved_target"),
     ("247/2001 Sb.", None, "moved_target"),
     ("408/2025 Sb.", None, "wrong_act_number"),
-    ("320/2001 Sb.", None, "impossible_date"),
 ]
 
 
@@ -125,7 +125,11 @@ def main():
     en = lambda n: f"{n:,}"
     foreign = c.get("official outside the check (footnote marks, EU, foreign)", 0)
     links = c.get("skip:link and text differ, no renumbering found", 0) + c.get("skip:link and text differ", 0)
+    late = [c for c, in db.execute("select citation from act where status='in_force' and coll='sb' and territory<>'SR' and gap like 'text not digitised%' order by year, cast(number as int)")]
+    amending = {c: t for c, t in db.execute("select citation, title from act where status='in_force' and coll='sb' and role='amending' and gap like 'text not digitised%'")}
+    touched = sorted({m + " Sb." for t in amending.values() for m in re.findall(r"č\. (\d+/\d{4}) Sb", t)} - set(late), key=lambda c: (c.split("/")[1], int(c.split("/")[0])))
     summary = dict(
+        undigitised=dict(acts=late, amending=len(amending), amended=touched),
         snapshot_date=stats["snapshot_date"],
         acts=dict(in_force=in_force, total=total),
         references=dict(total=c["official"] + stats["text_references_loaded"], checked=c["checked"] + stats["text_references_loaded"], from_text=stats["text_references_loaded"],
@@ -136,7 +140,8 @@ def main():
         evidence=evidence(), readings=reads, doubtful=len(load("doubtful.jsonl", [])),
         kinds={k: dict(cs=v[0], en=v[1]) for k, v in explain.KINDS.items() if any(f["kind"] == k for f in faults)},
         featured=featured(faults),
-        gaps=[
+        gaps=([dict(cs=f"{len(late)} účinných předpisů z konce roku nemá v e-Sbírce zatím žádný text, {len(amending)} z nich jsou novely. Změny, které přinesly, tu proto ještě nejsou a některý nález už mohl být opraven. Podle názvů mění mimo jiné předpisy č. {', '.join(c.replace(' Sb.', '') for c in touched)} Sb.",
+                    en=f"{len(late)} acts in force from the end of the year have no text in e-Sbírka yet; {len(amending)} of them are amendments. Their changes are therefore missing here, and a finding may already have been repaired. Going by their titles they amend, among others, Nos. {', '.join(c.replace(' Sb.', '') for c in touched)}.")] if late else []) + [
             dict(cs=f"U {fmt(uncertain)} odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
                  en=f"For {en(uncertain)} citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."),
             dict(cs="Odkazy na předpisy Evropské unie a na mezinárodní smlouvy nekontrolujeme, jejich texty v datech nejsou nebo mají jiné členění.",

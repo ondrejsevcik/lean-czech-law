@@ -71,7 +71,7 @@ Dokázané není, že zákonodárce chyboval, že je ustanovení neplatné ani �
 chybu. U spustitelných pravidel Lean ověřuje věty o našem přepisu, ne to, že přepis odpovídá zákonu. Nálezy neposuzoval
 právník a nejsou právní radou.
 
-Podrobnosti: [metodika](docs/methodology.cs.md), [co přesně je dokázáno](docs/lean.md) (anglicky),
+Podrobnosti: [metodika](docs/methodology.cs.md), [co se změnilo k 1. lednu 2027](docs/changes.cs.md), [co přesně je dokázáno](docs/lean.md) (anglicky),
 [postup čtení](docs/reading-protocol.md) (anglicky), [popis souborů s výsledky](results/SCHEMA.md) (anglicky).
 
 ## Jak si vše sestavit znovu
@@ -81,7 +81,7 @@ Potřebujete Python 3, [Lean 4](https://lean-lang.org) (verzi určuje `lean-tool
 ```sh
 # 1. data e-Sbírky; --snapshot je den, ke kterému se bere účinné znění
 python3 tools/fetch.py
-python3 tools/ingest.py --snapshot 2026-12-23
+python3 tools/ingest.py --snapshot 2027-01-01
 
 # 2. nálezy a důkazy
 python3 tools/find_faults.py && python3 tools/gen_lean.py && python3 tools/build_lean.py

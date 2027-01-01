@@ -22,6 +22,23 @@ def load(name):
     return json.loads((ROOT / "results" / name).read_text(encoding="utf-8"))
 
 
+def undigitised(u, n, lang):
+    """Warning about acts already in force whose text e-Sbírka has not published as data yet."""
+    k, a = len(u["acts"]), u["amending"]
+    if not k:
+        return ""
+    return (f"Dalším omezením je zpoždění dat: {n(k)} účinných předpisů z posledních týdnů (z toho {n(a)} novel) e-Sbírka ještě nemá jako text, takže jejich změny tu chybí." if lang == "cs"
+            else f"The data also lag behind: for {n(k)} acts in force from recent weeks ({n(a)} of them amendments) e-Sbírka has no text yet, so their changes are missing here.")
+
+
+def unread(r, n, lang):
+    """Statutes without a text in e-Sbírka and annexes stored as pictures only."""
+    a = reading.unread_text(r["unread"], lang)
+    b = (f"V {n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky." if lang == "cs"
+         else f"In {n(r['images'])} statutes, annexes that the data hold only as images were not read.")
+    return f"{a} {b}".strip()
+
+
 def numbers(lang, summary, faults, read):
     t = lambda cs, en: cs if lang == "cs" else en  # noqa: E731
     n = lambda v: num(v, lang)  # noqa: E731
@@ -50,8 +67,7 @@ def numbers(lang, summary, faults, read):
     return [t(f"Stav k {date(summary['snapshot_date'])}. ", f"As of {date(summary['snapshot_date'], 'en')}. ")
             + t("Čísla doplňuje `tools/update_readme.py`.", "Filled in by `tools/update_readme.py`."), "",
             "| | |", "|---|---:|", *(f"| {a} | {b} |" for a, b in rows),
-            "", t(f"Nepřečtený zákon č. 220/2026 Sb. nemá v e-Sbírce text. V {n(r['images'])} zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky.",
-                  f"The statute not read, No. 220/2026, has no text in e-Sbírka. In {n(r['images'])} statutes, annexes that the data hold only as images were not read.")]
+            "", " ".join(x for x in (unread(r, n, lang), undigitised(summary["undigitised"], n, lang)) if x)]
 
 
 def examples(lang, summary, faults):
