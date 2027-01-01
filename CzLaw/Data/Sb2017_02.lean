@@ -11296,25 +11296,6 @@ norma 9048531
   97. 9048777
 "#
 
-czech_act a2017_346 r#"
-eli sb/2017/346
-citation 346/2017 Sb.
-title Vyhláška o závazném vzoru potvrzení o dočasné neschopnosti uchazeče o zaměstnání plnit povinnosti uchazeče o zaměstnání z důvodu nemoci nebo úrazu a o závazném vzoru potvrzení o ošetření nebo vyšetření uchazeče o zaměstnání ve zdravotnickém zařízení
-kind vyhlaska
-status in_force
-from 2017-10-20
-version 2017-10-20
-body
-norma 9048801
- § 1 9048803
-  (1) 9048805
-  (2) 9048807
- § 2 9048811
-prilohy 9048823
- priloha_1 9048827
- priloha_2 9048835
-"#
-
 czech_act a2017_347 r#"
 eli sb/2017/347
 citation 347/2017 Sb.
@@ -11706,7 +11687,7 @@ title Zákon, kterým se mění zákon č. 218/2000 Sb., o rozpočtových pravid
 kind zakon
 status in_force
 from 2018-01-01
-version 2018-01-01
+version 2027-01-01
 body
 novela 9053207
  cast_1 9053209
@@ -11741,8 +11722,6 @@ novela 9053207
   cl_3 9053385
    1. 9053389
    2. 9053395
- cast_3 9053403
-  cl_4 9053407
  cast_4 9053415
   cl_5 9053419
  cast_5 9053431

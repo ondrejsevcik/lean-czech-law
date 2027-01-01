@@ -6150,30 +6150,6 @@ novela 9228081
   cl_3 9228105
 "#
 
-czech_act a2019_126 r#"
-eli sb/2019/126
-citation 126/2019 Sb.
-title Zákon, kterým se mění zákon č. 320/2001 Sb., o finanční kontrole ve veřejné správě a o změně některých zákonů (zákon o finanční kontrole), ve znění pozdějších předpisů
-kind zakon
-status in_force
-from 2020-01-01
-version 2020-01-01
-body
-novela 9228133
- cl_1 9228135
-  1. 9228139
-  2. 9228147
-  3. 9228149
-  4. 9228155
-  5. 9228169
-  6. 9228175
-  7. 9228179
-  8. 9228189
-  9. 9228191
-  10. 9228193
- cl_2 9228197
-"#
-
 czech_act a2019_127 r#"
 eli sb/2019/127
 citation 127/2019 Sb.
@@ -9738,29 +9714,31 @@ title Nařízení vlády o maximálním počtu žádostí o vízum k pobytu nad 
 kind narizvla
 status in_force
 from 2019-09-01
-version 2026-07-01
+version 2027-01-01
 body
 norma 9248049
  § 1 9248051
   (1) 9248055
-  (2) 9248057
+  (2) 2247356
   (3) 1665166
   (4) 157340
  § 2 9248061
   (1) 1097144
   (2) 1097146
  § 2a 844908
-  (1) 844916
+  (1) 2172706
    a) 1005532
-    1. 1005534
-    2. 1099550
-    3. 1005536
+    1. 2172924
+    2. 2057376
+    3. 2057378
+    4. 2057380
    b) 844926
-  (2) 844928
+  (2) 2172724
    a) 1005538
-    1. 1005540
-    2. 1099552
-    3. 1005542
+    1. 2172926
+    2. 2057418
+    3. 2057420
+    4. 2057422
    b) 905542
  § 3 9248069
   (1) 157992
@@ -10244,7 +10222,7 @@ title Vyhláška o zdravotní způsobilosti ke službě v bezpečnostních sbore
 kind vyhlaska
 status in_force
 from 2019-10-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 9249381
  § 1 9249383
@@ -10257,9 +10235,9 @@ norma 9249381
  § 2 9249399
   (1) 9249719
    a) 9249721
-   b) 9249723
+   b) 2239264
    c) 9249725
-   d) 9249727
+   d) 2239266
    e) 9249729
   (2) 9249413
    a) 9249731
@@ -10271,7 +10249,7 @@ norma 9249381
   (1) 9249429
   (2) 9249431
    a) 9249433
-   b) 9249435
+   b) 2239268
    c) 9249437
   (3) 150047253
   (4) 9249737
@@ -10296,15 +10274,14 @@ novela 9249465
 prilohy 9249495
  priloha_1 9249499
   oddil_1 9249749
-   1. 9249753
-   2. 9249755
+   1. 2239270
+   2. 2239272
   oddil_2 9249513
   oddil_3 150047261
    1. 150047279
-   2. 150047281
-   3. 150047283
+   2. 2204040
+   3. 2152210
    4. 150047285
-   5. 150047297
  priloha_2 150047299
  priloha_0 9249773
  priloha_0:2 9249779
@@ -12940,7 +12917,7 @@ title Zákon, kterým se mění některé zákony v souvislosti s přijetím zá
 kind zakon
 status in_force
 from 2024-01-01
-version 2025-12-30
+version 2027-01-01
 body
 novela 9261621
  cast_1 9261623
@@ -13065,8 +13042,6 @@ novela 9261621
   cl_38 9262109
  cast_38 9262113
   cl_39 9262117
- cast_39 9262121
-  cl_40 9262125
  cast_40 9262129
   cl_41 9262133
  cast_41 9262137

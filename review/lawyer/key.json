@@ -1,1087 +1,1087 @@
 {
  "seed": 20261224,
- "population": 1844,
- "controls": 75,
+ "population": 1872,
+ "controls": 77,
  "items": [
   {
    "n": 1,
    "block": 1,
    "group": "finding",
-   "id": "rea-2008-253-ae0063d"
+   "id": "rea-1949-194-966963c"
   },
   {
    "n": 2,
    "block": 1,
-   "group": "finding",
-   "id": "rea-2000-458-13867a8"
+   "group": "control",
+   "id": "no-1999-329-44"
   },
   {
    "n": 3,
    "block": 1,
    "group": "finding",
-   "id": "rea-2023-424-b556df3"
+   "id": "rea-1987-20-ac1fd95"
   },
   {
    "n": 4,
    "block": 1,
    "group": "finding",
-   "id": "rea-2002-76-f7ebe70"
+   "id": "rea-1997-77-ff33647"
   },
   {
    "n": 5,
    "block": 1,
    "group": "finding",
-   "id": "rea-2012-201-0ed88e4"
+   "id": "rea-2012-165-cdf1eec"
   },
   {
    "n": 6,
    "block": 1,
    "group": "finding",
-   "id": "rea-1988-61-3b8250e"
+   "id": "rea-1919-214-ee0e3f4"
   },
   {
    "n": 7,
    "block": 1,
    "group": "finding",
-   "id": "rea-2000-406-c5b9d09"
+   "id": "rea-2006-227-d45a053"
   },
   {
    "n": 8,
    "block": 1,
    "group": "finding",
-   "id": "rea-1919-214-ee0e3f4"
+   "id": "rea-2012-89-c3f8b29"
   },
   {
    "n": 9,
    "block": 1,
    "group": "finding",
-   "id": "rea-2012-89-dd8db86"
+   "id": "rea-2000-361-c10da28"
   },
   {
    "n": 10,
    "block": 1,
    "group": "finding",
-   "id": "rea-2006-262-0e31344"
+   "id": "rea-1995-90-2ecb744"
   },
   {
    "n": 11,
    "block": 1,
    "group": "finding",
-   "id": "rea-1949-194-966963c"
+   "id": "rea-1992-586-c182df7"
   },
   {
    "n": 12,
    "block": 1,
    "group": "finding",
-   "id": "rea-1992-592-dfa9fd5"
+   "id": "rea-2025-288-b4ab994"
   },
   {
    "n": 13,
    "block": 1,
    "group": "finding",
-   "id": "rea-1998-15-36f8053"
+   "id": "rea-2023-416-1488d3e"
   },
   {
    "n": 14,
    "block": 1,
    "group": "finding",
-   "id": "rea-1996-91-fe5735f"
+   "id": "rea-2002-76-13274c2"
   },
   {
    "n": 15,
    "block": 1,
    "group": "finding",
-   "id": "rea-1998-167-4584dc0"
+   "id": "rea-2012-503-59a7c51"
   },
   {
    "n": 16,
    "block": 1,
-   "group": "finding",
-   "id": "rea-1999-326-0c90768"
+   "group": "control",
+   "id": "no-2003-361-50"
   },
   {
    "n": 17,
    "block": 1,
    "group": "finding",
-   "id": "rea-2004-96-409ae2f"
+   "id": "rea-2000-406-f9a5adf"
   },
   {
    "n": 18,
    "block": 1,
    "group": "finding",
-   "id": "rea-2012-73-b2f025e"
+   "id": "rea-2000-219-9be757a"
   },
   {
    "n": 19,
    "block": 1,
    "group": "finding",
-   "id": "rea-2000-458-571de97"
+   "id": "rea-2004-95-9bd63f9"
   },
   {
    "n": 20,
    "block": 1,
    "group": "finding",
-   "id": "rea-2000-247-65f2e33"
+   "id": "rea-2022-375-ad2b0cc"
   },
   {
    "n": 21,
    "block": 1,
-   "group": "control",
-   "id": "no-2007-261-32"
+   "group": "finding",
+   "id": "rea-2013-292-857cc70"
   },
   {
    "n": 22,
    "block": 1,
    "group": "control",
-   "id": "no-1950-191-16"
+   "id": "no-2005-127-4"
   },
   {
    "n": 23,
    "block": 1,
    "group": "finding",
-   "id": "rea-2013-307-034362c"
+   "id": "rea-2005-127-7179219"
   },
   {
    "n": 24,
    "block": 1,
-   "group": "control",
-   "id": "no-1997-49-61"
+   "group": "finding",
+   "id": "rea-2023-416-9f145f3"
   },
   {
    "n": 25,
    "block": 1,
-   "group": "finding",
-   "id": "rea-2005-127-8e9ab00"
+   "group": "control",
+   "id": "no-2015-15-8"
   },
   {
    "n": 26,
    "block": 1,
    "group": "finding",
-   "id": "rea-2024-263-18c4c00"
+   "id": "rea-2005-127-6250802"
   },
   {
    "n": 27,
    "block": 1,
-   "group": "control",
-   "id": "no-2006-340-44"
+   "group": "finding",
+   "id": "rea-2013-186-50544e7"
   },
   {
    "n": 28,
    "block": 1,
    "group": "finding",
-   "id": "rea-2005-127-7179219"
+   "id": "rea-2022-243-cc3a6f7"
   },
   {
    "n": 29,
    "block": 1,
    "group": "finding",
-   "id": "rea-2013-240-07c7bbc"
+   "id": "rea-2004-634-69c9b9f"
   },
   {
    "n": 30,
    "block": 1,
    "group": "finding",
-   "id": "rea-2022-65-bfc54ae"
+   "id": "rea-2008-167-dd67116"
   },
   {
    "n": 31,
    "block": 1,
    "group": "finding",
-   "id": "rea-2004-634-9af8c07"
+   "id": "rea-1999-310-3b45966"
   },
   {
    "n": 32,
    "block": 1,
    "group": "finding",
-   "id": "rea-2022-66-dfcc6ab"
+   "id": "rea-1992-21-de22360"
   },
   {
    "n": 33,
    "block": 1,
-   "group": "finding",
-   "id": "rea-1992-243-dd5970c"
+   "group": "control",
+   "id": "no-2007-261-33"
   },
   {
    "n": 34,
    "block": 1,
    "group": "control",
-   "id": "no-2022-362-50"
+   "id": "no-2006-187-16"
   },
   {
    "n": 35,
    "block": 1,
-   "group": "control",
-   "id": "no-2005-127-4"
+   "group": "finding",
+   "id": "rea-1997-61-78ae5b2"
   },
   {
    "n": 36,
    "block": 1,
    "group": "finding",
-   "id": "rea-2017-370-58a9aba"
+   "id": "rea-2000-361-2f413e3"
   },
   {
    "n": 37,
    "block": 2,
    "group": "finding",
-   "id": "rea-1999-329-f3ef813"
+   "id": "rea-1990-505-b572aeb"
   },
   {
    "n": 38,
    "block": 2,
-   "group": "finding",
-   "id": "rea-2010-132-80bc41b"
+   "group": "control",
+   "id": "no-2000-258-32"
   },
   {
    "n": 39,
    "block": 2,
    "group": "finding",
-   "id": "rea-1991-455-e730d92"
+   "id": "rea-2023-416-10db88d"
   },
   {
    "n": 40,
    "block": 2,
    "group": "control",
-   "id": "no-1991-582-66"
+   "id": "no-2020-541-66"
   },
   {
    "n": 41,
    "block": 2,
    "group": "finding",
-   "id": "rea-2008-125-eee887a"
+   "id": "rea-2009-277-cc6e665"
   },
   {
    "n": 42,
    "block": 2,
-   "group": "finding",
-   "id": "rea-2006-108-9be3fb5"
+   "group": "control",
+   "id": "no-2004-634-70"
   },
   {
    "n": 43,
    "block": 2,
    "group": "finding",
-   "id": "rea-1994-266-cfff75b"
+   "id": "rea-2013-104-d9e35f9"
   },
   {
    "n": 44,
    "block": 2,
    "group": "finding",
-   "id": "rea-2005-127-d4165e4"
+   "id": "rea-2006-108-6c3c085"
   },
   {
    "n": 45,
    "block": 2,
-   "group": "control",
-   "id": "no-2009-40-54"
+   "group": "finding",
+   "id": "rea-1995-87-2e11e6b"
   },
   {
    "n": 46,
    "block": 2,
    "group": "finding",
-   "id": "rea-2000-458-af8cefa"
+   "id": "rea-2004-256-53a4055"
   },
   {
    "n": 47,
    "block": 2,
    "group": "finding",
-   "id": "rea-2000-458-ac17712"
+   "id": "rea-2000-458-54c0745"
   },
   {
    "n": 48,
    "block": 2,
    "group": "finding",
-   "id": "rea-1993-96-71d1b58"
+   "id": "rea-1997-77-2d25e51"
   },
   {
    "n": 49,
    "block": 2,
-   "group": "control",
-   "id": "no-2012-90-72"
+   "group": "finding",
+   "id": "rea-2004-326-340f04d"
   },
   {
    "n": 50,
    "block": 2,
    "group": "control",
-   "id": "no-2025-288-41"
+   "id": "no-2009-40-54"
   },
   {
    "n": 51,
    "block": 2,
    "group": "finding",
-   "id": "rea-1994-266-ec0f23f"
+   "id": "rea-2011-73-8a13ad3"
   },
   {
    "n": 52,
    "block": 2,
    "group": "finding",
-   "id": "rea-2009-280-076088d"
+   "id": "rea-1999-325-24805c3"
   },
   {
    "n": 53,
    "block": 2,
    "group": "finding",
-   "id": "rea-2013-186-c35cfd6"
+   "id": "rea-2011-372-e32af8e"
   },
   {
    "n": 54,
    "block": 2,
    "group": "finding",
-   "id": "rea-1994-200-8e77f33"
+   "id": "rea-2008-125-8ecebc3"
   },
   {
    "n": 55,
    "block": 2,
-   "group": "control",
-   "id": "no-2006-69-70"
+   "group": "finding",
+   "id": "rea-1992-634-f9e78c8"
   },
   {
    "n": 56,
    "block": 2,
    "group": "finding",
-   "id": "rea-2011-373-319c2f2"
+   "id": "rea-2006-182-8f1a080"
   },
   {
    "n": 57,
    "block": 2,
    "group": "finding",
-   "id": "rea-1999-326-1edfb86"
+   "id": "rea-1991-451-4dd9b96"
   },
   {
    "n": 58,
    "block": 2,
    "group": "finding",
-   "id": "rea-2012-165-77ed102"
+   "id": "rea-2002-146-a11f8a3"
   },
   {
    "n": 59,
    "block": 2,
    "group": "finding",
-   "id": "rea-1992-592-eec9839"
+   "id": "rea-1999-326-8448180"
   },
   {
    "n": 60,
    "block": 2,
    "group": "finding",
-   "id": "rea-1995-89-163b9bd"
+   "id": "rea-2005-127-be73949"
   },
   {
    "n": 61,
    "block": 2,
    "group": "finding",
-   "id": "rea-2009-111-f5f48ee"
+   "id": "rea-1994-200-8e77f33"
   },
   {
    "n": 62,
    "block": 2,
-   "group": "finding",
-   "id": "rea-2000-458-877aec6"
+   "group": "control",
+   "id": "no-2006-69-72"
   },
   {
    "n": 63,
    "block": 2,
    "group": "finding",
-   "id": "rea-1992-21-d030ab5"
+   "id": "rea-1994-200-2562214"
   },
   {
    "n": 64,
    "block": 2,
    "group": "finding",
-   "id": "rea-2004-256-61af0b2"
+   "id": "rea-1993-96-65beae1"
   },
   {
    "n": 65,
    "block": 2,
    "group": "finding",
-   "id": "rea-2004-326-975f9df"
+   "id": "rea-1992-21-780ea2d"
   },
   {
    "n": 66,
    "block": 2,
    "group": "finding",
-   "id": "rea-1998-15-a54437c"
+   "id": "rea-2008-125-f1aa400"
   },
   {
    "n": 67,
    "block": 2,
    "group": "finding",
-   "id": "rea-2006-182-e540922"
+   "id": "rea-2016-45-e131b53"
   },
   {
    "n": 68,
    "block": 2,
-   "group": "control",
-   "id": "no-2015-374-51"
+   "group": "finding",
+   "id": "rea-2000-458-3112dcc"
   },
   {
    "n": 69,
    "block": 2,
    "group": "finding",
-   "id": "rea-2023-424-39ba72d"
+   "id": "rea-2000-458-53b00fa"
   },
   {
    "n": 70,
    "block": 2,
    "group": "finding",
-   "id": "rea-2002-201-a9b85d8"
+   "id": "rea-2009-93-23acf2a"
   },
   {
    "n": 71,
    "block": 2,
    "group": "finding",
-   "id": "rea-2008-25-514b89b"
+   "id": "rea-2008-296-0a5a334"
   },
   {
    "n": 72,
    "block": 2,
-   "group": "finding",
-   "id": "rea-1990-527-d2496b9"
+   "group": "control",
+   "id": "no-2000-458-61"
   },
   {
    "n": 73,
    "block": 3,
    "group": "finding",
-   "id": "rea-2021-250-a745183"
+   "id": "rea-2012-73-9d63269"
   },
   {
    "n": 74,
    "block": 3,
    "group": "control",
-   "id": "no-2003-149-7"
+   "id": "no-1992-229-24"
   },
   {
    "n": 75,
    "block": 3,
    "group": "finding",
-   "id": "rea-2006-262-32b3354"
+   "id": "rea-2004-561-541cd99"
   },
   {
    "n": 76,
    "block": 3,
    "group": "finding",
-   "id": "rea-2011-427-a73a548"
+   "id": "rea-2025-175-a9fb271"
   },
   {
    "n": 77,
    "block": 3,
    "group": "control",
-   "id": "no-2003-361-49"
+   "id": "no-2025-288-41"
   },
   {
    "n": 78,
    "block": 3,
    "group": "finding",
-   "id": "rea-1999-325-270d851"
+   "id": "rea-2000-131-a7005a4"
   },
   {
    "n": 79,
    "block": 3,
    "group": "finding",
-   "id": "rea-1997-252-dd09443"
+   "id": "rea-2020-469-3afc1e0"
   },
   {
    "n": 80,
    "block": 3,
    "group": "finding",
-   "id": "rea-1997-77-2d25e51"
+   "id": "rea-2020-159-43ca607"
   },
   {
    "n": 81,
    "block": 3,
    "group": "finding",
-   "id": "rea-2020-335-cb6c68e"
+   "id": "rea-1992-586-da5aa7c"
   },
   {
    "n": 82,
    "block": 3,
    "group": "control",
-   "id": "no-2006-262-36"
+   "id": "no-2000-406-56"
   },
   {
    "n": 83,
    "block": 3,
    "group": "finding",
-   "id": "rea-2012-85-67c940a"
+   "id": "rea-2007-378-79b3165"
   },
   {
    "n": 84,
    "block": 3,
    "group": "finding",
-   "id": "rea-2004-561-7bba80d"
+   "id": "rea-2000-458-af8cefa"
   },
   {
    "n": 85,
    "block": 3,
    "group": "finding",
-   "id": "rea-2007-378-975c96a"
+   "id": "rea-2011-427-280d183"
   },
   {
    "n": 86,
    "block": 3,
    "group": "control",
-   "id": "no-1998-167-13"
+   "id": "no-2006-262-36"
   },
   {
    "n": 87,
    "block": 3,
    "group": "finding",
-   "id": "rea-2004-235-2cee039"
+   "id": "rea-2006-262-0042928"
   },
   {
    "n": 88,
    "block": 3,
    "group": "finding",
-   "id": "rea-2004-235-43b462c"
+   "id": "rea-1992-246-a8346a6"
   },
   {
    "n": 89,
    "block": 3,
    "group": "finding",
-   "id": "rea-1992-21-fdd3445"
+   "id": "rea-2009-40-8be0f9c"
   },
   {
    "n": 90,
    "block": 3,
    "group": "finding",
-   "id": "rea-2010-132-cc30af4"
+   "id": "rea-2005-251-55f1e7d"
   },
   {
    "n": 91,
    "block": 3,
    "group": "finding",
-   "id": "rea-2025-288-1e3e1a9"
+   "id": "rea-2009-93-3e421e0"
   },
   {
    "n": 92,
    "block": 3,
    "group": "finding",
-   "id": "rea-2004-190-1f9327c"
+   "id": "rea-1999-107-0fb24b4"
   },
   {
    "n": 93,
    "block": 3,
    "group": "control",
-   "id": "no-2023-416-56"
+   "id": "no-2022-362-51"
   },
   {
    "n": 94,
    "block": 3,
    "group": "finding",
-   "id": "rea-2005-341-671fe8a"
+   "id": "rea-1997-16-1c96f3c"
   },
   {
    "n": 95,
    "block": 3,
    "group": "finding",
-   "id": "rea-1999-169-77d1431"
+   "id": "rea-2013-240-0a35305"
   },
   {
    "n": 96,
    "block": 3,
    "group": "control",
-   "id": "no-1992-229-24"
+   "id": "no-2003-361-49"
   },
   {
    "n": 97,
    "block": 3,
    "group": "finding",
-   "id": "rea-1990-505-ac1c228"
+   "id": "rea-2004-235-133e7ff"
   },
   {
    "n": 98,
    "block": 3,
    "group": "finding",
-   "id": "rea-2013-240-3022272"
+   "id": "rea-2004-627-fbe3add"
   },
   {
    "n": 99,
    "block": 3,
    "group": "finding",
-   "id": "rea-2009-416-12b2d66"
+   "id": "rea-2004-235-1009e7c"
   },
   {
    "n": 100,
    "block": 3,
    "group": "finding",
-   "id": "rea-2020-541-70b36ba"
+   "id": "rea-2013-307-3ba8f9f"
   },
   {
    "n": 101,
    "block": 3,
    "group": "finding",
-   "id": "rea-1992-334-4e27b2a"
+   "id": "rea-1997-48-b9cdc8d"
   },
   {
    "n": 102,
    "block": 3,
    "group": "finding",
-   "id": "rea-2012-89-25c0e3d"
+   "id": "rea-1997-19-db766e5"
   },
   {
    "n": 103,
    "block": 3,
    "group": "finding",
-   "id": "rea-2004-634-3da71c7"
+   "id": "rea-1999-221-00ebeaf"
   },
   {
    "n": 104,
    "block": 3,
    "group": "finding",
-   "id": "rea-2014-247-e31e5c2"
+   "id": "rea-2020-542-032982b"
   },
   {
    "n": 105,
    "block": 3,
    "group": "finding",
-   "id": "rea-2000-207-e6ee9a2"
+   "id": "rea-2012-89-01a174a"
   },
   {
    "n": 106,
    "block": 3,
    "group": "finding",
-   "id": "rea-2012-85-3351575"
+   "id": "rea-1990-298-5014fa8"
   },
   {
    "n": 107,
    "block": 3,
    "group": "finding",
-   "id": "rea-2000-61-48cd239"
+   "id": "rea-2012-73-b2f025e"
   },
   {
    "n": 108,
    "block": 3,
    "group": "finding",
-   "id": "rea-1997-48-19d20f0"
+   "id": "rea-1992-21-c054793"
   },
   {
    "n": 109,
    "block": 4,
    "group": "finding",
-   "id": "rea-2005-289-eb9271c"
+   "id": "rea-2009-197-23bff0e"
   },
   {
    "n": 110,
    "block": 4,
    "group": "finding",
-   "id": "rea-2015-224-0e0b8a8"
+   "id": "rea-2000-156-a3ca104"
   },
   {
    "n": 111,
    "block": 4,
    "group": "finding",
-   "id": "rea-2009-277-45cd2e2"
+   "id": "rea-2004-18-ffb1762"
   },
   {
    "n": 112,
    "block": 4,
    "group": "finding",
-   "id": "rea-1994-71-cf7c1e3"
+   "id": "rea-2024-468-6d99cbf"
   },
   {
    "n": 113,
    "block": 4,
    "group": "finding",
-   "id": "rea-2012-89-88bb62d"
+   "id": "rea-2005-127-b0cd4d6"
   },
   {
    "n": 114,
    "block": 4,
    "group": "finding",
-   "id": "rea-1992-114-bd734ab"
+   "id": "rea-2000-128-df720c1"
   },
   {
    "n": 115,
    "block": 4,
    "group": "finding",
-   "id": "rea-2020-542-17fe2c4"
+   "id": "rea-2021-283-3d4dbbe"
   },
   {
    "n": 116,
    "block": 4,
    "group": "finding",
-   "id": "rea-2001-274-35cef97"
+   "id": "rea-2004-18-c2aae55"
   },
   {
    "n": 117,
    "block": 4,
    "group": "finding",
-   "id": "rea-2016-263-e75eb72"
+   "id": "rea-1920-81-ae99478"
   },
   {
    "n": 118,
    "block": 4,
    "group": "control",
-   "id": "no-1992-539-63"
+   "id": "no-2026-195-18"
   },
   {
    "n": 119,
    "block": 4,
    "group": "finding",
-   "id": "rea-2012-90-a55d7f8"
+   "id": "rea-1992-126-104637f"
   },
   {
    "n": 120,
    "block": 4,
    "group": "finding",
-   "id": "rea-2004-500-4448551"
+   "id": "rea-2020-541-c964963"
   },
   {
    "n": 121,
    "block": 4,
    "group": "finding",
-   "id": "rea-2012-91-a9feb28"
+   "id": "rea-2015-206-7de756b"
   },
   {
    "n": 122,
    "block": 4,
    "group": "finding",
-   "id": "rea-2001-100-976eef6"
+   "id": "rea-2004-634-6429913"
   },
   {
    "n": 123,
    "block": 4,
    "group": "control",
-   "id": "no-2012-201-18"
+   "id": "no-2025-288-42"
   },
   {
    "n": 124,
    "block": 4,
    "group": "finding",
-   "id": "rea-2000-258-ec378a9"
+   "id": "rea-2012-201-30081ea"
   },
   {
    "n": 125,
    "block": 4,
    "group": "finding",
-   "id": "rea-1963-99-7c27a25"
+   "id": "rea-1994-266-efe9b91"
   },
   {
    "n": 126,
    "block": 4,
    "group": "finding",
-   "id": "rea-1995-289-ca1fea2"
+   "id": "rea-2001-254-15c19ed"
   },
   {
    "n": 127,
    "block": 4,
    "group": "finding",
-   "id": "rea-1992-21-6aba01e"
+   "id": "rea-2012-89-6fc283c"
   },
   {
    "n": 128,
    "block": 4,
    "group": "control",
-   "id": "no-1999-325-42"
+   "id": "no-1998-167-13"
   },
   {
    "n": 129,
    "block": 4,
    "group": "finding",
-   "id": "rea-2021-283-ce84cf1"
+   "id": "rea-2000-458-877aec6"
   },
   {
    "n": 130,
    "block": 4,
    "group": "control",
-   "id": "no-2004-256-29"
+   "id": "no-2003-149-7"
   },
   {
    "n": 131,
    "block": 4,
    "group": "finding",
-   "id": "rea-2005-127-c158d2f"
+   "id": "rea-2000-258-2cf85f7"
   },
   {
    "n": 132,
    "block": 4,
    "group": "finding",
-   "id": "rea-1920-81-ae99478"
+   "id": "rea-1995-155-0c6e14a"
   },
   {
    "n": 133,
    "block": 4,
    "group": "finding",
-   "id": "rea-2006-182-7f32a97"
+   "id": "rea-2012-90-4814a7f"
   },
   {
    "n": 134,
    "block": 4,
    "group": "finding",
-   "id": "rea-2011-427-8a8833e"
+   "id": "rea-2006-182-43b7aca"
   },
   {
    "n": 135,
    "block": 4,
    "group": "finding",
-   "id": "rea-2000-154-d448787"
+   "id": "rea-2000-458-f717247"
   },
   {
    "n": 136,
    "block": 4,
    "group": "finding",
-   "id": "rea-2024-90-a81c1bd"
+   "id": "rea-2012-90-dfa6799"
   },
   {
    "n": 137,
    "block": 4,
    "group": "control",
-   "id": "no-2006-262-33"
+   "id": "no-2004-256-30"
   },
   {
    "n": 138,
    "block": 4,
    "group": "finding",
-   "id": "rea-2004-215-bf9d316"
+   "id": "rea-2016-257-172f4d9"
   },
   {
    "n": 139,
    "block": 4,
    "group": "control",
-   "id": "no-2000-258-30"
+   "id": "no-2004-256-29"
   },
   {
    "n": 140,
    "block": 4,
    "group": "finding",
-   "id": "rea-2000-239-50fb3d0"
+   "id": "rea-2000-128-8ebaf44"
   },
   {
    "n": 141,
    "block": 4,
    "group": "finding",
-   "id": "rea-2004-634-69c9b9f"
+   "id": "rea-2004-499-7edb005"
   },
   {
    "n": 142,
    "block": 4,
    "group": "finding",
-   "id": "rea-2000-458-d8f3443"
+   "id": "rea-1992-114-4a72bd6"
   },
   {
    "n": 143,
    "block": 4,
    "group": "finding",
-   "id": "rea-2000-156-a3ca104"
+   "id": "rea-2005-228-3e339e2"
   },
   {
    "n": 144,
    "block": 4,
    "group": "finding",
-   "id": "rea-2012-201-a1a3ed1"
+   "id": "rea-1963-99-7a4f5f9"
   },
   {
    "n": 145,
    "block": 5,
    "group": "control",
-   "id": "no-2025-288-40"
+   "id": "no-1997-49-63"
   },
   {
    "n": 146,
    "block": 5,
    "group": "finding",
-   "id": "rea-2015-374-e213d0f"
+   "id": "rea-2015-206-e2ccd57"
   },
   {
    "n": 147,
    "block": 5,
    "group": "finding",
-   "id": "rea-1992-21-5268b14"
+   "id": "rea-1992-586-cb20d6c"
   },
   {
    "n": 148,
    "block": 5,
    "group": "control",
-   "id": "no-1991-549-65"
+   "id": "no-1963-99-76"
   },
   {
    "n": 149,
    "block": 5,
    "group": "finding",
-   "id": "rea-2015-340-46bccb9"
+   "id": "rea-1997-22-d5f4186"
   },
   {
    "n": 150,
    "block": 5,
    "group": "finding",
-   "id": "rea-2012-383-4889609"
+   "id": "rea-2009-277-45cd2e2"
   },
   {
    "n": 151,
    "block": 5,
    "group": "finding",
-   "id": "rea-2025-234-8070504"
+   "id": "rea-2020-335-cb6c68e"
   },
   {
    "n": 152,
    "block": 5,
    "group": "finding",
-   "id": "rea-2000-361-48486d5"
+   "id": "rea-1997-252-dd09443"
   },
   {
    "n": 153,
    "block": 5,
    "group": "control",
-   "id": "no-2017-65-69"
+   "id": "no-2021-283-40"
   },
   {
    "n": 154,
    "block": 5,
    "group": "finding",
-   "id": "rea-1992-21-4287ff0"
+   "id": "rea-2004-561-7bba80d"
   },
   {
    "n": 155,
    "block": 5,
    "group": "finding",
-   "id": "rea-2000-158-a9df757"
+   "id": "rea-2013-186-c35cfd6"
   },
   {
    "n": 156,
    "block": 5,
    "group": "finding",
-   "id": "rea-2022-375-d50a83d"
+   "id": "rea-2015-374-74271bc"
   },
   {
    "n": 157,
    "block": 5,
    "group": "finding",
-   "id": "rea-2021-283-4c4459d"
+   "id": "rea-2005-412-5aac45c"
   },
   {
    "n": 158,
    "block": 5,
    "group": "finding",
-   "id": "rea-2012-496-4b0fdcf"
+   "id": "rea-2025-288-41daf40"
   },
   {
    "n": 159,
    "block": 5,
    "group": "finding",
-   "id": "rea-1998-111-8e652f0"
+   "id": "rea-2001-231-8591129"
   },
   {
    "n": 160,
    "block": 5,
    "group": "control",
-   "id": "no-2001-254-27"
+   "id": "no-2006-262-35"
   },
   {
    "n": 161,
    "block": 5,
    "group": "finding",
-   "id": "rea-1997-48-55f2c78"
+   "id": "rea-1961-141-945af58"
   },
   {
    "n": 162,
    "block": 5,
    "group": "finding",
-   "id": "rea-2020-541-0bda499"
+   "id": "rea-2022-196-5b91ccb"
   },
   {
    "n": 163,
    "block": 5,
    "group": "finding",
-   "id": "rea-2013-104-d9e35f9"
+   "id": "rea-2012-383-1b5ea61"
   },
   {
    "n": 164,
    "block": 5,
    "group": "finding",
-   "id": "rea-2006-182-c7349b0"
+   "id": "rea-2015-206-f1491c1"
   },
   {
    "n": 165,
    "block": 5,
    "group": "finding",
-   "id": "rea-2013-240-0a35305"
+   "id": "rea-2025-168-887397f"
   },
   {
    "n": 166,
    "block": 5,
    "group": "finding",
-   "id": "rea-2001-254-a40b24c"
+   "id": "rea-2021-283-6dd4c7d"
   },
   {
    "n": 167,
    "block": 5,
    "group": "control",
-   "id": "no-2008-485-60"
+   "id": "no-1992-586-69"
   },
   {
    "n": 168,
    "block": 5,
    "group": "finding",
-   "id": "rea-2004-561-c456832"
+   "id": "rea-2006-309-a1d2258"
   },
   {
    "n": 169,
    "block": 5,
    "group": "finding",
-   "id": "rea-2013-240-5e53557"
+   "id": "rea-2013-104-4f3a226"
   },
   {
    "n": 170,
    "block": 5,
    "group": "finding",
-   "id": "rea-1992-592-e63d8f2"
+   "id": "rea-2000-458-1afbdbc"
   },
   {
    "n": 171,
    "block": 5,
    "group": "control",
-   "id": "no-2006-262-35"
+   "id": "no-1992-539-65"
   },
   {
    "n": 172,
    "block": 5,
    "group": "finding",
-   "id": "rea-2015-224-f9a1a5b"
+   "id": "rea-2006-182-83d732d"
   },
   {
    "n": 173,
    "block": 5,
    "group": "finding",
-   "id": "rea-2021-297-bd96737"
+   "id": "rea-2011-427-2778698"
   },
   {
    "n": 174,
    "block": 5,
    "group": "finding",
-   "id": "rea-2005-412-d48225a"
+   "id": "rea-2012-383-b2a4ffe"
   },
   {
    "n": 175,
    "block": 5,
    "group": "finding",
-   "id": "rea-1961-141-957eadf"
+   "id": "rea-2021-221-52cb082"
   },
   {
    "n": 176,
    "block": 5,
    "group": "finding",
-   "id": "rea-1997-48-4b74d86"
+   "id": "rea-1992-114-e515fda"
   },
   {
    "n": 177,
    "block": 5,
    "group": "finding",
-   "id": "rea-2006-311-2c8683b"
+   "id": "rea-2025-288-71bff83"
   },
   {
    "n": 178,
    "block": 5,
    "group": "finding",
-   "id": "rea-2009-277-9178ab4"
+   "id": "rea-1997-252-21064ee"
   },
   {
    "n": 179,
    "block": 5,
    "group": "finding",
-   "id": "rea-1997-48-a456ebc"
+   "id": "rea-1997-49-aba3ada"
   },
   {
    "n": 180,
    "block": 5,
    "group": "finding",
-   "id": "rea-2000-458-5f74a4f"
+   "id": "rea-2000-258-de0c140"
   }
  ]
 }

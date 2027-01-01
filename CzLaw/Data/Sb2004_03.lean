@@ -11,7 +11,7 @@ title Zákon o podnikání na kapitálovém trhu
 kind zakon
 status in_force
 from 2004-05-01
-version 2026-09-01
+version 2027-01-01
 body
 norma 5921465
  cast_1 5921467
@@ -882,7 +882,7 @@ norma 5921465
        c) 5944785
       (7) 5944787
       (8) 5944789
-     § 15f 5938983
+     § 15f 1248164387
      § 15g 5938987
       (1) 5938989
       (2) 5938991
@@ -9080,7 +9080,7 @@ title Zákon o rostlinolékařské péči a o změně některých souvisejícíc
 kind zakon
 status in_force
 from 2004-05-31
-version 2026-11-01
+version 2027-01-01
 body
 norma 5995867
  cast_1 5991315
@@ -9553,7 +9553,7 @@ norma 5995867
    § 52b 5996117
     (1) 5996121
     (2) 5996123
-    (3) 5997911
+    (3) 1254562237
      a) 5997913
      b) 5997915
      c) 5997917
@@ -10237,6 +10237,7 @@ poznamkypodcarou 5996635
  ppc_102 5998345
  ppc_103 5998421
  ppc_104 5999287
+ ppc_105 1254562239
 "#
 
 czech_act a2004_335 r#"

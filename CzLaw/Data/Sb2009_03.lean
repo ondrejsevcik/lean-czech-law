@@ -4253,7 +4253,7 @@ title Zákon, kterým se mění některé zákony v souvislosti s přijetím da�
 kind zakon
 status in_force
 from 2011-01-01
-version 2026-01-01
+version 2027-01-01
 body
 novela 7429281
  cast_1 7429283
@@ -4565,10 +4565,6 @@ novela 7429281
   cl_102 7430647
  cast_101 7430651
   cl_103 7430655
- cast_102 7430659
-  cl_104 7430663
-   1. 7430667
-   2. 7430669
  cast_103 7430671
   cl_105 7430675
  cast_104 7430679

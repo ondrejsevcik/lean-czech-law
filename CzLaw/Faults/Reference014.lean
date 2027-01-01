@@ -39,69 +39,6 @@ namespace CzLaw
 
 namespace Faults
 
-/-- 60/2006 Sb., pozn. pod čarou č. 1 Vyhláška o postupu při zjišťování psychické způsobilosti pedagogických pracovníků školských zařízení pro výkon ústavní výchovy nebo ochranné výchovy a školských zařízení pro preventivně výchovnou péči a o podrobnostech o školení osob žádajících o akreditaci k oprávnění zjišťovat psychickou způsobilost (vyhláška o psychické způsobilosti pedagogických pracovníků).
-„1) § 77 a 77a zákona č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů.“
--> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/2006/60/2006-03-08#ppc_1 -/
-theorem fault_ref_2006_60_01ae609 :
-    RepealedAct catalogue a2006_60 (path% "poznamkypodcarou/ppc_1")
-      "sb/1966/20" 20120401 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2006 Sb., pozn. pod čarou č. 2 Vyhláška o postupu při zjišťování psychické způsobilosti pedagogických pracovníků školských zařízení pro výkon ústavní výchovy nebo ochranné výchovy a školských zařízení pro preventivně výchovnou péči a o podrobnostech o školení osob žádajících o akreditaci k oprávnění zjišťovat psychickou způsobilost (vyhláška o psychické způsobilosti pedagogických pracovníků).
-„2) § 9, 11, 12 a 21 zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2006/60/2006-03-08#ppc_2 -/
-theorem fault_ref_2006_60_9ebb838 :
-    RepealedAct catalogue a2006_60 (path% "poznamkypodcarou/ppc_2")
-      "sb/2000/101" 20190424 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2012 Sb., § 4 odst. 1 Nařízení vlády o stanovení některých podmínek pro poskytování zvláštní podpory zemědělcům.
-„(1) Žadatelem o poskytnutí platby zvláštní podpory na chmel může být fyzická nebo právnická osoba obhospodařující zemědělskou půdu, která je na tuto osobu vedena v evidenci jako chmelnice podle § 3i písm. d) zákona o zemědělství a je na ní pěstována aromatická odrůda chmele uvedená v podmínkách pěstování chmele stanovených v příloze č. 3 k tomuto nařízení.“
--> 252/1997 Sb. par_3i/pism_d
-https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#par_4-odst_1 -/
-theorem fault_ref_2012_60_17bb6c4 :
-    MissingProvision a2012_60 (path% "norma/§ 4/(1)")
-      a1997_252 (path% "§ 3i/d)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 60/2012 Sb., pozn. pod čarou č. 30 Nařízení vlády o stanovení některých podmínek pro poskytování zvláštní podpory zemědělcům.
-„30) Vyhláška č. 332/2006 Sb., o množitelských porostech a rozmnožovacím materiálu chmele, révy, ovocných rodů a druhů a okrasných druhů a jeho uvádění do oběhu.“
--> 332/2006 Sb.
-https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#ppc_30 -/
-theorem fault_ref_2012_60_50ee95a :
-    RepealedAct catalogue a2012_60 (path% "poznamkypodcarou/ppc_30")
-      "sb/2006/332" 20230101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 60/2012 Sb., § 2 odst. 3 písm. a) Nařízení vlády o stanovení některých podmínek pro poskytování zvláštní podpory zemědělcům.
-„a) seznam a výměru všech půdních bloků podle § 3a odst. 3 zákona o zemědělství, popřípadě dílů půdních bloků podle § 3a odst. 4 zákona o zemědělství zemědělské půdy evidovaných v evidenci půdy na žadatele podle § 3a až 3k zákona o zemědělství (dále jen „evidence“) a jejich zákres v mapě půdních bloků, popřípadě dílů půdních bloků, v měřítku 1 : 10 000 nebo podrobnějším,“
--> 252/1997 Sb. par_3k
-https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#par_2-odst_3-pism_a -/
-theorem fault_ref_2012_60_68b3e47 :
-    MissingProvision a2012_60 (path% "norma/§ 2/(3)/a)")
-      a1997_252 (path% "§ 3k") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 60/2012 Sb., § 3 odst. 1 Nařízení vlády o stanovení některých podmínek pro poskytování zvláštní podpory zemědělcům.
-„(1) Žadatelem o poskytnutí platby zvláštní podpory na brambory pro výrobu škrobu může být fyzická nebo právnická osoba obhospodařující zemědělskou půdu evidovanou na ni v evidenci jako orná půda podle § 3i písm. a) zákona o zemědělství.“
--> 252/1997 Sb. par_3i/pism_a
-https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#par_3-odst_1 -/
-theorem fault_ref_2012_60_9365c6d :
-    MissingProvision a2012_60 (path% "norma/§ 3/(1)")
-      a1997_252 (path% "§ 3i/a)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 60/2012 Sb., pozn. pod čarou č. 14 Nařízení vlády o stanovení některých podmínek pro poskytování zvláštní podpory zemědělcům.
-„14) § 3i písm. b) zákona č. 252/1997 Sb., o zemědělství, ve znění zákona č. 128/2003 Sb., zákona č. 441/2005 Sb. a zákona č. 291/2009 Sb.“
--> 252/1997 Sb. par_3i/pism_b
-https://e-sbirka.gov.cz/sb/2012/60/2017-03-01#ppc_14 -/
-theorem fault_ref_2012_60_9e1effd :
-    MissingProvision a2012_60 (path% "poznamkypodcarou/ppc_14")
-      a1997_252 (path% "§ 3i/b)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
 /-- 600/2004 Sb., pozn. pod čarou č. 3 Nařízení vlády, kterým se vymezuje Ptačí oblast Krkonoše.
 „3) § 139a zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 83/1998 Sb.“
 -> 50/1976 Sb.
@@ -321,7 +258,7 @@ theorem fault_ref_2004_609_cdcf79d :
 /-- 61/1988 Sb., pozn. pod čarou č. 18e Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „18e) § 22 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
 -> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_18e -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_18e -/
 theorem fault_ref_1988_61_026150e :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_18e")
       "sb/1992/344" 20140101 :=
@@ -330,7 +267,7 @@ theorem fault_ref_1988_61_026150e :
 /-- 61/1988 Sb., pozn. pod čarou č. 18i Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „18i) § 7 vyhlášky č. 617/1992 Sb., o podrobnostech placení úhrad z dobývacích prostorů a z vydobytých vyhrazených nerostů.“
 -> 617/1992 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_18i -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_18i -/
 theorem fault_ref_1988_61_0ce42a4 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_18i")
       "sb/1992/617" 20170101 :=
@@ -339,7 +276,7 @@ theorem fault_ref_1988_61_0ce42a4 :
 /-- 61/1988 Sb., pozn. pod čarou č. 3b Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „3b) Například zákon č. 174/1968 Sb., o státním odborném dozoru nad bezpečností práce, ve znění pozdějších předpisů.“
 -> 174/1968 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_3b -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_3b -/
 theorem fault_ref_1988_61_17eece7 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_3b")
       "sb/1968/174" 20220701 :=
@@ -348,7 +285,7 @@ theorem fault_ref_1988_61_17eece7 :
 /-- 61/1988 Sb., pozn. pod čarou č. 11 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „11) Např. zákon č. 169/1949 Sb., o vojenských újezdech, zákon č. 40/1961 Sb., o obraně Československé socialistické republiky, ve znění pozdějších předpisů.“
 -> 169/1949 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_11 -/
 theorem fault_ref_1988_61_3012a2c :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_11")
       "sb/1949/169" 19991201 :=
@@ -357,25 +294,16 @@ theorem fault_ref_1988_61_3012a2c :
 /-- 61/1988 Sb., pozn. pod čarou č. 18l Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „18l) § 1 odst. 4 zákona č. 337/1992 Sb., ve znění pozdějších předpisů.“
 -> 337/1992 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_18l -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_18l -/
 theorem fault_ref_1988_61_438a0ee :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_18l")
       "sb/1992/337" 20110101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 61/1988 Sb., pozn. pod čarou č. 34 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
-„34) § 5 odst. 3 zákona č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů.“
--> 44/1988 Sb. par_5/odst_3
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_34 -/
-theorem fault_ref_1988_61_484f1cf :
-    MissingProvision a1988_61 (path% "poznamkypodcarou/ppc_34")
-      a1988_44 (path% "§ 5/(3)") :=
-  missingProvision_of_check a1988_44.wellFormed kernel_true
-
 /-- 61/1988 Sb., pozn. pod čarou č. 11 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „11) Např. zákon č. 169/1949 Sb., o vojenských újezdech, zákon č. 40/1961 Sb., o obraně Československé socialistické republiky, ve znění pozdějších předpisů.“
 -> 40/1961 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_11 -/
 theorem fault_ref_1988_61_52fd93b :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_11")
       "sb/1961/40" 19991201 :=
@@ -384,34 +312,34 @@ theorem fault_ref_1988_61_52fd93b :
 /-- 61/1988 Sb., pozn. pod čarou č. 3 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „3) Např. zákon č. 138/1973 Sb., o vodách (vodní zákon), zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění zákona ČNR č. 548/1991 Sb., zákon ČNR č. 62/1988 Sb., ve znění zákona ČNR č. 543/1991 Sb.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_3 -/
 theorem fault_ref_1988_61_71674dc :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_3")
       "sb/1976/50" 20070101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 61/1988 Sb., § 20 odst. 1 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
+„(1) Činnosti prováděné hornickým způsobem uvedené v § 3 písm. b) až j) provádějí organizace podle zvláštních předpisů. [pozn. 4] Obvodní báňský úřad příslušný k výkonu vrchního dozoru nad činností prováděnou hornickým způsobem podle § 3 písm. i) je dotčeným orgánem v řízeních o povolení staveb, jejichž součástí tato činnost je, a vydává v takových řízeních vyjádření.“
+-> 61/1988 Sb. par_3/pism_j
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#par_20-odst_1 -/
+theorem fault_ref_1988_61_7371d9a :
+    MissingProvision a1988_61 (path% "norma/cast_2/oddil_4/§ 20/(1)")
+      a1988_61 (path% "§ 3/j)") :=
+  missingProvision_of_check a1988_61.wellFormed kernel_true
+
 /-- 61/1988 Sb., pozn. pod čarou č. 2 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „2) Např. zákon č. 513/1991 Sb., obchodní zákoník, zákon č. 445/1991 Sb., o živnostenském podnikání (živnostenský zákon), zákon č.111/1990 Sb., o státním podniku, ve znění pozdějších předpisů.“
 -> 111/1990 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_2 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_2 -/
 theorem fault_ref_1988_61_7c9b1e8 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_2")
       "sb/1990/111" 19970701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 61/1988 Sb., § 20 odst. 1 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
-„(1) Činnosti prováděné hornickým způsobem uvedené v § 3 písm. b) až j) provádějí organizace podle zvláštních předpisů. [pozn. 4] Obvodní báňský úřad příslušný k výkonu vrchního dozoru nad činností prováděnou hornickým způsobem podle § 3 písm. i) je dotčeným orgánem v řízeních o povolení staveb, jejichž součástí tato činnost je, a vydává v takových řízeních vyjádření.“
--> 61/1988 Sb. par_3/pism_j
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#par_20-odst_1 -/
-theorem fault_ref_1988_61_868517d :
-    MissingProvision a1988_61 (path% "norma/cast_2/oddil_4/§ 20/(1)")
-      a1988_61 (path% "§ 3/j)") :=
-  missingProvision_of_check a1988_61.wellFormed kernel_true
-
 /-- 61/1988 Sb., pozn. pod čarou č. 14 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „14) Zákon č. 68/1979 Sb., o silniční dopravě a vnitrostátním zasilatelství, ve znění zákona ČNR č. 49/1982 Sb. Vyhláška federálního ministerstva dopravy č. 122/1979 Sb., kterou se provádí zákon o silniční dopravě a vnitrostátním zasilatelství. Vyhláška ministerstva dopravy č. 127/1964 Sb., o městském přepravním řádu, ve znění pozdějších předpisů. Vyhláška ministerstva dopravy č. 132/1964 Sb., o železničním přepravním řádu, ve znění pozdějších předpisů. Vyhláška ministerstva dopravy č. 133/1964 Sb., o silničním přepravním řádu, ve znění pozdějších předpisů. Vyhláška ministerstva dopravy č. 134/1964 Sb., o přepravním řádu vodní dopravy, ve znění pozdějších předpisů. Vyhláška ministerstva dopravy č. 17/1966 Sb., o leteckém přepravním řádu, ve znění vyhlášky č. 15/1971 Sb. Vyhláška federálního ministerstva dopravy č. 3/1977 Sb., o přepravním řádu lanových drah, ve znění vyhlášky č. 35/1985 Sb. Výnos Ústřední správy spojů, kterým se vydává Poštovní řád.“
 -> 68/1979 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_14 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_14 -/
 theorem fault_ref_1988_61_87bca11 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_14")
       "sb/1979/68" 19940801 :=
@@ -420,7 +348,7 @@ theorem fault_ref_1988_61_87bca11 :
 /-- 61/1988 Sb., pozn. pod čarou č. 21 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „21) Zákon č. 71/1967 Sb., o správním řízení (správní řád).“
 -> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_21:2 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_21:2 -/
 theorem fault_ref_1988_61_884a48f :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_21:2")
       "sb/1967/71" 20060101 :=
@@ -429,7 +357,7 @@ theorem fault_ref_1988_61_884a48f :
 /-- 61/1988 Sb., pozn. pod čarou č. 7 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „7) Zákon č. 147/1983 Sb., o zbraních a střelivu, ve znění zákona č. 49/1990 Sb.“
 -> 147/1983 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_7 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_7 -/
 theorem fault_ref_1988_61_9b65219 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_7")
       "sb/1983/147" 19960301 :=
@@ -438,7 +366,7 @@ theorem fault_ref_1988_61_9b65219 :
 /-- 61/1988 Sb., pozn. pod čarou č. 3 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „3) Např. zákon č. 138/1973 Sb., o vodách (vodní zákon), zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění zákona ČNR č. 548/1991 Sb., zákon ČNR č. 62/1988 Sb., ve znění zákona ČNR č. 543/1991 Sb.“
 -> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_3 -/
 theorem fault_ref_1988_61_a1f453c :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_3")
       "sb/1966/20" 20120401 :=
@@ -447,7 +375,7 @@ theorem fault_ref_1988_61_a1f453c :
 /-- 61/1988 Sb., pozn. pod čarou č. 12 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „12) Hospodářský zákoník č. 109/1964 Sb., ve znění pozdějších předpisů. Občanský zákoník č. 40/1964 Sb., ve znění pozdějších předpisů (úplné znění č. 70/1983 Sb.) Vládní nařízení č. 46/1967 Sb., o vypořádání škod způsobených provozní hospodářskou činností socialistických organizací na hmotném majetku jiných socialistických organizací a o náhradách v investiční výstavbě.“
 -> 109/1964 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_12 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_12 -/
 theorem fault_ref_1988_61_b180e8d :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_12")
       "sb/1964/109" 19920101 :=
@@ -456,7 +384,7 @@ theorem fault_ref_1988_61_b180e8d :
 /-- 61/1988 Sb., § 25i odst. 5 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „(5) Zajištění výbušnin trvá do doby, než bude pravomocně rozhodnuto o zabrání výbušnin podle § 44c, případně do doby, než bude rozhodnuto, že se nejedná o porušení tohoto zákona.“
 -> 61/1988 Sb. par_44c
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#par_25i-odst_5 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#par_25i-odst_5 -/
 theorem fault_ref_1988_61_c1609ee :
     MissingProvision a1988_61 (path% "norma/cast_3/§ 25i/(5)")
       a1988_61 (path% "§ 44c") :=
@@ -465,7 +393,7 @@ theorem fault_ref_1988_61_c1609ee :
 /-- 61/1988 Sb., pozn. pod čarou č. 2 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „2) Např. zákon č. 513/1991 Sb., obchodní zákoník, zákon č. 445/1991 Sb., o živnostenském podnikání (živnostenský zákon), zákon č.111/1990 Sb., o státním podniku, ve znění pozdějších předpisů.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_2 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_2 -/
 theorem fault_ref_1988_61_c600c41 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_2")
       "sb/1991/513" 20140101 :=
@@ -474,7 +402,7 @@ theorem fault_ref_1988_61_c600c41 :
 /-- 61/1988 Sb., pozn. pod čarou č. 19 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „19) Zákoník práce č. 65/1965 Sb., ve znění pozdějších předpisů. Nařízení vlády ČSSR č. 54/1975 Sb., kterým se provádí zákoník práce, ve znění pozdějších předpisů.“
 -> 65/1965 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_19 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_19 -/
 theorem fault_ref_1988_61_d13ad65 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_19")
       "sb/1965/65" 20070101 :=
@@ -483,7 +411,7 @@ theorem fault_ref_1988_61_d13ad65 :
 /-- 61/1988 Sb., pozn. pod čarou č. 6c Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „6c) Zákon č. 86/2002 Sb., o ochraně ovzduší a o změně některých dalších zákonů (zákon o ochraně ovzduší).“
 -> 86/2002 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_6c -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_6c -/
 theorem fault_ref_1988_61_ddef305 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_6c")
       "sb/2002/86" 20120901 :=
@@ -492,7 +420,7 @@ theorem fault_ref_1988_61_ddef305 :
 /-- 61/1988 Sb., pozn. pod čarou č. 3 Zákon České národní rady o hornické činnosti, výbušninách a o státní báňské správě.
 „3) Např. zákon č. 138/1973 Sb., o vodách (vodní zákon), zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění zákona ČNR č. 548/1991 Sb., zákon ČNR č. 62/1988 Sb., ve znění zákona ČNR č. 543/1991 Sb.“
 -> 138/1973 Sb.
-https://e-sbirka.gov.cz/sb/1988/61/2026-11-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/1988/61/2027-01-01#ppc_3 -/
 theorem fault_ref_1988_61_f0c4329 :
     RepealedAct catalogue a1988_61 (path% "poznamkypodcarou/ppc_3")
       "sb/1973/138" 20020101 :=
@@ -753,7 +681,7 @@ theorem fault_ref_1983_62_a2ef829 :
 /-- 62/1988 Sb., pozn. pod čarou č. 1d Zákon České národní rady o geologických pracích.
 „1d) Zákon č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění pozdějších předpisů.“
 -> 29/1984 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_1d -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_1d -/
 theorem fault_ref_1988_62_464b815 :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_1d")
       "sb/1984/29" 20050101 :=
@@ -762,7 +690,7 @@ theorem fault_ref_1988_62_464b815 :
 /-- 62/1988 Sb., pozn. pod čarou č. 9 Zákon České národní rady o geologických pracích.
 „9) Např. § 443 občanského zákoníku, § 145 až 150 hospodářského zákoníku a vládní nařízení č. 46/1967 Sb., o vypořádání škod způsobených provozní hospodářskou činností socialistických organizací na hmotném majetku jiných socialistických organizací a o náhradách v investiční výstavbě.“
 -> 46/1967 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_9 -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_9 -/
 theorem fault_ref_1988_62_47c7815 :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_9")
       "sb/1967/46" 19900501 :=
@@ -771,7 +699,7 @@ theorem fault_ref_1988_62_47c7815 :
 /-- 62/1988 Sb., pozn. pod čarou č. 3b Zákon České národní rady o geologických pracích.
 „3b) § 43a zákona č. 44/1988 Sb., ve znění zákona č. 541/1991 Sb.“
 -> 44/1988 Sb. par_43a
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_3b -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_3b -/
 theorem fault_ref_1988_62_5e6048d :
     MissingProvision a1988_62 (path% "poznamkypodcarou/ppc_3b")
       a1988_44 (path% "§ 43a") :=
@@ -780,16 +708,25 @@ theorem fault_ref_1988_62_5e6048d :
 /-- 62/1988 Sb., pozn. pod čarou č. 2a Zákon České národní rady o geologických pracích.
 „2a) Například zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů, zákon č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů, zákon č. 114/1992 Sb., o ochraně přírody a krajiny, ve znění pozdějších předpisů, zákon č. 254/2001 Sb., o vodách a o změně některých zákonů (vodní zákon), ve znění pozdějších předpisů, zákon č. 61/1988 Sb., o hornické činnosti, výbušninách a o státní báňské správě, ve znění pozdějších předpisů, zákon č. 334/1992 Sb., o ochraně zemědělského půdního fondu, ve znění pozdějších předpisů, zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů, zákon č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů, zákon č. 151/2000 Sb., o telekomunikacích a o změně dalších zákonů, ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), ve znění pozdějších předpisů, zákon č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_2a -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_2a -/
 theorem fault_ref_1988_62_77ee472 :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_2a")
       "sb/1976/50" 20070101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 62/1988 Sb., pozn. pod čarou č. 1b Zákon České národní rady o geologických pracích.
+„1b) Zákon č. 130/2002 Sb., o podpoře výzkumu a vývoje z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu a vývoje), ve znění pozdějších předpisů.“
+-> 130/2002 Sb.
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_1b -/
+theorem fault_ref_1988_62_7fbbe0d :
+    RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_1b")
+      "sb/2002/130" 20270101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
 /-- 62/1988 Sb., pozn. pod čarou č. 8b Zákon České národní rady o geologických pracích.
 „8b) Například zákon č. 222/1999 Sb., o zajišťování obrany České republiky, zákon č. 20/1966 Sb., ve znění pozdějších předpisů.“
 -> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_8b -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_8b -/
 theorem fault_ref_1988_62_852531d :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_8b")
       "sb/1966/20" 20120401 :=
@@ -798,7 +735,7 @@ theorem fault_ref_1988_62_852531d :
 /-- 62/1988 Sb., pozn. pod čarou č. 4c Zákon České národní rady o geologických pracích.
 „4c) Zákon č. 337/1992 Sb., o správě daní a poplatků, ve znění pozdějších předpisů.“
 -> 337/1992 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_4c -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_4c -/
 theorem fault_ref_1988_62_9491d0e :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_4c")
       "sb/1992/337" 20110101 :=
@@ -807,7 +744,7 @@ theorem fault_ref_1988_62_9491d0e :
 /-- 62/1988 Sb., pozn. pod čarou č. 9 Zákon České národní rady o geologických pracích.
 „9) Např. § 443 občanského zákoníku, § 145 až 150 hospodářského zákoníku a vládní nařízení č. 46/1967 Sb., o vypořádání škod způsobených provozní hospodářskou činností socialistických organizací na hmotném majetku jiných socialistických organizací a o náhradách v investiční výstavbě.“
 -> 109/1964 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_9 -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_9 -/
 theorem fault_ref_1988_62_a9ee04b :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_9")
       "sb/1964/109" 19920101 :=
@@ -816,7 +753,7 @@ theorem fault_ref_1988_62_a9ee04b :
 /-- 62/1988 Sb., pozn. pod čarou č. 3d Zákon České národní rady o geologických pracích.
 „3d) Zákon č. 199/1994 Sb., o zadávání veřejných zakázek, ve znění pozdějších předpisů.“
 -> 199/1994 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_3d -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_3d -/
 theorem fault_ref_1988_62_b7bff9e :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_3d")
       "sb/1994/199" 20040501 :=
@@ -825,7 +762,7 @@ theorem fault_ref_1988_62_b7bff9e :
 /-- 62/1988 Sb., pozn. pod čarou č. 5d Zákon České národní rady o geologických pracích.
 „5d) Např. zákon č. 102/1971 Sb., o ochraně státního tajemství, ve znění zákona č. 383/1990 Sb., nařízení vlády České a Slovenské Federativní Republiky č. 419/1991 Sb., o základních skutečnostech tvořících předmět státního tajemství, nařízení vlády Československé socialistické republiky č. 148/1971 Sb., o ochraně hospodářského a služebního tajemství, ve znění pozdějších předpisů.“
 -> 102/1971 Sb.
-https://e-sbirka.gov.cz/sb/1988/62/2024-01-01#ppc_5d -/
+https://e-sbirka.gov.cz/sb/1988/62/2027-01-01#ppc_5d -/
 theorem fault_ref_1988_62_cb05d9b :
     RepealedAct catalogue a1988_62 (path% "poznamkypodcarou/ppc_5d")
       "sb/1971/102" 19981101 :=
@@ -987,7 +924,7 @@ theorem fault_ref_2011_63_bdd2177 :
 /-- 634/1992 Sb., pozn. pod čarou č. 9b Zákon o ochraně spotřebitele.
 „9b) § 5 odst. 1 písm. b) zákona č. 102/2001 Sb., ve znění zákona č. 277/2003.“
 -> 102/2001 Sb.
-https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#ppc_9b -/
+https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#ppc_9b -/
 theorem fault_ref_1992_634_0cf43fc :
     RepealedAct catalogue a1992_634 (path% "poznamkypodcarou/ppc_9b")
       "sb/2001/102" 20241213 :=
@@ -996,7 +933,7 @@ theorem fault_ref_1992_634_0cf43fc :
 /-- 634/1992 Sb., pozn. pod čarou č. 11d Zákon o ochraně spotřebitele.
 „11d) § 132 písm. d) zákona č. 353/2003 Sb., o spotřebních daních, ve znění zákona č. 217/2005 Sb.“
 -> 353/2003 Sb. par_132/pism_d
-https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#ppc_11d -/
+https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#ppc_11d -/
 theorem fault_ref_1992_634_25061fb :
     MissingProvision a1992_634 (path% "poznamkypodcarou/ppc_11d")
       a2003_353 (path% "§ 132/d)") :=
@@ -1005,7 +942,7 @@ theorem fault_ref_1992_634_25061fb :
 /-- 634/1992 Sb., pozn. pod čarou č. 12 Zákon o ochraně spotřebitele.
 „12) § 2166 občanského zákoníku.“
 -> 89/2012 Sb. par_2166
-https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#ppc_12 -/
+https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#ppc_12 -/
 theorem fault_ref_1992_634_471ef74 :
     MissingProvision a1992_634 (path% "poznamkypodcarou/ppc_12")
       a2012_89 (path% "§ 2166") :=
@@ -1014,7 +951,7 @@ theorem fault_ref_1992_634_471ef74 :
 /-- 634/1992 Sb., pozn. pod čarou č. 6b Zákon o ochraně spotřebitele.
 „6b) Například zákon č. 89/2012 Sb., občanský zákoník, zákon č. 145/2010 Sb., o spotřebitelském úvěru a o změně některých zákonů, ve znění zákona č. 43/2013 Sb., zákon č. 159/1999 Sb., o některých podmínkách podnikání v oblasti cestovního ruchu, ve znění pozdějších předpisů, zákon č. 526/1990 Sb., o cenách, ve znění pozdějších předpisů, zákon č. 79/1997 Sb., o léčivech a o změnách a doplnění některých souvisejících zákonů, ve znění pozdějších předpisů, zákon č. 40/1995 Sb., o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů, ve znění pozdějších předpisů, zákon č. 37/2004 Sb., o pojistné smlouvě a o změně souvisejících zákonů (zákon o pojistné smlouvě), ve znění pozdějších předpisů.“
 -> 145/2010 Sb.
-https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#ppc_6b -/
+https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#ppc_6b -/
 theorem fault_ref_1992_634_cf641c3 :
     RepealedAct catalogue a1992_634 (path% "poznamkypodcarou/ppc_6b")
       "sb/2010/145" 20161201 :=
@@ -1023,7 +960,7 @@ theorem fault_ref_1992_634_cf641c3 :
 /-- 634/1992 Sb., Příloha č. 2 písm. c) Zákon o ochraně spotřebitele.
 „c) opakovaně činí spotřebiteli nevyžádané nabídky prostřednictvím telefonu, faxu, elektronické pošty, nebo jiných prostředků přenosu na dálku, s výjimkou vymáhání splatných smluvních závazků způsobem, který je v souladu s příslušnými právními předpisy; tím nejsou dotčena ustanovení § 2 odst. 1 písm. e) zákona č. 40/1995 Sb., v platném znění a příslušná ustanovení zákona č. 480/2004 Sb. a zákona č. 101/2000 Sb.,“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/1992/634/2025-08-20#pril_2-pism_c -/
+https://e-sbirka.gov.cz/sb/1992/634/2027-01-01#pril_2-pism_c -/
 theorem fault_ref_1992_634_e8468aa :
     RepealedAct catalogue a1992_634 (path% "prilohy/priloha_2/c)")
       "sb/2000/101" 20190424 :=
@@ -1032,7 +969,7 @@ theorem fault_ref_1992_634_e8468aa :
 /-- 634/2004 Sb., pozn. pod čarou č. 41 Zákon o správních poplatcích.
 „41) Zákon č. 137/2006 Sb., o veřejných zakázkách.“
 -> 137/2006 Sb.
-https://e-sbirka.gov.cz/sb/2004/634/2026-12-03#ppc_41 -/
+https://e-sbirka.gov.cz/sb/2004/634/2027-01-01#ppc_41 -/
 theorem fault_ref_2004_634_2d322be :
     RepealedAct catalogue a2004_634 (path% "poznamkypodcarou/ppc_41")
       "sb/2006/137" 20161001 :=
@@ -1041,7 +978,7 @@ theorem fault_ref_2004_634_2d322be :
 /-- 634/2004 Sb., pozn. pod čarou č. 70 Zákon o správních poplatcích.
 „70) § 24 odst. 1 až 4 zákona č. 72/1994 Sb., kterým se upravují některé spoluvlastnické vztahy k budovám a některé vlastnické vztahy k bytům a nebytovým prostorům a doplňují některé zákony (zákon o vlastnictví bytů), ve znění pozdějších předpisů.“
 -> 72/1994 Sb.
-https://e-sbirka.gov.cz/sb/2004/634/2026-12-03#ppc_70 -/
+https://e-sbirka.gov.cz/sb/2004/634/2027-01-01#ppc_70 -/
 theorem fault_ref_2004_634_2f51510 :
     RepealedAct catalogue a2004_634 (path% "poznamkypodcarou/ppc_70")
       "sb/1994/72" 20140101 :=
@@ -1050,7 +987,7 @@ theorem fault_ref_2004_634_2f51510 :
 /-- 634/2004 Sb., pozn. pod čarou č. 71 Zákon o správních poplatcích.
 „71) Vyhláška č. 136/1985 Sb., o finanční, úvěrové a jiné pomoci družstevní a individuální bytové výstavbě a modernizaci rodinných domků v osobním vlastnictví, ve znění pozdějších předpisů.“
 -> 136/1985 Sb.
-https://e-sbirka.gov.cz/sb/2004/634/2026-12-03#ppc_71 -/
+https://e-sbirka.gov.cz/sb/2004/634/2027-01-01#ppc_71 -/
 theorem fault_ref_2004_634_cde8bd7 :
     RepealedAct catalogue a2004_634 (path% "poznamkypodcarou/ppc_71")
       "sb/1985/136" 20140101 :=
@@ -1059,7 +996,7 @@ theorem fault_ref_2004_634_cde8bd7 :
 /-- 634/2004 Sb., pozn. pod čarou č. 58 Zákon o správních poplatcích.
 „58) Zákon č. 79/1997 Sb., o léčivech a o změnách a doplnění některých souvisejících zákonů, ve znění pozdějších předpisů.“
 -> 79/1997 Sb.
-https://e-sbirka.gov.cz/sb/2004/634/2026-12-03#ppc_58 -/
+https://e-sbirka.gov.cz/sb/2004/634/2027-01-01#ppc_58 -/
 theorem fault_ref_2004_634_d9fd316 :
     RepealedAct catalogue a2004_634 (path% "poznamkypodcarou/ppc_58")
       "sb/1997/79" 20071231 :=
@@ -1837,6 +1774,69 @@ https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_14 -/
 theorem fault_ref_2007_75_5a231e4 :
     RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_14")
       "sb/2004/242" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., § 8 odst. 5 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„(5) Provádí-li žadatel o platbu v méně příznivé oblasti, popřípadě oblasti Natura 2000 podle § 3, rozorání v souladu s § 3i písm. b) zákona (dále jen „obnova“) na půdním bloku, popřípadě jeho dílu, s kulturou travní porost, zajistí, aby nejpozději do 31. srpna kalendářního roku byl na příslušném půdním bloku, popřípadě jeho dílu, souvislý travní porost a“
+-> 252/1997 Sb. par_3i/pism_b
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#par_8-odst_5 -/
+theorem fault_ref_2007_75_6e4209e :
+    MissingProvision a2007_75 (path% "norma/§ 8/(5)")
+      a1997_252 (path% "§ 3i/b)") :=
+  missingProvision_of_check a1997_252.wellFormed kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 31 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„31) § 7 vyhlášky Ministerstva zemědělství č. 274/1998 Sb., o skladování a způsobu používání hnojiv, ve znění vyhlášky č. 91/2007 Sb.“
+-> 274/1998 Sb.
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_31 -/
+theorem fault_ref_2007_75_84d2e78 :
+    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_31")
+      "sb/1998/274" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2007 Sb., pozn. pod čarou č. 8 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
+„8) § 3i písm. b) zákona č. 252/1997 Sb., ve znění zákona č. 128/2003 Sb. a zákona č. 441/2005 Sb.“
+-> 252/1997 Sb. par_3i/pism_b
+https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_8 -/
+theorem fault_ref_2007_75_9adc18f :
+    MissingProvision a2007_75 (path% "poznamkypodcarou/ppc_8")
+      a1997_252 (path% "§ 3i/b)") :=
+  missingProvision_of_check a1997_252.wellFormed kernel_true
+
+/-- 75/2015 Sb., pozn. pod čarou č. 11 Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření a o změně nařízení vlády č. 79/2007 Sb., o podmínkách provádění agroenvironmentálních opatření, ve znění pozdějších předpisů.
+„11) § 33 zákona č. 185/2001 Sb., o odpadech a o změně některých dalších zákonů, ve znění pozdějších předpisů.“
+-> 185/2001 Sb.
+https://e-sbirka.gov.cz/sb/2015/75/2024-03-15#ppc_11 -/
+theorem fault_ref_2015_75_2d2cd1e :
+    RepealedAct catalogue a2015_75 (path% "poznamkypodcarou/ppc_11")
+      "sb/2001/185" 20210101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 75/2015 Sb., pozn. pod čarou č. 5 Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření a o změně nařízení vlády č. 79/2007 Sb., o podmínkách provádění agroenvironmentálních opatření, ve znění pozdějších předpisů.
+„5) Například zákon č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů, zákon č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů, zákon č. 458/2000 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o změně některých zákonů (energetických zákon), ve znění pozdějších předpisů.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2015/75/2024-03-15#ppc_5 -/
+theorem fault_ref_2015_75_67f7435 :
+    RepealedAct catalogue a2015_75 (path% "poznamkypodcarou/ppc_5")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 76/2002 Sb., pozn. pod čarou č. 36 Zákon o integrované prevenci a omezování znečištění, o integrovaném registru znečišťování a o změně některých zákonů (zákon o integrované prevenci).
+„36) Například vyhláška č. 415/2012 Sb., o přípustné úrovni znečišťování a jejím zjišťování a o provedení některých dalších ustanovení zákona o ochraně ovzduší, nařízení vlády č. 61/2003 Sb., o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech, ve znění pozdějších předpisů, vyhláška č. 293/2002 Sb., o poplatcích za vypouštění odpadních vod do vod povrchových, ve znění pozdějších předpisů.“
+-> 61/2003 Sb.
+https://e-sbirka.gov.cz/sb/2002/76/2024-01-01#ppc_36 -/
+theorem fault_ref_2002_76_1ba5a61 :
+    RepealedAct catalogue a2002_76 (path% "poznamkypodcarou/ppc_36")
+      "sb/2003/61" 20160101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 76/2002 Sb., pozn. pod čarou č. 24 Zákon o integrované prevenci a omezování znečištění, o integrovaném registru znečišťování a o změně některých zákonů (zákon o integrované prevenci).
+„24) Zákon č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2002/76/2024-01-01#ppc_24 -/
+theorem fault_ref_2002_76_20bf09e :
+    RepealedAct catalogue a2002_76 (path% "poznamkypodcarou/ppc_24")
+      "sb/2006/183" 20240101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

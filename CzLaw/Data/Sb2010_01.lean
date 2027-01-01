@@ -5670,20 +5670,6 @@ norma 7604005
  19. 7603995
 "#
 
-czech_act a2010_56 r#"
-eli sb/2010/56
-citation 56/2010 Sb.
-title Vyhláška, kterou se mění vyhláška č. 76/2005 Sb., o stanovení způsobu výpočtu rozdílu mezi příjmy pojistného na důchodové pojištění a výdaji na dávky důchodového pojištění
-kind vyhlaska
-status in_force
-from 2010-02-26
-version 2010-02-26
-body
-novela 7603413
- cl_1 7603415
- cl_2 7603421
-"#
-
 czech_act a2010_57 r#"
 eli sb/2010/57
 citation 57/2010 Sb.

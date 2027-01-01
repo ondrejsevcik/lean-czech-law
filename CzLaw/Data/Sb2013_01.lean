@@ -1967,28 +1967,6 @@ novela 8199887
   cl_3 8199959
 "#
 
-czech_act a2013_49 r#"
-eli sb/2013/49
-citation 49/2013 Sb.
-title Zákon, kterým se mění zákon č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění pozdějších předpisů
-kind zakon
-status in_force
-from 2013-04-01
-version 2013-04-01
-body
-novela 8199987
- cl_1 8199989
-  1. 8199993
-  2. 8199995
-  3. 8200003
-  4. 8200005
-  5. 8200007
-  6. 8200009
-  7. 8200011
-  8. 8200013
- cl_2 8200017
-"#
-
 czech_act a2013_50 r#"
 eli sb/2013/50
 citation 50/2013 Sb.
@@ -2766,7 +2744,7 @@ title Zákon, kterým se upravují některé otázky související s poskytován
 kind zakon
 status in_force
 from 2014-01-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 8203397
  § 1 8203399
@@ -2791,8 +2769,8 @@ norma 8203397
     2. 8203605
     3. 8203631
    h) 8203633
-  (2) 8203637
-  (3) 8203639
+  (2) 8203643
+  (3) 8203645
   (4) 8203641
  § 3 8203443
   (1) 8203447
@@ -3355,46 +3333,6 @@ novela 8208423
   d) 8210407
   e) 8210409
   f) 8210427
-"#
-
-czech_act a2013_71 r#"
-eli sb/2013/71
-citation 71/2013 Sb.
-title Nařízení vlády o podmínkách pro ocenění výsledků výzkumu, experimentálního vývoje a inovací
-kind narizvla
-status in_force
-from 2013-04-15
-version 2024-01-01
-body
-norma 8210451
- § 1 8210453
-  (1) 8210457
-   a) 8210525
-    1. 8210527
-    2. 8210539
-   b) 8210461
-  (2) 8210541
-   a) 8210543
-   b) 8210545
-   c) 8210547
-  (3) 8210549
-  (4) 8210551
- § 2 8210507
-  (1) 8210511
-  (2) 8210513
-   a) 8210515
-   b) 8210517
-  (3) 8210553
-  (4) 8210521
- § 3 8210475
-  (1) 8210479
-   a) 8210481
-   b) 8210483
-   c) 8210485
-  (2) 8210533
-  (3) 8210535
-  (4) 8210537
- § 4 8210493
 "#
 
 czech_act a2013_74 r#"

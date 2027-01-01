@@ -6,31 +6,31 @@
  "modules_built": 530,
  "peak_rss_sum_bytes": 10447241216,
  "pauses": 0,
- "source_bytes": 60232660,
- "olean_bytes": 653594824,
+ "source_bytes": 60311805,
+ "olean_bytes": 654751952,
  "audit": {
-  "theorems": 59673,
+  "theorems": 59767,
   "theorems_Core": 363,
   "theorems_Corpus": 4,
-  "theorems_Data": 29750,
-  "theorems_Faults": 3024,
+  "theorems_Data": 29826,
+  "theorems_Faults": 3010,
   "theorems_References": 2,
-  "theorems_Refs": 21577,
+  "theorems_Refs": 21609,
   "theorems_Rules": 4953,
   "uses_Classical.choice": 1,
   "uses_Quot.sound": 1,
   "uses_propext": 1,
-  "modules": 551
+  "modules": 552
  },
  "last_incremental": {
-  "wall_seconds": 8.6,
-  "modules_built": 17
+  "wall_seconds": 15.8,
+  "modules_built": 21
  },
  "ok": true,
  "toolchain": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
- "theorems": 59673,
+ "theorems": 59767,
  "sorry": 0,
  "custom_axioms": 0,
  "native_decide": 0,
- "built_at": "2026-12-24T07:12:55Z"
+ "built_at": "2027-01-01T01:09:28Z"
 }

@@ -1,4 +1,5 @@
 import CzLaw.Data.Sb1926_01
+import CzLaw.Data.Sb1927_01
 import CzLaw.Data.Sb1928_01
 import CzLaw.Data.Sb1929_01
 import CzLaw.Data.Sb1930_01
@@ -32,6 +33,13 @@ prilohy
 > . cl_5
 "#
 
+czech_refs a1930_59 r#"
+§ 1/(2)
+> . § 1/(1)
+§ 2
+> . § 1
+"#
+
 czech_refs a1930_78 r#"
 cl_2
 > . cl_9
@@ -55,6 +63,11 @@ norma
 czech_refs a1930_83 r#"
 norma
 > a1930_57
+"#
+
+czech_refs a1930_84 r#"
+norma
+> a1927_3
 "#
 
 czech_refs a1930_102 r#"
@@ -181,6 +194,14 @@ norma
 czech_refs a1930_126 r#"
 norma
 > a1930_9
+"#
+
+czech_refs a1930_128 r#"
+§ 1/1.
+> . § 2
+> . § 3
+§ 1/2.
+> . § 2
 "#
 
 czech_refs a1930_137 r#"

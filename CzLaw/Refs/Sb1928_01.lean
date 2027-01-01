@@ -116,7 +116,7 @@ prilohy
 czech_refs a1928_139 r#"
 prilohy
 > a1928_140
-> a1928_140 priloha_0:8/frag_50779
+> a1928_140 priloha_0:8
 1.
 > a1928_140 cl_59/cl_60/frag_48929
 > a1928_140 priloha_0:8
@@ -327,6 +327,12 @@ priloha_0
 > . priloha_0/frag_50963
 > . priloha_0/frag_50967
 > . priloha_0/frag_50971
+> . priloha_0:2
+> . priloha_0:4
+> . priloha_0:5
+> . priloha_0:6
+> . priloha_0:7
+> . priloha_0:8
 priloha_0/frag_49101
 > . ppc_1
 priloha_0/A./(1)
@@ -898,29 +904,23 @@ priloha_0:4
 > . cl_12
 priloha_0:5
 > . cl_17/frag_48251
+priloha_0:6
 > . cl_21
-priloha_0:5/priloha_0:7
+priloha_0:7/priloha_0
 > . cl_56/cl_57
-priloha_0:5/priloha_0:7/cl_1
+priloha_0:7/priloha_0/cl_1
 > . cl_56/cl_57
 priloha_0:8
 > . cl_59/cl_60
-> . priloha_0
-> . priloha_0:2
-> . priloha_0:4
-> . priloha_0:5
-> . priloha_0:6
-> . priloha_0:7
-> . priloha_0:8
 priloha_0:8/cl_2
 > . priloha_0
-priloha_0:8/II.
+priloha_0/II.
 > . cl_17
 > . cl_19
 > . cl_21
 > . cl_29
 > . cl_36
-priloha_0:8/II./4.
+priloha_0/II./4.
 > . cl_29
 > . cl_36
 "#

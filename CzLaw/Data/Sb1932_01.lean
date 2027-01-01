@@ -23,6 +23,20 @@ prilohy 71607
  2. 71549
 "#
 
+czech_act a1932_9 r#"
+eli sb/1932/9
+citation 9/1932 Sb.
+title Vládní nařízení o změně jednotného celního závěrového řádu pro labské lodi.
+kind narizvla
+status in_force
+from 1932-01-20
+version 1932-01-20
+body
+norma 1256036855
+ § 1 1256036857
+ § 2 1256036865
+"#
+
 czech_act a1932_15 r#"
 eli sb/1932/15
 citation 15/1932 Sb.
@@ -255,6 +269,77 @@ prilohy:2 74789
  3. 74757
  4. 74759
  5. 74761
+"#
+
+czech_act a1932_65 r#"
+eli sb/1932/65
+citation 65/1932 Sb.
+title Úmluva medzi republikou Československou a královstvím Nizozemským o vydávání zločinců a právní pomoci ve věcech trestních.
+kind umluva
+status in_force
+from 1932-05-19
+version 0000-00-00
+body
+prilohy 1256037253
+norma 1256036971
+ hlava_1 1256036973
+  cl_1 1256036977
+  cl_2 1256036987
+   1. 1256036993
+    b) 1256036995
+   2. 1256036997
+   3. 1256036999
+   4. 1256037001
+   5. 1256037003
+   6. 1256037005
+   7. 1256037007
+   8. 1256037009
+   9. 1256037011
+   10. 1256037013
+   11. 1256037015
+   12. 1256037017
+   13. 1256037019
+   14. 1256037021
+   15. 1256037023
+   16. 1256037025
+   17. 1256037027
+   18. 1256037029
+   19. 1256037031
+   20. 1256037033
+   21. 1256037035
+   22. 1256037037
+   23. 1256037039
+   24. 1256037041
+   25. 1256037043
+   26. 1256037045
+  cl_3 1256037049
+   1. 1256037055
+   2. 1256037057
+   3. 1256037059
+  cl_4 1256037061
+  cl_5 1256037067
+   frag_1256037073 1256037073
+  cl_6 1256037075
+  cl_7 1256037081
+  cl_8 1256037087
+  cl_9 1256037097
+  cl_10 1256037109
+  cl_11 1256037113
+  cl_12 1256037119
+  cl_13 1256037127
+  cl_14 1256037133
+ hlava_2 1256037139
+  cl_15 1256037143
+  cl_16 1256037153
+  cl_17 1256037159
+  cl_18 1256037169
+  cl_19 1256037173
+  cl_20 1256037181
+ hlava_3 1256037191
+  cl_21 1256037195
+  cl_22 1256037201
+  cl_23 1256037207
+  cl_24 1256037215
 "#
 
 czech_act a1932_81 r#"
@@ -539,6 +624,18 @@ version 0000-00-00
 body
 norma 72815
 prilohy 72847
+"#
+
+czech_act a1932_172 r#"
+eli sb/1932/172
+citation 172/1932 Sb.
+title Vládní vyhláška, jíž se uvádí ve známost rozsah vzájemnosti s říší Německou při bezplatném prohlašování vykonatelnosti soudních rozhodnutí podle čl. 18 a 19 mezinárodní úmluvy o civilním řízení soudním, sjednané v Haagu dne 17. července 1905.
+kind vyhlaska
+status in_force
+from 1932-12-26
+version 1932-12-26
+body
+norma 1256037273
 "#
 
 czech_act a1932_177 r#"

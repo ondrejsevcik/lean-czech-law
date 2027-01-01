@@ -4,13 +4,11 @@ import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_02
-import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_01
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1997_01
 import CzLaw.Data.Sb1999_02
-import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2000_03
 import CzLaw.Data.Sb2001_01
@@ -25,7 +23,6 @@ import CzLaw.Data.Sb2005_01
 import CzLaw.Data.Sb2005_02
 import CzLaw.Data.Sb2006_04
 import CzLaw.Data.Sb2007_02
-import CzLaw.Data.Sb2009_04
 import CzLaw.Data.Sb2010_02
 import CzLaw.Data.Sb2010_03
 import CzLaw.Data.Sb2011_03
@@ -52,7 +49,7 @@ namespace Faults
 /-- 361/2000 Sb., pozn. pod čarou č. 6 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „6) Vyhláška č. 174/1994 Sb., kterou se stanoví obecné technické požadavky zabezpečující užívání staveb osobami s omezenou schopností pohybu a orientace.“
 -> 174/1994 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_6 -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_6 -/
 theorem fault_ref_2000_361_d857022 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_6")
       "sb/1994/174" 20011215 :=
@@ -283,6 +280,15 @@ theorem fault_ref_2007_361_4a97e22 :
       "sb/2003/356" 20120101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 361/2007 Sb., § 1 odst. 3 Nařízení vlády, kterým se stanoví podmínky ochrany zdraví při práci.
+„(3) Na práce vykonávané jako umělecká činnost, s výjimkou dílen umělecké výroby, se nevztahují podmínky upravené v § 13 až 21, § 36 až 39, § 43, 48, 49, 51, 52, v příloze č. 1 k tomuto nařízení, části C a v přílohách č. 2, 4, 7 a 9 k tomuto nařízení.“
+-> 361/2007 Sb. par_43
+https://e-sbirka.gov.cz/sb/2007/361/2026-09-01#par_1-odst_3 -/
+theorem fault_ref_2007_361_6233e18 :
+    MissingProvision a2007_361 (path% "norma/cast_1/§ 1/(3)")
+      a2007_361 (path% "§ 43") :=
+  missingProvision_of_check a2007_361.wellFormed kernel_true
+
 /-- 361/2019 Sb., pozn. pod čarou č. 1 Vyhláška o vzoru průkazu zaměstnance a státního zaměstnance pověřeného výkonem kontroly elektronických komunikací a poštovních služeb.
 „1) Vyhláška č. 388/2017 Sb., o vzoru služebního průkazu státního zaměstnance.“
 -> 388/2017 Sb.
@@ -373,6 +379,15 @@ theorem fault_ref_2010_362_13e7092 :
       "sb/2000/42" 20040101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 362/2010 Sb., Příloha č. 12 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
+„| | | z toho: | | | | | 7.1 | | předepsané v ambulantních zdravotnických zařízeních (samostatná ambulantní zdravotnická zařízení) | tis. Kč | | | | 7.1.1 | | u praktických lékařů | tis. Kč | | | | 7.1.2 | | u specializované ambulantní péče | tis. Kč | | | | 7.2 | | předepsané v lůžkových zdravotnických zařízeních | tis. Kč | | | | 8. | na zdravotnické prostředky vydané na poukazy celkem | tis. Kč | | | | 8.1 | | předepsané v ambulantních zdravotnických zařízeních (samostatná ambulantní zdravotnická zařízení) | tis. Kč | | | | 8.1.1 | | u praktických lékařů | tis. Kč | | | | 8.1.2 | | u specializované ambulantní péče | tis. Kč | | | | 8.2 | | předepsané v lůžkových zdravotnických zařízeních | tis. Kč | | | | 9. | na léčení v zahraničí podle § 1 odst. 4 písm. b) vyhlášky o fondech [pozn. 1] | tis. Kč | | | | 10. | finanční prostředky (vratký) podle § 16b zák. č. 48/1997 Sb. | tis. Kč | | | | 11. | náklady na očkovací látky podle zákona č. 48/1997 Sb., ve znění pozdějších předpisů | tis. Kč | | | | 12. | ostatní náklady na Zdravotní péči (které nelze zařadit do předchozích bodů - do vysvětlivek uvést, co zahrnují) | tis. Kč | | | | | | | | | | II. | Náklady na zlepšení zdravotní péče čerpané z jiných fondů [pozn. 2] | tis. Kč | | | | III. | Náklady na zdravotní péči celkem (součet ř. I. + ř. II.) | tis. Kč | | | |“
+-> 418/2003 Sb. par_1/odst_4/pism_b
+https://e-sbirka.gov.cz/sb/2010/362/2011-01-01 -/
+theorem fault_ref_2010_362_17e1f05 :
+    MissingProvision a2010_362 (path% "prilohy/priloha_12")
+      a2003_418 (path% "§ 1/(4)/b)") :=
+  missingProvision_of_check a2003_418.wellFormed kernel_true
+
 /-- 362/2010 Sb., Příloha č. 11 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
 „Členění dalších fondů vedených u zdravotní pojišťovny podle § 7 odst. 2 písm. a) zákona č. 551/1991 Sb.,ve znění pozdějších předpisů, nebo podle § 16 odst. 4 písm. a) zákona č. 280/1992 Sb., ve znění pozdějších předpisů.“
 -> 551/1991 Sb. par_7/odst_2/pism_a
@@ -381,15 +396,6 @@ theorem fault_ref_2010_362_1a5e110 :
     MissingProvision a2010_362 (path% "prilohy/priloha_11")
       a1991_551 (path% "§ 7/(2)/a)") :=
   missingProvision_of_check a1991_551.wellFormed kernel_true
-
-/-- 362/2010 Sb., Příloha č. 12 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
-„| | | z toho: | | | | | 7.1 | | předepsané v ambulantních zdravotnických zařízeních (samostatná ambulantní zdravotnická zařízení) | tis. Kč | | | | 7.1.1 | | u praktických lékařů | tis. Kč | | | | 7.1.2 | | u specializované ambulantní péče | tis. Kč | | | | 7.2 | | předepsané v lůžkových zdravotnických zařízeních | tis. Kč | | | | 8. | na zdravotnické prostředky vydané na poukazy celkem | tis. Kč | | | | 8.1 | | předepsané v ambulantních zdravotnických zařízeních (samostatná ambulantní zdravotnická zařízení) | tis. Kč | | | | 8.1.1 | | u praktických lékařů | tis. Kč | | | | 8.1.2 | | u specializované ambulantní péče | tis. Kč | | | | 8.2 | | předepsané v lůžkových zdravotnických zařízeních | tis. Kč | | | | 9. | na léčení v zahraničí podle § 1 odst. 4 písm. b) vyhlášky o fondech [pozn. 1] | tis. Kč | | | | 10. | finanční prostředky (vratký) podle § 16b zák. č. 48/1997 Sb. | tis. Kč | | | | 11. | náklady na očkovací látky podle zákona č. 48/1997 Sb., ve znění pozdějších předpisů | tis. Kč | | | | 12. | ostatní náklady na Zdravotní péči (které nelze zařadit do předchozích bodů - do vysvětlivek uvést, co zahrnují) | tis. Kč | | | | | | | | | | II. | Náklady na zlepšení zdravotní péče čerpané z jiných fondů [pozn. 2] | tis. Kč | | | | III. | Náklady na zdravotní péči celkem (součet ř. I. + ř. II.) | tis. Kč | | | |“
--> 418/2003 Sb. par_1/odst_4/pism_b
-https://e-sbirka.gov.cz/sb/2010/362/2011-01-01 -/
-theorem fault_ref_2010_362_318471a :
-    MissingProvision a2010_362 (path% "prilohy/priloha_12")
-      a2003_418 (path% "§ 1/(4)/b)") :=
-  missingProvision_of_check a2003_418.wellFormed kernel_true
 
 /-- 362/2010 Sb., Příloha č. 5 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
 „činnosti podle § 4 odst. 2 písm. b) vyhlášky o fondech | 5 | Převod zůstatku SF, v případě sloučení nebo splynutí zdravotní pojišťovny, podle § 4 odst. 2 písm. h) vyhlášky o fondech | 6 | Splátky z půjček zaměstnancům podle § 4 odst. 2 písm. c) vyhlášky o fondech | 7 | Kladné kurzové rozdíly související se SF podle § 4 odst. 2 písm. f) vyhlášky o fondech | 8 | Dary určené dárcem do SF podle § 4 odst. 2 písm. g) vyhlášky o fondech | 9 | Použité, snížené nebo zrušené ostatní rezervy podle § 4 odst. 2 písm. j) vyhlášky o fondech | 10 | Snížené nebo zrušené ostatní opravné položky podle § 4 odst. 2 písm. k) vyhlášky o fondech | 11 | Dohadné položky aktivní podle § 4 odst. 2 písm. l) vyhlášky o fondech | | | III. | Čerpání celkem = snížení zdrojů podle § 4 odst. 3 písm. a) | 1 | Předpisy snížení zdrojů podle § 4 odst. 3 vyhlášky o fondechh (1.1 + 1.2) | 1.1 | v tom: půjčky | 1.2 | | ostatní čerpání | 2 | Bankovní (poštovní) poplatky | 3 | Záporné kurzové rozdíly | 4 | Tvorba ostatních rezerv podle § 4 odst. 4 písm. f) vyhlášky o fondech | 5 | Tvorba ostatních opravných položek podle § 4 odst. 4 písm. g) vyhlášky o fondech | 6 | Dohadné položky pasivní podle § 4 odst. 4 písm.h) vyhlášky o fondech | | | | | IV. | Konečný zůstatek k poslednímu dni sledovaného období = I + II - III | B. | Sociální fond (SF) Příjmy a výdaje ve sledovaném období v souladu s § 4 odst. 4 vyhlášky o fondech | | | I. | Počáteční zůstatek k 1.1. ve sledovaném období | | | II. | Příjmy celkem | 1 | Příděl z běžného účtu PF podle § 4 odst.“
@@ -417,6 +423,15 @@ theorem fault_ref_2010_362_4f446a1 :
     MissingProvision a2010_362 (path% "prilohy/priloha_11")
       a1992_280 (path% "§ 16/(4)/a)") :=
   missingProvision_of_check a1992_280.wellFormed kernel_true
+
+/-- 362/2010 Sb., Příloha č. 2 Část 2 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
+„A. | Čerpání ve sledovaném období | vazba na ř. | oddílu A III ZFZP a oddílu A II ZFZP | II. 1. | Čerpání celkem: | 1. | Závazky za zdravotní péči včetně korekci a revizí a úhrad jiným zdravotním pojišťovnám podle § 1 odst. 4 písm. a), 4 písm. b) a 4 písm. d) vyhlášky o fondech včetně dohadných položek | | z toho: | | 1.1 | | závazky za léčení pojištěnců dané zdravotní pojišťovny v cizině podle § 1 odst. 4 písm. b) vyhlášky o fondech | 1.1 | 1.2 | | dohadné položky k závazkům podle § 1 odst. 4 písm. e) vyhlášky o fondech vztahující se k § 1 odst. 4 písm. a) vyhlášky o fondech | 1.2 | 2 | Úroky z úvěrů podle § 1 odst. 4 písm. f) vyhlášky o fondech | 2 | 3 | Předpis přídělů do jiných fondů (3.1 + 3.2 + 3.3 +3.4) | 3 | | v tom: | | 3.1 | - do rezervního fondu podle § 1 odst. 4 písm.j) vyhlášky o fondech [pozn. 1] | 3.1 | 3.2 | - do provozního fondu podle § 1 odst. 4 písm. i) vyhlášky o fondech | 3.2 | 3.3 | - do fondu prevence podle § 1 odst. 4 písm. k) vvyhlášky o fondech | 3.3 | 3.4 | Mimořádný převod do provozního fondu - pouze Vojenská zdravotní pojišťovna ČR podle § 1 odst. 4 písm. I) vyhlášky o fondech | 3.4 | 4 | Závazky vyplývající z poskytnutí zdravotní péče vyúčtované zdravotní pojišťovně zdravotnickými zařízeními za cizí pojištěnce včetně výsledků revize podle § 1 odst. 4 písm. c) vyhlášky o fondech | 6 | 5 | Závazky vůči zahraniční pojišťovně z titulu paušální platby za pojištěnce podle § 1 odst. 4 písm. c) vyhlášky o fondech | 7 | 6 | Bankovní poplatky za vedení účtu ZFZP a další poplatky podle § 1 odst. 4 písm. g) vyhlášky o fondech | 8 | 7 | Záporné kurzové rozdíly podle § 1 odst. 4 písm. h) vyhlášky o fondech | 9 | 8 | Tvorba rezervy na pravomocně neskončené soudní spory podle § 1 odst. 4 písm.m) vyhlášky o fondech | A III. 10-A II 15 | 9 | Tvorba ostatních rezerv podle § 1 odst. 4 písm. n) vyhlášky o fondech | A III 11-A II 16 | | Saldo příjmů a nákladů celkem = B I celkem - A II celkem [pozn. 2] | |“
+-> 418/2003 Sb. par_1/odst_4/pism_j
+https://e-sbirka.gov.cz/sb/2010/362/2011-01-01 -/
+theorem fault_ref_2010_362_50780ee :
+    MissingProvision a2010_362 (path% "prilohy/priloha_2/cast_2")
+      a2003_418 (path% "§ 1/(4)/j)") :=
+  missingProvision_of_check a2003_418.wellFormed kernel_true
 
 /-- 362/2010 Sb., Příloha č. 6 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
 „A. | Rezervní fond (RF) Tvorba a čerpání ve sledovaném období | | | I. | Počáteční zůstatek k 1.1. ve sledovaném období | | | II. | Tvorba celkem = zdroje | 1 | Převod ze základního fondu zdravotního pojištění podle § 2 odst. 1 písm. b) vyhlášky o fondech | 2 | Úroky z běžného účtu RF podle § 2 odst. 1 písm. e) vyhlášky o fondech | 3 | Dary určené dárcem do RF podle § 2 odst. 1 písm. f) vyhlášky o fondech | 4 | Zisk z prodeje cenných papírů podle § 2 odst. 1 písm. c) vyhlášky o fondech | 5 | Zisk z držby cenných papírů podle § 2 odst. 1 písm. c) vyhlášky o fondech | 6 | Převod zůstatku RF v případě sloučení nebo splynutí zdravotní pojišťovny podle § 2 odst.1 písm. g) vyhlášky o fondech | 7 | Kauce žadatele podle § 2 odst. 1 písm. a) vyhlášky o fondech | 8 | Kladné rozdíly z ocenění cenných papírů pořízených z prostředků RF na reálnou hodnotu podle § 2 odst. 1 písm. d) vyhlášky o fondech | III. | Čerpání celkem = snížení zdrojů | 1 | Příděl z RF do základního fondu zdravotního pojištění podle § 2 odst. 2 písm. a) vyhlášky o fondech | 2 | Poplatky za“
@@ -453,6 +468,15 @@ theorem fault_ref_2010_362_d14939c :
     MissingProvision a2010_362 (path% "prilohy/priloha_12")
       a1997_48 (path% "§ 15/(7b)") :=
   missingProvision_of_check a1997_48.wellFormed kernel_true
+
+/-- 362/2010 Sb., Příloha č. 2 Část 1 Vyhláška o způsobu podávání informací o hospodaření zdravotních pojišťoven a jejich rozsahu.
+„1 odst. 1 písm. o) vyhlášky o fondech | III. | Čerpání celkem = snížení zdrojů: | 1 | Závazky za zdravotní péči včetně korekcí a evizí a úhrad jiným zdravotním pojištovnám podle § 1 odst. 4 písm. a), odst. 4 písm. b), odst. 4 písm. d) a odst. 4 písm. e) vyhlášky o fondech včetně dohadných položek | | z toho: | 1.1 | | závazky za léčení pojištěnců dané zdravotní pojišťovny v cizině podle § 1 odst. 4 písm. b) vyhlášky o fondech | 1.2 | | dohadné položky k závazkům podle § 1 odst. 4 písm. e) vyhlášky o fondech vztahující se k § 1 odst. 4 písm. a) vyhlášky o fondech [pozn. 5] | 2 | Úroky z úvěrů podle § 1 odst. 4 písm. f) vyhlášky o fondech | 3 | Předpis přídělů do jiných fondů (3.1 +3.2+3.3 +3.4) | | v tom: | 3.1 | - do rezervního fondu podle § 1 odst. 4 písm. j) vyhlášky o fondech [pozn. 4] | 3.2 | - do provozního fondu podle § 1 odst. 4 písm. i) vyhlášky o fondech [pozn. 1] | 3.3 | - do fondu prevence podle § 1 odst. 4 písm. k) vyhlášky o fondech [pozn. 2] | 3.4 | Mimořádný převod do provozního fondu - pouze Vojenská zdravotní pojišťovna ČR podle § 1 odst. 4 písm. l) vyhlášky o fondech | 4. | Odpis pohledávek podle § 1 odst. 5 vyhlášky o fondech | 5. | Snížení základního fondu o částky penále, pokut a přirážek na základě rozhodnutí o odstranění tvrdosti podle § 53a zákona č. 48/1997 Sb., ve znění pozdějších předpisů, podle § 1 odst. 6 vyhlášky o fondech [pozn. 3] | 6. | Závazky vyplývající z poskytnutí zdravotní péče vyúčtované zdravotní pojišťovně zdravotnickými zařízeními za cizí pojištěnce včetně“
+-> 418/2003 Sb. par_1/odst_4/pism_j
+https://e-sbirka.gov.cz/sb/2010/362/2011-01-01 -/
+theorem fault_ref_2010_362_fd945a0 :
+    MissingProvision a2010_362 (path% "prilohy/priloha_2/cast_1")
+      a2003_418 (path% "§ 1/(4)/j)") :=
+  missingProvision_of_check a2003_418.wellFormed kernel_true
 
 /-- 363/1992 Sb., pozn. pod čarou č. 8 Vyhláška ministerstva životního prostředí České republiky o zjišťování starých důlních děl a vedení jejich registru.
 „8) Vyhláška federálního ministerstva financí, ministerstva financí České republiky a ministerstva financí Slovenské republiky č. 570/1990 Sb., o správních poplatcích, ve znění vyhlášky č. 522/1991 Sb.“
@@ -736,7 +760,7 @@ theorem fault_ref_2006_370_9e52d85 :
 /-- 372/2011 Sb., pozn. pod čarou č. 11 Zákon o zdravotních službách a podmínkách jejich poskytování (zákon o zdravotních službách).
 „11) § 2 odst. 12 zákona č. 325/1999 Sb., o azylu a o změně zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, (zákon o azylu), ve znění pozdějších předpisů.“
 -> 325/1999 Sb. par_2/odst_12
-https://e-sbirka.gov.cz/sb/2011/372/2026-01-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/2011/372/2027-01-01#ppc_11 -/
 theorem fault_ref_2011_372_25fbb35 :
     MissingProvision a2011_372 (path% "poznamkypodcarou/ppc_11")
       a1999_325 (path% "§ 2/(12)") :=
@@ -745,7 +769,7 @@ theorem fault_ref_2011_372_25fbb35 :
 /-- 372/2011 Sb., pozn. pod čarou č. 42 Zákon o zdravotních službách a podmínkách jejich poskytování (zákon o zdravotních službách).
 „42) § 66b obchodního zákoníku.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2011/372/2026-01-01#ppc_42 -/
+https://e-sbirka.gov.cz/sb/2011/372/2027-01-01#ppc_42 -/
 theorem fault_ref_2011_372_2624cfd :
     RepealedAct catalogue a2011_372 (path% "poznamkypodcarou/ppc_42")
       "sb/1991/513" 20140101 :=
@@ -754,7 +778,7 @@ theorem fault_ref_2011_372_2624cfd :
 /-- 372/2011 Sb., pozn. pod čarou č. 22 Zákon o zdravotních službách a podmínkách jejich poskytování (zákon o zdravotních službách).
 „22) Zákon o rodině.“
 -> 94/1963 Sb.
-https://e-sbirka.gov.cz/sb/2011/372/2026-01-01#ppc_22 -/
+https://e-sbirka.gov.cz/sb/2011/372/2027-01-01#ppc_22 -/
 theorem fault_ref_2011_372_79672af :
     RepealedAct catalogue a2011_372 (path% "poznamkypodcarou/ppc_22")
       "sb/1963/94" 20140101 :=
@@ -763,7 +787,7 @@ theorem fault_ref_2011_372_79672af :
 /-- 372/2011 Sb., pozn. pod čarou č. 33 Zákon o zdravotních službách a podmínkách jejich poskytování (zákon o zdravotních službách).
 „33) § 4 písm. d) zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2011/372/2026-01-01#ppc_33 -/
+https://e-sbirka.gov.cz/sb/2011/372/2027-01-01#ppc_33 -/
 theorem fault_ref_2011_372_e0e251e :
     RepealedAct catalogue a2011_372 (path% "poznamkypodcarou/ppc_33")
       "sb/2000/101" 20190424 :=
@@ -778,21 +802,21 @@ theorem fault_ref_2011_373_345774e :
       "sb/2012/98" 20250101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 373/2016 Sb., Příloha č. 1 bod 1 bod 13 bod 2 Vyhláška o předávání údajů do Národního zdravotnického informačního systému.
-„13.2.1 Údaje, s výjimkou údaje o významných zdravotnických prostředcích, se předávají za každého poskytovatele ve lhůtě podle § 75 odst. 3 zákona o zdravotních službách.“
--> 372/2011 Sb. par_75/odst_3
-https://e-sbirka.gov.cz/sb/2016/373/2026-01-01#pril_1-bod_13-bod_2-bod_1 -/
-theorem fault_ref_2016_373_b7245a8 :
-    MissingProvision a2016_373 (path% "prilohy/priloha_1/13./2./1.")
-      a2011_372 (path% "§ 75/(3)") :=
-  missingProvision_of_check a2011_372.wellFormed kernel_true
-
 /-- 373/2016 Sb., Příloha č. 1 bod 13 bod 2 bod 2 Vyhláška o předávání údajů do Národního zdravotnického informačního systému.
 „a to ve lhůtě podle § 75 odst. 3 zákona o zdravotních službách, s výjimkou údaje o významných zdravotnických prostředcích.“
 -> 372/2011 Sb. par_75/odst_3
 https://e-sbirka.gov.cz/sb/2016/373/2026-01-01 -/
-theorem fault_ref_2016_373_bd63b1b :
+theorem fault_ref_2016_373_2dc650a :
     MissingProvision a2016_373 (path% "prilohy/priloha_1/13./2./2.")
+      a2011_372 (path% "§ 75/(3)") :=
+  missingProvision_of_check a2011_372.wellFormed kernel_true
+
+/-- 373/2016 Sb., Příloha č. 1 bod 1 bod 13 bod 2 Vyhláška o předávání údajů do Národního zdravotnického informačního systému.
+„13.2.1 Údaje, s výjimkou údaje o významných zdravotnických prostředcích, se předávají za každého poskytovatele ve lhůtě podle § 75 odst. 3 zákona o zdravotních službách.“
+-> 372/2011 Sb. par_75/odst_3
+https://e-sbirka.gov.cz/sb/2016/373/2026-01-01#pril_1-bod_13-bod_2-bod_1 -/
+theorem fault_ref_2016_373_856286a :
+    MissingProvision a2016_373 (path% "prilohy/priloha_1/13./2./1.")
       a2011_372 (path% "§ 75/(3)") :=
   missingProvision_of_check a2011_372.wellFormed kernel_true
 
@@ -800,10 +824,19 @@ theorem fault_ref_2016_373_bd63b1b :
 „(1) Osoba žádající o podporu podle § 6b odst. 1 písm. a) zákona zapíše do rejstříku prostřednictvím internetové aplikace kromě údajů stanovených v § 3e odst. 2 zákona tyto údaje:“
 -> 115/2001 Sb. par_3e/odst_2
 https://e-sbirka.gov.cz/sb/2020/373/2020-10-01#par_3-odst_1 -/
-theorem fault_ref_2020_373_4531e02 :
+theorem fault_ref_2020_373_17805b6 :
     MissingProvision a2020_373 (path% "norma/§ 3/(1)")
       a2001_115 (path% "§ 3e/(2)") :=
   missingProvision_of_check a2001_115.wellFormed kernel_true
+
+/-- 374/2015 Sb., pozn. pod čarou č. 9 Zákon o ozdravných postupech a řešení krize na finančním trhu.
+„9) § 8 odst. 2, § 8 odst. 3 písm. a), § 8 odst. 4 a 5 a § 8b odst. 7 zákona č. 21/1992 Sb., o bankách, ve znění pozdějších předpisů. § 7a odst. 7, § 7aa odst. 1 písm. a) a § 7aa odst. 2 a 3 zákona č. 87/1995 Sb., o spořitelních a úvěrních družstvech a některých opatřeních s tím souvisejících a o doplnění zákona České národní rady č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů, ve znění pozdějších předpisů. § 12f písm. d), § 14 odst. 7 písm. a) a § 14 odst. 8 a 9 zákona č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů.“
+-> 87/1995 Sb. par_7a/odst_7
+https://e-sbirka.gov.cz/sb/2015/374/2025-02-19#ppc_9 -/
+theorem fault_ref_2015_374_3593ca9 :
+    MissingProvision a2015_374 (path% "poznamkypodcarou/ppc_9")
+      a1995_87 (path% "§ 7a/(7)") :=
+  missingProvision_of_check a1995_87.wellFormed kernel_true
 
 /-- 374/2015 Sb., pozn. pod čarou č. 12 Zákon o ozdravných postupech a řešení krize na finančním trhu.
 „12) § 2 odst. 1 a § 21 odst. 1 zákona č. 36/1967 Sb., o znalcích a tlumočnících, ve znění pozdějších předpisů.“
@@ -861,12 +894,12 @@ theorem fault_ref_2015_374_9a9cda4 :
 
 /-- 374/2015 Sb., pozn. pod čarou č. 9 Zákon o ozdravných postupech a řešení krize na finančním trhu.
 „9) § 8 odst. 2, § 8 odst. 3 písm. a), § 8 odst. 4 a 5 a § 8b odst. 7 zákona č. 21/1992 Sb., o bankách, ve znění pozdějších předpisů. § 7a odst. 7, § 7aa odst. 1 písm. a) a § 7aa odst. 2 a 3 zákona č. 87/1995 Sb., o spořitelních a úvěrních družstvech a některých opatřeních s tím souvisejících a o doplnění zákona České národní rady č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů, ve znění pozdějších předpisů. § 12f písm. d), § 14 odst. 7 písm. a) a § 14 odst. 8 a 9 zákona č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů.“
--> 87/1995 Sb. par_7a/odst_7
+-> 256/2004 Sb. par_14/odst_8
 https://e-sbirka.gov.cz/sb/2015/374/2025-02-19#ppc_9 -/
-theorem fault_ref_2015_374_bed2932 :
+theorem fault_ref_2015_374_eff1af4 :
     MissingProvision a2015_374 (path% "poznamkypodcarou/ppc_9")
-      a1995_87 (path% "§ 7a/(7)") :=
-  missingProvision_of_check a1995_87.wellFormed kernel_true
+      a2004_256 (path% "§ 14/(8)") :=
+  missingProvision_of_check a2004_256.wellFormed kernel_true
 
 /-- 374/2015 Sb., pozn. pod čarou č. 24 Zákon o ozdravných postupech a řešení krize na finančním trhu.
 „24) § 12u odst. 2 zákona č. 21/1992 Sb., o bankách, ve znění pozdějších předpisů. § 8ar odst. 2 zákona č. 87/1995 Sb., o spořitelních a úvěrních družstvech a některých opatřeních s tím souvisejících a o doplnění zákona České národní rady č. 586/1992 Sb., o daních z příjmů, ve znění pozdějších předpisů, ve znění pozdějších § 9ar odst. 2 zákona č. 256/2004 Sb., o podnikání na kapitálovém trhu, ve znění pozdějších předpisů.“
@@ -908,7 +941,7 @@ theorem fault_ref_2016_377_5ec97c3 :
 „(6) Bezpečnostní zpráva pro úložiště radioaktivních odpadů, která je součástí dokumentace podle části 1. písm. a) bodu 2, písm. b) bodu 4, písm. e) bodu 4, písm. f) bodu 4 a písm. h) bodu 5 a podle části 3. písm. b) bodu 1 přílohy č. 1 atomového zákona, musí obsahovat vyhodnocení charakterizace území k umístění tohoto jaderného zařízení. Charakterizace území spočívá v ověřování stavu geologického prostředí a úložných prostor a musí obsahovat“
 -> 263/2016 Sb. priloha_1/bod_1/pism_h/bod_5
 https://e-sbirka.gov.cz/sb/2016/377/2025-07-01#par_9-odst_6 -/
-theorem fault_ref_2016_377_92bc3b9 :
+theorem fault_ref_2016_377_ca9f684 :
     MissingProvision a2016_377 (path% "norma/cast_4/§ 9/(6)")
       a2016_263 (path% "priloha_1/1./h)/5.") :=
   missingProvision_of_check a2016_263.wellFormed kernel_true
@@ -1228,6 +1261,15 @@ theorem fault_ref_2001_38_fdba766 :
       a2004_54 (path% "§ 4/(1)/a)") :=
   missingProvision_of_check a2004_54.wellFormed kernel_true
 
+/-- 38/2001 Sb., Příloha č. 4 bod 2 bod 3 Vyhláška Ministerstva zdravotnictví o hygienických požadavcích na výrobky určené pro styk s potravinami a pokrmy.
+„2.2.3 výrobek je doprovázen zvláštním údajem v souladu s § 8, odstavec (1) písm. b) této vyhlášky uvádějícím pro kterou potravinu nebo skupinu potravin, uvedenou v tabulce 3, smí nebo nesmí být použit“
+-> 38/2001 Sb. par_8/odst_1/pism_b
+https://e-sbirka.gov.cz/sb/2001/38/2011-05-01#pril_4-bod_2:4-bod_3 -/
+theorem fault_ref_2001_38_fefc2e7 :
+    MissingProvision a2001_38 (path% "prilohy/priloha_4/2:4./3.")
+      a2001_38 (path% "§ 8/(1)/b)") :=
+  missingProvision_of_check a2001_38.wellFormed kernel_true
+
 /-- 38/2022 Sb., pozn. pod čarou č. 2 Vyhláška o kontrole provozovaného systému vytápění a kombinovaného systému vytápění a větrání.
 „2) Vyhláška č. 499/2006 Sb., o dokumentaci staveb, ve znění pozdějších předpisů.“
 -> 499/2006 Sb.
@@ -1363,123 +1405,6 @@ theorem fault_ref_2022_386_7dd9413 :
       a2022_386 (path% "§ 11/(4)/i)") :=
   missingProvision_of_check a2022_386.wellFormed kernel_true
 
-/-- 386/2025 Sb., Příloha č. 5 Vyhláška o formulářových podáních pro daně z příjmů.
-„Pro účely uplatňování odpočtu v následujících třech obdobích po období, kdy odpočet na podporu odborného vzdělávání vznikl, se do doby uvedené v § 34 odst. 5 zákona započítávají jak zdaňovací období, tak období, za která se podává daňové přiznání. Do třech období, která následují po období, ve kterém odpočet na podporu odborného vzdělávání vznikl, lze odpočet na podporu odborného vzdělávání nebo jeho část přenést a poté uplatnit pouze za podmínky, že v období, ve kterém odpočet na podporu odborného vzdělávání vznikl, poplatník nevykáže dostatečný základ daně.“
--> 586/1992 Sb. par_34/odst_5
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_21a5003 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5")
-      a1992_586 (path% "§ 34/(5)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 2 Vyhláška o formulářových podáních pro daně z příjmů.
-„komanditní společnosti plynoucí ze zdrojů v zahraničí 401a | Příjmy podle § 8 odst. 1 písm. a) až f) a i) zákona plynoucí ze zdrojů v zahraničí nebo úrok nebo jiný výnos ze směnky vystavené bankou k zajištění pohledávky vzniklé z vkladu věřitele plynoucí ze zdrojů v zahraničí 402 | Příjmy podle § 10 odst. 1 písm. h) bod 1, ch) a o) zákona plynoucí ze zdrojů v zahraničí 403 | Výdaje k příjmům z ceny z veřejné soutěže podle § 10 odst. 1 písm. ch) zákona 404 | Příjmy podle § 10 odst. 1 písm. f) a písm. g) zákona plynoucí ze zdrojů v zahraničí 405 | Výdaje k příjmům podle § 10 odst. 1 písm. f) a písm. g) zákona 406 | Úhrn dílčího samostatného základu daně podle § 7 a dílčího samostatného základu daně podle § 8 zákona (ř. 401 + ř. 401a po snížení podle § 8 odst. 9 zákona) 407 | Dílčí samostatný základ daně z příjmů podle § 10 odst. 1 písm. h) bod 1, ch) a o) zákona (ř. 402 – ř. 403) 408 | Dílčí samostatný základ daně z příjmů podle § 10 odst. 1 písm. f) a písm. g) zákona (ř. 404 – ř. 405) 409 | Součet dílčích základů daně (ř. 406 + ř. 407 + ř. 408) zaokrouhlený na celá sta Kč dolů 410 | Daň se sazbou 15 % ze součtu dílčích základů daně (ř. 409) - uveďte vypočtenou daňovou povinnost 411 | Úhrn příjmů, u nichž se uplatní zápočet – z příjmů uvedených na ř. 406, ř. 407 a ř. 408 412 | Daň zaplacená v zahraničí z příjmů uvedených na ř. 411 413 | Daň uznaná k zápočtu (ř. 412 maximálně do výše 15 % z částky uvedené na ř. 411) 414 | Daň ze samostatného základu daně podle § 16a zákona (ř. 410 – ř. 413) Příloha“
--> 586/1992 Sb. par_8/odst_9
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_21daeb7 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_2")
-      a1992_586 (path% "§ 8/(9)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 Vyhláška o formulářových podáních pro daně z příjmů.
-„Ve sl. 5 se na ř. 5 uvede celková částka nevyužitého nároku na odečet od základu daně, který lze za podmínek stanovených v § 34 odst. 5 zákona uplatnit v následujících obdobích po období, ve kterém nárok na odpočet vznikl.“
--> 586/1992 Sb. par_34/odst_5
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_434e4fd :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5")
-      a1992_586 (path% "§ 34/(5)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 2 Vyhláška o formulářových podáních pro daně z příjmů.
-„ř. 406 Úhrn dílčího samostatného základu daně podle § 7 a dílčího samostatného základu daně podle § 8 zákona (ř. 401 + ř. 401a) - uveďte součet řádků 401 a 401a. V případě, že zdaňujete příjem podle § 8 odst. 1 písm. e) a f) zákona, snižte tento příjem o výdaje dle § 8 odst. 9 zákona.“
--> 586/1992 Sb. par_8/odst_9
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_6665001 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_2")
-      a1992_586 (path% "§ 8/(9)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 Vyhláška o formulářových podáních pro daně z příjmů.
-„Ve sl. 5 se na ř. 5 uvede celková částka nevyužitého nároku na odečet od základu daně, který lze za podmínek stanovených v § 34 odst. 5 zákona uplatnit v následujících obdobích po období, ve kterém nárok na odpočet vznikl.“
--> 586/1992 Sb. par_34/odst_5
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_71036a0 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5")
-      a1992_586 (path% "§ 34/(5)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 Vyhláška o formulářových podáních pro daně z příjmů.
-„V této tabulce se neuvádí rozdíl, o který odpisy hmotného a nehmotného majetku (§ 26 a § 32a zákona) uplatněné v účetnictví převyšují odpisy tohoto majetku stanovené podle § 26 až 33 zákona.“
--> 586/1992 Sb. par_32a
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_9467728 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5")
-      a1992_586 (path% "§ 32a") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 Vyhláška o formulářových podáních pro daně z příjmů.
-„Pro účely uplatňování odpočtu v následujících třech obdobích (§ 34 odst. 5 zákona) se pro účely lhůty počítají i období, za která se podává daňové přiznání, ale která nejsou obdobími zdaňovacími (dle § 34a odst. 3 zákona se obdobím rozumí jak zdaňovací období, tak i období, které sice není obdobím zdaňovacím, ale podává se za něj daňové přiznání). Pokud poplatník v období, kdy vznikl nárok na odpočet, vykáže základ daně z příjmů (ř. 270 daňového přiznání) dostatečně vysoký a odpočet na podporu výzkumu a vývoje neuplatní nebo ho neuplatní v celkové možné výši, nelze tento odpočet nebo jeho část přenášet do dalších období.“
--> 586/1992 Sb. par_34/odst_5
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_9adacc5 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5")
-      a1992_586 (path% "§ 34/(5)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 bod 4 písm. b) Vyhláška o formulářových podáních pro daně z příjmů.
-„Řádek | Ukazatel | Poplatník nominální hodnota | čistá současná hodnota [pozn. 3] 4 [pozn. 2] | Způsobilé náklady (§ 6a odst. 1 písm. [obrázek sbcr2025c386z0386o044.tif]), bod . [obrázek sbcr2025c386z0386o044.tif]ZIP), vynaložené do konce hodnoceného období (v celých Kč) | | 5 | Maximální výše veřejné podpory uplatnitelná do konce hodnoceného období, nejvýše do částky na ř. 2 (v celých Kč) | ř. 4 x ř. 1100 | | 6 | Skutečná částka cenového zvýhodnění při převodu pozemků včetně související infrastruktury (§ 1a odst. 1 písm. a) bod 2 ZIP), poskytnutého do konce hodnoceného období (v celých Kč) | | 7 | Skutečná částka čerpání hmotné podpory na vytváření nových pracovních míst (§ 1a odst. 1 písm. a) bod 3. ZIP) do konce hodnoceného období (v celých Kč) | | 8 | Skutečná částka hmotné podpory rekvalifikace nebo školení zaměstnanců (§ 1a odst. 1 písm. a) bod 4., ve spojení s § 2 odst. 8 ZIP), uhrazená samostatně vedle investičních pobídek podle § 1a odst. 1 písm. a) bodů 1. až 3. a 5. a 6. ZIP, do konce hodnoceného období (v celých Kč) | | 9 | Skutečná částka čerpání hmotné podpory na pořízení dlouhodobého hmotného a nehmotného majetku pro strategickou investiční akci (§ 1a odst. 1 písm. a) bod 5. ZIP), do konce hodnoceného období (v celých Kč) | | 10 | Skutečná částka osvobození od daně z nemovitých věcí ve zvýhodněných průmyslových zónách (§ 1a odst. 1 písm. a) bod 6. ZIP), poskytnutého do konce hodnoceného období (v celých Kč) | | 11 | Nepřekročitelný souhrn slev na dani z příjmů (§ 1a odst. 1 písm. a) bod 1. ZIP) do konce hodnoceného období, stanovený podle § 35a odst. 4 nebo § 35b odst. 5 zákona: (ř. 5 – 6 – 7 – 8 – 9 – 10) > 0*) | |“
--> 72/2000 Sb. par_2/odst_8
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_bbeb988 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5/4:2./b)")
-      a2000_72 (path% "§ 2/(8)") :=
-  missingProvision_of_check a2000_72.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 bod 2 písm. a) Vyhláška o formulářových podáních pro daně z příjmů.
-„Řádek | Ukazatel | Poplatník 1 | Náklady, které mohou být podpořeny (§ 3 odst. 2 písm. c) ve spojení s § 6a odst. 1 ZIP) (v celých Kč) | 2 | Přípustná míra veřejné podpory podle § 5 odst. 4 písm. d) ve spojení s § 6 odst. 1 ZIP (v %) | 3 | Přípustná hodnota veřejné podpory podle § 6 odst. 2 ZIP (v celých Kč) | ř. 1 x ř. 2100 |“
--> 72/2000 Sb. par_5/odst_4/pism_d
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_bf7a17b :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5/2:2./a)")
-      a2000_72 (path% "§ 5/(4)/d)") :=
-  missingProvision_of_check a2000_72.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 bod 1 písm. b) Vyhláška o formulářových podáních pro daně z příjmů.
-„4 | Úhrnný objem investic do vhodných nákladů, vymezených rozhodnutím Úřadu pro ochranu hospodářské soutěže podle § 6 odst. 3 zákona č. 59/2000 Sb., o veřejné podpoře, skutečně vynaložený do konce hodnoceného období, maximálně do částky na ř. 1 (v celých Kč) | 5 | Maximální celková hodnota veřejné podpory stanovená rozhodnutím Úřadu pro ochranu hospodářské soutěže podle § 6 odst. 3 zákona č. 59/2000 Sb., o veřejné podpoře, uplatnitelná do konce hodnoceného období (v celých Kč) | ř. 4 x ř. 2100 | 6 | Skutečná částka zvýhodnění při převodu technicky vybaveného území za zvýhodněnou cenu (§ 1 odst. 2 písm. b) ZIP) nebo při převodu pozemků (§ 1 odst. 2 písm. e) ZIP), odpovídající rozdílu mezi cenou stanovenou podle zákona č. 151/1997 Sb., o oceňování majetku, ve znění pozdějších předpisů, a cenou skutečně zaplacenou do konce hodnoceného období (v celých Kč) | 7 | Skutečné čerpání hmotné podpory na vytváření nových pracovních míst (§ 1 odst. 2 písm. c) ZIP) do konce hodnoceného období (v celých Kč) | 8 | Skutečné čerpání hmotné podpory rekvalifikace (§ 1 odst. 2 písm. c) ZIP) do konce hodnoceného období (v celých Kč), pokud musí být na základě rozhodnutí Úřadu pro ochranu hospodářské soutěže zahrnuta do celkové výše veřejné podpory | 9 | Nepřekročitelný souhrn slev na dani (§ 1 odst. 2 písm. a) ZIP) do konce hodnoceného období, stanovený podle § 35a odst. 4 nebo § 35b odst. 5 zákona: (ř. 5 – 6 – 7 – 8) > 0*) |“
--> 72/2000 Sb. par_1/odst_2/pism_b
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_c433c1b :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5/1:2./b)")
-      a2000_72 (path% "§ 1/(2)/b)") :=
-  missingProvision_of_check a2000_72.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 bod 2 písm. b) Vyhláška o formulářových podáních pro daně z příjmů.
-„4 | Úhrnný objem investic do vhodných nákladů, skutečně vynaložený do konce hodnoceného období, maximálně do částky na ř. 1 (v celých Kč) | 5 | Maximální přípustná hodnota veřejné podpory uplatnitelná do konce hodnoceného období (v celých Kč) | ř. 4 x ř. 2100 | 6 | Skutečná částka zvýhodnění při převodu technicky vybaveného území za zvýhodněnou cenu (§ 1 odst. 2 písm. b) ZIP) nebo při převodu pozemků (§ 1 odst. 2 písm. e) ZIP), odpovídající rozdílu mezi cenou stanovenou podle zákona č. 151/1997 Sb., o oceňování majetku, ve znění pozdějších předpisů, a cenou skutečně zaplacenou do konce hodnoceného období (v celých Kč) | 7 | Skutečné čerpání hmotné podpory na vytváření nových pracovních míst (§ 1 odst. 2 písm. c) ZIP) do konce hodnoceného období (v celých Kč) | 8 | Nepřekročitelný souhrn slev na dani (§ 1 odst. 1 písm. a) ZIP) do konce hodnoceného období, stanovený podle § 35a odst. 4 nebo § 35b odst. 5 zákona (ř. 5 – 6 – 7) > 0*) |“
--> 72/2000 Sb. par_1/odst_2/pism_b
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_d152767 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5/2:2./b)")
-      a2000_72 (path% "§ 1/(2)/b)") :=
-  missingProvision_of_check a2000_72.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 2 bod 1 Vyhláška o formulářových podáních pro daně z příjmů.
-„ř. 105 Úhrn částek podle § 5, § 23 a ostatní úpravy podle zákona zvyšující – uveďte úhrn částek zvyšujících výsledek hospodaření nebo rozdíl mezi příjmy a výdaji. Podkladem jsou částky uvedené v odd. E na str. (2). Mezi těmito částkami mohou být např.: zvyšující částky při nesplnění podmínek (§ 34 odst. 5 zákona) pro uplatnění částek podle § 34 odst. 4 zákona v platném znění, částky sraženého pojistného neodvedeného do konce měsíce následujícího po uplynutí zdaňovacího období u zaměstnavatelů vedoucích účetnictví, částky úprav při ukončení nebo přerušení činnosti a při změně způsobu uplatňování výdajů, nebo částky podle § 5 odst. 10 zákona apod.“
--> 586/1992 Sb. par_34/odst_5
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_eb01807 :
-    MissingProvision a2025_386 (path% "prilohy/priloha_2/1:2.")
-      a1992_586 (path% "§ 34/(5)") :=
-  missingProvision_of_check a1992_586.wellFormed kernel_true
-
-/-- 386/2025 Sb., Příloha č. 5 bod 3 písm. b) Vyhláška o formulářových podáních pro daně z příjmů.
-„3 [pozn. 1] | Způsobilé náklady (§ 6a odst. 1 písm. [obrázek sbcr2025c386z0386o044.tif]), bod [obrázek sbcr2025c386z0386o044.tif]ZIP), vynaložené do konce hodnoceného období (v celých Kč) | 4 | Maximální výše veřejné podpory uplatnitelná do konce hodnoceného období, nejvýše do částky na ř. 2 (v celých Kč) | ř. 3 x ř. 1100 | 5 | Skutečná částka cenového zvýhodnění při převodu pozemků včetně související infrastruktury (§ 1a odst. 1 písm. a) bodu 2) ZIP), poskytnutého do konce hodnoceného období (v celých Kč) | 6 | Skutečné čerpání hmotné podpory na vytváření nových pracovních míst (§ 1a odst. 1 písm. a) bodu 3 ZIP) do konce hodnoceného období (v celých Kč) | 7 | Částka hmotné podpory rekvalifikace nebo školení zaměstnanců (§ 1a odst. 1 písm. a) bod 4, ve spojení s § 2 odst. 8 ZIP), uhrazované do konce hodnoceného období samostatně vedle investičních pobídek podle § 1a odst. 1 písm. a) bodu 1 až 3 a 5 ZIP (v celých Kč) | 8 | Skutečné čerpání hmotné podpory pořízení dlouhodobého hmotného a nehmotného majetku pro strategickou investiční akci (§ 1a odst. 1 písm. a) bod 5 ZIP), do konce hodnoceného období (v celých Kč) | 9 | Nepřekročitelný souhrn slev na dani (§ 1a odst. 1 písm. a) bod 1. ZIP) do konce hodnoceného období, stanovený podle § 35a odst. 4 nebo § 35b odst. 5 zákona (ř. 4 - 5 - 6 - 7 - 8) > 0*) |“
--> 72/2000 Sb. par_2/odst_8
-https://e-sbirka.gov.cz/sb/2025/386/2026-04-01 -/
-theorem fault_ref_2025_386_f0d79bd :
-    MissingProvision a2025_386 (path% "prilohy/priloha_5/3./b)")
-      a2000_72 (path% "§ 2/(8)") :=
-  missingProvision_of_check a2000_72.wellFormed kernel_true
-
 /-- 387/2010 Sb., pozn. pod čarou č. 5 Vyhláška o zobrazení vojenského znaku a národního rozlišovacího znaku, způsobu označování vojenského materiálu vojenským znakem a mezinárodně platným rozeznávacím znakem, zobrazení vojenského stejnokroje a vojenských odznaků a jejich nošení a označování vojenské techniky národním rozlišovacím znakem nebo státním symbolem anebo znakem Hradní stráže (o vojenských znacích a stejnokrojích).
 „5) Vyhláška Ministerstva obrany č. 274/1999 Sb., kterou se stanoví druhy a kategorie vojenských vozidel, schvalování jejich technické způsobilosti, provádění technických prohlídek vojenských vozidel a zkoušek technických zařízení vojenských vozidel.“
 -> 274/1999 Sb.
@@ -1546,7 +1471,7 @@ theorem fault_ref_1991_388_fbd0c54 :
 /-- 388/2025 Sb., Příloha bod 3 Vyhláška o formulářových podáních pro daň z nemovitých věcí.
 „Koeficient 1,22 použijte pro zdanitelnou jednotku či souhrn zdanitelných jednotek nacházející se v bytovém domě, které vykazujete na tomto výpočtovém listu, pokud je jejich součástí podíl na pozemku, nebo pokud vlastník jednotky je spoluvlastníkem jiného pozemku ve spoluvlastnictví vlastníků zdanitelných jednotek užívaného společně s těmito jednotkami. Podle vyhlášky č. 357/2013 Sb., o katastru nemovitostí (katastrální vyhláška), ve znění pozdějších předpisů, je bytovým domem stavba pro bydlení, ve které více než polovina podlahové plochy odpovídá požadavkům na trvalé bydlení a je k tomuto účelu určena [§ 2 písm. a) bod 1 vyhlášky č. 501/2006 Sb., o obecných požadavcích na využívání území, ve znění pozdějších předpisů].“
 -> 501/2006 Sb.
-https://e-sbirka.gov.cz/sb/2025/388/2026-01-01 -/
+https://e-sbirka.gov.cz/sb/2025/388/2027-01-01 -/
 theorem fault_ref_2025_388_6caf1a8 :
     RepealedAct catalogue a2025_388 (path% "prilohy/priloha_0/3.")
       "sb/2006/501" 20240101 :=
@@ -1642,10 +1567,19 @@ theorem fault_ref_2006_394_725264d :
       "sb/2001/178" 20080101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 395/1992 Sb., § 16 odst. 5 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
+„(5) Preparovat zvláště chráněné druhy živočichů (§ 50 odst. 5 zákona) lze pouze na základě výjimky udělené orgánem ochrany přírody podle § 56 zákona. Orgán, který výjimku uděluje, v ní stanoví podmínky a dále rozsah nezbytných údajů včetně údajů o způsobu nabytí a dalšího využití zhotoveného preparátu chráněného živočicha apod. Tyto údaje se vedou formou knihy záznamů evidované a kontrolované orgánem ochrany přírody, který výjimku vydal.“
+-> 114/1992 Sb. par_50/odst_5
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#par_16-odst_5 -/
+theorem fault_ref_1992_395_1a4bb3a :
+    MissingProvision a1992_395 (path% "norma/§ 16/(5)")
+      a1992_114 (path% "§ 50/(5)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
+
 /-- 395/1992 Sb., pozn. pod čarou č. 14 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „14) Zákon č. 119/1992 Sb., o cestovních náhradách.“
 -> 119/1992 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_14 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_14 -/
 theorem fault_ref_1992_395_2105f85 :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_14")
       "sb/1992/119" 20070101 :=
@@ -1654,7 +1588,7 @@ theorem fault_ref_1992_395_2105f85 :
 /-- 395/1992 Sb., pozn. pod čarou č. 3 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „3) Vyhláška Státní komise pro vědeckotechnický a investiční rozvoj č. 186/1990 Sb., o oprávnění k projektové činnosti.“
 -> 186/1990 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_3 -/
 theorem fault_ref_1992_395_28925fa :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_3")
       "sb/1990/186" 19920707 :=
@@ -1663,7 +1597,7 @@ theorem fault_ref_1992_395_28925fa :
 /-- 395/1992 Sb., pozn. pod čarou č. 6 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „6) Vyhláška ministerstva práce a sociálních věcí České republiky č. 182/1991 Sb., kterou se provádí zákon o sociálním zabezpečení a zákon České národní rady o působnosti orgánů České republiky v sociálním zabezpečení.“
 -> 182/1991 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_6 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_6 -/
 theorem fault_ref_1992_395_359e6b5 :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_6")
       "sb/1991/182" 20120101 :=
@@ -1672,7 +1606,7 @@ theorem fault_ref_1992_395_359e6b5 :
 /-- 395/1992 Sb., pozn. pod čarou č. 15 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „15) § 4 a 5 zákona č. 40/1956 Sb.“
 -> 40/1956 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_15 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_15 -/
 theorem fault_ref_1992_395_379e3ae :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_15")
       "sb/1956/40" 19920601 :=
@@ -1681,16 +1615,25 @@ theorem fault_ref_1992_395_379e3ae :
 /-- 395/1992 Sb., pozn. pod čarou č. 4 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „4) § 8 a násl. zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon).“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_4 -/
 theorem fault_ref_1992_395_53a8d7d :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_4")
       "sb/1976/50" 20070101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 395/1992 Sb., § 7 odst. 1 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
+„(1) Registrace (§ 6 zákona) se provádí zápisem do seznamu významných krajinných prvků. Zápis obsahuje soupis katastrálních území a výčet dotčených parcel s uvedením jejich vlastníků i nájemců, stručnou charakteristiku, doklad o oznámení (§ 6 odst. 1 a 2 zákona), případně o výsledku projednání (§ 6 odst. 3 zákona) či o zrušení registrace (§ 6 odst. 4 zákona) a zákres v mapách přiměřeného měřítka (1:5 000 a většího).“
+-> 114/1992 Sb. par_6/odst_4
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#par_7-odst_1 -/
+theorem fault_ref_1992_395_5c4f771 :
+    MissingProvision a1992_395 (path% "norma/§ 7/(1)")
+      a1992_114 (path% "§ 6/(4)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
+
 /-- 395/1992 Sb., § 9 odst. 1 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „(1) Za jízdu motorovými vozidly na území národního parku může orgán ochrany přírody stanovit poplatek v maximální výši 20 Kčs za jeden den, a jde-li o autobus, v maximální výši 50 Kčs za jeden den. Den, v němž byl zaplacen poplatek za vjezd na území národního parku (§ 24 odst. 1 zákona), již nepodléhá poplatku za jízdu na území národního parku.“
 -> 114/1992 Sb. par_24/odst_1
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#par_9-odst_1 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#par_9-odst_1 -/
 theorem fault_ref_1992_395_68faecb :
     MissingProvision a1992_395 (path% "norma/§ 9/(1)")
       a1992_114 (path% "§ 24/(1)") :=
@@ -1699,25 +1642,16 @@ theorem fault_ref_1992_395_68faecb :
 /-- 395/1992 Sb., pozn. pod čarou č. 10 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „10) Zákon č. 23/1962 Sb., o myslivosti, ve znění pozdějších předpisů. Vyhláška ministerstva zemědělství a výživy ČSR č. 20/1988 Sb., kterou se provádí zákon o myslivosti.“
 -> 23/1962 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_10 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_10 -/
 theorem fault_ref_1992_395_6e670c0 :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_10")
       "sb/1962/23" 20020701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 395/1992 Sb., pozn. pod čarou č. 9 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
-„9) Vyhláška ministerstva zemědělství, lesního a vodního hospodářství a ministerstva spravedlnosti č. 62/1964 Sb., kterou se vydávají prováděcí předpisy k zákonu o rozvoji rostlinné výroby, příloha č. 1 - Seznam škůdců vnitřní karantény a příloha č. 2 - Seznam škůdců nekaranténních.“
--> 62/1964 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_9 -/
-theorem fault_ref_1992_395_6eba8f0 :
-    RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_9")
-      "sb/1964/62" 20010206 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
 /-- 395/1992 Sb., § 9 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „(k § 24 odst. 2 zákona)“
 -> 114/1992 Sb. par_24/odst_2
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01 -/
 theorem fault_ref_1992_395_886fd59 :
     MissingProvision a1992_395 (path% "norma/§ 9")
       a1992_114 (path% "§ 24/(2)") :=
@@ -1726,25 +1660,34 @@ theorem fault_ref_1992_395_886fd59 :
 /-- 395/1992 Sb., Příloha č. 4 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „- ukládat a vybírat blokové pokuty za přestupky na úseku ochrany přírody podle zákona ČNR č. 200/1990 Sb., o přestupcích,“
 -> 200/1990 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01 -/
 theorem fault_ref_1992_395_97e11cf :
     RepealedAct catalogue a1992_395 (path% "prilohy/priloha_4")
       "sb/1990/200" 20170701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 395/1992 Sb., § 7 odst. 1 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
-„(1) Registrace (§ 6 zákona) se provádí zápisem do seznamu významných krajinných prvků. Zápis obsahuje soupis katastrálních území a výčet dotčených parcel s uvedením jejich vlastníků i nájemců, stručnou charakteristiku, doklad o oznámení (§ 6 odst. 1 a 2 zákona), případně o výsledku projednání (§ 6 odst. 3 zákona) či o zrušení registrace (§ 6 odst. 4 zákona) a zákres v mapách přiměřeného měřítka (1:5 000 a většího).“
--> 114/1992 Sb. par_6/odst_4
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#par_7-odst_1 -/
-theorem fault_ref_1992_395_9f243ca :
-    MissingProvision a1992_395 (path% "norma/§ 7/(1)")
-      a1992_114 (path% "§ 6/(4)") :=
+/-- 395/1992 Sb., § 15 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
+„(k § 49 odst. 5 zákona)“
+-> 114/1992 Sb. par_49/odst_5
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01 -/
+theorem fault_ref_1992_395_a41f557 :
+    MissingProvision a1992_395 (path% "norma/§ 15")
+      a1992_114 (path% "§ 49/(5)") :=
+  missingProvision_of_check a1992_114.wellFormed kernel_true
+
+/-- 395/1992 Sb., § 16 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
+„(k § 50 odst. 5 zákona)“
+-> 114/1992 Sb. par_50/odst_5
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01 -/
+theorem fault_ref_1992_395_b8b67e2 :
+    MissingProvision a1992_395 (path% "norma/§ 16")
+      a1992_114 (path% "§ 50/(5)") :=
   missingProvision_of_check a1992_114.wellFormed kernel_true
 
 /-- 395/1992 Sb., pozn. pod čarou č. 7 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „7) Vyhláška federálního ministerstva vnitra č. 99/1989 Sb., o pravidlech provozu na pozemních komunikacích (pravidla silničního provozu), ve znění vyhlášky federálního ministerstva vnitra č. 24/1990 Sb.“
 -> 99/1989 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_7 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_7 -/
 theorem fault_ref_1992_395_e332852 :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_7")
       "sb/1989/99" 20010131 :=
@@ -1753,55 +1696,10 @@ theorem fault_ref_1992_395_e332852 :
 /-- 395/1992 Sb., pozn. pod čarou č. 1 Vyhláška ministerstva životního prostředí České republiky, kterou se provádějí některá ustanovení zákona České národní rady č. 114/1992 Sb., o ochraně přírody a krajiny.
 „1) Zákon ČNR č. 284/1991 Sb., o pozemkových úpravách a pozemkových úřadech.“
 -> 284/1991 Sb.
-https://e-sbirka.gov.cz/sb/1992/395/2018-08-01#ppc_1 -/
+https://e-sbirka.gov.cz/sb/1992/395/2027-01-01#ppc_1 -/
 theorem fault_ref_1992_395_f3bb402 :
     RepealedAct catalogue a1992_395 (path% "poznamkypodcarou/ppc_1")
       "sb/1991/284" 20030101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 2 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„2) § 7 obchodního zákoníku.“
--> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_2 -/
-theorem fault_ref_2009_397_5310cec :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_2")
-      "sb/1991/513" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 9 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„9) § 2 písm. b) a c) a § 3 zákona č. 227/2000 Sb., o elektronickém podpisu a o změně některých dalších zákonů (zákon o elektronickém podpisu), ve znění zákona č. 440/2004 Sb. Zákon č. 300/2008 Sb., o elektronických úkonech a autorizované konverzi dokumentů, ve znění zákona č. 190/2009 Sb.“
--> 227/2000 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_9 -/
-theorem fault_ref_2009_397_83da39e :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_9")
-      "sb/2000/227" 20160919 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 1 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„1) § 35 odst. 2 písm. h) zákona č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění zákona č. 110/2009 Sb. § 2 písm. c) a § 3 odst. 2 zákona č. 365/2000 Sb., o informačních systémech veřejné správy a o změně některých dalších zákonů, ve znění zákona č. 81/2006 Sb.“
--> 365/2000 Sb. par_3/odst_2
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_1 -/
-theorem fault_ref_2009_397_b8cd1af :
-    MissingProvision a2009_397 (path% "poznamkypodcarou/ppc_1")
-      a2000_365 (path% "§ 3/(2)") :=
-  missingProvision_of_check a2000_365.wellFormed kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 11 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„11) Zákon č. 137/2006 Sb., o veřejných zakázkách, ve znění pozdějších předpisů.“
--> 137/2006 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_11 -/
-theorem fault_ref_2009_397_c1caa6e :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_11")
-      "sb/2006/137" 20161001 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 397/2009 Sb., pozn. pod čarou č. 10 Nařízení vlády o informačním systému výzkumu, experimentálního vývoje a inovací.
-„10) Zákon č. 101/2000 Sb., ve znění pozdějších předpisů.“
--> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2009/397/2010-01-01#ppc_10 -/
-theorem fault_ref_2009_397_ebdc3b8 :
-    RepealedAct catalogue a2009_397 (path% "poznamkypodcarou/ppc_10")
-      "sb/2000/101" 20190424 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 397/2016 Sb., pozn. pod čarou č. 6 Vyhláška o požadavcích na mléko a mléčné výrobky, mražené krémy a jedlé tuky a oleje.
@@ -1848,6 +1746,105 @@ theorem fault_ref_1995_40_099155b :
     RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_33")
       "sb/1967/71" 20060101 :=
   repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 27 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„27) Zákon č. 288/1995 Sb., o střelných zbraních a střelivu (zákon o střelných zbraních), ve znění pozdějších předpisů.“
+-> 288/1995 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_27 -/
+theorem fault_ref_1995_40_1f28ab4 :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_27")
+      "sb/1995/288" 20030101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 4 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„4) § 1 odst. 1 písm. c) zákona č. 273/1993 Sb., o některých podmínkách výroby, šíření a archivování audiovizuálních děl, o změně a doplnění některých zákonů a některých dalších předpisů.“
+-> 273/1993 Sb. par_1/odst_1/pism_c
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_4 -/
+theorem fault_ref_1995_40_2a1361a :
+    MissingProvision a1995_40 (path% "poznamkypodcarou/ppc_4")
+      a1993_273 (path% "§ 1/(1)/c)") :=
+  missingProvision_of_check a1993_273.wellFormed kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 17 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„17) § 652 zákona č. 513/1991 Sb., ve znění zákona č. 370/2000 Sb.“
+-> 513/1991 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_17 -/
+theorem fault_ref_1995_40_3dc780d :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_17")
+      "sb/1991/513" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 30 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„30) § 70 zákona č. 20/1966 Sb., ve znění pozdějších předpisů.“
+-> 20/1966 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_30 -/
+theorem fault_ref_1995_40_9020c9b :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_30")
+      "sb/1966/20" 20120401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 24 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„24) § 4 odst. 1 písm. c) vyhlášky č. 23/2001 Sb.“
+-> 23/2001 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_24 -/
+theorem fault_ref_1995_40_9374c6b :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_24")
+      "sb/2001/23" 20040215 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 12 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„12) § 1 odst. 2 zákona č. 37/1989 Sb., o ochraně před alkoholismem a jinými toxikomaniemi.“
+-> 37/1989 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_12 -/
+theorem fault_ref_1995_40_cee244b :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_12")
+      "sb/1989/37" 20060101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 13 Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„13) Zákon č. 79/1997 Sb., ve znění pozdějších předpisů. Vyhláška č. 473/2000 Sb., kterou se stanoví podrobnosti o registraci, jejích změnách, prodloužení, určování způsobu výdeje léčivého přípravku, o způsobu oznamování a vyhodnocování nežádoucích účinků léčivého přípravku a způsob a rozsah oznámení o použití neregistrovaného léčivého přípravku.“
+-> 79/1997 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_13 -/
+theorem fault_ref_1995_40_ea28c5f :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_13")
+      "sb/1997/79" 20071231 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 40/1995 Sb., pozn. pod čarou č. 1a Zákon o regulaci reklamy a o změně a doplnění zákona č. 468/1991 Sb., o provozování rozhlasového a televizního vysílání, ve znění pozdějších předpisů.
+„1a) § 1 zákona č. 137/1995 Sb., o ochranných známkách.“
+-> 137/1995 Sb.
+https://e-sbirka.gov.cz/sb/1995/40/2025-10-10#ppc_1a -/
+theorem fault_ref_1995_40_ecce103 :
+    RepealedAct catalogue a1995_40 (path% "poznamkypodcarou/ppc_1a")
+      "sb/1995/137" 20040401 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 401/2015 Sb., pozn. pod čarou č. 14 Nařízení vlády o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech.
+„14) § 2 vyhlášky č. 501/2006 Sb., o obecných požadavcích na využívání území, ve znění pozdějších předpisů.“
+-> 501/2006 Sb.
+https://e-sbirka.gov.cz/sb/2015/401/2022-01-01#ppc_14 -/
+theorem fault_ref_2015_401_0a7069c :
+    RepealedAct catalogue a2015_401 (path% "poznamkypodcarou/ppc_14")
+      "sb/2006/501" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 401/2015 Sb., Příloha č. 4 Nařízení vlády o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech.
+„4) V kategorii zdrojů znečištění do 50 EO, kde vodní dílo nebylo ohlášeno dle § 15a, může vodoprávní úřad stanovit menší četnost odběrů, než je uvedeno pro kategorii do 500 EO. Pokud je ČOV vybavena akumulačním prostorem pro vyčištěnou odpadní vodu, umožňující hydraulickou dobu zdržení alespoň 2 hodiny, je možné použití typu vzorku „prostý, jednorázově odebraný““
+-> 254/2001 Sb. par_15a
+https://e-sbirka.gov.cz/sb/2015/401/2022-01-01 -/
+theorem fault_ref_2015_401_378afe1 :
+    MissingProvision a2015_401 (path% "prilohy/priloha_4")
+      a2001_254 (path% "§ 15a") :=
+  missingProvision_of_check a2001_254.wellFormed kernel_true
+
+/-- 401/2015 Sb., § 14 odst. 3 Nařízení vlády o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech.
+„(3) Minimální požadavky na kategorii výrobku označovaného CE, který je podstatnou součástí vodních děl ohlášených podle § 15a vodního zákona, včetně minimální přípustné účinnosti čištění v procentech jsou uvedeny v tabulce 1c přílohy č. 1 k tomuto nařízení.“
+-> 254/2001 Sb. par_15a
+https://e-sbirka.gov.cz/sb/2015/401/2022-01-01#par_14-odst_3 -/
+theorem fault_ref_2015_401_79d2e2e :
+    MissingProvision a2015_401 (path% "norma/§ 14/(3)")
+      a2001_254 (path% "§ 15a") :=
+  missingProvision_of_check a2001_254.wellFormed kernel_true
 
 end Faults
 

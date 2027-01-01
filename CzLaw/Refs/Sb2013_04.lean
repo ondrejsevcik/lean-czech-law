@@ -17,7 +17,6 @@ import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
-import CzLaw.Data.Sb1995_02
 import CzLaw.Data.Sb1995_03
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1996_02
@@ -83,7 +82,7 @@ import CzLaw.Data.Sb2021_02
 import CzLaw.Data.Sb2022_02
 import CzLaw.Data.Sb2023_01
 import CzLaw.Data.Sb2024_01
-import CzLaw.Data.Sb2024_03
+import CzLaw.Data.Sb2024_02
 import CzLaw.Data.Sb2025_03
 import CzLaw.Data.Sm2010_01
 
@@ -4243,6 +4242,8 @@ czech_refs a2013_441 r#"
 > . § 9/(4)
 > . § 9/(5)
 > . § 3
+> . § 9/(2)
+> . § 9/(3)
 § 10/(1)
 > . priloha_1
 § 10/(2)
@@ -4359,6 +4360,7 @@ czech_refs a2013_441 r#"
 > . priloha_15
 > . priloha_20/frag_8436101
 > . priloha_20
+> . priloha_41
 § 18/(2)
 > . priloha_17
 > . § 12
@@ -5769,10 +5771,7 @@ priloha_4
 > . priloha_4/frag_8426487
 > . priloha_4/frag_8426489
 > . priloha_4/frag_8426491
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
-> a2002_130 § 6/(2)
 > . priloha_4/frag_8426515
 > . priloha_4/frag_8426513
 > . priloha_4/frag_8426521
@@ -5850,108 +5849,56 @@ priloha_4
 > . priloha_7
 > . priloha_4/frag_8426777
 priloha_4/frag_8426413
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426415
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426437
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426439
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426473
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426475
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426489
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426491
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426525
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426527
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426537
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426539
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426567
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426569
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426581
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426583
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426595
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426597
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426625
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426627
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426703
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426705
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426729
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426731
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426749
-> a2002_130 § 6/(1)
-> a2002_130
 > a2009_110
 priloha_4/frag_8426751
-> a2002_130 § 6/(2)
-> a2002_130
 > a2009_110
 priloha_5
 > a2013_186

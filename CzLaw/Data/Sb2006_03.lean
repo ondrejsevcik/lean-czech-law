@@ -11,7 +11,7 @@ title Zákon zákoník práce
 kind zakon
 status in_force
 from 2007-01-01
-version 2026-11-01
+version 2027-01-01
 body
 norma 6660487
  cast_1 6660489
@@ -2038,7 +2038,8 @@ norma 6660487
      e) 6665025
      f) 6665027
      g) 6665029
-     h) 6665031
+     h) 1230968779
+     i) 1230968781
   hlava_9 6665035
    § 317 6669525
     (1) 6669529
@@ -10890,7 +10891,7 @@ title Zákon o činnosti institucí zaměstnaneckého penzijního pojištění
 kind zakon
 status in_force
 from 2006-07-03
-version 2025-02-15
+version 2027-01-01
 body
 norma 6702269
  cast_1 6702271
@@ -11046,6 +11047,7 @@ norma 6702269
    (2) 6703207
    (3) 6703209
   § 7d 6703211
+  § 7e 1248164393
   § 8 6702471
    (1) 6702479
    (2) 6702491
@@ -11353,7 +11355,7 @@ title Zákon, kterým se mění některé zákony související s oblastí evide
 kind zakon
 status in_force
 from 2006-07-03
-version 2021-08-02
+version 2027-01-01
 body
 novela 6703599
  cast_1 6703601
@@ -11411,8 +11413,6 @@ novela 6703599
   cl_11 6704391
  cast_12 6704399
   cl_12 6704403
- cast_13 6704457
-  cl_13 6704461
  cast_14 6704505
   cl_14 6704509
  cast_15 6704549

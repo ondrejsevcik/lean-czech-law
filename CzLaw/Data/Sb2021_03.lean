@@ -1110,7 +1110,7 @@ title Vyhláška o rozpočtové skladbě
 kind vyhlaska
 status in_force
 from 2022-01-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 9577563
  cast_1 9577565
@@ -1327,6 +1327,7 @@ prilohy 9578021
   frag_9579093 9579093
   frag_9579111 9579111
  priloha_3 9579637
+  frag_9580479 9580479
   frag_9580585 9580585
   frag_9580589 9580589
   frag_9580595 9580595

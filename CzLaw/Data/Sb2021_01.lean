@@ -1672,7 +1672,7 @@ title Zákon o evidenci skutečných majitelů
 kind zakon
 status in_force
 from 2021-06-01
-version 2025-01-01
+version 2027-01-01
 body
 norma 9454863
  cast_1 9454865
@@ -1833,7 +1833,7 @@ norma 9454863
      m) 9455207
      n) 9455209
      o) 9455211
-     p) 9455213
+     p) 1075622463
      q) 9455215
      r) 9455939
      s) 9455941
@@ -2066,16 +2066,6 @@ novela 9455741
    (1) 9455817
    (2) 9455819
    (3) 9455821
-    1. 9456005
-    2. 9456007
-    3. 9456009
-    4. 9456011
-    5. 9456013
-    6. 9456015
-    7. 9456017
-    8. 9456019
-    9. 9456021
-    10. 9456023
 poznamkypodcarou 9455831
  ppc_1 9455833
  ppc_2 9455835
@@ -10218,7 +10208,7 @@ title Zákon, kterým se mění zákon č. 248/2000 Sb., o podpoře regionální
 kind zakon
 status in_force
 from 2021-07-01
-version 2026-11-01
+version 2027-01-01
 body
 novela 9495695
  cast_1 9495697
@@ -10320,8 +10310,6 @@ novela 9495695
    5. 9496171
    6. 9496173
    7. 9496175
- cast_7 9496177
-  cl_10 9496181
  cast_8 9496185
   cl_11 9496189
    1. 9496193
@@ -10792,7 +10780,7 @@ title Zákon, kterým se mění některé zákony v souvislosti s další elektr
 kind zakon
 status in_force
 from 2022-02-01
-version 2026-11-01
+version 2027-01-01
 body
 novela 9497927
  cast_1 9497929
@@ -11104,8 +11092,6 @@ novela 9497927
   cl_93 9499771
  cast_87 9499775
   cl_94 9499779
- cast_88 9499783
-  cl_95 9499787
  cast_89 9499791
   cl_96 9499795
  cast_90 9499799
@@ -12454,7 +12440,7 @@ title Vyhláška o podrobnostech nakládání s odpady
 kind vyhlaska
 status in_force
 from 2021-08-07
-version 2026-01-01
+version 2027-01-01
 body
 norma 9504987
  cast_1 9504989
@@ -13221,6 +13207,7 @@ prilohy 9506581
    8. 9506773
    9. 9506775
    10. 9506777
+   11. 9509795
   B. 9506781
    1. 9506783
    2. 9506785

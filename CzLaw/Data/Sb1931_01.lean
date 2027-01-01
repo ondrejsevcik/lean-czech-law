@@ -4,6 +4,22 @@ import CzLaw.Data.Catalogue
 
 namespace CzLaw
 
+czech_act a1931_13 r#"
+eli sb/1931/13
+citation 13/1931 Sb.
+title Vládní nařízení, kterým se sjednocují předpisy o celním závěru pro labská plavidla.
+kind narizvla
+status in_force
+from 1931-02-07
+version 1931-02-07
+body
+norma 1256036785
+ § 1 1256036787
+ § 2 1256036791
+ § 3 1256036795
+ § 4 1256036799
+"#
+
 czech_act a1931_22 r#"
 eli sb/1931/22
 citation 22/1931 Sb.

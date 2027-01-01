@@ -317,6 +317,20 @@ body
 norma 88765
 "#
 
+czech_act a1936_205 r#"
+eli sb/1936/205
+citation 205/1936 Sb.
+title Ústavní zákon o úpravě státních hranic s Německem.
+kind zakonust
+status in_force
+from 1936-07-14
+version 1936-07-14
+body
+norma 1256038019
+ § 1 1256038021
+ § 2 1256038025
+"#
+
 czech_act a1936_233 r#"
 eli sb/1936/233
 citation 233/1936 Sb.

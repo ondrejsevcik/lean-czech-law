@@ -674,7 +674,7 @@ title Zákon České národní rady o České národní bance
 kind zakon
 status in_force
 from 1993-01-01
-version 2026-07-10
+version 2027-01-01
 body
 norma 2625753
  cast_1 2625755
@@ -985,8 +985,8 @@ norma 2625753
     b) 2627875
    (2) 2627877
     a) 2627879
-    b) 2627881
-    c) 2627883
+    b) 1248164381
+    c) 1248164383
    (3) 2627885
     a) 2627887
     b) 2627889

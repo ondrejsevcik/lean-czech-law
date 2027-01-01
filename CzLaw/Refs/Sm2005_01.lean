@@ -35,7 +35,6 @@ import CzLaw.Data.Sb1998_03
 import CzLaw.Data.Sb1999_01
 import CzLaw.Data.Sb1999_02
 import CzLaw.Data.Sb1999_03
-import CzLaw.Data.Sb2001_03
 import CzLaw.Data.Sb2004_04
 import CzLaw.Data.Sm2000_01
 import CzLaw.Data.Sm2001_01
@@ -11243,8 +11242,6 @@ cl_8/3.
 > . cl_5
 priloha_A/2./3.
 > . ppc_1
-> a2001_320 § 7
-> a2001_320
 > a1993_166
 priloha_B
 > . cl_7
@@ -11259,7 +11256,6 @@ priloha_100/3.
 priloha_100/4.
 > . priloha_B
 ppc_1
-> a2001_320
 > a2004_420
 "#
 
@@ -11305,8 +11301,6 @@ priloha_A/1.
 > . frag_11507755
 priloha_A/2./3.
 > . ppc_1
-> a2001_320 § 7
-> a2001_320
 > a1993_166
 priloha_B
 > . cl_7
@@ -11321,7 +11315,6 @@ priloha_100/3.
 priloha_100/4.
 > . priloha_B
 ppc_1
-> a2001_320
 > a2004_420
 "#
 

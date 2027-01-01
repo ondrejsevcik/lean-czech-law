@@ -178,6 +178,7 @@ import CzLaw.Data.Sb2025_02
 import CzLaw.Data.Sb2025_03
 import CzLaw.Data.Sb2025_04
 import CzLaw.Data.Sb2026_01
+import CzLaw.Data.Sb2026_02
 import CzLaw.Data.Sm2000_01
 import CzLaw.Data.Sm2001_01
 import CzLaw.Data.Sm2002_01

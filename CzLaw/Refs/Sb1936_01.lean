@@ -167,6 +167,11 @@ norma
 > a1931_191 (8)/frag_68367
 "#
 
+czech_refs a1936_205 r#"
+§ 1
+> a1930_102
+"#
+
 czech_refs a1936_233 r#"
 prilohy
 > a1923_14

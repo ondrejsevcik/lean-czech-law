@@ -2935,7 +2935,7 @@ title Nařízení vlády o služebních tarifech a o zvláštním příplatku pr
 kind narizvla
 status in_force
 from 2015-07-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 8588249
  § 1 8588251
@@ -2958,7 +2958,7 @@ norma 8588249
    b) 129590
    c) 129592
    d) 129594
-  (2) 130028
+  (2) 2255404
  § 4 8588293
 prilohy 8588309
  priloha_1 8588313

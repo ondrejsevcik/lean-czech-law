@@ -8,7 +8,6 @@ import CzLaw.Data.Sb1983_01
 import CzLaw.Data.Sb1986_01
 import CzLaw.Data.Sb1987_01
 import CzLaw.Data.Sb1990_01
-import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1992_03
 import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1995_02

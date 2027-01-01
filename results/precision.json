@@ -1,16 +1,16 @@
 {
- "seed": 7411,
+ "seed": 20270101,
  "sampled": 215,
- "correct": 204,
- "unclear": 1,
+ "correct": 201,
+ "unclear": 0,
  "interval": [
-  0.910722,
-  0.971195
+  0.89368,
+  0.960819
  ],
- "weighted_estimate": 0.982,
+ "weighted_estimate": 0.9568,
  "judge": "AI model (Claude), not a lawyer",
- "method_cs": "Náhodný vzorek 215 nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno 7411). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
- "method_en": "A random sample of 215 findings, stratified by family, basis and place in the act (seed 7411), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model (AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
+ "method_cs": "Náhodný vzorek 215 nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno 20270101). Vznikl na datech k 1. lednu 2027, poté co jsme pravidla opravili podle tří předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
+ "method_en": "A random sample of 215 findings, stratified by family, basis and place in the act (seed 20270101), drawn on the data of 1 January 2027, after the rules had been corrected with the help of three earlier samples. Each finding was judged by a language model (AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
  "strata": [
   {
    "family": "numbering",
@@ -30,39 +30,26 @@
    "basis": "proved",
    "context": "historical",
    "sampled": 6,
-   "correct": 5,
+   "correct": 3,
    "unclear": 0,
    "interval": [
-    0.436491,
-    0.969947
+    0.187613,
+    0.812387
    ],
-   "population": 12
+   "population": 9
   },
   {
    "family": "numbering",
    "basis": "proved",
    "context": "operative",
-   "sampled": 17,
-   "correct": 16,
+   "sampled": 16,
+   "correct": 15,
    "unclear": 0,
    "interval": [
-    0.730175,
-    0.98954
+    0.716707,
+    0.988881
    ],
-   "population": 51
-  },
-  {
-   "family": "numbering",
-   "basis": "proved",
-   "context": "transitional",
-   "sampled": 1,
-   "correct": 1,
-   "unclear": 0,
-   "interval": [
-    0.206543,
-    1
-   ],
-   "population": 1
+   "population": 47
   },
   {
    "family": "outdated",
@@ -75,18 +62,18 @@
     0.609657,
     1
    ],
-   "population": 9
+   "population": 8
   },
   {
    "family": "outdated",
    "basis": "mechanical",
    "context": "operative",
    "sampled": 20,
-   "correct": 16,
-   "unclear": 1,
+   "correct": 20,
+   "unclear": 0,
    "interval": [
-    0.583978,
-    0.919344
+    0.83887,
+    1.0
    ],
    "population": 70
   },
@@ -107,53 +94,40 @@
    "family": "reference",
    "basis": "mechanical",
    "context": "annex",
-   "sampled": 7,
+   "sampled": 8,
    "correct": 7,
    "unclear": 0,
    "interval": [
-    0.645661,
-    1
+    0.529105,
+    0.977583
    ],
-   "population": 46
+   "population": 51
   },
   {
    "family": "reference",
    "basis": "mechanical",
    "context": "footnote",
-   "sampled": 11,
-   "correct": 11,
+   "sampled": 12,
+   "correct": 10,
    "unclear": 0,
    "interval": [
-    0.74116,
-    1
+    0.551964,
+    0.953036
    ],
-   "population": 231
-  },
-  {
-   "family": "reference",
-   "basis": "mechanical",
-   "context": "historical",
-   "sampled": 1,
-   "correct": 1,
-   "unclear": 0,
-   "interval": [
-    0.206543,
-    1
-   ],
-   "population": 1
+   "population": 227
   },
   {
    "family": "reference",
    "basis": "mechanical",
    "context": "operative",
    "sampled": 31,
-   "correct": 31,
+   "correct": 30,
    "unclear": 0,
    "interval": [
-    0.889741,
-    1.0
+    0.838055,
+    0.994283
    ],
-   "population": 173
+   "population": 167
   },
   {
    "family": "reference",
@@ -172,40 +146,40 @@
    "family": "reference",
    "basis": "proved",
    "context": "annex",
-   "sampled": 15,
+   "sampled": 14,
    "correct": 13,
    "unclear": 0,
    "interval": [
-    0.621175,
-    0.96264
+    0.685307,
+    0.987278
    ],
-   "population": 173
+   "population": 152
   },
   {
    "family": "reference",
    "basis": "proved",
    "context": "footnote",
-   "sampled": 38,
-   "correct": 38,
+   "sampled": 40,
+   "correct": 39,
    "unclear": 0,
    "interval": [
-    0.908187,
-    1
+    0.871183,
+    0.995573
    ],
-   "population": 2464
+   "population": 2473
   },
   {
    "family": "reference",
    "basis": "proved",
    "context": "operative",
-   "sampled": 43,
-   "correct": 40,
+   "sampled": 44,
+   "correct": 41,
    "unclear": 0,
    "interval": [
-    0.813907,
-    0.975989
+    0.817747,
+    0.976541
    ],
-   "population": 322
+   "population": 328
   },
   {
    "family": "wording",
@@ -218,44 +192,31 @@
     0.609657,
     1
    ],
-   "population": 6
-  },
-  {
-   "family": "wording",
-   "basis": "mechanical",
-   "context": "footnote",
-   "sampled": 1,
-   "correct": 1,
-   "unclear": 0,
-   "interval": [
-    0.206543,
-    1
-   ],
-   "population": 1
+   "population": 7
   },
   {
    "family": "wording",
    "basis": "mechanical",
    "context": "operative",
    "sampled": 8,
-   "correct": 8,
+   "correct": 7,
    "unclear": 0,
    "interval": [
-    0.675584,
-    1
+    0.529105,
+    0.977583
    ],
-   "population": 14
+   "population": 12
   }
  ],
  "by_kind": [
   {
    "kind": "abolished_authority",
-   "sampled": 11,
-   "correct": 9,
+   "sampled": 14,
+   "correct": 14,
    "unclear": 0,
    "interval": [
-    0.523014,
-    0.948633
+    0.784683,
+    1
    ]
   },
   {
@@ -270,46 +231,96 @@
   },
   {
    "kind": "abolished_state",
-   "sampled": 11,
+   "sampled": 9,
    "correct": 9,
-   "unclear": 1,
+   "unclear": 0,
    "interval": [
-    0.523014,
-    0.948633
+    0.700847,
+    1
    ]
   },
   {
    "kind": "doubled_word",
    "sampled": 14,
-   "correct": 14,
+   "correct": 13,
    "unclear": 0,
    "interval": [
-    0.784683,
-    1
+    0.685307,
+    0.987278
    ]
   },
   {
    "kind": "duplicate",
-   "sampled": 16,
+   "sampled": 17,
    "correct": 16,
    "unclear": 0,
    "interval": [
-    0.806387,
-    1
+    0.730175,
+    0.98954
    ]
   },
   {
    "kind": "future_target",
-   "sampled": 2,
-   "correct": 2,
+   "sampled": 3,
+   "correct": 3,
    "unclear": 0,
    "interval": [
-    0.342372,
+    0.438494,
     1
    ]
   },
   {
-   "kind": "impossible_date",
+   "kind": "incomplete_citation",
+   "sampled": 13,
+   "correct": 11,
+   "unclear": 0,
+   "interval": [
+    0.577648,
+    0.956743
+   ]
+  },
+  {
+   "kind": "missing_target",
+   "sampled": 8,
+   "correct": 8,
+   "unclear": 0,
+   "interval": [
+    0.675584,
+    1
+   ]
+  },
+  {
+   "kind": "moved_target",
+   "sampled": 46,
+   "correct": 43,
+   "unclear": 0,
+   "interval": [
+    0.82497,
+    0.977573
+   ]
+  },
+  {
+   "kind": "numbering_gap",
+   "sampled": 6,
+   "correct": 3,
+   "unclear": 0,
+   "interval": [
+    0.187613,
+    0.812387
+   ]
+  },
+  {
+   "kind": "repealed_act",
+   "sampled": 43,
+   "correct": 43,
+   "unclear": 0,
+   "interval": [
+    0.917987,
+    1
+   ]
+  },
+  {
+   "kind": "repealed_code_name",
    "sampled": 1,
    "correct": 1,
    "unclear": 0,
@@ -319,82 +330,22 @@
    ]
   },
   {
-   "kind": "incomplete_citation",
-   "sampled": 15,
-   "correct": 15,
-   "unclear": 0,
-   "interval": [
-    0.796111,
-    1
-   ]
-  },
-  {
-   "kind": "missing_target",
-   "sampled": 6,
-   "correct": 4,
-   "unclear": 0,
-   "interval": [
-    0.299988,
-    0.903231
-   ]
-  },
-  {
-   "kind": "moved_target",
-   "sampled": 42,
-   "correct": 42,
-   "unclear": 0,
-   "interval": [
-    0.916198,
-    1
-   ]
-  },
-  {
-   "kind": "numbering_gap",
-   "sampled": 9,
-   "correct": 7,
-   "unclear": 0,
-   "interval": [
-    0.452583,
-    0.936776
-   ]
-  },
-  {
-   "kind": "repealed_act",
-   "sampled": 42,
-   "correct": 42,
-   "unclear": 0,
-   "interval": [
-    0.916198,
-    1
-   ]
-  },
-  {
-   "kind": "repealed_code_name",
-   "sampled": 2,
-   "correct": 2,
-   "unclear": 0,
-   "interval": [
-    0.342372,
-    1
-   ]
-  },
-  {
    "kind": "repealed_target",
-   "sampled": 37,
-   "correct": 34,
+   "sampled": 35,
+   "correct": 31,
    "unclear": 0,
    "interval": [
-    0.78699,
-    0.97204
+    0.740482,
+    0.954649
    ]
   },
   {
    "kind": "wrong_act_number",
-   "sampled": 5,
-   "correct": 5,
+   "sampled": 4,
+   "correct": 4,
    "unclear": 0,
    "interval": [
-    0.565509,
+    0.5101,
     1
    ]
   }
@@ -733,6 +684,170 @@
      "unclear": 0,
      "interval": [
       0.5101,
+      1
+     ]
+    }
+   ],
+   "note": "used to improve the rules; not a measure of the published list"
+  },
+  {
+   "round": "fresh",
+   "seed": 7411,
+   "sampled": 215,
+   "correct": 204,
+   "unclear": 1,
+   "interval": [
+    0.910722,
+    0.971195
+   ],
+   "by_kind": [
+    {
+     "kind": "abolished_authority",
+     "sampled": 11,
+     "correct": 9,
+     "unclear": 0,
+     "interval": [
+      0.523014,
+      0.948633
+     ]
+    },
+    {
+     "kind": "abolished_currency",
+     "sampled": 2,
+     "correct": 2,
+     "unclear": 0,
+     "interval": [
+      0.342372,
+      1
+     ]
+    },
+    {
+     "kind": "abolished_state",
+     "sampled": 11,
+     "correct": 9,
+     "unclear": 1,
+     "interval": [
+      0.523014,
+      0.948633
+     ]
+    },
+    {
+     "kind": "doubled_word",
+     "sampled": 14,
+     "correct": 14,
+     "unclear": 0,
+     "interval": [
+      0.784683,
+      1
+     ]
+    },
+    {
+     "kind": "duplicate",
+     "sampled": 16,
+     "correct": 16,
+     "unclear": 0,
+     "interval": [
+      0.806387,
+      1
+     ]
+    },
+    {
+     "kind": "future_target",
+     "sampled": 2,
+     "correct": 2,
+     "unclear": 0,
+     "interval": [
+      0.342372,
+      1
+     ]
+    },
+    {
+     "kind": "impossible_date",
+     "sampled": 1,
+     "correct": 1,
+     "unclear": 0,
+     "interval": [
+      0.206543,
+      1
+     ]
+    },
+    {
+     "kind": "incomplete_citation",
+     "sampled": 15,
+     "correct": 15,
+     "unclear": 0,
+     "interval": [
+      0.796111,
+      1
+     ]
+    },
+    {
+     "kind": "missing_target",
+     "sampled": 6,
+     "correct": 4,
+     "unclear": 0,
+     "interval": [
+      0.299988,
+      0.903231
+     ]
+    },
+    {
+     "kind": "moved_target",
+     "sampled": 42,
+     "correct": 42,
+     "unclear": 0,
+     "interval": [
+      0.916198,
+      1
+     ]
+    },
+    {
+     "kind": "numbering_gap",
+     "sampled": 9,
+     "correct": 7,
+     "unclear": 0,
+     "interval": [
+      0.452583,
+      0.936776
+     ]
+    },
+    {
+     "kind": "repealed_act",
+     "sampled": 42,
+     "correct": 42,
+     "unclear": 0,
+     "interval": [
+      0.916198,
+      1
+     ]
+    },
+    {
+     "kind": "repealed_code_name",
+     "sampled": 2,
+     "correct": 2,
+     "unclear": 0,
+     "interval": [
+      0.342372,
+      1
+     ]
+    },
+    {
+     "kind": "repealed_target",
+     "sampled": 37,
+     "correct": 34,
+     "unclear": 0,
+     "interval": [
+      0.78699,
+      0.97204
+     ]
+    },
+    {
+     "kind": "wrong_act_number",
+     "sampled": 5,
+     "correct": 5,
+     "unclear": 0,
+     "interval": [
+      0.565509,
       1
      ]
     }

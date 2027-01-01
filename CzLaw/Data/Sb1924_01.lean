@@ -187,6 +187,28 @@ norma 21445
 prilohy 21499
 "#
 
+czech_act a1924_71 r#"
+eli sb/1924/71
+citation 71/1924 Sb.
+title Zákon o výkupu místní dráhy v údolí Borže.
+kind zakon
+status in_force
+from 1924-04-10
+version 1924-04-10
+body
+norma 1256031177
+ § 1 1256031179
+ § 2 1256031183
+ § 3 1256031187
+  (1) 1256031189
+  (2) 1256031191
+  (3) 1256031193
+  (4) 1256031195
+ § 4 1256031197
+ § 5 1256031201
+ § 6 1256031205
+"#
+
 czech_act a1924_104 r#"
 eli sb/1924/104
 citation 104/1924 Sb.

@@ -64,6 +64,19 @@ body
 norma 94917
 "#
 
+czech_act a1938_17 r#"
+eli sb/1938/17
+citation 17/1938 Sb.
+title Vládní vyhláška, kterou se uvádí v prozatímní platnost dodatková úmluva pozměňující ujednání ze dne 26. června 1935 k hospodářské dohodě mezi republikou Československou a říší Německou ze dne 29. června 1920, sjednaná dne 22. prosince 1937.
+kind vyhlaska
+status in_force
+from 1938-02-01
+version 0000-00-00
+body
+norma 1256040643
+prilohy 1256040709
+"#
+
 czech_act a1938_20 r#"
 eli sb/1938/20
 citation 20/1938 Sb.
@@ -1207,6 +1220,28 @@ from 1938-08-02
 version 0000-00-00
 body
 norma 102027
+"#
+
+czech_act a1938_158 r#"
+eli sb/1938/158
+citation 158/1938 Sb.
+title Vládní nařízení, kterým se provádí § 207, odst. 2 zákona ze dne 20. května 1937, č. 86 Sb. z. a n., o drahách (železničního zákona).
+kind narizvla
+status in_force
+from 1938-07-29
+version 1938-07-29
+body
+norma 1256036201
+ § 1 1256036203
+ § 2 1256036207
+ § 3 1256036211
+ § 4 1256036215
+ § 5 1256036219
+  (1) 1256036221
+  (2) 1256036223
+  (3) 1256036225
+ § 6 1256036227
+ § 7 1256036231
 "#
 
 czech_act a1938_170 r#"

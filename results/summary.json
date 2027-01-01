@@ -1,141 +1,222 @@
 {
- "snapshot_date": "2026-12-23",
+ "undigitised": {
+  "acts": [
+   "220/2026 Sb.",
+   "221/2026 Sb.",
+   "222/2026 Sb.",
+   "223/2026 Sb.",
+   "271/2026 Sb.",
+   "272/2026 Sb.",
+   "273/2026 Sb.",
+   "281/2026 Sb.",
+   "282/2026 Sb.",
+   "283/2026 Sb.",
+   "286/2026 Sb.",
+   "287/2026 Sb.",
+   "288/2026 Sb.",
+   "289/2026 Sb.",
+   "292/2026 Sb.",
+   "294/2026 Sb.",
+   "295/2026 Sb.",
+   "296/2026 Sb.",
+   "297/2026 Sb.",
+   "298/2026 Sb.",
+   "299/2026 Sb.",
+   "300/2026 Sb.",
+   "301/2026 Sb.",
+   "302/2026 Sb.",
+   "303/2026 Sb.",
+   "304/2026 Sb.",
+   "305/2026 Sb.",
+   "306/2026 Sb.",
+   "307/2026 Sb.",
+   "308/2026 Sb.",
+   "310/2026 Sb.",
+   "311/2026 Sb.",
+   "312/2026 Sb.",
+   "313/2026 Sb.",
+   "314/2026 Sb.",
+   "315/2026 Sb.",
+   "317/2026 Sb.",
+   "318/2026 Sb.",
+   "319/2026 Sb."
+  ],
+  "amending": 24,
+  "amended": [
+   "551/1991 Sb.",
+   "280/1992 Sb.",
+   "592/1992 Sb.",
+   "634/1992 Sb.",
+   "13/1997 Sb.",
+   "247/2000 Sb.",
+   "301/2000 Sb.",
+   "361/2000 Sb.",
+   "207/2001 Sb.",
+   "478/2001 Sb.",
+   "167/2002 Sb.",
+   "221/2002 Sb.",
+   "149/2003 Sb.",
+   "432/2003 Sb.",
+   "29/2004 Sb.",
+   "156/2005 Sb.",
+   "505/2006 Sb.",
+   "595/2006 Sb.",
+   "361/2007 Sb.",
+   "194/2009 Sb.",
+   "89/2012 Sb.",
+   "259/2012 Sb.",
+   "240/2014 Sb.",
+   "298/2014 Sb.",
+   "227/2018 Sb.",
+   "553/2020 Sb.",
+   "72/2022 Sb.",
+   "96/2023 Sb.",
+   "33/2024 Sb.",
+   "130/2024 Sb.",
+   "200/2024 Sb.",
+   "117/2025 Sb.",
+   "226/2026 Sb."
+  ]
+ },
+ "snapshot_date": "2027-01-01",
  "acts": {
-  "in_force": 8351,
-  "total": 17277
+  "in_force": 8419,
+  "total": 17323
  },
  "references": {
-  "total": 1056977,
-  "checked": 950772,
-  "from_text": 1936,
-  "not_certain": 32490,
-  "unused_footnotes": 851,
+  "total": 1057187,
+  "checked": 952389,
+  "from_text": 2417,
+  "not_certain": 33441,
+  "unused_footnotes": 872,
   "deliberate": {
-   "transitional": 1943,
-   "amending": 3607,
-   "as_of": 8,
-   "historical": 44134
+   "transitional": 2024,
+   "amending": 3664,
+   "as_of": 6,
+   "historical": 44745
   }
  },
  "faults": {
-  "total": 5422,
+  "total": 5427,
   "by_family": {
-   "reference": 4077,
-   "wording": 578,
-   "logic": 423,
+   "reference": 4057,
+   "wording": 597,
+   "logic": 437,
    "outdated": 279,
-   "numbering": 65
+   "numbering": 57
   },
   "by_basis": {
-   "proved": 3024,
-   "reading": 1844,
-   "mechanical": 554
+   "proved": 3010,
+   "reading": 1872,
+   "mechanical": 545
   },
   "by_severity": {
-   "low": 4238,
-   "medium": 1155,
+   "low": 4222,
+   "medium": 1176,
    "high": 29
   },
   "by_context": {
-   "footnote": 2730,
-   "operative": 2352,
-   "annex": 313,
-   "historical": 13,
-   "amending": 11,
-   "transitional": 3
+   "footnote": 2736,
+   "operative": 2368,
+   "annex": 298,
+   "amending": 14,
+   "historical": 9,
+   "transitional": 2
   },
   "by_kind": {
-   "repealed_act": 2253,
-   "wrong_reference": 664,
-   "wording": 557,
-   "repealed_target": 515,
-   "moved_target": 399,
-   "outdated": 200,
-   "incomplete_citation": 142,
-   "gap": 128,
-   "dead_rule": 101,
-   "contradiction": 81,
-   "missing_target": 68,
-   "opposite_meaning": 68,
-   "abolished_authority": 47,
-   "duplicate": 46,
+   "repealed_act": 2256,
+   "wrong_reference": 656,
+   "wording": 578,
+   "moved_target": 554,
+   "repealed_target": 449,
+   "outdated": 201,
+   "gap": 135,
+   "dead_rule": 106,
+   "contradiction": 85,
+   "opposite_meaning": 67,
+   "missing_target": 65,
+   "abolished_authority": 46,
+   "duplicate": 42,
+   "incomplete_citation": 42,
    "term_conflict": 29,
    "abolished_state": 22,
-   "doubled_word": 20,
-   "numbering_gap": 19,
-   "wrong_act_number": 19,
-   "future_target": 9,
+   "doubled_word": 19,
+   "wrong_act_number": 17,
+   "numbering_gap": 15,
+   "future_target": 11,
    "arithmetic": 8,
-   "circular_definition": 8,
    "missing_act": 7,
+   "circular_definition": 7,
    "abolished_currency": 5,
-   "repealed_code_name": 5,
-   "future_act": 1,
-   "impossible_date": 1
+   "repealed_code_name": 5
   },
   "core": {
-   "total": 2665,
-   "acts": 679,
+   "total": 2666,
+   "acts": 676,
    "by_family": {
-    "reference": 1360,
-    "wording": 575,
-    "logic": 418,
-    "outdated": 261,
-    "numbering": 51
+    "reference": 1335,
+    "wording": 594,
+    "logic": 430,
+    "outdated": 260,
+    "numbering": 47
    },
    "by_kind": {
-    "wrong_reference": 646,
-    "wording": 555,
-    "repealed_target": 254,
-    "moved_target": 243,
+    "wrong_reference": 637,
+    "wording": 575,
+    "moved_target": 318,
+    "repealed_target": 190,
     "outdated": 182,
-    "gap": 127,
-    "dead_rule": 98,
-    "repealed_act": 96,
-    "contradiction": 80,
-    "opposite_meaning": 68,
-    "missing_target": 56,
-    "incomplete_citation": 54,
-    "abolished_authority": 47,
-    "duplicate": 37,
+    "gap": 134,
+    "dead_rule": 102,
+    "repealed_act": 98,
+    "contradiction": 83,
+    "opposite_meaning": 67,
+    "missing_target": 54,
+    "abolished_authority": 46,
+    "duplicate": 35,
     "term_conflict": 29,
+    "incomplete_citation": 26,
     "abolished_state": 22,
-    "doubled_word": 20,
-    "numbering_gap": 14,
-    "future_target": 9,
+    "doubled_word": 19,
+    "numbering_gap": 12,
+    "future_target": 11,
     "arithmetic": 8,
-    "circular_definition": 8,
+    "circular_definition": 7,
     "abolished_currency": 5,
     "repealed_code_name": 5,
-    "missing_act": 1,
-    "wrong_act_number": 1
+    "missing_act": 1
    },
    "by_severity": {
-    "low": 1483,
-    "medium": 1153,
+    "low": 1464,
+    "medium": 1173,
     "high": 29
    }
   },
-  "acts": 1177,
-  "with_known_cause": 700,
-  "read_from_text": 82
+  "acts": 1176,
+  "with_known_cause": 774,
+  "read_from_text": 84
  },
  "evidence": {
-  "checked": 63,
-  "stands_high": 29,
-  "lowered": 22,
-  "doubtful": 1,
-  "withdrawn": 11,
-  "document": 28
+  "checked": 69,
+  "stands_high": 30,
+  "lowered": 25,
+  "doubtful": 2,
+  "withdrawn": 12,
+  "document": 29
  },
  "readings": {
-  "candidates": 2080,
-  "confirmed": 1852,
-  "doubtful": 153,
-  "rejected": 75,
-  "already found by program": 7
+  "candidates": 2174,
+  "confirmed": 1934,
+  "recheck: fixed": 33,
+  "doubtful": 163,
+  "recheck: doubtful": 15,
+  "recheck: stands": 141,
+  "rejected": 77,
+  "recheck: obsolete": 15,
+  "already found by program": 8,
+  "act no longer in force": 7
  },
- "doubtful": 154,
+ "doubtful": 162,
  "kinds": {
   "missing_target": {
    "cs": "Odkaz na neexistující ustanovení",
@@ -161,10 +242,6 @@
    "cs": "Odkaz na zrušený předpis",
    "en": "Reference to a repealed act"
   },
-  "future_act": {
-   "cs": "Odkaz na předpis, který ještě není účinný",
-   "en": "Reference to an act not yet in force"
-  },
   "missing_act": {
    "cs": "Číslo předpisu, který neexistuje",
    "en": "Number of an act that does not exist"
@@ -184,10 +261,6 @@
   "doubled_word": {
    "cs": "Zdvojené slovo",
    "en": "Doubled word"
-  },
-  "impossible_date": {
-   "cs": "Datum, které neexistuje",
-   "en": "Date that does not exist"
   },
   "abolished_authority": {
    "cs": "Úřad, který už neexistuje",
@@ -256,13 +329,16 @@
   "out-1992-395-c54b543",
   "ref-2006-262-f3b1475",
   "ref-2001-247-aff1891",
-  "ref-2025-408-ab86ad8",
-  "wor-2001-320-c52d1dd"
+  "ref-2025-408-ab86ad8"
  ],
  "gaps": [
   {
-   "cs": "U 32 490 odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
-   "en": "For 32,490 citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."
+   "cs": "39 účinných předpisů z konce roku nemá v e-Sbírce zatím žádný text, 24 z nich jsou novely. Změny, které přinesly, tu proto ještě nejsou a některý nález už mohl být opraven. Podle názvů mění mimo jiné předpisy č. 551/1991, 280/1992, 592/1992, 634/1992, 13/1997, 247/2000, 301/2000, 361/2000, 207/2001, 478/2001, 167/2002, 221/2002, 149/2003, 432/2003, 29/2004, 156/2005, 505/2006, 595/2006, 361/2007, 194/2009, 89/2012, 259/2012, 240/2014, 298/2014, 227/2018, 553/2020, 72/2022, 96/2023, 33/2024, 130/2024, 200/2024, 117/2025, 226/2026 Sb.",
+   "en": "39 acts in force from the end of the year have no text in e-Sbírka yet; 24 of them are amendments. Their changes are therefore missing here, and a finding may already have been repaired. Going by their titles they amend, among others, Nos. 551/1991, 280/1992, 592/1992, 634/1992, 13/1997, 247/2000, 301/2000, 361/2000, 207/2001, 478/2001, 167/2002, 221/2002, 149/2003, 432/2003, 29/2004, 156/2005, 505/2006, 595/2006, 361/2007, 194/2009, 89/2012, 259/2012, 240/2014, 298/2014, 227/2018, 553/2020, 72/2022, 96/2023, 33/2024, 130/2024, 200/2024, 117/2025, 226/2026."
+  },
+  {
+   "cs": "U 33 441 odkazů napsaných jen textem (bez odkazu v e-Sbírce) nešlo bezpečně poznat, na který předpis míří. Nehlásíme je.",
+   "en": "For 33,441 citations written as plain text (without a link in e-Sbírka) it was not certain which act they mean. We do not report them."
   },
   {
    "cs": "Odkazy na předpisy Evropské unie a na mezinárodní smlouvy nekontrolujeme, jejich texty v datech nejsou nebo mají jiné členění.",

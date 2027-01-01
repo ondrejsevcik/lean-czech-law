@@ -128,6 +128,19 @@ norma 80033
   28. 80201
 "#
 
+czech_act a1934_20 r#"
+eli sb/1934/20
+citation 20/1934 Sb.
+title Vládní vyhláška, kterou se uvádí v prozatímní platnost ujednání o prodloužení dohody o úpravě obchodních styků mezi republikou Československou a republikou Polskou ze dne 6. října 1933, sjednané dne 10. února 1934.
+kind vyhlasvl
+status in_force
+from 1934-02-10
+version 0000-00-00
+body
+norma 1256037461
+prilohy 1256037513
+"#
+
 czech_act a1934_35 r#"
 eli sb/1934/35
 citation 35/1934 Sb.
@@ -393,6 +406,18 @@ body
 norma 81519
 "#
 
+czech_act a1934_73 r#"
+eli sb/1934/73
+citation 73/1934 Sb.
+title Vyhláška ministra zahraničních věcí o dalších ratifikacích Signatárního protokolu Statutu Stálého dvoru mezinárodní spravedlnosti ze dne 16. prosince 1920.
+kind vyhlaska
+status in_force
+from 1920-12-06
+version 0000-00-00
+body
+norma 1256037539
+"#
+
 czech_act a1934_74 r#"
 eli sb/1934/74
 citation 74/1934 Sb.
@@ -518,6 +543,22 @@ prilohy 82047
  cl_4 82027
 "#
 
+czech_act a1934_153 r#"
+eli sb/1934/153
+citation 153/1934 Sb.
+title Vládní nařízeni o úpravě osvobození osob exterritoriálních od některých státních a jiných veřejných daní a dávek u předmětů dovezených z ciziny.
+kind narizeni
+status in_force
+from 1934-07-20
+version 1934-07-20
+body
+norma 1256037561
+ § 1 1256037563
+  (1) 1256037565
+  (2) 1256037567
+ § 2 1256037569
+"#
+
 czech_act a1934_156 r#"
 eli sb/1934/156
 citation 156/1934 Sb.
@@ -541,6 +582,25 @@ from 1934-08-08
 version 0000-00-00
 body
 norma 82139
+"#
+
+czech_act a1934_195 r#"
+eli sb/1934/195
+citation 195/1934 Sb.
+title Vyhláška ministra zahraničních věcí a ministra spravedlnostio rozšíření působnosti úmíuvy mezi Československem a královstvím Nizozemským o vydávání zločinců a právní pomoci ve věcech trestních, podepsané v Praze dne 4. prosince 1931 a uveřejněné ve Sbírce zákonů a nařízení pod č. 65 z r. 1932, na nizozemská území, jež leží mimo Evropu.
+kind vyhlaska
+status in_force
+from 1934-08-22
+version 0000-00-00
+body
+norma 1256037627
+ cl_1 1256037641
+ cl_2 1256037645
+ cl_3 1256037661
+prilohy 1256037739
+ cl_1 1256037691
+ cl_2 1256037695
+ cl_3 1256037711
 "#
 
 czech_act a1934_197 r#"
@@ -570,6 +630,22 @@ from 1934-06-02
 version 0000-00-00
 body
 norma 82249
+"#
+
+czech_act a1934_204 r#"
+eli sb/1934/204
+citation 204/1934 Sb.
+title Vládní nařízení (II), kterým se provádí úmluva mezi Československou republikou a republikou Rakouskou ze dne 18. června 1924 o úpravě závazků v rakousko-uherských korunách (č. 60/1926 Sb. z. a n.).
+kind narizvla
+status in_force
+from 1934-09-17
+version 1934-09-17
+body
+norma 1256037757
+ § 1 1256037759
+ § 2 1256037763
+ § 3 1256037767
+ § 4 1256037771
 "#
 
 czech_act a1934_212 r#"

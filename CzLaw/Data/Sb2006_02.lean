@@ -1717,7 +1717,7 @@ title Zákon o střetu zájmů
 kind zakon
 status in_force
 from 2007-01-01
-version 2026-11-01
+version 2027-01-01
 body
 norma 6590925
  cast_1 6590927
@@ -1759,7 +1759,7 @@ norma 6590925
      i) 150012837
      j) 150012839
     (3) 6591803
-     a) 6591805
+     a) 1075622449
      b) 6591061
      c) 6592119
      d) 6591069
@@ -3138,7 +3138,7 @@ title Zákon o ověřování a uznávání výsledků dalšího vzdělávání a
 kind zakon
 status in_force
 from 2007-08-01
-version 2023-04-01
+version 2027-01-01
 body
 norma 6599843
  cast_1 6599845
@@ -3515,7 +3515,7 @@ title Zákon o úpadku a způsobech jeho řešení (insolvenční zákon)
 kind zakon
 status in_force
 from 2008-01-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 6601735
  cast_1 6601737
@@ -5895,7 +5895,9 @@ norma 6601735
     (5) 6608615
   hlava_3 6608617
    § 430b 6608621
-  hlava_4 6608625
+  hlava_4 1233949149
+   § 430c 1233949153
+  hlava_4:2 6608625
    § 431 6606553
     a) 150005795
     b) 150005797
@@ -5998,7 +6000,7 @@ title Zákon o odnětí nebo omezení vlastnického práva k pozemku nebo ke sta
 kind zakon
 status in_force
 from 2007-01-01
-version 2024-01-01
+version 2027-01-01
 body
 norma 6616877
  cast_1 6616879
@@ -6063,25 +6065,15 @@ norma 6616877
    (2) 6617383
    (3) 6617385
  cast_5 6617015
-  § 15 6617019
-   (1) 6617525
-    a) 6617527
-    b) 6617529
-    c) 6617531
-    d) 6617533
-   (2) 6617555
-   (3) 6617557
-   (4) 6617559
-   (5) 6617561
-  § 16 6617535
-   (1) 6617539
-   (2) 6617541
-   (3) 6617563
-    a) 6617565
-    b) 6617567
-   (4) 6617545
-   (5) 6617547
-   (6) 6617549
+  § 15 1254562261
+   (1) 1254562265
+   (2) 1254562267
+  § 16 1254562269
+   (1) 1254562273
+   (2) 1254562275
+    a) 1254562277
+    b) 1254562279
+    c) 1254562281
   § 17 6617049
    (1) 6617387
    (2) 6617389
@@ -6160,7 +6152,7 @@ norma 6616877
    (2) 6617467
    (3) 6617469
     a) 6617471
-    b) 6617473
+    b) 1254562283
     c) 6617475
     d) 6617477
    (4) 6617479
@@ -11199,7 +11191,7 @@ title Zákon o výzkumu na lidských embryonálních kmenových buňkách a souv
 kind zakon
 status in_force
 from 2006-06-01
-version 2021-01-01
+version 2027-01-01
 body
 norma 6644121
  cast_1 6644123
@@ -11250,7 +11242,7 @@ norma 6644121
      a) 6644235
      b) 6644237
      c) 6644239
-    (4) 6644241
+    (4) 1231898285
     (5) 6644243
     (6) 6644245
     (7) 6644247
@@ -11384,17 +11376,11 @@ norma 6644121
 novela 6644545
  cast_4 6644697
   § 22 6644701
- cast_5 6644711
-  § 23 6644715
-   1. 6644719
-   2. 6644723
-  § 24 6644729
  cast_8 6644765
   § 27 6644769
 poznamkypodcarou 6644815
  ppc_1 6644781
  ppc_3 6644785
- ppc_4 6644787
  ppc_5 6644789
  ppc_6 6644791
  ppc_7 6644793

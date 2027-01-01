@@ -25,6 +25,14 @@ cl_2
 > . cl_1/frag_71603
 "#
 
+czech_refs a1932_9 r#"
+/
+> a1931_13 § 3
+> a1931_13
+§ 1
+> a1931_13
+"#
+
 czech_refs a1932_15 r#"
 cl_1
 > . prilohy/cast_1
@@ -165,6 +173,27 @@ prilohy:2
 > . cl_12
 "#
 
+czech_refs a1932_65 r#"
+cl_1
+> . cl_2
+cl_13
+> . cl_7
+> . cl_3
+> . cl_6
+cl_15
+> . cl_2
+> . cl_3
+> . cl_6
+cl_20
+> . cl_15
+cl_22
+> . cl_10
+cl_23
+> . cl_22
+/
+> . cl_23
+"#
+
 czech_refs a1932_81 r#"
 /
 > a1923_124 § 13
@@ -250,7 +279,6 @@ prilohy
 
 czech_refs a1932_154 r#"
 prilohy
-> a1928_140 priloha_0:8/II.
 > a1928_140
 "#
 
@@ -311,6 +339,11 @@ norma
 czech_refs a1932_168 r#"
 prilohy
 > a1927_95
+"#
+
+czech_refs a1932_172 r#"
+norma
+> a1927_3
 "#
 
 czech_refs a1932_177 r#"

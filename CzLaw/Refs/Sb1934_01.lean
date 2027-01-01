@@ -168,6 +168,11 @@ cl_1
 > a1922_146
 "#
 
+czech_refs a1934_73 r#"
+norma
+> a1922_124
+"#
+
 czech_refs a1934_74 r#"
 norma
 > a1926_202 cl_20
@@ -210,6 +215,29 @@ czech_refs a1934_191 r#"
 > a1932_45
 norma
 > a1929_52
+"#
+
+czech_refs a1934_195 r#"
+norma
+> a1932_65 cl_22
+> a1932_65 cl_23
+> a1932_65
+norma/cl_1
+> a1932_65 cl_5
+> a1932_65
+norma/cl_2
+> a1932_65 cl_1
+> a1932_65 cl_9
+prilohy
+> a1932_65 cl_22
+> a1932_65 cl_23
+> a1932_65
+prilohy/cl_1
+> a1932_65 cl_5/frag_1256037073
+> a1932_65
+prilohy/cl_2
+> a1932_65 cl_1
+> a1932_65 cl_9
 "#
 
 czech_refs a1934_197 r#"

@@ -610,6 +610,20 @@ body
 novela 53267
 "#
 
+czech_act a1929_88 r#"
+eli sb/1929/88
+citation 88/1929 Sb.
+title Vládní nařízení, kterým se prodlužuje platnost vládního nařízení ze dne 2. října 1928, č. 166 Sb. z. a n., o zákazu soukromého vyrovnání peněžních pohledávek a závazků vyjádřených korunami rakousko-uherskými mezi věřiteli nebo dlužníky československými a srbochorvatskoslovinskými a vládního nařízení ze dne 22. listopadu 1928, č. 58/1929 Sb. z. a n., o zákazu soudně vymáhati pohledávky a dluhy ve starých korunách rakousko-uherských v poměru ke království Srbů, Chorvatů a Slovinců.
+kind narizvla
+status in_force
+from 1929-06-30
+version 1929-06-30
+body
+norma 1256036435
+ § 1 1256036437
+ § 2 1256036441
+"#
+
 czech_act a1929_101 r#"
 eli sb/1929/101
 citation 101/1929 Sb.
@@ -632,6 +646,45 @@ from 1929-06-10
 version 0000-00-00
 body
 norma 53315
+"#
+
+czech_act a1929_118 r#"
+eli sb/1929/118
+citation 118/1929 Sb.
+title Zákon, kterým se provádí třetí dodatečný zápis k úmluvě mezi Československou republikou a republikou Rakouskou ze dne 18. června 1924 o úpravě závazků v rakousko-uherských korunách.
+kind zakon
+status in_force
+from 1926-03-22
+version 1926-03-22
+body
+norma 1256036487
+ § 1 1256036489
+ § 2 1256036493
+"#
+
+czech_act a1929_125 r#"
+eli sb/1929/125
+citation 125/1929 Sb.
+title Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Srbů, Chorvatů a Slovinců ze dne 7. listopadu 1928 o úpravě vzájemných pohledávek a dluhů, vzniklých před 26. únorem 1919 ve starých korunách rakousko-uherských mezi věřiteli nebo dlužníky československými a srbochorvatskoslovinskými.
+kind zakon
+status in_force
+from 1929-08-29
+version 1929-08-29
+body
+norma 1256036521
+ § 1 1256036523
+ § 2 1256036527
+ § 3 1256036531
+  (1) 1256036533
+  (2) 1256036535
+  (3) 1256036537
+ § 4 1256036539
+  (1) 1256036541
+  (2) 1256036543
+  (3) 1256036545
+  (4) 1256036547
+ § 5 1256036549
+ § 6 1256036553
 "#
 
 czech_act a1929_132 r#"

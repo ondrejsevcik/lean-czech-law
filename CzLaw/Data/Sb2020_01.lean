@@ -1421,31 +1421,6 @@ body
 norma 9298563
 "#
 
-czech_act a2020_24 r#"
-eli sb/2020/24
-citation 24/2020 Sb.
-title Vyhláška, kterou se mění vyhláška č. 416/2004 Sb., kterou se provádí zákon č. 320/2001 Sb., o finanční kontrole ve veřejné správě a o změně některých zákonů (zákon o finanční kontrole), ve znění zákona č. 309/2002 Sb., zákona č. 320/2002 Sb. a zákona č. 123/2003 Sb., ve znění vyhlášky č. 274/2018 Sb.
-kind vyhlaska
-status in_force
-from 2020-01-27
-version 2020-01-27
-body
-novela 9298597
- cl_1 9298599
-  1. 9298603
-  2. 9298615
-  3. 9298617
-  4. 9298621
-  5. 9298623
-  6. 9298625
-  7. 9298627
-  8. 9298629
-  9. 9298631
-  10. 9298639
-  11. 9298641
- cl_2 9298661
-"#
-
 czech_act a2020_25 r#"
 eli sb/2020/25
 citation 25/2020 Sb.
@@ -3408,63 +3383,6 @@ novela 9307223
   cl_3 9307473
  cast_5 9307609
   cl_5 9307613
-"#
-
-czech_act a2020_50 r#"
-eli sb/2020/50
-citation 50/2020 Sb.
-title Zákon, kterým se mění zákon č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění pozdějších předpisů
-kind zakon
-status in_force
-from 2020-03-12
-version 2020-03-12
-body
-novela 9307641
- cl_1 9307643
-  1. 9307647
-  2. 9307655
-  3. 9307657
-  4. 9307665
-  5. 9307673
-  6. 9307675
-  7. 9307689
-  8. 9307691
-  9. 9307693
-  10. 9307699
-  11. 9307701
-  12. 9307707
-  13. 9307709
-  14. 9307711
-  15. 9307717
-  16. 9307719
-  17. 9307721
-  18. 9307723
-  19. 9307725
-  20. 9307727
-  21. 9307733
-  22. 9307741
-  23. 9307743
-  24. 9307745
-  25. 9307751
-  26. 9307753
-  27. 9307755
-  28. 9307757
-  29. 9307771
-  30. 9307773
-  31. 9307779
-  32. 9307781
-  33. 9307783
-  34. 9307785
-  35. 9307793
-  36. 9307795
-  37. 9307797
-  38. 9307803
-  39. 9307805
-  40. 9307807
- cl_2 9307815
-  1. 9307819
-  2. 9307821
- cl_3 9307823
 "#
 
 czech_act a2020_51 r#"

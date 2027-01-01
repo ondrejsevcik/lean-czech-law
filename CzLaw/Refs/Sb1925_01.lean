@@ -120,6 +120,251 @@ prilohy
 > . cl_1
 "#
 
+czech_refs a1925_156 r#"
+§ 2
+> . § 1
+§ 3
+> . § 1
+priloha_0/cl_3
+> . priloha_0/cl_2
+priloha_0/cl_5
+> . priloha_0/cl_9
+> . priloha_0/cl_1
+priloha_0:2/cl_3
+> . priloha_0:2/cl_2
+priloha_0:2/cl_5
+> . priloha_0:2/cl_9
+> . priloha_0:2/cl_1
+priloha_0:3/cl_3
+> . priloha_0:3/cl_2
+priloha_0:3/cl_5
+> . priloha_0:3/cl_9
+> . priloha_0:3/cl_1
+priloha_0:4/cl_3
+> . priloha_0:4/cl_2
+priloha_0:4/cl_5
+> . priloha_0:4/cl_9
+> . priloha_0:4/cl_1
+priloha_0:5/cl_3
+> . priloha_0:5/cl_2
+priloha_0:5/cl_5
+> . priloha_0:5/cl_9
+> . priloha_0:5/cl_1
+priloha_0:6/cl_3
+> . priloha_0:6/cl_2
+priloha_0:6/cl_5
+> . priloha_0:6/cl_9
+> . priloha_0:6/cl_1
+priloha_0:7/cl_3
+> . priloha_0:7/cl_2
+priloha_0:7/cl_5
+> . priloha_0:7/cl_9
+> . priloha_0:7/cl_1
+priloha_0:8/cl_3
+> . priloha_0:8/cl_2
+priloha_0:8/cl_5
+> . priloha_0:8/cl_9
+> . priloha_0:8/cl_1
+priloha_0:9/priloha_0/cl_3
+> . priloha_0:9/priloha_0/cl_2
+priloha_0:9/priloha_0/cl_5
+> . priloha_0:8/cl_9
+> . priloha_0:8/cl_1
+priloha_0:10/priloha_0/cl_3
+> . priloha_0:10/priloha_0/cl_2
+priloha_0:10/priloha_0/cl_5
+> . priloha_0:10/priloha_0/cl_9
+> . priloha_0:10/priloha_0/cl_1
+priloha_0:11/cl_3
+> . priloha_0:11/cl_2
+priloha_0:11/cl_5
+> . priloha_0:11/cl_9
+> . priloha_0:11/cl_1
+priloha_0:12/cl_3
+> . priloha_0:12/cl_2
+priloha_0:12/cl_5
+> . priloha_0:12/cl_9
+> . priloha_0:12/cl_1
+priloha_0:13/cl_3
+> . priloha_0:13/cl_2
+priloha_0:13/cl_5
+> . priloha_0:13/cl_9
+> . priloha_0:13/cl_1
+priloha_0:14/cl_3
+> . priloha_0:14/cl_2
+priloha_0:14/cl_5
+> . priloha_0:14/cl_9
+> . priloha_0:14/cl_1
+priloha_0:15/cl_3
+> . priloha_0:15/cl_2
+priloha_0:15/cl_5
+> . priloha_0:15/cl_9
+> . priloha_0:15/cl_1
+priloha_0:16/cl_3
+> . priloha_0:16/cl_2
+priloha_0:16/cl_5
+> . priloha_0:16/cl_9
+> . priloha_0:16/cl_1
+priloha_0/cl_3:2
+> . priloha_0/cl_2:2
+priloha_0/cl_5:2
+> . priloha_0/cl_9:2
+> . priloha_0/cl_1:2
+priloha_0/cl_3:3
+> . priloha_0/cl_2:3
+priloha_0/cl_5:3
+> . priloha_0/cl_9:3
+> . priloha_0/cl_1:3
+priloha_0/cl_3:4
+> . priloha_0/cl_2:4
+priloha_0/cl_5:4
+> . priloha_0/cl_9:4
+> . priloha_0/cl_1:4
+priloha_0:20/cl_3
+> . priloha_0:20/cl_2
+priloha_0:20/cl_5
+> . priloha_0:20/cl_9
+> . priloha_0:20/cl_1
+priloha_0:21/cl_3
+> . priloha_0:21/cl_2
+priloha_0:21/cl_5
+> . priloha_0:21/cl_9
+> . priloha_0:21/cl_1
+priloha_0:22/cl_3
+> . priloha_0:22/cl_2
+priloha_0:22/cl_5
+> . priloha_0:22/cl_9
+> . priloha_0:22/cl_1
+priloha_0:23/cl_3
+> . priloha_0:23/cl_2
+priloha_0:23/cl_5
+> . priloha_0:23/cl_9
+> . priloha_0:23/cl_1
+priloha_0:24/cl_3
+> . priloha_0:24/cl_2
+priloha_0:24/cl_5
+> . priloha_0:24/cl_9
+> . priloha_0:24/cl_1
+priloha_0:25/cl_3
+> . priloha_0:25/cl_2
+priloha_0:25/cl_5
+> . priloha_0:25/cl_9
+> . priloha_0:25/cl_1
+priloha_0:26
+> . priloha_0:26/frag_1256033289
+> . priloha_0:26/frag_1256033325
+> . priloha_0:26/frag_1256033285
+priloha_0:27/cl_3
+> . priloha_0:27/cl_2
+priloha_0:27/cl_5
+> . priloha_0:27/cl_9
+> . priloha_0:27/cl_1
+priloha_0:28/cl_3
+> . priloha_0:28/cl_2
+priloha_0:28/cl_5
+> . priloha_0:28/cl_9
+> . priloha_0:28/cl_1
+priloha_0:29/cl_3
+> . priloha_0:29/cl_2
+priloha_0:29/cl_5
+> . priloha_0:29/cl_9
+> . priloha_0:29/cl_1/frag_1256033495
+priloha_0:30/cl_3
+> . priloha_0:30/cl_2
+priloha_0:30/cl_5
+> . priloha_0:30/cl_9
+> . priloha_0:30/cl_1
+priloha_0/cl_3:5
+> . priloha_0/cl_2:5
+priloha_0/cl_5:5
+> . priloha_0/cl_9:5
+> . priloha_0/cl_1:5
+priloha_0:32/cl_3
+> . priloha_0:32/cl_2
+priloha_0:32/cl_5
+> . priloha_0:32/cl_9
+> . priloha_0:32/cl_1
+priloha_0:33/cl_3
+> . priloha_0:33/cl_2
+priloha_0:33/cl_5
+> . priloha_0:33/cl_9
+> . priloha_0:33/cl_1
+priloha_0:34/cl_3
+> . priloha_0:34/cl_2
+priloha_0:34/cl_5
+> . priloha_0:34/cl_9
+> . priloha_0:34/cl_1
+priloha_0/cl_3:6
+> . priloha_0/cl_2:6
+priloha_0/cl_5:6
+> . priloha_0/cl_9:6
+> . priloha_0/cl_1:6
+priloha_0:36/cl_3
+> . priloha_0:36/cl_2
+priloha_0:36/cl_5
+> . priloha_0:36/cl_9
+> . priloha_0:36/cl_1
+priloha_0:37/cl_3
+> . priloha_0:37/cl_2
+priloha_0:37/cl_5
+> . priloha_0:37/cl_9
+> . priloha_0:37/cl_1/frag_1256034065
+priloha_0:38/cl_3
+> . priloha_0:38/cl_2
+priloha_0:38/cl_5
+> . priloha_0:38/cl_9
+> . priloha_0:38/cl_1
+priloha_0:39/cl_3
+> . priloha_0:39/cl_2
+priloha_0:39/cl_5
+> . priloha_0:39/cl_9
+> . priloha_0:39/cl_1
+priloha_0/cl_3:7
+> . priloha_0/cl_2:7
+priloha_0/cl_5:7
+> . priloha_0/cl_9:7
+> . priloha_0/cl_1:7
+priloha_0/cl_3:8
+> . priloha_0/cl_2:8
+priloha_0/cl_5:8
+> . priloha_0/cl_9:8
+> . priloha_0/cl_1:8
+priloha_0/cl_3:9
+> . priloha_0/cl_2:9
+priloha_0/cl_5:9
+> . priloha_0/cl_9:9
+> . priloha_0/cl_1:9
+priloha_0/cl_3:10
+> . priloha_0/cl_2:10
+priloha_0/cl_5:10
+> . priloha_0/cl_9:10
+> . priloha_0/cl_1:10
+priloha_0:44/cl_3
+> . priloha_0:44/cl_2
+priloha_0:44/cl_5
+> . priloha_0:44/cl_9
+> . priloha_0:44/cl_1
+priloha_0:45/cl_3
+> . priloha_0:45/cl_2
+priloha_0:45/cl_5
+> . priloha_0:45/cl_9
+> . priloha_0:45/cl_1
+priloha_0:46/cl_3
+> . priloha_0:46/cl_2
+priloha_0:46/cl_5
+> . priloha_0:46/cl_9
+> . priloha_0:46/cl_1
+priloha_0:47/cl_3
+> . priloha_0:47/cl_2
+priloha_0:47/cl_4
+> . priloha_0:47/cl_1
+priloha_0/cl_3:11
+> . priloha_0/cl_2:11
+priloha_0/cl_5:11
+> . priloha_0/cl_9:11
+> . priloha_0/cl_1:11
+"#
+
 czech_refs a1925_216 r#"
 2.
 > . frag_30259
@@ -162,6 +407,17 @@ norma
 > a1925_70
 "#
 
+czech_refs a1925_249 r#"
+§ 2
+> . § 1
+§ 3
+> . § 1
+> . § 2
+§ 4/(1)
+> . § 1
+> . § 2
+"#
+
 czech_refs a1925_262 r#"
 cl_6
 > . frag_31035
@@ -185,6 +441,64 @@ priloha_0
 > . cl_5
 priloha_0:2
 > . cl_5
+"#
+
+czech_refs a1925_274 r#"
+norma
+> a1925_20
+> a1925_20 frag_28799
+priloha_0/cl_2/(1)
+> . priloha_0/cl_1
+> . priloha_0/cl_1/(1)
+> . priloha_0/cl_3/(3)
+priloha_0/cl_3/(6)
+> . priloha_0/cl_20
+priloha_0/cl_4/(3)
+> . priloha_0/cl_4/(1)
+> . priloha_0/cl_4/(2)
+priloha_0/cl_9/(2)
+> . priloha_0/cl_15
+priloha_0/cl_14/(2)
+> . priloha_0/cl_21
+priloha_0/cl_15/8.
+> . priloha_0/cl_15/1.
+priloha_0/cl_15/11.
+> . priloha_0/cl_15/1.
+> . priloha_0/cl_15/10.
+> . priloha_0/cl_15/2.
+> . priloha_0/cl_15/3.
+> . priloha_0/cl_15/4.
+> . priloha_0/cl_15/5.
+> . priloha_0/cl_15/6.
+> . priloha_0/cl_15/7.
+> . priloha_0/cl_15/8.
+> . priloha_0/cl_15/9.
+priloha_0/cl_16/(2)
+> . priloha_0/cl_16
+priloha_0/cl_16/(4)
+> . priloha_0/cl_16/(2)
+> . priloha_0/cl_16/(3)
+priloha_0/cl_16/(5)
+> . priloha_0/cl_16
+priloha_0/cl_16/(6)
+> . priloha_0/cl_16
+priloha_0/cl_16/(8)
+> . priloha_0/cl_16/(1)
+> . priloha_0/cl_16/(2)
+> . priloha_0/cl_16/(3)
+> . priloha_0/cl_16/(4)
+> . priloha_0/cl_16/(5)
+> . priloha_0/cl_16/(6)
+> . priloha_0/cl_16/(7)
+priloha_0/cl_16/(9)
+> . priloha_0/cl_16/(1)
+> . priloha_0/cl_16/(3)
+> . priloha_0/cl_16/(4)
+> . priloha_0/cl_16/(5)
+priloha_0/cl_19/(2)
+> . priloha_0/cl_19/(1)
+priloha_0/cl_21/(2)
+> . priloha_0/cl_21/(1)
 "#
 
 end CzLaw

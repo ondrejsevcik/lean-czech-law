@@ -3332,7 +3332,7 @@ title Nařízení vlády o stanovení výjimky z nepřijatelnosti žádostí o u
 kind narizvla
 status in_force
 from 2022-10-15
-version 2026-11-10
+version 2027-01-01
 body
 norma 9676465
  § 1 9676491
@@ -3345,7 +3345,7 @@ norma 9676465
   b) 9676497
    1. 9676499
    2. 9676521
-   3. 9676523
+   3. 1254573905
    4. 9676525
   c) 9676527
   d) 9676529
@@ -7585,7 +7585,15 @@ novela 9697545
    13. 9697609
    14. 9697611
    15. 9697613
+    frag_9697809 9697809
+    frag_9697873 9697873
+    frag_9698015 9698015
+    frag_9698047 9698047
+    frag_9698085 9698085
    16. 9698203
+    frag_9698313 9698313
+    frag_9698327 9698327
+    frag_9698345 9698345
    17. 9698353
    18. 9698387
    19. 9698407
@@ -11145,13 +11153,14 @@ title Zákon, kterým se mění zákon č. 67/2013 Sb., kterým se upravují ně
 kind zakon
 status in_force
 from 2023-01-01
-version 2024-01-01
+version 2027-01-01
 body
 novela 9715417
  cl_1 9715419
   1. 9715423
   2. 9715431
   3. 9715437
+  4. 9715447
   5. 9715455
   6. 9715457
   7. 9715459

@@ -1,23 +1,23 @@
 {
- "snapshot_date": "2026-12-23",
+ "snapshot_date": "2027-01-01",
  "acts_by_status": [
   {
    "collection": "sb",
    "territory": "CR",
    "status": "in_force",
-   "acts": 20039
+   "acts": 20115
   },
   {
    "collection": "sb",
    "territory": "CR",
    "status": "not_yet",
-   "acts": 79
+   "acts": 9
   },
   {
    "collection": "sb",
    "territory": "CR",
    "status": "repealed",
-   "acts": 9495
+   "acts": 9543
   },
   {
    "collection": "sb",
@@ -96,17 +96,17 @@
   {
    "collection": "sb",
    "role": "amending",
-   "acts": 5001
+   "acts": 5034
   },
   {
    "collection": "sb",
    "role": "normative",
-   "acts": 3350
+   "acts": 3385
   },
   {
    "collection": "sb",
    "role": "other",
-   "acts": 11688
+   "acts": 11696
   },
   {
    "collection": "sm",
@@ -155,25 +155,25 @@
    "class": "PRAVPRED",
    "nature": "CISTNOV",
    "role": "amending",
-   "acts": 4963
+   "acts": 4975
   },
   {
    "class": "PRAVPRED",
    "nature": "NOPRAKT",
    "role": "normative",
-   "acts": 2566
+   "acts": 2602
   },
   {
    "class": "MEZINAKT",
    "nature": "NOPRAKT",
    "role": "other",
-   "acts": 2323
+   "acts": 2331
   },
   {
    "class": "PRAVPRED",
    "nature": "SMISNOV",
    "role": "normative",
-   "acts": 760
+   "acts": 759
   },
   {
    "class": "DALSIAKT",
@@ -189,15 +189,15 @@
   },
   {
    "class": "PRAVPRED",
-   "nature": "CISTNOV",
-   "role": "normative",
-   "acts": 24
+   "nature": "NOPRAKT",
+   "role": "amending",
+   "acts": 43
   },
   {
    "class": "PRAVPRED",
-   "nature": "NOPRAKT",
-   "role": "amending",
-   "acts": 22
+   "nature": "CISTNOV",
+   "role": "normative",
+   "acts": 24
   },
   {
    "class": "PRAVPRED",
@@ -221,15 +221,15 @@
  "in_force_by_kind": [
   {
    "kind": "VYHLASKA",
-   "acts": 1714
+   "acts": 1719
   },
   {
    "kind": "ZAKON",
-   "acts": 812
+   "acts": 825
   },
   {
    "kind": "NARIZVLA",
-   "acts": 723
+   "acts": 738
   },
   {
    "kind": "DEKRET",
@@ -237,18 +237,18 @@
   },
   {
    "kind": "ZAKONUST",
-   "acts": 33
+   "acts": 34
   },
   {
    "kind": "DEKRETUST",
    "acts": 6
   },
   {
-   "kind": "OPATRZAK",
-   "acts": 4
+   "kind": "NARIZENI",
+   "acts": 5
   },
   {
-   "kind": "NARIZENI",
+   "kind": "OPATRZAK",
    "acts": 4
   },
   {
@@ -262,64 +262,55 @@
  ],
  "gaps": [
   {
-   "reason": "no version covers the snapshot date",
-   "acts": 1,
-   "which": "63/2024 Sb."
-  },
-  {
    "reason": "text not digitised yet, e-Sbirka shows a placeholder",
-   "acts": 4,
-   "which": "220/2026 Sb., 223/2026 Sb., 294/2026 Sb., 298/2026 Sb."
+   "acts": 39,
+   "which": "220/2026 Sb., 221/2026 Sb., 222/2026 Sb., 223/2026 Sb., 271/2026 Sb., 272/2026 Sb., 273/2026 Sb., 281/2026 Sb., 282/2026 Sb., 283/2026 Sb., 286/2026 Sb., 287/2026 Sb., 288/2026 Sb., 289/2026 Sb., 292/2026 Sb., 294/2026 Sb., 295/2026 Sb., 296/2026 Sb., 297/2026 Sb., 298/2026 Sb., 299/2026 Sb., 300/2026 Sb., 301/2026 Sb., 302/2026 Sb., 303/2026 Sb., 304/2026 Sb., 305/2026 Sb., 306/2026 Sb., 307/2026 Sb., 308/2026 Sb., 310/2026 Sb., 311/2026 Sb., 312/2026 Sb., 313/2026 Sb., 314/2026 Sb., 315/2026 Sb., 317/2026 Sb., 318/2026 Sb., 319/2026 Sb."
   }
  ],
  "body": [
   {
    "text": "has norma, novela or annexes",
    "role": "amending",
-   "acts": 5664
+   "acts": 5675
   },
   {
    "text": "has norma, novela or annexes",
    "role": "normative",
-   "acts": 8814
+   "acts": 8837
   },
   {
    "text": "has norma, novela or annexes",
    "role": "other",
-   "acts": 8873
+   "acts": 8882
   },
   {
    "text": "title, notice and signature only",
    "role": "amending",
-   "acts": 3
+   "acts": 25
   },
   {
    "text": "title, notice and signature only",
    "role": "normative",
-   "acts": 4
+   "acts": 17
   },
   {
    "text": "title, notice and signature only",
    "role": "other",
-   "acts": 5520
+   "acts": 5519
   }
  ],
  "versions": [
   {
    "state": "old",
-   "versions": 56726
+   "versions": 57001
   },
   {
    "state": "declared",
-   "versions": 31580
+   "versions": 31588
   },
   {
    "state": "current",
-   "versions": 29748
-  },
-  {
-   "state": "future",
-   "versions": 461
+   "versions": 29825
   },
   {
    "state": "withdrawn:DEPUBLIK",
@@ -327,7 +318,11 @@
   },
   {
    "state": "withdrawn:DALSINOV",
-   "versions": 238
+   "versions": 240
+  },
+  {
+   "state": "future",
+   "versions": 192
   },
   {
    "state": "withdrawn:STORNO",
@@ -337,31 +332,31 @@
  "sections": [
   {
    "section": "prilohy",
-   "rows": 1235140
+   "rows": 1234249
   },
   {
    "section": "norma",
-   "rows": 1067718
+   "rows": 1068160
   },
   {
    "section": "novela",
-   "rows": 862424
+   "rows": 868973
   },
   {
    "section": "prefix",
-   "rows": 177620
+   "rows": 177959
   },
   {
    "section": "postfix",
-   "rows": 71774
+   "rows": 72096
   },
   {
    "section": "ppc",
-   "rows": 46134
+   "rows": 46024
   },
   {
    "section": "zaver",
-   "rows": 11825
+   "rows": 11835
   },
   {
    "section": "other",
@@ -371,75 +366,75 @@
  "kinds": [
   {
    "kind": "frag",
-   "rows": 1776912
+   "rows": 1782854
   },
   {
    "kind": "bod",
-   "rows": 587701
+   "rows": 588525
   },
   {
    "kind": "odst",
-   "rows": 379340
+   "rows": 379456
   },
   {
    "kind": "pism",
-   "rows": 342662
+   "rows": 341690
   },
   {
    "kind": "par",
-   "rows": 121256
+   "rows": 121336
   },
   {
    "kind": "cl",
-   "rows": 87500
+   "rows": 88121
   },
   {
    "kind": "ppc",
-   "rows": 41859
+   "rows": 41750
   },
   {
    "kind": "prefix",
-   "rows": 28876
+   "rows": 28953
   },
   {
    "kind": "cast",
-   "rows": 24734
+   "rows": 24760
   },
   {
    "kind": "postfix",
-   "rows": 20464
+   "rows": 20507
   },
   {
    "kind": "norma",
-   "rows": 16404
+   "rows": 16435
   },
   {
    "kind": "priloha",
-   "rows": 10686
+   "rows": 10667
   },
   {
    "kind": "novela",
-   "rows": 7822
+   "rows": 7833
   },
   {
    "kind": "hlava",
-   "rows": 6861
+   "rows": 6851
   },
   {
    "kind": "prilohy",
-   "rows": 5821
+   "rows": 5823
   },
   {
    "kind": "oddil",
-   "rows": 4581
+   "rows": 4573
   },
   {
    "kind": "poznamkypodcarou",
-   "rows": 4180
+   "rows": 4179
   },
   {
    "kind": "dil",
-   "rows": 3000
+   "rows": 3006
   },
   {
    "kind": "pol",
@@ -455,79 +450,94 @@
   },
   {
    "kind": "zaver",
-   "rows": 417
+   "rows": 418
   }
  ],
  "refs": [
   {
    "type": "INTUSTAN",
    "result": "path",
-   "references": 558335
+   "references": 560514
   },
   {
    "type": "JINYPRED",
    "result": "whole act",
-   "references": 497788
+   "references": 499229
   },
   {
    "type": "JINEUSTAN",
    "result": "path",
-   "references": 131209
+   "references": 128700
   },
   {
    "type": "POZNAMKA",
    "result": "path",
-   "references": 72993
+   "references": 72760
   },
   {
    "type": "JINEUSTAN",
    "result": "provision of an act not in force",
-   "references": 46717
+   "references": 47799
   },
   {
    "type": "PREDPEU",
    "result": "outside the catalogue (EU)",
-   "references": 25767
+   "references": 24994
   },
   {
    "type": "JINEUSTAN_EU",
    "result": "outside the catalogue (EU)",
-   "references": 22116
+   "references": 22121
   },
   {
    "type": "JINEUSTAN",
    "result": "NOT IN THE VERSION IN FORCE",
-   "references": 13653
+   "references": 13761
   },
   {
    "type": "JINEUSTAN",
    "result": "anchor",
-   "references": 8068
+   "references": 7031
+  },
+  {
+   "type": "TEXT",
+   "result": "path",
+   "references": 1895
   },
   {
    "type": "PROVADECI",
    "result": "whole act",
-   "references": 1435
+   "references": 1331
   },
   {
    "type": "JINEUSTAN",
    "result": "ancestor",
-   "references": 1043
+   "references": 1044
+  },
+  {
+   "type": "TEXT",
+   "result": "whole act",
+   "references": 522
   },
   {
    "type": "JINEUSTAN",
    "result": "link has no target",
-   "references": 854
+   "references": 499
   },
   {
    "type": "INTUSTAN",
    "result": "NOT IN THE VERSION IN FORCE",
-   "references": 637
+   "references": 492
+  },
+  {
+   "type": "NADRSBIR",
+   "result": "path",
+   "references": 313
   },
   {
    "type": "JINEUSTAN",
    "result": "whole act",
-   "references": 310
+   "references": 308
   },
   {
    "type": "JINYPRED",
@@ -537,22 +547,17 @@
   {
    "type": "JINEUSTAN",
    "result": "target text not loaded",
-   "references": 283
-  },
-  {
-   "type": "NADRSBIR",
-   "result": "path",
-   "references": 269
+   "references": 282
   },
   {
    "type": "INTUSTAN",
    "result": "link has no target",
-   "references": 220
+   "references": 214
   },
   {
    "type": "LEGZKR",
    "result": "path",
-   "references": 100
+   "references": 101
   },
   {
    "type": "NADRSBIR",
@@ -560,14 +565,24 @@
    "references": 31
   },
   {
+   "type": "NADRSBIR",
+   "result": "whole act",
+   "references": 30
+  },
+  {
    "type": "POZNAMKA",
    "result": "link has no target",
    "references": 29
   },
   {
+   "type": "INTUSTAN",
+   "result": "anchor",
+   "references": 16
+  },
+  {
    "type": "POZNAMKA",
    "result": "NOT IN THE VERSION IN FORCE",
-   "references": 19
+   "references": 16
   },
   {
    "type": "INTUSTAN",
@@ -575,19 +590,9 @@
    "references": 15
   },
   {
-   "type": "NADRSBIR",
-   "result": "whole act",
-   "references": 11
-  },
-  {
    "type": "NENPRED",
    "result": "path",
    "references": 9
-  },
-  {
-   "type": "INTUSTAN",
-   "result": "anchor",
-   "references": 8
   },
   {
    "type": "PREDPEU",
@@ -607,30 +612,35 @@
   {
    "type": "INTUSTAN",
    "result": "whole act",
-   "references": 2
+   "references": 4
   },
   {
    "type": "NADRSBIR",
    "result": "anchor",
-   "references": 2
+   "references": 3
   },
   {
    "type": "NADRSBIR",
    "result": "NOT IN THE VERSION IN FORCE",
+   "references": 2
+  },
+  {
+   "type": "JINYPRED",
+   "result": "outside the catalogue (EU)",
    "references": 1
   }
  ],
  "amend": [
   {
    "instruction": "UPRAVUJE",
-   "links": 403828,
+   "links": 403834,
    "with old text": 327661,
-   "with new text": 357471
+   "with new text": 357477
   },
   {
    "instruction": "ZRUSCAST",
-   "links": 137455,
-   "with old text": 137392,
+   "links": 137460,
+   "with old text": 137397,
    "with new text": 274
   },
   {
@@ -641,51 +651,51 @@
   },
   {
    "instruction": "ZRUSPRED",
-   "links": 14142,
-   "with old text": 14142,
+   "links": 14144,
+   "with old text": 14144,
    "with new text": 0
   },
   {
    "instruction": "ZAMENUJE",
-   "links": 1967,
-   "with old text": 1315,
-   "with new text": 1322
+   "links": 1969,
+   "with old text": 1317,
+   "with new text": 1324
   },
   {
    "instruction": "OPRAVRED",
-   "links": 1796,
+   "links": 1798,
    "with old text": 15,
-   "with new text": 1796
+   "with new text": 1798
   },
   {
    "instruction": "PRECISLUJE",
-   "links": 623,
-   "with old text": 621,
-   "with new text": 591
+   "links": 624,
+   "with old text": 622,
+   "with new text": 592
   }
  ],
  "history": [
   {
    "what": "old_prov rows",
-   "count": 1920373
+   "count": 1929230
   },
   {
    "what": "old_prov acts",
-   "count": 24744
+   "count": 24807
   },
   {
    "what": "future_prov rows",
-   "count": 201060
+   "count": 98475
   },
   {
    "what": "provisions in loaded texts with later effect",
-   "count": 147
+   "count": 94
   }
  ],
  "tracing": [
   {
    "answer": "yes, link names the unit",
-   "units": 3343
+   "units": 3424
   },
   {
    "answer": "yes, link names an enclosing or inner unit",
@@ -693,21 +703,21 @@
   },
   {
    "answer": "no",
-   "units": 567
+   "units": 409
   },
   {
    "answer": "only the act was amended that day",
-   "units": 274
+   "units": 265
   }
  ],
  "ingest": [
   {
    "counter": "fragments_in_dump",
-   "value": 29050265
+   "value": 29060123
   },
   {
    "counter": "fragments_without_eli",
-   "value": 90
+   "value": 111
   },
   {
    "counter": "fragments_without_text_record",
@@ -723,11 +733,11 @@
   },
   {
    "counter": "prov",
-   "value": 3472851
+   "value": 3479512
   },
   {
    "counter": "refs",
-   "value": 1382238
+   "value": 1381963
   },
   {
    "counter": "refs_without_source_provision",
@@ -735,73 +745,73 @@
   },
   {
    "counter": "amend",
-   "value": 661056
+   "value": 661074
   }
  ],
  "tags": [
   {
    "tag": "td",
-   "count": 8000379
+   "count": 8032864
   },
   {
    "tag": "var",
-   "count": 1966481
+   "count": 1968153
   },
   {
    "tag": "tr",
-   "count": 1505467
+   "count": 1507071
   },
   {
    "tag": "a",
-   "count": 1348018
+   "count": 1347219
   },
   {
    "tag": "br",
-   "count": 638650
+   "count": 638338
   },
   {
    "tag": "th",
-   "count": 423958
+   "count": 424334
   },
   {
    "tag": "sup",
-   "count": 276969
+   "count": 276046
   },
   {
    "tag": "b",
-   "count": 135171
+   "count": 134250
   },
   {
    "tag": "tbody",
-   "count": 70754
+   "count": 70912
   },
   {
    "tag": "table",
-   "count": 70704
+   "count": 70862
   },
   {
    "tag": "i",
-   "count": 48289
+   "count": 48849
   },
   {
    "tag": "sub",
-   "count": 37546
+   "count": 37615
   },
   {
    "tag": "img",
-   "count": 27100
+   "count": 27099
   },
   {
    "tag": "u",
-   "count": 4726
+   "count": 4711
   },
   {
    "tag": "span",
-   "count": 1510
+   "count": 1632
   },
   {
    "tag": "thead",
-   "count": 686
+   "count": 835
   },
   {
    "tag": "p",
@@ -841,13 +851,13 @@
   },
   {
    "tag": "all MathML tags",
-   "count": 162351
+   "count": 182624
   }
  ],
  "characters": [
   {
    "what": "footnote markers",
-   "count": 117890
+   "count": 117672
   },
   {
    "what": "&gt;",
@@ -859,7 +869,7 @@
   },
   {
    "what": "&lt;",
-   "count": 5143
+   "count": 5172
   },
   {
    "what": "no-break space",
@@ -867,11 +877,11 @@
   },
   {
    "what": "&nbsp;",
-   "count": 1015
+   "count": 1107
   },
   {
    "what": "zero-width space",
-   "count": 536
+   "count": 529
   },
   {
    "what": "soft hyphen",

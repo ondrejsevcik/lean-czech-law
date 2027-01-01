@@ -7086,7 +7086,7 @@ title Zákon o poskytování dávek osobám se zdravotním postižením a o změ
 kind zakon
 status in_force
 from 2012-01-01
-version 2026-06-11
+version 2027-01-01
 body
 norma 7859273
  cast_1 7859275
@@ -7755,7 +7755,7 @@ title Zákon o Generální inspekci bezpečnostních sborů a o změně souvisej
 kind zakon
 status in_force
 from 2012-01-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 7863701
  cast_1 7863703
@@ -8312,8 +8312,6 @@ novela 7864659
   § 87 7864935
    1. 7864939
    2. 7864941
- cast_18 7864943
-  § 88 7864947
  cast_19 7864951
   § 89 7864955
    1. 7864959

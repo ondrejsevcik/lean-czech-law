@@ -3,7 +3,6 @@ import CzLaw.Data.Sb1986_01
 import CzLaw.Data.Sb1992_02
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_02
-import CzLaw.Data.Sb1995_01
 import CzLaw.Data.Sb1995_02
 import CzLaw.Data.Sb1997_01
 import CzLaw.Data.Sb1998_01
@@ -20,6 +19,7 @@ import CzLaw.Data.Sb2003_02
 import CzLaw.Data.Sb2004_01
 import CzLaw.Data.Sb2004_03
 import CzLaw.Data.Sb2005_02
+import CzLaw.Data.Sb2006_01
 import CzLaw.Data.Sb2006_03
 import CzLaw.Data.Sb2008_03
 import CzLaw.Data.Sb2010_02
@@ -37,6 +37,7 @@ import CzLaw.Data.Sb2019_01
 import CzLaw.Data.Sb2019_02
 import CzLaw.Data.Sb2020_01
 import CzLaw.Data.Sb2020_02
+import CzLaw.Data.Sb2021_01
 import CzLaw.Data.Sb2021_02
 import CzLaw.Data.Sb2023_04
 import CzLaw.Data.Sb2024_02
@@ -47,24 +48,6 @@ import CzLaw.Data.Sb2025_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 321/2004 Sb., pozn. pod čarou č. 33 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„33) Vyhláška č. 335/1997 Sb., ve znění pozdějších předpisů.“
--> 335/1997 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_33 -/
-theorem fault_ref_2004_321_9c3167d :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_33")
-      "sb/1997/335" 20181201 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 321/2004 Sb., pozn. pod čarou č. 88 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
-„88) Zákon č. 552/1991 Sb., o státní kontrole, ve znění pozdějších předpisů.“
--> 552/1991 Sb.
-https://e-sbirka.gov.cz/sb/2004/321/2025-07-01#ppc_88 -/
-theorem fault_ref_2004_321_ace187a :
-    RepealedAct catalogue a2004_321 (path% "poznamkypodcarou/ppc_88")
-      "sb/1991/552" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 321/2004 Sb., pozn. pod čarou č. 66 Zákon o vinohradnictví a vinařství a o změně některých souvisejících zákonů (zákon o vinohradnictví a vinařství).
 „66) Vyhláška č. 52/2002 Sb.“
@@ -246,24 +229,6 @@ theorem fault_ref_2010_325_8cabd34 :
       "sb/2006/183" 20240101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 325/2024 Sb., Příloha č. 2 bod II písm. C bod 4 písm. b) Vyhláška o Programu statistických zjišťování na rok 2025.
-„Krajské úřady, úřady obcí s rozšířenou působností a zařízení sociálně-právní ochrany dětí podle § 39 odst. 1 zákona č. 359/1999 Sb., o sociálně-právní ochraně dětí, ve znění pozdějších předpisů.“
--> 359/1999 Sb. par_39/odst_1
-https://e-sbirka.gov.cz/sb/2024/325/2025-01-01 -/
-theorem fault_ref_2024_325_7ac0040 :
-    MissingProvision a2024_325 (path% "prilohy/priloha_2/II./C)/4./b)")
-      a1999_359 (path% "§ 39/(1)") :=
-  missingProvision_of_check a1999_359.wellFormed kernel_true
-
-/-- 325/2024 Sb., Příloha č. 1 bod 3 bod 56 písm. a) Vyhláška o Programu statistických zjišťování na rok 2025.
-„Získávání údajů charakterizujících vývoj a strukturu zaměstnanosti a mezd. Údaje budou využívány pro splnění povinnosti vyplývající z čl. 6 odst. 2 ve smyslu čl. 7 nařízení Evropského parlamentu a Rady (ES) č. 450/2003 ze dne 27. února 2003 o indexu nákladů práce, v platném znění, čl. 4 nařízení Evropského parlamentu a Rady (EU) 2019/2152 ze dne 27. listopadu 2019 o evropských podnikových statistikách a zrušení deseti právních aktů v oblasti podnikových statistik, v platném znění, a čl. 1 nařízení Evropského parlamentu a Rady (ES) č. 453/2008 ze dne 23. dubna 2008 o čtvrtletní statistice volných pracovních míst ve Společenství, pro opatření vyplývající například z § 17 odst. 2 a 4 a § 107 odst. 1 zákona č. 155/1995 Sb., o důchodovém pojištění, ve znění pozdějších předpisů, § 5 odst. 6 a 7 zákona č. 117/1995 Sb., o státní sociální podpoře, ve znění pozdějších předpisů, § 8 odst. 2 zákona č. 110/2006 Sb., o životním a existenčním minimu, ve znění pozdějších předpisů, § 57 odst. 2, § 77 odst. 2, § 82 odst. 1, § 113 odst. 7, § 114 odst. 2 a § 122 odst. 5 zákona č. 435/2004 Sb., o zaměstnanosti, ve znění pozdějších předpisů, § 5 odst. 2 zákona č. 118/2000 Sb., o ochraně zaměstnanců při platební neschopnosti zaměstnavatele a o změně některých zákonů, ve znění pozdějších předpisů, a podobně, pro výkon státní správy (analýzy trhu práce, podklady pro úpravy v sociální oblasti), pro sestavení čtvrtletních národních účtů, pro potřeby mezinárodních organizací, zejména Eurostatu, a pro informování veřejnosti.“
--> 117/1995 Sb. par_5/odst_6
-https://e-sbirka.gov.cz/sb/2024/325/2025-01-01 -/
-theorem fault_ref_2024_325_d257eb5 :
-    MissingProvision a2024_325 (path% "prilohy/priloha_1/3./56./a)")
-      a1995_117 (path% "§ 5/(6)") :=
-  missingProvision_of_check a1995_117.wellFormed kernel_true
-
 /-- 326/1999 Sb., pozn. pod čarou č. 46 Zákon o pobytu cizinců na území České republiky a o změně některých zákonů.
 „46) § 75 trestního zákoníku. § 15a zákona č. 200/1990 Sb., o přestupcích, ve znění zákona č. 494/2012 Sb.“
 -> 200/1990 Sb.
@@ -402,7 +367,7 @@ theorem fault_ref_1999_326_f1f3307 :
 /-- 326/2004 Sb., pozn. pod čarou č. 34 Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „34) Zákon č. 185/2001 Sb., o odpadech a o změně některých dalších zákonů, ve znění pozdějších předpisů.“
 -> 185/2001 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_34 -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_34 -/
 theorem fault_ref_2004_326_3351971 :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_34")
       "sb/2001/185" 20210101 :=
@@ -411,7 +376,7 @@ theorem fault_ref_2004_326_3351971 :
 /-- 326/2004 Sb., pozn. pod čarou č. 35 Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „35) Vyhláška č. 191/2002 Sb., o technických požadavcích na stavby pro zemědělství.“
 -> 191/2002 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_35 -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_35 -/
 theorem fault_ref_2004_326_57cde0d :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_35")
       "sb/2002/191" 20090826 :=
@@ -420,7 +385,7 @@ theorem fault_ref_2004_326_57cde0d :
 /-- 326/2004 Sb., pozn. pod čarou č. 35a Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „35a) Zákon č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů. Zákon č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon), ve znění pozdějších předpisů. Zákon č. 252/1997 Sb., o zemědělství, ve znění pozdějších předpisů.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_35a -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_35a -/
 theorem fault_ref_2004_326_5a4399b :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_35a")
       "sb/1991/513" 20140101 :=
@@ -429,7 +394,7 @@ theorem fault_ref_2004_326_5a4399b :
 /-- 326/2004 Sb., pozn. pod čarou č. 25 Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „25) Například zákon č. 102/2001 Sb., o obecné bezpečnosti výrobků a o změně některých zákonů (zákon o obecné bezpečnosti výrobků), ve znění zákona č. 146/2002 Sb.“
 -> 102/2001 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_25 -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_25 -/
 theorem fault_ref_2004_326_907419a :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_25")
       "sb/2001/102" 20241213 :=
@@ -438,7 +403,7 @@ theorem fault_ref_2004_326_907419a :
 /-- 326/2004 Sb., pozn. pod čarou č. 96 Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „96) Vyhláška č. 268/2009 Sb.“
 -> 268/2009 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_96 -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_96 -/
 theorem fault_ref_2004_326_c32f0e0 :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_96")
       "sb/2009/268" 20240101 :=
@@ -447,7 +412,7 @@ theorem fault_ref_2004_326_c32f0e0 :
 /-- 326/2004 Sb., pozn. pod čarou č. 36 Zákon o rostlinolékařské péči a o změně některých souvisejících zákonů.
 „36) § 2 odst. 5 zákona č. 356/2003 Sb.“
 -> 356/2003 Sb.
-https://e-sbirka.gov.cz/sb/2004/326/2026-11-01#ppc_36 -/
+https://e-sbirka.gov.cz/sb/2004/326/2027-01-01#ppc_36 -/
 theorem fault_ref_2004_326_c547b1b :
     RepealedAct catalogue a2004_326 (path% "poznamkypodcarou/ppc_36")
       "sb/2003/356" 20120101 :=
@@ -524,15 +489,6 @@ theorem fault_ref_2001_328_02d1316 :
     MissingProvision a2001_328 (path% "poznamkypodcarou/ppc_40")
       a1997_18 (path% "§ 4/(12)") :=
   missingProvision_of_check a1997_18.wellFormed kernel_true
-
-/-- 328/2001 Sb., pozn. pod čarou č. 17a Vyhláška Ministerstva vnitra o některých podrobnostech zabezpečení integrovaného záchranného systému.
-„17a) § 15 odst. 4 písm. a) zákona č. 240/2000 Sb., o krizovém řízení a o změně některých zákonů, ve znění zákona č. 320/2002 Sb.“
--> 240/2000 Sb. par_15/odst_4/pism_a
-https://e-sbirka.gov.cz/sb/2001/328/2022-01-01#ppc_17a -/
-theorem fault_ref_2001_328_0e7a45e :
-    MissingProvision a2001_328 (path% "poznamkypodcarou/ppc_17a")
-      a2000_240 (path% "§ 15/(4)/a)") :=
-  missingProvision_of_check a2000_240.wellFormed kernel_true
 
 /-- 328/2001 Sb., pozn. pod čarou č. 9 Vyhláška Ministerstva vnitra o některých podrobnostech zabezpečení integrovaného záchranného systému.
 „9) § 15 odst. 3 zákona č. 239/2000 Sb. § 15 zákona č. 128/2000 Sb., o obcích (obecní zřízení).“
@@ -669,6 +625,15 @@ theorem fault_ref_2001_328_f155ec0 :
       "sb/1966/20" 20120401 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 328/2001 Sb., pozn. pod čarou č. 17a Vyhláška Ministerstva vnitra o některých podrobnostech zabezpečení integrovaného záchranného systému.
+„17a) § 15 odst. 4 písm. a) zákona č. 240/2000 Sb., o krizovém řízení a o změně některých zákonů, ve znění zákona č. 320/2002 Sb.“
+-> 240/2000 Sb. par_15/odst_4/pism_a
+https://e-sbirka.gov.cz/sb/2001/328/2022-01-01#ppc_17a -/
+theorem fault_ref_2001_328_f762e7e :
+    MissingProvision a2001_328 (path% "poznamkypodcarou/ppc_17a")
+      a2000_240 (path% "§ 15/(4)/a)") :=
+  missingProvision_of_check a2000_240.wellFormed kernel_true
+
 /-- 329/1999 Sb., pozn. pod čarou č. 1 Zákon o cestovních dokladech.
 „1) Zákon č. 40/1993 Sb., o nabývání a pozbývání státního občanství České republiky, ve znění zákona č. 272/1993 Sb., zákona č. 140/1995 Sb., zákona č. 139/1996 Sb. a zákona č. 194/1999 Sb. Zákon č. 193/1999 Sb., o státním občanství některých bývalých československých státních občanů.“
 -> 40/1993 Sb.
@@ -789,7 +754,7 @@ theorem fault_ref_2008_329_a4c7612 :
 /-- 329/2011 Sb., pozn. pod čarou č. 24 Zákon o poskytování dávek osobám se zdravotním postižením a o změně souvisejících zákonů.
 „24) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2011/329/2026-06-11#ppc_24 -/
+https://e-sbirka.gov.cz/sb/2011/329/2027-01-01#ppc_24 -/
 theorem fault_ref_2011_329_facbc76 :
     RepealedAct catalogue a2011_329 (path% "poznamkypodcarou/ppc_24")
       "sb/2000/101" 20190424 :=
@@ -1029,19 +994,37 @@ theorem fault_ref_2016_34_2e77c10 :
       "sb/2006/501" 20240101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 34/2021 Sb., pozn. pod čarou č. 2 Zákon o prověřování zahraničních investic a o změně souvisejících zákonů (zákon o prověřování zahraničních investic).
+„2) Zákon č. 130/2002 Sb., o podpoře výzkumu a vývoje z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu a vývoje), ve znění pozdějších předpisů.“
+-> 130/2002 Sb.
+https://e-sbirka.gov.cz/sb/2021/34/2025-11-01#ppc_2 -/
+theorem fault_ref_2021_34_65f9073 :
+    RepealedAct catalogue a2021_34 (path% "poznamkypodcarou/ppc_2")
+      "sb/2002/130" 20270101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
 /-- 340/2006 Sb., § 10g odst. 4 Zákon o činnosti institucí zaměstnaneckého penzijního pojištění.
 „(4) Pokud dohledový orgán nemá důvod k pochybnostem o tom, že vnitřní struktura instituce se sídlem v České republice, její finanční situace, dobrá pověst a odborná kvalifikace a praxe vedoucích osob jsou slučitelné s činnostmi navrhovanými v hostitelském členském státě, sdělí do 3 měsíců po obdržení všech informací podle odstavce 3 tyto informace příslušným orgánům hostitelského členského státu a následně informuje instituci se sídlem v České republice.“
 -> 340/2006 Sb. par_10g/odst_3
-https://e-sbirka.gov.cz/sb/2006/340/2025-02-15#par_10g-odst_4 -/
+https://e-sbirka.gov.cz/sb/2006/340/2027-01-01#par_10g-odst_4 -/
 theorem fault_ref_2006_340_8cfcb0e :
     MissingProvision a2006_340 (path% "norma/cast_3/§ 10g/(4)")
       a2006_340 (path% "§ 10g/(3)") :=
   missingProvision_of_check a2006_340.wellFormed kernel_true
 
+/-- 341/2005 Sb., pozn. pod čarou č. 1 Zákon o veřejných výzkumných institucích.
+„1) § 2 odst. 2 zákona č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění pozdějších předpisů.“
+-> 130/2002 Sb.
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_1 -/
+theorem fault_ref_2005_341_12627b7 :
+    RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_1")
+      "sb/2002/130" 20270101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
 /-- 341/2005 Sb., pozn. pod čarou č. 21 Zákon o veřejných výzkumných institucích.
 „21) Například zákon č. 40/2004 Sb., zákon č. 218/2000 Sb., o rozpočtových pravidlech a o změně některých souvisejících zákonů (rozpočtová pravidla), ve znění pozdějších předpisů.“
 -> 40/2004 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_21 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_21 -/
 theorem fault_ref_2005_341_167e794 :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_21")
       "sb/2004/40" 20060701 :=
@@ -1050,7 +1033,7 @@ theorem fault_ref_2005_341_167e794 :
 /-- 341/2005 Sb., pozn. pod čarou č. 5 Zákon o veřejných výzkumných institucích.
 „5) § 27 obchodního zákoníku.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_5 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_5 -/
 theorem fault_ref_2005_341_56a2206 :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_5")
       "sb/1991/513" 20140101 :=
@@ -1059,7 +1042,7 @@ theorem fault_ref_2005_341_56a2206 :
 /-- 341/2005 Sb., pozn. pod čarou č. 20 Zákon o veřejných výzkumných institucích.
 „20) § 18 odst. 2 zákona č. 1/1992 Sb., o mzdě, odměně za pracovní pohotovost a o průměrném výdělku, ve znění zákona č. 217/2000 Sb.“
 -> 1/1992 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_20 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_20 -/
 theorem fault_ref_2005_341_895c8cf :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_20")
       "sb/1992/1" 20070101 :=
@@ -1068,7 +1051,7 @@ theorem fault_ref_2005_341_895c8cf :
 /-- 341/2005 Sb., pozn. pod čarou č. 4 Zákon o veřejných výzkumných institucích.
 „4) § 5 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
 -> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_4 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_4 -/
 theorem fault_ref_2005_341_9e4c8ea :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_4")
       "sb/1992/344" 20140101 :=
@@ -1077,7 +1060,7 @@ theorem fault_ref_2005_341_9e4c8ea :
 /-- 341/2005 Sb., § 18 odst. 8 Zákon o veřejných výzkumných institucích.
 „(8) Členem rady instituce může být jen fyzická osoba, která splňuje podmínky podle § 17 odst. 4. Splnění těchto podmínek se prokazuje podle § 17 odst. 5. Členům rady instituce může být za výkon funkce poskytnuta odměna včetně poskytování cestovních náhrad spojených s výkonem funkce v rozsahu zákona o cestovních náhradách. Výši odměny stanoví zřizovatel na základě výroční zprávy.“
 -> 119/1992 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#par_18-odst_8 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#par_18-odst_8 -/
 theorem fault_ref_2005_341_9faa92a :
     RepealedAct catalogue a2005_341 (path% "norma/cast_5/§ 18/(8)")
       "sb/1992/119" 20070101 :=
@@ -1086,7 +1069,7 @@ theorem fault_ref_2005_341_9faa92a :
 /-- 341/2005 Sb., pozn. pod čarou č. 9 Zákon o veřejných výzkumných institucích.
 „9) Zákon č. 36/1967 Sb., o znalcích a tlumočnících.“
 -> 36/1967 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_9 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_9 -/
 theorem fault_ref_2005_341_a30db1b :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_9")
       "sb/1967/36" 20210101 :=
@@ -1095,7 +1078,7 @@ theorem fault_ref_2005_341_a30db1b :
 /-- 341/2005 Sb., pozn. pod čarou č. 24 Zákon o veřejných výzkumných institucích.
 „24) Zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění pozdějších předpisů.“
 -> 265/1992 Sb.
-https://e-sbirka.gov.cz/sb/2005/341/2025-02-19#ppc_24 -/
+https://e-sbirka.gov.cz/sb/2005/341/2027-01-01#ppc_24 -/
 theorem fault_ref_2005_341_c5ac71a :
     RepealedAct catalogue a2005_341 (path% "poznamkypodcarou/ppc_24")
       "sb/1992/265" 20140101 :=
@@ -1104,7 +1087,7 @@ theorem fault_ref_2005_341_c5ac71a :
 /-- 341/2011 Sb., pozn. pod čarou č. 9 Zákon o Generální inspekci bezpečnostních sborů a o změně souvisejících zákonů.
 „9) Zákon č. 328/1999 Sb., o občanských průkazech, ve znění pozdějších předpisů.“
 -> 328/1999 Sb.
-https://e-sbirka.gov.cz/sb/2011/341/2026-01-01#ppc_9 -/
+https://e-sbirka.gov.cz/sb/2011/341/2027-01-01#ppc_9 -/
 theorem fault_ref_2011_341_12e5863 :
     RepealedAct catalogue a2011_341 (path% "poznamkypodcarou/ppc_9")
       "sb/1999/328" 20220201 :=
@@ -1113,7 +1096,7 @@ theorem fault_ref_2011_341_12e5863 :
 /-- 341/2011 Sb., pozn. pod čarou č. 13 Zákon o Generální inspekci bezpečnostních sborů a o změně souvisejících zákonů.
 „13) Zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění pozdějších předpisů.“
 -> 265/1992 Sb.
-https://e-sbirka.gov.cz/sb/2011/341/2026-01-01#ppc_13 -/
+https://e-sbirka.gov.cz/sb/2011/341/2027-01-01#ppc_13 -/
 theorem fault_ref_2011_341_167129c :
     RepealedAct catalogue a2011_341 (path% "poznamkypodcarou/ppc_13")
       "sb/1992/265" 20140101 :=
@@ -1311,7 +1294,7 @@ theorem fault_ref_2004_352_c0dbbc3 :
 /-- 353/2003 Sb., pozn. pod čarou č. 51 Zákon o spotřebních daních.
 „51) Zákon č. 79/1997 Sb., o léčivech a o změnách a doplnění některých souvisejících zákonů, ve znění pozdějších předpisů.“
 -> 79/1997 Sb.
-https://e-sbirka.gov.cz/sb/2003/353/2026-01-01#ppc_51 -/
+https://e-sbirka.gov.cz/sb/2003/353/2027-01-01#ppc_51 -/
 theorem fault_ref_2003_353_274bc61 :
     RepealedAct catalogue a2003_353 (path% "poznamkypodcarou/ppc_51")
       "sb/1997/79" 20071231 :=
@@ -1320,8 +1303,8 @@ theorem fault_ref_2003_353_274bc61 :
 /-- 353/2003 Sb., § 100a odst. 6 Zákon o spotřebních daních.
 „(6) Nevznikne-li malému výrobci vína ve zdaňovacím období daňová povinnost (§ 8 odst. 2), není tento malý výrobce vína povinen sdělit tuto skutečnost správci daně.“
 -> 353/2003 Sb. par_8/odst_2
-https://e-sbirka.gov.cz/sb/2003/353/2026-01-01#par_100a-odst_6 -/
-theorem fault_ref_2003_353_c4020cd :
+https://e-sbirka.gov.cz/sb/2003/353/2027-01-01#par_100a-odst_6 -/
+theorem fault_ref_2003_353_8a2fbec :
     MissingProvision a2003_353 (path% "norma/cast_3/hlava_4/§ 100a/(6)")
       a2003_353 (path% "§ 8/(2)") :=
   missingProvision_of_check a2003_353.wellFormed kernel_true
@@ -1329,7 +1312,7 @@ theorem fault_ref_2003_353_c4020cd :
 /-- 353/2003 Sb., pozn. pod čarou č. 62a Zákon o spotřebních daních.
 „62a) Vyhláška č. 467/2003 Sb., o používání tabákových nálepek při značení tabákových výrobků.“
 -> 467/2003 Sb.
-https://e-sbirka.gov.cz/sb/2003/353/2026-01-01#ppc_62a -/
+https://e-sbirka.gov.cz/sb/2003/353/2027-01-01#ppc_62a -/
 theorem fault_ref_2003_353_e65d611 :
     RepealedAct catalogue a2003_353 (path% "poznamkypodcarou/ppc_62a")
       "sb/2003/467" 20190215 :=
@@ -1353,21 +1336,21 @@ theorem fault_ref_2004_356_4e34d96 :
       a1999_166 (path% "§ 48/(1)/o)/2.") :=
   missingProvision_of_check a1999_166.wellFormed kernel_true
 
-/-- 356/2004 Sb., § 8 odst. 3 Vyhláška o sledování (monitoringu) zoonóz a původců zoonóz a o změně vyhlášky č. 299/2003 Sb., o opatřeních pro předcházení a zdolávání nákaz a nemocí přenosných ze zvířat na člověka.
-„(3) Státní veterinární správa v souladu s § 48 odst. 1 písm. o) bodem 2 zákona předává Komisi souhrnné hlášení o výsledcích provedeného vyšetření a o údajích uvedených v části E přílohy č. 4 k této vyhlášce.“
--> 166/1999 Sb. par_48/odst_1/pism_o/bod_2
-https://e-sbirka.gov.cz/sb/2004/356/2022-10-01#par_8-odst_3 -/
-theorem fault_ref_2004_356_75ecc8d :
-    MissingProvision a2004_356 (path% "norma/cast_1/§ 8/(3)")
-      a1999_166 (path% "§ 48/(1)/o)/2.") :=
-  missingProvision_of_check a1999_166.wellFormed kernel_true
-
 /-- 356/2004 Sb., § 3 odst. 2 Vyhláška o sledování (monitoringu) zoonóz a původců zoonóz a o změně vyhlášky č. 299/2003 Sb., o opatřeních pro předcházení a zdolávání nákaz a nemocí přenosných ze zvířat na člověka.
 „(2) Státní veterinární správa v souladu s § 48 odst. 1 písm. o) bodem 2 zákona informuje Evropskou komisi (dále jen „Komise“) o tom, že je kontaktním místem pro Komisi v otázkách upravených touto vyhláškou.“
 -> 166/1999 Sb. par_48/odst_1/pism_o/bod_2
 https://e-sbirka.gov.cz/sb/2004/356/2022-10-01#par_3-odst_2 -/
 theorem fault_ref_2004_356_7e7a3e3 :
     MissingProvision a2004_356 (path% "norma/cast_1/§ 3/(2)")
+      a1999_166 (path% "§ 48/(1)/o)/2.") :=
+  missingProvision_of_check a1999_166.wellFormed kernel_true
+
+/-- 356/2004 Sb., § 9 odst. 1 Vyhláška o sledování (monitoringu) zoonóz a původců zoonóz a o změně vyhlášky č. 299/2003 Sb., o opatřeních pro předcházení a zdolávání nákaz a nemocí přenosných ze zvířat na člověka.
+„(1) Státní veterinární správa v souladu s § 48 odst. 1 písm. a) zákona vyhodnocuje zdroje a trendy zoonóz, původců zoonóz a rezistence vůči antimikrobiálním látkám na území České republiky a v souladu s § 48 odst. 1 písm. o) bodem 2 zákona předává Komisi každoročně do konce května příslušného kalendářního roku hlášení o výsledcích tohoto hodnocení a o údajích shromážděných v průběhu minulého roku v souladu s § 4, 7 a 8.“
+-> 166/1999 Sb. par_48/odst_1/pism_o/bod_2
+https://e-sbirka.gov.cz/sb/2004/356/2022-10-01#par_9-odst_1 -/
+theorem fault_ref_2004_356_90e7cba :
+    MissingProvision a2004_356 (path% "norma/cast_1/§ 9/(1)")
       a1999_166 (path% "§ 48/(1)/o)/2.") :=
   missingProvision_of_check a1999_166.wellFormed kernel_true
 
@@ -1380,12 +1363,12 @@ theorem fault_ref_2004_356_9f4b3d3 :
       a1999_166 (path% "§ 48/(1)/o)/2.") :=
   missingProvision_of_check a1999_166.wellFormed kernel_true
 
-/-- 356/2004 Sb., § 9 odst. 1 Vyhláška o sledování (monitoringu) zoonóz a původců zoonóz a o změně vyhlášky č. 299/2003 Sb., o opatřeních pro předcházení a zdolávání nákaz a nemocí přenosných ze zvířat na člověka.
-„(1) Státní veterinární správa v souladu s § 48 odst. 1 písm. a) zákona vyhodnocuje zdroje a trendy zoonóz, původců zoonóz a rezistence vůči antimikrobiálním látkám na území České republiky a v souladu s § 48 odst. 1 písm. o) bodem 2 zákona předává Komisi každoročně do konce května příslušného kalendářního roku hlášení o výsledcích tohoto hodnocení a o údajích shromážděných v průběhu minulého roku v souladu s § 4, 7 a 8.“
+/-- 356/2004 Sb., § 8 odst. 3 Vyhláška o sledování (monitoringu) zoonóz a původců zoonóz a o změně vyhlášky č. 299/2003 Sb., o opatřeních pro předcházení a zdolávání nákaz a nemocí přenosných ze zvířat na člověka.
+„(3) Státní veterinární správa v souladu s § 48 odst. 1 písm. o) bodem 2 zákona předává Komisi souhrnné hlášení o výsledcích provedeného vyšetření a o údajích uvedených v části E přílohy č. 4 k této vyhlášce.“
 -> 166/1999 Sb. par_48/odst_1/pism_o/bod_2
-https://e-sbirka.gov.cz/sb/2004/356/2022-10-01#par_9-odst_1 -/
-theorem fault_ref_2004_356_f6c137c :
-    MissingProvision a2004_356 (path% "norma/cast_1/§ 9/(1)")
+https://e-sbirka.gov.cz/sb/2004/356/2022-10-01#par_8-odst_3 -/
+theorem fault_ref_2004_356_f99af8f :
+    MissingProvision a2004_356 (path% "norma/cast_1/§ 8/(3)")
       a1999_166 (path% "§ 48/(1)/o)/2.") :=
   missingProvision_of_check a1999_166.wellFormed kernel_true
 
@@ -1443,15 +1426,6 @@ theorem fault_ref_1992_358_0cf1bca :
       "sb/1967/36" 20210101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 358/1992 Sb., pozn. pod čarou č. 4b Zákon České národní rady o notářích a jejich činnosti (notářský řád).
-„4b) § 274 písm. i) občanského soudního řádu.“
--> 99/1963 Sb. par_274/pism_i
-https://e-sbirka.gov.cz/sb/1992/358/2025-04-01#ppc_4b -/
-theorem fault_ref_1992_358_1d8b5d9 :
-    MissingProvision a1992_358 (path% "poznamkypodcarou/ppc_4b")
-      a1963_99 (path% "§ 274/i)") :=
-  missingProvision_of_check a1963_99.wellFormed kernel_true
-
 /-- 358/1992 Sb., pozn. pod čarou č. 5c Zákon České národní rady o notářích a jejich činnosti (notářský řád).
 „5c) § 38 odst. 1 občanského soudního řádu.“
 -> 99/1963 Sb. par_38/odst_1
@@ -1459,6 +1433,15 @@ https://e-sbirka.gov.cz/sb/1992/358/2025-04-01#ppc_5c -/
 theorem fault_ref_1992_358_3fb3369 :
     MissingProvision a1992_358 (path% "poznamkypodcarou/ppc_5c")
       a1963_99 (path% "§ 38/(1)") :=
+  missingProvision_of_check a1963_99.wellFormed kernel_true
+
+/-- 358/1992 Sb., pozn. pod čarou č. 4b Zákon České národní rady o notářích a jejich činnosti (notářský řád).
+„4b) § 274 písm. i) občanského soudního řádu.“
+-> 99/1963 Sb. par_274/pism_i
+https://e-sbirka.gov.cz/sb/1992/358/2025-04-01#ppc_4b -/
+theorem fault_ref_1992_358_c7c20d7 :
+    MissingProvision a1992_358 (path% "poznamkypodcarou/ppc_4b")
+      a1963_99 (path% "§ 274/i)") :=
   missingProvision_of_check a1963_99.wellFormed kernel_true
 
 /-- 358/2013 Sb., pozn. pod čarou č. 9 Vyhláška o poskytování údajů z katastru nemovitostí.
@@ -1483,7 +1466,7 @@ theorem fault_ref_2013_358_c006d89 :
 „(2) Každý, kdo navrhuje, vyrábí, montuje, uvádí do provozu nebo opravuje vybrané zařízení nebo část vybraného zařízení, nebo provádí jeho údržbu, a držitel povolení podle § 9 odst. 1 písm. b) až h) atomového zákona je povinen poskytovat dodavateli informace o vybraném zařízení nebo jeho části, včetně požadavků na typ, množství, podmínky a termíny dodání a úroveň kvality vybraného zařízení nebo jeho části, podle jeho zařazení do bezpečnostní třídy.“
 -> 263/2016 Sb. par_9/odst_1/pism_h
 https://e-sbirka.gov.cz/sb/2016/358/2026-02-01#par_10-odst_2 -/
-theorem fault_ref_2016_358_cfa67c7 :
+theorem fault_ref_2016_358_06e317a :
     MissingProvision a2016_358 (path% "norma/§ 10/(2)")
       a2016_263 (path% "§ 9/(1)/h)") :=
   missingProvision_of_check a2016_263.wellFormed kernel_true
@@ -1545,7 +1528,7 @@ theorem fault_ref_1992_359_f799837 :
 /-- 359/1999 Sb., pozn. pod čarou č. 4 Zákon o sociálně-právní ochraně dětí.
 „4) § 86 zákona č. 140/1961 Sb., trestní zákon, ve znění zákona č. 175/1990 Sb.“
 -> 140/1961 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_4 -/
 theorem fault_ref_1999_359_0a45263 :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_4")
       "sb/1961/140" 20100101 :=
@@ -1554,16 +1537,25 @@ theorem fault_ref_1999_359_0a45263 :
 /-- 359/1999 Sb., pozn. pod čarou č. 14 Zákon o sociálně-právní ochraně dětí.
 „14) Například § 37, 37b a 79 zákona o rodině, § 45 zákona č. 141/1961 Sb., o trestním řízení soudním (trestní řád), ve znění pozdějších předpisů, § 16 zákona č. 71/1967 Sb., o správním řízení (správní řád).“
 -> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_14 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_14 -/
 theorem fault_ref_1999_359_0aa0942 :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_14")
       "sb/1967/71" 20060101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 359/1999 Sb., pozn. pod čarou č. 93 Zákon o sociálně-právní ochraně dětí.
+„93) § 115 odst. 1 písm. e) a § 116a zákona o sociálních službách, ve znění pozdějších předpisů.“
+-> 108/2006 Sb. par_115/odst_1/pism_e
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_93 -/
+theorem fault_ref_1999_359_22949e3 :
+    MissingProvision a1999_359 (path% "poznamkypodcarou/ppc_93")
+      a2006_108 (path% "§ 115/(1)/e)") :=
+  missingProvision_of_check a2006_108.wellFormed kernel_true
+
 /-- 359/1999 Sb., pozn. pod čarou č. 7 Zákon o sociálně-právní ochraně dětí.
 „7) Například § 178 zákona č. 99/1963 Sb., občanský soudní řád, ve znění pozdějších předpisů, § 2 a 43 zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů.“
 -> 283/1991 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_7 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_7 -/
 theorem fault_ref_1999_359_2c90391 :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_7")
       "sb/1991/283" 20090101 :=
@@ -1572,7 +1564,7 @@ theorem fault_ref_1999_359_2c90391 :
 /-- 359/1999 Sb., pozn. pod čarou č. 12a Zákon o sociálně-právní ochraně dětí.
 „12a) § 272 až 273a občanského soudního řádu, ve znění pozdějších předpisů.“
 -> 99/1963 Sb. par_272
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_12a -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_12a -/
 theorem fault_ref_1999_359_3065910 :
     MissingProvision a1999_359 (path% "poznamkypodcarou/ppc_12a")
       a1963_99 (path% "§ 272") :=
@@ -1581,7 +1573,7 @@ theorem fault_ref_1999_359_3065910 :
 /-- 359/1999 Sb., pozn. pod čarou č. 34b Zákon o sociálně-právní ochraně dětí.
 „34b) § 27 zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění zákona č. 177/2001 Sb.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_34b -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_34b -/
 theorem fault_ref_1999_359_31c67b8 :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_34b")
       "sb/2000/101" 20190424 :=
@@ -1590,7 +1582,7 @@ theorem fault_ref_1999_359_31c67b8 :
 /-- 359/1999 Sb., § 53 odst. 2 písm. c) Zákon o sociálně-právní ochraně dětí.
 „c) umožnit za podmínek uvedených v § 52 odst. 3 návštěvu zaměstnance orgánu sociálně-právní ochrany a zaměstnance obce s rozšířenou působností zařazeného do obecního úřadu v obydlí, popřípadě v jiném prostředí, kde dítě žije, je-li to nezbytné pro ochranu života nebo zdraví dítěte nebo pro ochranu jeho práv.“
 -> 359/1999 Sb. par_52/odst_3
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#par_53-odst_2-pism_c -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#par_53-odst_2-pism_c -/
 theorem fault_ref_1999_359_3979fb2 :
     MissingProvision a1999_359 (path% "norma/cast_9/§ 53/(2)/c)")
       a1999_359 (path% "§ 52/(3)") :=
@@ -1599,7 +1591,7 @@ theorem fault_ref_1999_359_3979fb2 :
 /-- 359/1999 Sb., pozn. pod čarou č. 11 Zákon o sociálně-právní ochraně dětí.
 „11) § 44, 46 a § 68 odst. 1 a 3 zákona o rodině.“
 -> 94/1963 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_11 -/
 theorem fault_ref_1999_359_493822a :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_11")
       "sb/1963/94" 20140101 :=
@@ -1608,7 +1600,7 @@ theorem fault_ref_1999_359_493822a :
 /-- 359/1999 Sb., pozn. pod čarou č. 49a Zákon o sociálně-právní ochraně dětí.
 „49a) § 55 odst. 2 zákona č. 20/1966 Sb., ve znění pozdějších předpisů.“
 -> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_49a -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_49a -/
 theorem fault_ref_1999_359_61a125b :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_49a")
       "sb/1966/20" 20120401 :=
@@ -1617,7 +1609,7 @@ theorem fault_ref_1999_359_61a125b :
 /-- 359/1999 Sb., pozn. pod čarou č. 39 Zákon o sociálně-právní ochraně dětí.
 „39) § 124 zákona č. 65/1965 Sb., zákoník práce, ve znění pozdějších předpisů.“
 -> 65/1965 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_39 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_39 -/
 theorem fault_ref_1999_359_bc7eb99 :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_39")
       "sb/1965/65" 20070101 :=
@@ -1626,7 +1618,7 @@ theorem fault_ref_1999_359_bc7eb99 :
 /-- 359/1999 Sb., pozn. pod čarou č. 1 Zákon o sociálně-právní ochraně dětí.
 „1) Čl. 1 sdělení č. 104/1991 Sb., o Úmluvě o právech dítěte. § 8 zákona č. 40/1964 Sb., občanský zákoník, ve znění zákona č. 509/1991 Sb.“
 -> 40/1964 Sb.
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_1 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_1 -/
 theorem fault_ref_1999_359_d610c5c :
     RepealedAct catalogue a1999_359 (path% "poznamkypodcarou/ppc_1")
       "sb/1964/40" 20140101 :=
@@ -1635,7 +1627,7 @@ theorem fault_ref_1999_359_d610c5c :
 /-- 359/1999 Sb., pozn. pod čarou č. 12a Zákon o sociálně-právní ochraně dětí.
 „12a) § 272 až 273a občanského soudního řádu, ve znění pozdějších předpisů.“
 -> 99/1963 Sb. par_273a
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_12a -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_12a -/
 theorem fault_ref_1999_359_d94bb74 :
     MissingProvision a1999_359 (path% "poznamkypodcarou/ppc_12a")
       a1963_99 (path% "§ 273a") :=
@@ -1644,7 +1636,7 @@ theorem fault_ref_1999_359_d94bb74 :
 /-- 359/1999 Sb., pozn. pod čarou č. 24 Zákon o sociálně-právní ochraně dětí.
 „24) § 272 až 273a občanského soudního řádu.“
 -> 99/1963 Sb. par_272
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_24 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_24 -/
 theorem fault_ref_1999_359_ef9e9c8 :
     MissingProvision a1999_359 (path% "poznamkypodcarou/ppc_24")
       a1963_99 (path% "§ 272") :=
@@ -1653,7 +1645,7 @@ theorem fault_ref_1999_359_ef9e9c8 :
 /-- 359/1999 Sb., pozn. pod čarou č. 24 Zákon o sociálně-právní ochraně dětí.
 „24) § 272 až 273a občanského soudního řádu.“
 -> 99/1963 Sb. par_273a
-https://e-sbirka.gov.cz/sb/1999/359/2026-11-01#ppc_24 -/
+https://e-sbirka.gov.cz/sb/1999/359/2027-01-01#ppc_24 -/
 theorem fault_ref_1999_359_fbc1f57 :
     MissingProvision a1999_359 (path% "poznamkypodcarou/ppc_24")
       a1963_99 (path% "§ 273a") :=
@@ -1690,7 +1682,7 @@ theorem fault_ref_2011_359_dbbebbc :
 „(4) Ověřování národního radiačního havarijního plánu musí být provedeno ověřením jeho účinnosti podle § 18 odst. 1 písm. a).“
 -> 359/2016 Sb. par_18/odst_1/pism_a
 https://e-sbirka.gov.cz/sb/2016/359/2025-07-01#par_16-odst_4 -/
-theorem fault_ref_2016_359_e5cb767 :
+theorem fault_ref_2016_359_a7efb90 :
     MissingProvision a2016_359 (path% "norma/cast_3/§ 16/(4)")
       a2016_359 (path% "§ 18/(1)/a)") :=
   missingProvision_of_check a2016_359.wellFormed kernel_true
@@ -1716,7 +1708,7 @@ theorem fault_ref_2019_36_a9d850f :
 /-- 360/1992 Sb., pozn. pod čarou č. 6 Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
 „6) Zákon ČNR č. 68/1990 Sb., o užívání státního znaku a státní vlajky České republiky.“
 -> 68/1990 Sb.
-https://e-sbirka.gov.cz/sb/1992/360/2024-01-01#ppc_6 -/
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#ppc_6 -/
 theorem fault_ref_1992_360_2355727 :
     RepealedAct catalogue a1992_360 (path% "poznamkypodcarou/ppc_6")
       "sb/1990/68" 20011005 :=
@@ -1725,16 +1717,25 @@ theorem fault_ref_1992_360_2355727 :
 /-- 360/1992 Sb., pozn. pod čarou č. 8 Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
 „8) Zákon ČNR č. 17/1992 Sb., o životním prostředí. Zákon ČNR č. 244/1992 Sb., o posuzování vlivů na životní prostředí.“
 -> 244/1992 Sb.
-https://e-sbirka.gov.cz/sb/1992/360/2024-01-01#ppc_8 -/
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#ppc_8 -/
 theorem fault_ref_1992_360_39c5e7d :
     RepealedAct catalogue a1992_360 (path% "poznamkypodcarou/ppc_8")
       "sb/1992/244" 20040501 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 360/1992 Sb., § 23 odst. 6 písm. e) Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
+„e) vést seznamy osob registrovaných podle § 30l odst. 1 nebo § 30n odst. 2 a tyto seznamy včetně jejich změn uveřejnit i způsobem umožňujícím dálkový přístup,“
+-> 360/1992 Sb. par_30n/odst_2
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#par_23-odst_6-pism_e -/
+theorem fault_ref_1992_360_464e8f6 :
+    MissingProvision a1992_360 (path% "norma/cast_5/§ 23/(6)/e)")
+      a1992_360 (path% "§ 30n/(2)") :=
+  missingProvision_of_check a1992_360.wellFormed kernel_true
+
 /-- 360/1992 Sb., pozn. pod čarou č. 1a Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
 „1a) Zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 103/1990 Sb. a zákona č. 262/1992 Sb.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1992/360/2024-01-01#ppc_1a -/
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#ppc_1a -/
 theorem fault_ref_1992_360_71885c7 :
     RepealedAct catalogue a1992_360 (path% "poznamkypodcarou/ppc_1a")
       "sb/1976/50" 20070101 :=
@@ -1743,7 +1744,7 @@ theorem fault_ref_1992_360_71885c7 :
 /-- 360/1992 Sb., pozn. pod čarou č. 4 Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
 „4) Zákon č. 35/1965 Sb., o dílech literárních, vědeckých a uměleckých (autorský zákon), ve znění pozdějších předpisů (úplné znění č. 247/1990 Sb.).“
 -> 35/1965 Sb.
-https://e-sbirka.gov.cz/sb/1992/360/2024-01-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#ppc_4 -/
 theorem fault_ref_1992_360_8613aef :
     RepealedAct catalogue a1992_360 (path% "poznamkypodcarou/ppc_4")
       "sb/1965/35" 20001201 :=
@@ -1752,7 +1753,7 @@ theorem fault_ref_1992_360_8613aef :
 /-- 360/1992 Sb., pozn. pod čarou č. 3 Zákon České národní rady o výkonu povolání autorizovaných architektů a o výkonu povolání autorizovaných inženýrů a techniků činných ve výstavbě (autorizační zákon).
 „3) Zákon č. 513/1991 Sb., obchodní zákoník.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/1992/360/2024-01-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/1992/360/2027-01-01#ppc_3 -/
 theorem fault_ref_1992_360_f0ed2aa :
     RepealedAct catalogue a1992_360 (path% "poznamkypodcarou/ppc_3")
       "sb/1991/513" 20140101 :=
@@ -1788,7 +1789,7 @@ theorem fault_ref_2023_360_97d5738 :
 /-- 361/2000 Sb., pozn. pod čarou č. 31 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „31) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
 -> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_31 -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_31 -/
 theorem fault_ref_2000_361_1975e46 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_31")
       "sb/1967/71" 20060101 :=
@@ -1797,7 +1798,7 @@ theorem fault_ref_2000_361_1975e46 :
 /-- 361/2000 Sb., pozn. pod čarou č. 18a Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „18a) § 21 odst. 3 vyhlášky č. 341/2002 Sb., o schvalování technické způsobilosti a o technických podmínkách provozu vozidel na pozemních komunikacích, ve znění pozdějších předpisů.“
 -> 341/2002 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_18a -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_18a -/
 theorem fault_ref_2000_361_2946ac8 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_18a")
       "sb/2002/341" 20150101 :=
@@ -1806,7 +1807,7 @@ theorem fault_ref_2000_361_2946ac8 :
 /-- 361/2000 Sb., pozn. pod čarou č. 3 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „3) Zákon č. 328/1999 Sb., o občanských průkazech. Zákon č. 329/1999 Sb., o cestovních dokladech a o změně zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, (zákon o cestovních dokladech). Zákon č. 326/1999 Sb., o pobytu cizinců na území České republiky a o změně některých zákonů.“
 -> 328/1999 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_3 -/
 theorem fault_ref_2000_361_2a22448 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_3")
       "sb/1999/328" 20220201 :=
@@ -1815,7 +1816,7 @@ theorem fault_ref_2000_361_2a22448 :
 /-- 361/2000 Sb., pozn. pod čarou č. 9d Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „9d) Zákon č. 185/2004 Sb., o Celní správě České republiky. Zákon č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů.“
 -> 185/2004 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_9d -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_9d -/
 theorem fault_ref_2000_361_5ca454a :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_9d")
       "sb/2004/185" 20130101 :=
@@ -1824,7 +1825,7 @@ theorem fault_ref_2000_361_5ca454a :
 /-- 361/2000 Sb., pozn. pod čarou č. 32 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „32) § 27a zákona č. 29/1984 Sb., o soustavě základních škol, středních škol a vyšších odborných škol (školský zákon), ve znění zákona č. 138/1995 Sb.“
 -> 29/1984 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_32 -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_32 -/
 theorem fault_ref_2000_361_88382d9 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_32")
       "sb/1984/29" 20050101 :=
@@ -1833,7 +1834,7 @@ theorem fault_ref_2000_361_88382d9 :
 /-- 361/2000 Sb., pozn. pod čarou č. 35 Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „35) § 12 odst. 2 zákona č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění zákona č. 177/2001 Sb.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#ppc_35 -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#ppc_35 -/
 theorem fault_ref_2000_361_8f7def0 :
     RepealedAct catalogue a2000_361 (path% "poznamkypodcarou/ppc_35")
       "sb/2000/101" 20190424 :=
@@ -1842,7 +1843,7 @@ theorem fault_ref_2000_361_8f7def0 :
 /-- 361/2000 Sb., § 124a odst. 5 písm. b) Zákon o provozu na pozemních komunikacích a o změnách některých zákonů (zákon o silničním provozu).
 „b) jejíž jednání mající znaky přestupku se neprojednává podle zákona o přestupcích.“
 -> 200/1990 Sb.
-https://e-sbirka.gov.cz/sb/2000/361/2026-01-01#par_124a-odst_5-pism_b -/
+https://e-sbirka.gov.cz/sb/2000/361/2027-01-01#par_124a-odst_5-pism_b -/
 theorem fault_ref_2000_361_bb23330 :
     RepealedAct catalogue a2000_361 (path% "norma/cast_1/hlava_6/§ 124a/(5)/b)")
       "sb/1990/200" 20170701 :=

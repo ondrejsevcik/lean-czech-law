@@ -39,7 +39,6 @@ import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2001_03
 import CzLaw.Data.Sb2001_04
-import CzLaw.Data.Sb2002_01
 import CzLaw.Data.Sb2002_02
 import CzLaw.Data.Sb2003_01
 import CzLaw.Data.Sb2003_03
@@ -61,7 +60,7 @@ import CzLaw.Data.Sb2016_02
 import CzLaw.Data.Sb2017_01
 import CzLaw.Data.Sb2019_01
 import CzLaw.Data.Sb2021_01
-import CzLaw.Data.Sb2024_02
+import CzLaw.Data.Sb2024_01
 import CzLaw.Data.Sm2002_02
 import CzLaw.Data.Sm2009_02
 
@@ -7442,10 +7441,6 @@ ppc_13b
 > a2004_561
 ppc_13c
 > a1998_111
-ppc_13d
-> a2002_130
-> a2002_130 § 2/(2)/c)
-> a2002_130 § 2/(2)/b)
 ppc_13e
 > a1961_141
 > a2003_218

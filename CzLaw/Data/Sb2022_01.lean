@@ -4180,11 +4180,12 @@ title Vyhláška, kterou se mění vyhláška č. 273/2021 Sb., o podrobnostech 
 kind vyhlaska
 status in_force
 from 2022-04-09
-version 2022-04-09
+version 2027-01-01
 body
 novela 9621807
  cl_1 9621809
   1. 9621813
+  2. 9621815
  cl_2 9621823
 "#
 
@@ -4536,13 +4537,14 @@ title Zákon o panevropském osobním penzijním produktu a o změně souvisejí
 kind zakon
 status in_force
 from 2022-05-11
-version 2022-05-11
+version 2027-01-01
 body
 norma 9623105
  cast_1 9623107
   § 1 9623111
    (1) 9623115
    (2) 9623117
+   (3) 1248164583
   § 2 9623119
   § 3 9623125
    (1) 9623129
@@ -11654,7 +11656,7 @@ title Zákon o zvláštních postupech v oblasti územního plánování a stave
 kind zakon
 status in_force
 from 2022-07-01
-version 2022-07-01
+version 2027-01-01
 body
 norma 9654231
  cast_1 9654233
@@ -11674,7 +11676,7 @@ norma 9654231
  cast_2 9654267
   § 4 9654271
    (1) 9654275
-   (2) 9654277
+   (2) 1254565361
    (3) 9654279
    (4) 9654281
     a) 9654283
@@ -13973,7 +13975,7 @@ title Zákon, kterým se mění zákon č. 106/1999 Sb., o svobodném přístupu
 kind zakon
 status in_force
 from 2022-09-01
-version 2024-01-01
+version 2027-01-01
 body
 novela 9663077
  cast_1 9663079
@@ -14056,21 +14058,6 @@ novela 9663077
    23. 9663527
    24. 9663537
   cl_4 9663543
- cast_3 9663549
-  cl_5 9663553
-   1. 9663557
-   2. 9663559
-   3. 9663565
-   4. 9663575
-   5. 9663577
-   6. 9663583
-   7. 9663605
-   8. 9663607
-   9. 9663609
-   10. 9663611
-  cl_6 9663613
-   a) 9663619
-   b) 9663621
  cast_4 9663625
   cl_7 9663629
    a) 9663633

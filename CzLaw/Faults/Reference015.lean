@@ -5,6 +5,7 @@ import CzLaw.Data.Sb1989_01
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1995_01
+import CzLaw.Data.Sb1995_03
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1998_01
@@ -13,7 +14,6 @@ import CzLaw.Data.Sb1999_02
 import CzLaw.Data.Sb2000_01
 import CzLaw.Data.Sb2001_02
 import CzLaw.Data.Sb2002_01
-import CzLaw.Data.Sb2003_01
 import CzLaw.Data.Sb2004_01
 import CzLaw.Data.Sb2005_01
 import CzLaw.Data.Sb2007_01
@@ -35,69 +35,6 @@ import CzLaw.Data.Sb2023_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 75/2007 Sb., § 8 odst. 5 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„(5) Provádí-li žadatel o platbu v méně příznivé oblasti, popřípadě oblasti Natura 2000 podle § 3, rozorání v souladu s § 3i písm. b) zákona (dále jen „obnova“) na půdním bloku, popřípadě jeho dílu, s kulturou travní porost, zajistí, aby nejpozději do 31. srpna kalendářního roku byl na příslušném půdním bloku, popřípadě jeho dílu, souvislý travní porost a“
--> 252/1997 Sb. par_3i/pism_b
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#par_8-odst_5 -/
-theorem fault_ref_2007_75_6e4209e :
-    MissingProvision a2007_75 (path% "norma/§ 8/(5)")
-      a1997_252 (path% "§ 3i/b)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 31 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„31) § 7 vyhlášky Ministerstva zemědělství č. 274/1998 Sb., o skladování a způsobu používání hnojiv, ve znění vyhlášky č. 91/2007 Sb.“
--> 274/1998 Sb.
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_31 -/
-theorem fault_ref_2007_75_84d2e78 :
-    RepealedAct catalogue a2007_75 (path% "poznamkypodcarou/ppc_31")
-      "sb/1998/274" 20140101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2007 Sb., pozn. pod čarou č. 8 Nařízení vlády o podmínkách poskytování plateb za přírodní znevýhodnění v horských oblastech, oblastech s jinými znevýhodněními a v oblastech Natura 2000 na zemědělské půdě.
-„8) § 3i písm. b) zákona č. 252/1997 Sb., ve znění zákona č. 128/2003 Sb. a zákona č. 441/2005 Sb.“
--> 252/1997 Sb. par_3i/pism_b
-https://e-sbirka.gov.cz/sb/2007/75/2023-04-01#ppc_8 -/
-theorem fault_ref_2007_75_9adc18f :
-    MissingProvision a2007_75 (path% "poznamkypodcarou/ppc_8")
-      a1997_252 (path% "§ 3i/b)") :=
-  missingProvision_of_check a1997_252.wellFormed kernel_true
-
-/-- 75/2015 Sb., pozn. pod čarou č. 11 Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření a o změně nařízení vlády č. 79/2007 Sb., o podmínkách provádění agroenvironmentálních opatření, ve znění pozdějších předpisů.
-„11) § 33 zákona č. 185/2001 Sb., o odpadech a o změně některých dalších zákonů, ve znění pozdějších předpisů.“
--> 185/2001 Sb.
-https://e-sbirka.gov.cz/sb/2015/75/2024-03-15#ppc_11 -/
-theorem fault_ref_2015_75_2d2cd1e :
-    RepealedAct catalogue a2015_75 (path% "poznamkypodcarou/ppc_11")
-      "sb/2001/185" 20210101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 75/2015 Sb., pozn. pod čarou č. 5 Nařízení vlády o podmínkách provádění agroenvironmentálně-klimatických opatření a o změně nařízení vlády č. 79/2007 Sb., o podmínkách provádění agroenvironmentálních opatření, ve znění pozdějších předpisů.
-„5) Například zákon č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů, zákon č. 13/1997 Sb., o pozemních komunikacích, ve znění pozdějších předpisů, zákon č. 458/2000 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o změně některých zákonů (energetických zákon), ve znění pozdějších předpisů.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2015/75/2024-03-15#ppc_5 -/
-theorem fault_ref_2015_75_67f7435 :
-    RepealedAct catalogue a2015_75 (path% "poznamkypodcarou/ppc_5")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 76/2002 Sb., pozn. pod čarou č. 36 Zákon o integrované prevenci a omezování znečištění, o integrovaném registru znečišťování a o změně některých zákonů (zákon o integrované prevenci).
-„36) Například vyhláška č. 415/2012 Sb., o přípustné úrovni znečišťování a jejím zjišťování a o provedení některých dalších ustanovení zákona o ochraně ovzduší, nařízení vlády č. 61/2003 Sb., o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech, ve znění pozdějších předpisů, vyhláška č. 293/2002 Sb., o poplatcích za vypouštění odpadních vod do vod povrchových, ve znění pozdějších předpisů.“
--> 61/2003 Sb.
-https://e-sbirka.gov.cz/sb/2002/76/2024-01-01#ppc_36 -/
-theorem fault_ref_2002_76_1ba5a61 :
-    RepealedAct catalogue a2002_76 (path% "poznamkypodcarou/ppc_36")
-      "sb/2003/61" 20160101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 76/2002 Sb., pozn. pod čarou č. 24 Zákon o integrované prevenci a omezování znečištění, o integrovaném registru znečišťování a o změně některých zákonů (zákon o integrované prevenci).
-„24) Zákon č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2002/76/2024-01-01#ppc_24 -/
-theorem fault_ref_2002_76_20bf09e :
-    RepealedAct catalogue a2002_76 (path% "poznamkypodcarou/ppc_24")
-      "sb/2006/183" 20240101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 76/2002 Sb., Příloha č. 2 bod 13 Zákon o integrované prevenci a omezování znečištění, o integrovaném registru znečišťování a o změně některých zákonů (zákon o integrované prevenci).
 „13. Látky uvedené v příloze č. 6 k nařízení vlády č. 61/2003 Sb., o ukazatelích a hodnotách přípustného znečištění povrchových vod a odpadních vod, náležitostech povolení k vypouštění odpadních vod do vod povrchových a do kanalizací a o citlivých oblastech, ve znění pozdějších předpisů.“
@@ -193,7 +130,7 @@ theorem fault_ref_2004_78_09a12a6 :
 „a) není splněn některý z požadavků stanovených v odstavcích 1 až 6,“
 -> 78/2004 Sb. par_25/odst_1
 https://e-sbirka.gov.cz/sb/2004/78/2025-07-01#par_25-odst_11-pism_a -/
-theorem fault_ref_2004_78_abb3d49 :
+theorem fault_ref_2004_78_71b1c8c :
     MissingProvision a2004_78 (path% "norma/cast_5/§ 25/(11)/a)")
       a2004_78 (path% "§ 25/(1)") :=
   missingProvision_of_check a2004_78.wellFormed kernel_true
@@ -387,6 +324,15 @@ theorem fault_ref_2023_83_085fcc2 :
       a2023_73 (path% "§ 8/(1)/c)") :=
   missingProvision_of_check a2023_73.wellFormed kernel_true
 
+/-- 84/1996 Sb., § 17 odst. 1 Vyhláška Ministerstva zemědělství o lesním hospodářském plánování.
+„(1) Orgán státní správy lesů, který zpracování osnovy zadal, oznámí veřejnou vyhláškou lhůtu a místo, kde vlastník lesa obdrží osnovu týkající se jeho lesa (§ 25 odst. 4 lesního zákona). Oznámení veřejnou vyhláškou se provede tak, že se oznámení vyvěsí po dobu 15 dnů způsobem v místě obvyklým.“
+-> 289/1995 Sb. par_25/odst_4
+https://e-sbirka.gov.cz/sb/1996/84/2026-01-01#par_17-odst_1 -/
+theorem fault_ref_1996_84_9fa073c :
+    MissingProvision a1996_84 (path% "norma/oddil_3/§ 17/(1)")
+      a1995_289 (path% "§ 25/(4)") :=
+  missingProvision_of_check a1995_289.wellFormed kernel_true
+
 /-- 84/1996 Sb., § 7 písm. f) Vyhláška Ministerstva zemědělství o lesním hospodářském plánování.
 „f) zakmenění porostní skupiny, které je součtem zakmenění jednotlivých etáží; pro potřebu tohoto výpočtu se zakmenění etáže přepočte na plochu porostní skupiny; zakmeněním etáže se rozumí součet zakmenění jednotlivých dřevin lesního porostu v dané etáži, vynásobený hodnotou 10 a zaokrouhlený na celé číslo; zakmeněním dřeviny se rozumí podíl skutečné hektarové a tabulkové zásoby, nebo skutečné hektarové a tabulkové výčetní kruhové základny příslušné dřeviny v dané etáži; hodnota zakmenění 10 odpovídá plné tabulkové zásobě nebo kruhové základně taxačních nebo růstových tabulek schválených Ministerstvem zemědělství (dále jen „taxační tabulky“), uvedených v příloze č. 3 k této vyhlášce [pozn. 7],“
 -> 84/1996 Sb. priloha_3
@@ -432,15 +378,6 @@ theorem fault_ref_1996_85_02e4f8a :
       "sb/1991/237" 20040719 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 85/1996 Sb., pozn. pod čarou č. 14 Zákon o advokacii.
-„14) § 274 písm. i) občanského soudního řádu.§ 40 odst. 1 písm. g) zákona č. 120/2001 Sb., o soudních exekutorech a exekuční činnosti (exekuční řád) a o změně dalších zákonů, ve znění pozdějších předpisů.“
--> 120/2001 Sb. par_40/odst_1/pism_g
-https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#ppc_14 -/
-theorem fault_ref_1996_85_16e7161 :
-    MissingProvision a1996_85 (path% "poznamkypodcarou/ppc_14")
-      a2001_120 (path% "§ 40/(1)/g)") :=
-  missingProvision_of_check a2001_120.wellFormed kernel_true
-
 /-- 85/1996 Sb., § 32 odst. 3 písm. g) Zákon o advokacii.
 „g) dočasný zákaz výkonu činnosti podle § 56a uložený na dobu od šesti měsíců do tří let, pokud se advokát dopustil kárného provinění při výkonu této činnosti.“
 -> 85/1996 Sb. par_56a
@@ -468,6 +405,24 @@ theorem fault_ref_1996_85_239d0af :
       "sb/1991/513" 20140101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 85/1996 Sb., pozn. pod čarou č. 12 Zákon o advokacii.
+„12) § 35 odst. 1 trestního řádu. § 25 odst. 3 občanského soudního řádu. § 31 odst. 1 zákona č. 182/1993 Sb., o Ústavním soudu.“
+-> 99/1963 Sb. par_25/odst_3
+https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#ppc_12 -/
+theorem fault_ref_1996_85_2445551 :
+    MissingProvision a1996_85 (path% "poznamkypodcarou/ppc_12")
+      a1963_99 (path% "§ 25/(3)") :=
+  missingProvision_of_check a1963_99.wellFormed kernel_true
+
+/-- 85/1996 Sb., § 9a odst. 1 písm. b) Zákon o advokacii.
+„b) advokát není oprávněn vykonávat další činnosti podle § 56, pokud podmínkou jejich výkonu je oprávnění vykonávat advokacii,“
+-> 85/1996 Sb. par_56
+https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#par_9a-odst_1-pism_b -/
+theorem fault_ref_1996_85_403c371 :
+    MissingProvision a1996_85 (path% "norma/cast_2/hlava_1/§ 9a/(1)/b)")
+      a1996_85 (path% "§ 56") :=
+  missingProvision_of_check a1996_85.wellFormed kernel_true
+
 /-- 85/1996 Sb., pozn. pod čarou č. 10a Zákon o advokacii.
 „10a) Zákon č. 1/1992 Sb., o mzdě, odměně za pracovní pohotovost a o průměrné mzdě, ve znění pozdějších předpisů.“
 -> 1/1992 Sb.
@@ -494,6 +449,15 @@ theorem fault_ref_1996_85_5da65a3 :
     MissingProvision a1996_85 (path% "norma/cast_2/hlava_4/§ 35b/c)")
       a1996_85 (path% "§ 56a") :=
   missingProvision_of_check a1996_85.wellFormed kernel_true
+
+/-- 85/1996 Sb., pozn. pod čarou č. 14 Zákon o advokacii.
+„14) § 274 písm. i) občanského soudního řádu.§ 40 odst. 1 písm. g) zákona č. 120/2001 Sb., o soudních exekutorech a exekuční činnosti (exekuční řád) a o změně dalších zákonů, ve znění pozdějších předpisů.“
+-> 120/2001 Sb. par_40/odst_1/pism_g
+https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#ppc_14 -/
+theorem fault_ref_1996_85_636ebf6 :
+    MissingProvision a1996_85 (path% "poznamkypodcarou/ppc_14")
+      a2001_120 (path% "§ 40/(1)/g)") :=
+  missingProvision_of_check a2001_120.wellFormed kernel_true
 
 /-- 85/1996 Sb., pozn. pod čarou č. 10 Zákon o advokacii.
 „10) § 167 zákona č. 140/1961 Sb., trestní zákon, ve znění pozdějších předpisů.“
@@ -549,29 +513,11 @@ theorem fault_ref_1996_85_c2b291e :
       "sb/1995/303" 20070101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 85/1996 Sb., pozn. pod čarou č. 12 Zákon o advokacii.
-„12) § 35 odst. 1 trestního řádu. § 25 odst. 3 občanského soudního řádu. § 31 odst. 1 zákona č. 182/1993 Sb., o Ústavním soudu.“
--> 99/1963 Sb. par_25/odst_3
-https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#ppc_12 -/
-theorem fault_ref_1996_85_c5b5646 :
-    MissingProvision a1996_85 (path% "poznamkypodcarou/ppc_12")
-      a1963_99 (path% "§ 25/(3)") :=
-  missingProvision_of_check a1963_99.wellFormed kernel_true
-
-/-- 85/1996 Sb., § 9a odst. 1 písm. b) Zákon o advokacii.
-„b) advokát není oprávněn vykonávat další činnosti podle § 56, pokud podmínkou jejich výkonu je oprávnění vykonávat advokacii,“
--> 85/1996 Sb. par_56
-https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#par_9a-odst_1-pism_b -/
-theorem fault_ref_1996_85_d567ec7 :
-    MissingProvision a1996_85 (path% "norma/cast_2/hlava_1/§ 9a/(1)/b)")
-      a1996_85 (path% "§ 56") :=
-  missingProvision_of_check a1996_85.wellFormed kernel_true
-
 /-- 85/1996 Sb., pozn. pod čarou č. 14 Zákon o advokacii.
 „14) § 274 písm. i) občanského soudního řádu.§ 40 odst. 1 písm. g) zákona č. 120/2001 Sb., o soudních exekutorech a exekuční činnosti (exekuční řád) a o změně dalších zákonů, ve znění pozdějších předpisů.“
 -> 99/1963 Sb. par_274/pism_i
 https://e-sbirka.gov.cz/sb/1996/85/2026-01-01#ppc_14 -/
-theorem fault_ref_1996_85_d968907 :
+theorem fault_ref_1996_85_d86c761 :
     MissingProvision a1996_85 (path% "poznamkypodcarou/ppc_14")
       a1963_99 (path% "§ 274/i)") :=
   missingProvision_of_check a1963_99.wellFormed kernel_true
@@ -666,6 +612,15 @@ theorem fault_ref_2000_87_4bb760c :
       "sb/1996/21" 20010723 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 87/2000 Sb., pozn. pod čarou č. 3 Vyhláška Ministerstva vnitra, kterou se stanoví podmínky požární bezpečnosti při svařování a nahřívání živic v tavných nádobách.
+„3) Například § 6a písm. g) zákona č. 133/1985 Sb.“
+-> 133/1985 Sb. par_6a/pism_g
+https://e-sbirka.gov.cz/sb/2000/87/2000-07-01#ppc_3 -/
+theorem fault_ref_2000_87_83d2f85 :
+    MissingProvision a2000_87 (path% "poznamkypodcarou/ppc_3")
+      a1985_133 (path% "§ 6a/g)") :=
+  missingProvision_of_check a1985_133.wellFormed kernel_true
+
 /-- 87/2000 Sb., pozn. pod čarou č. 4 Vyhláška Ministerstva vnitra, kterou se stanoví podmínky požární bezpečnosti při svařování a nahřívání živic v tavných nádobách.
 „4) Zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 103/1990 Sb., zákona č. 425/1990 Sb., zákona č. 262/1992 Sb., zákona č. 43/1994 Sb., zákona č. 19/1997 Sb. a zákona č. 83/1998 Sb. (úplné znění vyhlášeno pod č. 197/1998 Sb.). § 18 vyhlášky č. 132/1998 Sb., kterou se provádějí některá ustanovení stavebního zákona.“
 -> 132/1998 Sb.
@@ -674,15 +629,6 @@ theorem fault_ref_2000_87_92bf06e :
     RepealedAct catalogue a2000_87 (path% "poznamkypodcarou/ppc_4")
       "sb/1998/132" 20070101 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 87/2000 Sb., pozn. pod čarou č. 3 Vyhláška Ministerstva vnitra, kterou se stanoví podmínky požární bezpečnosti při svařování a nahřívání živic v tavných nádobách.
-„3) Například § 6a písm. g) zákona č. 133/1985 Sb.“
--> 133/1985 Sb. par_6a/pism_g
-https://e-sbirka.gov.cz/sb/2000/87/2000-07-01#ppc_3 -/
-theorem fault_ref_2000_87_a54bd2a :
-    MissingProvision a2000_87 (path% "poznamkypodcarou/ppc_3")
-      a1985_133 (path% "§ 6a/g)") :=
-  missingProvision_of_check a1985_133.wellFormed kernel_true
 
 /-- 87/2000 Sb., pozn. pod čarou č. 6 Vyhláška Ministerstva vnitra, kterou se stanoví podmínky požární bezpečnosti při svařování a nahřívání živic v tavných nádobách.
 „6) Vyhláška č. 21/1979 Sb., kterou se určují vyhrazená plynová zařízení a stanoví některé podmínky k zajištění jejich bezpečnosti, ve znění vyhlášky č. 554/1990 Sb.“
@@ -714,7 +660,7 @@ theorem fault_ref_2011_88_8326f0f :
 /-- 89/1995 Sb., pozn. pod čarou č. 2 Zákon o státní statistické službě.
 „2) § 2 odst. 2 obchodního zákoníku.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_2 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_2 -/
 theorem fault_ref_1995_89_0baf28a :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_2")
       "sb/1991/513" 20140101 :=
@@ -723,7 +669,7 @@ theorem fault_ref_1995_89_0baf28a :
 /-- 89/1995 Sb., pozn. pod čarou č. 2a Zákon o státní statistické službě.
 „2a) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění zákona č. 227/2000 Sb.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_2a -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_2a -/
 theorem fault_ref_1995_89_1e7bc20 :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_2a")
       "sb/2000/101" 20190424 :=
@@ -732,7 +678,7 @@ theorem fault_ref_1995_89_1e7bc20 :
 /-- 89/1995 Sb., pozn. pod čarou č. 9i Zákon o státní statistické službě.
 „9i) Nařízení vlády č. 116/1995 Sb., kterým se stanoví geodetické referenční systémy, státní mapová díla závazná na celém území státu a zásady jejich používání.“
 -> 116/1995 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_9i -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_9i -/
 theorem fault_ref_1995_89_2e35384 :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_9i")
       "sb/1995/116" 20060901 :=
@@ -741,7 +687,7 @@ theorem fault_ref_1995_89_2e35384 :
 /-- 89/1995 Sb., pozn. pod čarou č. 8 Zákon o státní statistické službě.
 „8) Např. zákon ČNR č. 588/1992 Sb., o dani z přidané hodnoty, ve znění pozdějších předpisů.“
 -> 588/1992 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_8 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_8 -/
 theorem fault_ref_1995_89_4bd87f8 :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_8")
       "sb/1992/588" 20040501 :=
@@ -750,7 +696,7 @@ theorem fault_ref_1995_89_4bd87f8 :
 /-- 89/1995 Sb., pozn. pod čarou č. 9 Zákon o státní statistické službě.
 „9) Např. § 48 zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon), § 33 odst. 2 obchodního zákoníku, § 26 odst. 6 zákona ČNR č. 337/1992 Sb., § 12c odst. 1 zákona č. 105/1990 Sb., ve znění zákona č. 219/1991 Sb.“
 -> 337/1992 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_9 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_9 -/
 theorem fault_ref_1995_89_4cf90ed :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_9")
       "sb/1992/337" 20110101 :=
@@ -759,7 +705,7 @@ theorem fault_ref_1995_89_4cf90ed :
 /-- 89/1995 Sb., pozn. pod čarou č. 9 Zákon o státní statistické službě.
 „9) Např. § 48 zákona č. 455/1991 Sb., o živnostenském podnikání (živnostenský zákon), § 33 odst. 2 obchodního zákoníku, § 26 odst. 6 zákona ČNR č. 337/1992 Sb., § 12c odst. 1 zákona č. 105/1990 Sb., ve znění zákona č. 219/1991 Sb.“
 -> 105/1990 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_9 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_9 -/
 theorem fault_ref_1995_89_51b57c6 :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_9")
       "sb/1990/105" 20040501 :=
@@ -768,7 +714,7 @@ theorem fault_ref_1995_89_51b57c6 :
 /-- 89/1995 Sb., pozn. pod čarou č. 1 Zákon o státní statistické službě.
 „1) Např. zákon č. 238/1991 Sb., o odpadech, zákon č. 309/1991 Sb., o ochraně ovzduší před znečišťujícími látkami, ve znění pozdějších předpisů, zákon ČNR č. 6/1993 Sb., o České národní bance, ve znění pozdějších předpisů, zákon č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů.“
 -> 309/1991 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_1 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_1 -/
 theorem fault_ref_1995_89_56c612c :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_1")
       "sb/1991/309" 20020601 :=
@@ -777,7 +723,7 @@ theorem fault_ref_1995_89_56c612c :
 /-- 89/1995 Sb., pozn. pod čarou č. 1 Zákon o státní statistické službě.
 „1) Např. zákon č. 238/1991 Sb., o odpadech, zákon č. 309/1991 Sb., o ochraně ovzduší před znečišťujícími látkami, ve znění pozdějších předpisů, zákon ČNR č. 6/1993 Sb., o České národní bance, ve znění pozdějších předpisů, zákon č. 563/1991 Sb., o účetnictví, ve znění pozdějších předpisů.“
 -> 238/1991 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_1 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_1 -/
 theorem fault_ref_1995_89_5b7e83c :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_1")
       "sb/1991/238" 19980101 :=
@@ -786,7 +732,7 @@ theorem fault_ref_1995_89_5b7e83c :
 /-- 89/1995 Sb., pozn. pod čarou č. 9j Zákon o státní statistické službě.
 „9j) Zákon č. 344/1992 Sb., ve znění pozdějších předpisů.“
 -> 344/1992 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_9j -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_9j -/
 theorem fault_ref_1995_89_65686cc :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_9j")
       "sb/1992/344" 20140101 :=
@@ -795,7 +741,7 @@ theorem fault_ref_1995_89_65686cc :
 /-- 89/1995 Sb., pozn. pod čarou č. 7 Zákon o státní statistické službě.
 „7) Například zákon č. 20/1966 Sb., o péči o zdraví lidu, ve znění pozdějších předpisů. Zákon č. 285/2002 Sb., o darování, odběrech a transplantacích tkání a orgánů a o změně některých zákonů (transplantační zákon), ve znění zákona č. 228/2005 Sb.“
 -> 20/1966 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_7 -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_7 -/
 theorem fault_ref_1995_89_aea92c5 :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_7")
       "sb/1966/20" 20120401 :=
@@ -804,7 +750,7 @@ theorem fault_ref_1995_89_aea92c5 :
 /-- 89/1995 Sb., pozn. pod čarou č. 5f Zákon o státní statistické službě.
 „5f) Zákon č. 40/1993 Sb., o nabývání a pozbývání státního občanství České republiky, ve znění pozdějších předpisů.“
 -> 40/1993 Sb.
-https://e-sbirka.gov.cz/sb/1995/89/2026-11-01#ppc_5f -/
+https://e-sbirka.gov.cz/sb/1995/89/2027-01-01#ppc_5f -/
 theorem fault_ref_1995_89_b391f8e :
     RepealedAct catalogue a1995_89 (path% "poznamkypodcarou/ppc_5f")
       "sb/1993/40" 20140101 :=
@@ -993,7 +939,7 @@ theorem fault_ref_2009_93_4e33c49 :
 /-- 95/2004 Sb., § 36a odst. 2 písm. f) Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
 „f) v rozporu s § 18 odst. 3 nepředá jinému akreditovanému zařízení kopie veškeré dokumentace vedené o účastníkovi specializačního vzdělávání,“
 -> 95/2004 Sb. par_18/odst_3
-https://e-sbirka.gov.cz/sb/2004/95/2026-01-01#par_36a-odst_2-pism_f -/
+https://e-sbirka.gov.cz/sb/2004/95/2027-01-01#par_36a-odst_2-pism_f -/
 theorem fault_ref_2004_95_0526d98 :
     MissingProvision a2004_95 (path% "norma/cast_9/§ 36a/(2)/f)")
       a2004_95 (path% "§ 18/(3)") :=
@@ -1002,16 +948,25 @@ theorem fault_ref_2004_95_0526d98 :
 /-- 95/2004 Sb., pozn. pod čarou č. 19a Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
 „19a) Vyhláška č. 392/2004 Sb., kterou se stanoví minimální požadavky na akreditované zdravotnické magisterské studijní programy všeobecné lékařství, zubní lékařství a farmacie.“
 -> 392/2004 Sb.
-https://e-sbirka.gov.cz/sb/2004/95/2026-01-01#ppc_19a -/
+https://e-sbirka.gov.cz/sb/2004/95/2027-01-01#ppc_19a -/
 theorem fault_ref_2004_95_23b0608 :
     RepealedAct catalogue a2004_95 (path% "poznamkypodcarou/ppc_19a")
       "sb/2004/392" 20090701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 95/2004 Sb., § 14 odst. 2 písm. c) Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
+„c) seznam smluvních zařízení, pokud žadatel hodlá část vzdělávacího programu zajišťovat prostřednictvím smluvních zařízení; smluvní zařízení, která nemají akreditaci, musí být akreditována v rámci akreditačního řízení žadatele; žadatel je povinen za smluvní zařízení doložit náležitosti uvedené v písmenech a) až g) a i),“
+-> 95/2004 Sb. par_14/odst_2/pism_i
+https://e-sbirka.gov.cz/sb/2004/95/2027-01-01#par_14-odst_2-pism_c -/
+theorem fault_ref_2004_95_954c7bd :
+    MissingProvision a2004_95 (path% "norma/cast_5/§ 14/(2)/c)")
+      a2004_95 (path% "§ 14/(2)/i)") :=
+  missingProvision_of_check a2004_95.wellFormed kernel_true
+
 /-- 95/2004 Sb., pozn. pod čarou č. 11 Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
 „11) Zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů. Zákon č. 89/1995 Sb., o státní statistické službě, ve znění pozdějších předpisů.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2004/95/2026-01-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/2004/95/2027-01-01#ppc_11 -/
 theorem fault_ref_2004_95_95f64f1 :
     RepealedAct catalogue a2004_95 (path% "poznamkypodcarou/ppc_11")
       "sb/2000/101" 20190424 :=
@@ -1020,20 +975,11 @@ theorem fault_ref_2004_95_95f64f1 :
 /-- 95/2004 Sb., pozn. pod čarou č. 2 Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
 „2) § 79 odst. 1 písm. e) zákona č. 111/1998 Sb., o vysokých školách a o změně a doplnění dalších zákonů (zákon o vysokých školách).“
 -> 111/1998 Sb. par_79/odst_1/pism_e
-https://e-sbirka.gov.cz/sb/2004/95/2026-01-01#ppc_2 -/
+https://e-sbirka.gov.cz/sb/2004/95/2027-01-01#ppc_2 -/
 theorem fault_ref_2004_95_e275d19 :
     MissingProvision a2004_95 (path% "poznamkypodcarou/ppc_2")
       a1998_111 (path% "§ 79/(1)/e)") :=
   missingProvision_of_check a1998_111.wellFormed kernel_true
-
-/-- 95/2004 Sb., § 14 odst. 2 písm. c) Zákon o podmínkách získávání a uznávání odborné způsobilosti a specializované způsobilosti k výkonu zdravotnického povolání lékaře, zubního lékaře a farmaceuta.
-„c) seznam smluvních zařízení, pokud žadatel hodlá část vzdělávacího programu zajišťovat prostřednictvím smluvních zařízení; smluvní zařízení, která nemají akreditaci, musí být akreditována v rámci akreditačního řízení žadatele; žadatel je povinen za smluvní zařízení doložit náležitosti uvedené v písmenech a) až g) a i),“
--> 95/2004 Sb. par_14/odst_2/pism_i
-https://e-sbirka.gov.cz/sb/2004/95/2026-01-01#par_14-odst_2-pism_c -/
-theorem fault_ref_2004_95_f9b9a3a :
-    MissingProvision a2004_95 (path% "norma/cast_5/§ 14/(2)/c)")
-      a2004_95 (path% "§ 14/(2)/i)") :=
-  missingProvision_of_check a2004_95.wellFormed kernel_true
 
 /-- 95/2007 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní rezervace Adršpašsko-teplické skály a stanovení jejích bližších ochranných podmínek.
 „2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon). § 2 odst. 3 a § 6 zákona č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“
@@ -1107,10 +1053,19 @@ theorem fault_ref_1993_96_f1b1cf2 :
       "sb/2000/26" 20250101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 96/2004 Sb., § 76b odst. 3 písm. b) Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
+„b) v případě uchazeče, který hodlá na území České republiky vykonávat zdravotnické povolání všeobecné sestry nebo porodní asistentky a je držitelem dokladu o dosažené kvalifikaci, který splňuje podmínky podle § 78, 78a nebo 78b, nebo“
+-> 96/2004 Sb. par_78b
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#par_76b-odst_3-pism_b -/
+theorem fault_ref_2004_96_71767be :
+    MissingProvision a2004_96 (path% "norma/cast_1/hlava_7/dil_2/§ 76b/(3)/b)")
+      a2004_96 (path% "§ 78b") :=
+  missingProvision_of_check a2004_96.wellFormed kernel_true
+
 /-- 96/2004 Sb., pozn. pod čarou č. 12 Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „12) Zákon č. 1/1991 Sb., o zaměstnanosti, ve znění pozdějších předpisů. Zákon č. 9/1991 Sb., o zaměstnanosti a působnosti orgánů České republiky na úseku zaměstnanosti, ve znění pozdějších předpisů.“
 -> 1/1991 Sb.
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#ppc_12 -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#ppc_12 -/
 theorem fault_ref_2004_96_9713e55 :
     RepealedAct catalogue a2004_96 (path% "poznamkypodcarou/ppc_12")
       "sb/1991/1" 20041001 :=
@@ -1119,7 +1074,7 @@ theorem fault_ref_2004_96_9713e55 :
 /-- 96/2004 Sb., § 73 odst. 3 písm. a) bod 1 Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „1. § 77 až 78b, jde-li o uznávání odborné způsobilosti pro zdravotnické povolání všeobecné sestry nebo porodní asistentky,“
 -> 96/2004 Sb. par_78b
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#par_73-odst_3-pism_a-bod_1 -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#par_73-odst_3-pism_a-bod_1 -/
 theorem fault_ref_2004_96_a4a2d66 :
     MissingProvision a2004_96 (path% "norma/cast_1/hlava_7/dil_1/§ 73/(3)/a)/1.")
       a2004_96 (path% "§ 78b") :=
@@ -1128,7 +1083,7 @@ theorem fault_ref_2004_96_a4a2d66 :
 /-- 96/2004 Sb., pozn. pod čarou č. 4 Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „4) Zákon č. 160/1992 Sb., o zdravotní péči v nestátních zdravotnických zařízeních, ve znění pozdějších předpisů.“
 -> 160/1992 Sb.
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#ppc_4 -/
 theorem fault_ref_2004_96_a827c3b :
     RepealedAct catalogue a2004_96 (path% "poznamkypodcarou/ppc_4")
       "sb/1992/160" 20120401 :=
@@ -1137,7 +1092,7 @@ theorem fault_ref_2004_96_a827c3b :
 /-- 96/2004 Sb., pozn. pod čarou č. 9b Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „9b) Vyhláška č. 50/1978 Sb., o odborné způsobilosti v elektrotechnice, ve znění vyhlášky č. 98/1982 Sb.“
 -> 50/1978 Sb.
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#ppc_9b -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#ppc_9b -/
 theorem fault_ref_2004_96_d410ccf :
     RepealedAct catalogue a2004_96 (path% "poznamkypodcarou/ppc_9b")
       "sb/1978/50" 20220701 :=
@@ -1146,7 +1101,7 @@ theorem fault_ref_2004_96_d410ccf :
 /-- 96/2004 Sb., pozn. pod čarou č. 10 Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „10) Zákon č. 83/1990 Sb., o sdružování občanů, ve znění pozdějších předpisů.“
 -> 83/1990 Sb.
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#ppc_10 -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#ppc_10 -/
 theorem fault_ref_2004_96_ea6ef16 :
     RepealedAct catalogue a2004_96 (path% "poznamkypodcarou/ppc_10")
       "sb/1990/83" 20140101 :=
@@ -1155,20 +1110,11 @@ theorem fault_ref_2004_96_ea6ef16 :
 /-- 96/2004 Sb., pozn. pod čarou č. 7a Zákon o podmínkách získávání a uznávání způsobilosti k výkonu nelékařských zdravotnických povolání a k výkonu činností souvisejících s poskytováním zdravotní péče a o změně některých souvisejících zákonů (zákon o nelékařských zdravotnických povoláních).
 „7a) Vyhláška č. 424/2004 Sb., kterou se stanoví činnosti zdravotnických pracovníků a jiných odborných pracovníků, ve znění vyhlášky č. 401/2006 Sb.“
 -> 424/2004 Sb.
-https://e-sbirka.gov.cz/sb/2004/96/2026-01-01#ppc_7a -/
+https://e-sbirka.gov.cz/sb/2004/96/2027-01-01#ppc_7a -/
 theorem fault_ref_2004_96_f51ccae :
     RepealedAct catalogue a2004_96 (path% "poznamkypodcarou/ppc_7a")
       "sb/2004/424" 20110314 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 96/2018 Sb., § 6 Vyhláška o množitelských porostech a rozmnožovacím materiálu ovocných rodů a druhů a jeho uvádění do oběhu.
-„[K § 4 odst. 7 písm. a), § 5 odst. 8 písm. a), b), d) a i), § 7 odst. 6 písm. h) a i) zákona]“
--> 219/2003 Sb. par_5/odst_8/pism_i
-https://e-sbirka.gov.cz/sb/2018/96/2025-07-31 -/
-theorem fault_ref_2018_96_a3efc7b :
-    MissingProvision a2018_96 (path% "norma/§ 6")
-      a2003_219 (path% "§ 5/(8)/i)") :=
-  missingProvision_of_check a2003_219.wellFormed kernel_true
 
 /-- 97/1996 Sb., pozn. pod čarou č. 3 Zákon o ochraně chmele.
 „3) Zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění pozdějších předpisů.“

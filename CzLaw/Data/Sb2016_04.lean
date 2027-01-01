@@ -379,7 +379,7 @@ title Vyhláška o podmínkách poskytnutí dotace ze státního rozpočtu v ně
 kind vyhlaska
 status in_force
 from 2017-01-01
-version 2017-01-01
+version 2027-01-01
 body
 norma 8881919
  § 1 8881921
@@ -387,16 +387,18 @@ norma 8881919
   b) 8881927
  § 2 8881929
   (1) 8881931
-   a) 8881933
-   b) 8881935
-   c) 8881937
+   a) 2207072
+    1. 1925260
+    2. 2044150
+   b) 2207074
+   c) 2207076
   (2) 8881939
  § 3 8881941
   (1) 8881943
   (2) 8881945
  § 4 8881949
 poznamkypodcarou 8881959
- ppc_1 8881961
+ ppc_1 2207458
 "#
 
 czech_act a2016_363 r#"

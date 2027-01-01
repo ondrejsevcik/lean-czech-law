@@ -4,13 +4,13 @@ import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1995_02
-import CzLaw.Data.Sb1995_03
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1997_01
 import CzLaw.Data.Sb1997_02
 import CzLaw.Data.Sb1998_02
 import CzLaw.Data.Sb1999_01
 import CzLaw.Data.Sb2000_01
+import CzLaw.Data.Sb2000_02
 import CzLaw.Data.Sb2000_03
 import CzLaw.Data.Sb2001_01
 import CzLaw.Data.Sb2001_02
@@ -45,24 +45,6 @@ import CzLaw.Data.Sb2023_01
 namespace CzLaw
 
 namespace Faults
-
-/-- 118/2006 Sb., pozn. pod čarou č. 1 Vyhláška, kterou se určují zastupitelské úřady, kterým budou při volbách do Poslanecké sněmovny hlasovací lístky dodány, a zastupitelské úřady, kterým bude hlasovací lístek zaslán k vytištění nebo rozmnožení přenosovou technikou.
-„1) § 38 odst. 5 zákona č. 247/1995 Sb., o volbách do Parlamentu České republiky a o změně a doplnění některých dalších zákonů, ve znění zákona č. 204/2000 Sb., zákona č. 171/2002 Sb. a zákona č. 230/2002 Sb.“
--> 247/1995 Sb. par_38/odst_5
-https://e-sbirka.gov.cz/sb/2006/118/2021-09-14#ppc_1 -/
-theorem fault_ref_2006_118_7a6227a :
-    MissingProvision a2006_118 (path% "poznamkypodcarou/ppc_1")
-      a1995_247 (path% "§ 38/(5)") :=
-  missingProvision_of_check a1995_247.wellFormed kernel_true
-
-/-- 118/2010 Sb., pozn. pod čarou č. 13 Zákon o krajském referendu a o změně některých zákonů.
-„13) § 2 nařízení vlády č. 567/2006 Sb., o minimální mzdě, o nejnižších úrovních zaručené mzdy, o vymezení ztíženého pracovního prostředí a o výši příplatku ke mzdě za práci ve ztíženém pracovním prostředí.“
--> 567/2006 Sb.
-https://e-sbirka.gov.cz/sb/2010/118/2026-01-01#ppc_13 -/
-theorem fault_ref_2010_118_287ac88 :
-    RepealedAct catalogue a2010_118 (path% "poznamkypodcarou/ppc_13")
-      "sb/2006/567" 20250101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 118/2010 Sb., pozn. pod čarou č. 18 Zákon o krajském referendu a o změně některých zákonů.
 „18) Zákon č. 328/1999 Sb., o občanských průkazech, ve znění pozdějších předpisů. Zákon č. 329/1999 Sb., o cestovních dokladech a o změně zákona č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, (zákon o cestovních dokladech), ve znění pozdějších předpisů.“
@@ -149,7 +131,7 @@ theorem fault_ref_2001_120_161ace9 :
 „45) § 3 odst. 11 zákona č. 106/1999 Sb., o svobodném přístupu k informacím, ve znění pozdějších předpisů.“
 -> 106/1999 Sb. par_3/odst_11
 https://e-sbirka.gov.cz/sb/2001/120/2026-10-01#ppc_45 -/
-theorem fault_ref_2001_120_46d057e :
+theorem fault_ref_2001_120_641dada :
     MissingProvision a2001_120 (path% "poznamkypodcarou/ppc_45")
       a1999_106 (path% "§ 3/(11)") :=
   missingProvision_of_check a1999_106.wellFormed kernel_true
@@ -490,7 +472,7 @@ theorem fault_ref_1992_126_7b53709 :
 /-- 127/1995 Sb., pozn. pod čarou č. 1 Nařízení vlády České republiky o prohlášení území ucelených částí vybraných měst a obcí s dochovanými soubory lidové architektury za památkové rezervace.
 „1) Zákon č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů. Vyhláška Federálního ministerstva pro technický a investiční rozvoj č. 84/1976 Sb., o územně plánovacích podkladech a územně plánovací dokumentaci, ve znění pozdějších předpisů.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/1995/127/1995-07-25#ppc_1 -/
+https://e-sbirka.gov.cz/sb/1995/127/2027-01-01#ppc_1 -/
 theorem fault_ref_1995_127_f65937f :
     RepealedAct catalogue a1995_127 (path% "poznamkypodcarou/ppc_1")
       "sb/1976/50" 20070101 :=
@@ -580,7 +562,7 @@ theorem fault_ref_2005_127_c576129 :
 /-- 128/2000 Sb., pozn. pod čarou č. 39a Zákon o obcích (obecní zřízení).
 „39a) § 108 odst. 2 zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_39a -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_39a -/
 theorem fault_ref_2000_128_18bc779 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_39a")
       "sb/1976/50" 20070101 :=
@@ -589,7 +571,7 @@ theorem fault_ref_2000_128_18bc779 :
 /-- 128/2000 Sb., pozn. pod čarou č. 4 Zákon o obcích (obecní zřízení).
 „4) Například zákon č. 412/2005 Sb., o ochraně utajovaných informací a o bezpečnostní způsobilosti, zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů, ve znění pozdějších předpisů, zákon č. 89/1995 Sb., o státní statistické službě, ve znění pozdějších předpisů.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_4 -/
 theorem fault_ref_2000_128_3328b25 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_4")
       "sb/2000/101" 20190424 :=
@@ -598,7 +580,7 @@ theorem fault_ref_2000_128_3328b25 :
 /-- 128/2000 Sb., pozn. pod čarou č. 33 Zákon o obcích (obecní zřízení).
 „33) Zákon č. 143/1992 Sb. Nařízení vlády č. 253/1992 Sb., o platových poměrech zaměstnanců orgánů státní správy, některých dalších orgánů a obcí, ve znění pozdějších předpisů.“
 -> 253/1992 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_33 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_33 -/
 theorem fault_ref_2000_128_698ebef :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_33")
       "sb/1992/253" 20040101 :=
@@ -607,7 +589,7 @@ theorem fault_ref_2000_128_698ebef :
 /-- 128/2000 Sb., pozn. pod čarou č. 13b Zákon o obcích (obecní zřízení).
 „13b) § 121 odst. 2 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 227/2009 Sb.“
 -> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_13b -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_13b -/
 theorem fault_ref_2000_128_71fed25 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_13b")
       "sb/2006/183" 20240101 :=
@@ -616,7 +598,7 @@ theorem fault_ref_2000_128_71fed25 :
 /-- 128/2000 Sb., pozn. pod čarou č. 29a Zákon o obcích (obecní zřízení).
 „29a) Zákon č. 245/2006 Sb., o veřejných neziskových ústavních zdravotnických zařízeních a o změně některých zákonů.“
 -> 245/2006 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_29a -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_29a -/
 theorem fault_ref_2000_128_83747cb :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_29a")
       "sb/2006/245" 20111230 :=
@@ -625,7 +607,7 @@ theorem fault_ref_2000_128_83747cb :
 /-- 128/2000 Sb., pozn. pod čarou č. 8 Zákon o obcích (obecní zřízení).
 „8) Zákon č. 298/1992 Sb., o místním referendu, ve znění zákona č. 152/1994 Sb.“
 -> 298/1992 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_8 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_8 -/
 theorem fault_ref_2000_128_837e667 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_8")
       "sb/1992/298" 20040201 :=
@@ -634,7 +616,7 @@ theorem fault_ref_2000_128_837e667 :
 /-- 128/2000 Sb., pozn. pod čarou č. 29 Zákon o obcích (obecní zřízení).
 „29) Například § 110 a 163 obchodního zákoníku, § 4 zákona č. 248/1995 Sb., o obecně prospěšných společnostech a o změně a doplnění některých zákonů, § 3 zákona č. 227/1997 Sb., o nadacích a nadačních fondech a o změně a doplnění některých souvisejících zákonů (zákon o nadacích a nadačních fondech).“
 -> 227/1997 Sb. par_3
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_29 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_29 -/
 theorem fault_ref_2000_128_85d3b5b :
     MissingProvision a2000_128 (path% "poznamkypodcarou/ppc_29")
       a1997_227 (path% "§ 3") :=
@@ -643,7 +625,7 @@ theorem fault_ref_2000_128_85d3b5b :
 /-- 128/2000 Sb., pozn. pod čarou č. 29 Zákon o obcích (obecní zřízení).
 „29) Například § 110 a 163 obchodního zákoníku, § 4 zákona č. 248/1995 Sb., o obecně prospěšných společnostech a o změně a doplnění některých zákonů, § 3 zákona č. 227/1997 Sb., o nadacích a nadačních fondech a o změně a doplnění některých souvisejících zákonů (zákon o nadacích a nadačních fondech).“
 -> 248/1995 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_29 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_29 -/
 theorem fault_ref_2000_128_924cd60 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_29")
       "sb/1995/248" 20140101 :=
@@ -652,25 +634,16 @@ theorem fault_ref_2000_128_924cd60 :
 /-- 128/2000 Sb., pozn. pod čarou č. 18b Zákon o obcích (obecní zřízení).
 „18b) Příloha č. 1 k zákonu č. 314/2002 Sb.“
 -> 314/2002 Sb. priloha_1
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_18b -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_18b -/
 theorem fault_ref_2000_128_9ef1ab2 :
     MissingProvision a2000_128 (path% "poznamkypodcarou/ppc_18b")
       a2002_314 (path% "priloha_1") :=
   missingProvision_of_check a2002_314.wellFormed kernel_true
 
-/-- 128/2000 Sb., pozn. pod čarou č. 32 Zákon o obcích (obecní zřízení).
-„32) § 23 odst. 8 zákona č. 491/2001 Sb., o volbách do zastupitelstev obcí a o změně některých zákonů.“
--> 491/2001 Sb. par_23/odst_8
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_32 -/
-theorem fault_ref_2000_128_a441c49 :
-    MissingProvision a2000_128 (path% "poznamkypodcarou/ppc_32")
-      a2001_491 (path% "§ 23/(8)") :=
-  missingProvision_of_check a2001_491.wellFormed kernel_true
-
 /-- 128/2000 Sb., pozn. pod čarou č. 13a Zákon o obcích (obecní zřízení).
 „13a) § 121 odst. 1 zákona č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů.“
 -> 40/1964 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_13a -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_13a -/
 theorem fault_ref_2000_128_abd1b87 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_13a")
       "sb/1964/40" 20140101 :=
@@ -679,7 +652,7 @@ theorem fault_ref_2000_128_abd1b87 :
 /-- 128/2000 Sb., pozn. pod čarou č. 18c Zákon o obcích (obecní zřízení).
 „18c) Příloha č. 2 k zákonu č. 314/2002 Sb.“
 -> 314/2002 Sb. priloha_2
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_18c -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_18c -/
 theorem fault_ref_2000_128_addfe24 :
     MissingProvision a2000_128 (path% "poznamkypodcarou/ppc_18c")
       a2002_314 (path% "priloha_2") :=
@@ -688,16 +661,25 @@ theorem fault_ref_2000_128_addfe24 :
 /-- 128/2000 Sb., pozn. pod čarou č. 3 Zákon o obcích (obecní zřízení).
 „3) § 3 odst. 3 vyhlášky č. 190/1996 Sb., kterou se provádí zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění zákona č. 210/1993 Sb. a zákona č. 90/1996 Sb., a zákon č. 344/1992 Sb., o katastru nemovitostí České republiky (katastrální zákon), ve znění zákona č. 89/1996 Sb.“
 -> 190/1996 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_3 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_3 -/
 theorem fault_ref_2000_128_b316009 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_3")
       "sb/1996/190" 20070301 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 128/2000 Sb., pozn. pod čarou č. 32 Zákon o obcích (obecní zřízení).
+„32) § 23 odst. 8 zákona č. 491/2001 Sb., o volbách do zastupitelstev obcí a o změně některých zákonů.“
+-> 491/2001 Sb. par_23/odst_8
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_32 -/
+theorem fault_ref_2000_128_d05ec52 :
+    MissingProvision a2000_128 (path% "poznamkypodcarou/ppc_32")
+      a2001_491 (path% "§ 23/(8)") :=
+  missingProvision_of_check a2001_491.wellFormed kernel_true
+
 /-- 128/2000 Sb., pozn. pod čarou č. 15 Zákon o obcích (obecní zřízení).
 „15) Například občanský zákoník, obchodní zákoník.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_15 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_15 -/
 theorem fault_ref_2000_128_deb8f7a :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_15")
       "sb/1991/513" 20140101 :=
@@ -706,7 +688,7 @@ theorem fault_ref_2000_128_deb8f7a :
 /-- 128/2000 Sb., pozn. pod čarou č. 33 Zákon o obcích (obecní zřízení).
 „33) Zákon č. 143/1992 Sb. Nařízení vlády č. 253/1992 Sb., o platových poměrech zaměstnanců orgánů státní správy, některých dalších orgánů a obcí, ve znění pozdějších předpisů.“
 -> 143/1992 Sb.
-https://e-sbirka.gov.cz/sb/2000/128/2026-01-01#ppc_33 -/
+https://e-sbirka.gov.cz/sb/2000/128/2027-01-01#ppc_33 -/
 theorem fault_ref_2000_128_f35b1d9 :
     RepealedAct catalogue a2000_128 (path% "poznamkypodcarou/ppc_33")
       "sb/1992/143" 20150701 :=
@@ -715,7 +697,7 @@ theorem fault_ref_2000_128_f35b1d9 :
 /-- 129/2000 Sb., pozn. pod čarou č. 4 Zákon o krajích (krajské zřízení).
 „4) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění zákona č. 29/2000 Sb.“
 -> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/2000/129/2026-11-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/2000/129/2027-01-01#ppc_4 -/
 theorem fault_ref_2000_129_67be359 :
     RepealedAct catalogue a2000_129 (path% "poznamkypodcarou/ppc_4")
       "sb/1967/71" 20060101 :=
@@ -724,7 +706,7 @@ theorem fault_ref_2000_129_67be359 :
 /-- 129/2000 Sb., pozn. pod čarou č. 21 Zákon o krajích (krajské zřízení).
 „21) Zákon č. 143/1992 Sb.“
 -> 143/1992 Sb.
-https://e-sbirka.gov.cz/sb/2000/129/2026-11-01#ppc_21 -/
+https://e-sbirka.gov.cz/sb/2000/129/2027-01-01#ppc_21 -/
 theorem fault_ref_2000_129_b8f8cf3 :
     RepealedAct catalogue a2000_129 (path% "poznamkypodcarou/ppc_21")
       "sb/1992/143" 20150701 :=
@@ -733,7 +715,7 @@ theorem fault_ref_2000_129_b8f8cf3 :
 /-- 129/2000 Sb., § 14 odst. 2 Zákon o krajích (krajské zřízení).
 „(2) Do samostatné působnosti kraje patří zejména záležitosti uvedené v § 11, 35, 36 a 59, s výjimkou vydávání nařízení kraje, a dále záležitosti, které do samostatné působnosti svěří zákon.“
 -> 129/2000 Sb. par_11
-https://e-sbirka.gov.cz/sb/2000/129/2026-11-01#par_14-odst_2 -/
+https://e-sbirka.gov.cz/sb/2000/129/2027-01-01#par_14-odst_2 -/
 theorem fault_ref_2000_129_d24246b :
     MissingProvision a2000_129 (path% "norma/hlava_3/dil_1/§ 14/(2)")
       a2000_129 (path% "§ 11") :=
@@ -752,7 +734,7 @@ theorem fault_ref_2008_129_4d57f4c :
 „[K § 12a odst. 4 a § 12b odst. 6, § 5 odst. 8 písm. d) a h) a § 7 odst. 6 písm. a) zákona]“
 -> 219/2003 Sb. par_5/odst_8/pism_h
 https://e-sbirka.gov.cz/sb/2012/129/2025-05-31 -/
-theorem fault_ref_2012_129_cd3bb60 :
+theorem fault_ref_2012_129_e57fef6 :
     MissingProvision a2012_129 (path% "norma/§ 16")
       a2003_219 (path% "§ 5/(8)/h)") :=
   missingProvision_of_check a2003_219.wellFormed kernel_true
@@ -760,7 +742,7 @@ theorem fault_ref_2012_129_cd3bb60 :
 /-- 13/1997 Sb., pozn. pod čarou č. 15 Zákon o pozemních komunikacích.
 „15) Např. zákon č. 222/1994 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o Státní energetické inspekci, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů, zákon č. 110/1964 Sb., o telekomunikacích, ve znění pozdějších předpisů, a zákon ČNR č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
 -> 138/1973 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_15 -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_15 -/
 theorem fault_ref_1997_13_3751e97 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_15")
       "sb/1973/138" 20020101 :=
@@ -769,7 +751,7 @@ theorem fault_ref_1997_13_3751e97 :
 /-- 13/1997 Sb., pozn. pod čarou č. 11g Zákon o pozemních komunikacích.
 „11g) Zákon č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů.“
 -> 40/1964 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_11g -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_11g -/
 theorem fault_ref_1997_13_4fcdb17 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_11g")
       "sb/1964/40" 20140101 :=
@@ -778,7 +760,7 @@ theorem fault_ref_1997_13_4fcdb17 :
 /-- 13/1997 Sb., pozn. pod čarou č. 1a Zákon o pozemních komunikacích.
 „1a) § 1 odst. 1 zákona č. 38/1995 Sb., o technických podmínkách provozu silničních vozidel na pozemních komunikacích. § 1 zákona č. 266/1994 Sb., o dráhách.“
 -> 38/1995 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_1a -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_1a -/
 theorem fault_ref_1997_13_86baa19 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_1a")
       "sb/1995/38" 20010701 :=
@@ -787,7 +769,7 @@ theorem fault_ref_1997_13_86baa19 :
 /-- 13/1997 Sb., pozn. pod čarou č. 11e Zákon o pozemních komunikacích.
 „11e) Vyhláška č. 197/2001 Sb., o způsobu vnějšího označení a odznacích celní správy, vzorech služebních stejnokrojů a zvláštním barevném provedení a označení služebních vozidel celní správy.“
 -> 197/2001 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_11e -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_11e -/
 theorem fault_ref_1997_13_9c27116 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_11e")
       "sb/2001/197" 20110701 :=
@@ -796,7 +778,7 @@ theorem fault_ref_1997_13_9c27116 :
 /-- 13/1997 Sb., pozn. pod čarou č. 15 Zákon o pozemních komunikacích.
 „15) Např. zákon č. 222/1994 Sb., o podmínkách podnikání a o výkonu státní správy v energetických odvětvích a o Státní energetické inspekci, zákon č. 138/1973 Sb., o vodách (vodní zákon), ve znění pozdějších předpisů, zákon č. 44/1988 Sb., o ochraně a využití nerostného bohatství (horní zákon), ve znění pozdějších předpisů, zákon č. 110/1964 Sb., o telekomunikacích, ve znění pozdějších předpisů, a zákon ČNR č. 20/1987 Sb., o státní památkové péči, ve znění pozdějších předpisů.“
 -> 222/1994 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_15 -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_15 -/
 theorem fault_ref_1997_13_ba79238 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_15")
       "sb/1994/222" 20010101 :=
@@ -805,7 +787,7 @@ theorem fault_ref_1997_13_ba79238 :
 /-- 13/1997 Sb., pozn. pod čarou č. 11b Zákon o pozemních komunikacích.
 „11b) Vyhláška č. 341/2002 Sb., o schvalování technické způsobilosti a o technických podmínkách provozu vozidel na pozemních komunikacích, ve znění pozdějších předpisů.“
 -> 341/2002 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_11b -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_11b -/
 theorem fault_ref_1997_13_bebe684 :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_11b")
       "sb/2002/341" 20150101 :=
@@ -814,7 +796,7 @@ theorem fault_ref_1997_13_bebe684 :
 /-- 13/1997 Sb., pozn. pod čarou č. 26 Zákon o pozemních komunikacích.
 „26) Vyhláška č. 89/2004 Sb., kterou se stanoví vnější označení příslušníka Vězeňské služby České republiky, zvláštní barevné provedení a označení služebních vozidel a prokazování příslušnosti k Vězeňské službě České republiky, ve znění pozdějších předpisů.“
 -> 89/2004 Sb.
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#ppc_26 -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#ppc_26 -/
 theorem fault_ref_1997_13_cddabfe :
     RepealedAct catalogue a1997_13 (path% "poznamkypodcarou/ppc_26")
       "sb/2004/89" 20140818 :=
@@ -823,8 +805,8 @@ theorem fault_ref_1997_13_cddabfe :
 /-- 13/1997 Sb., § 46 odst. 2 Zákon o pozemních komunikacích.
 „(2) Ministerstvo dopravy vydá vyhlášku k provedení § 6 odst. 4, § 8 odst. 3, § 9 odst. 6, § 10 odst. 6, § 12a odst. 3, § 16 odst. 3, § 18g odst. 10, § 18i odst. 4, § 18j odst. 5, § 18m odst. 5, § 18n odst. 6, § 20 odst. 1, § 21a odst. 6, § 22 odst. 5 a 8, § 22a odst. 3, § 22c odst. 2 písm. f), § 22c odst. 7, § 22d odst. 8, § 22i odst. 4, § 22j odst. 1 písm. c), § 22j odst. 3, § 24 odst. 9, § 25 odst. 13, § 25 odst. 15, § 25a odst. 11, § 27 odst. 7, § 29a odst. 8, § 36 odst. 8, § 37 odst. 1, § 38b odst. 5, § 38d odst. 4, § 41 odst. 4, § 43 odst. 8 a § 43d odst. 4.“
 -> 13/1997 Sb. par_8/odst_3
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#par_46-odst_2 -/
-theorem fault_ref_1997_13_ebbdd76 :
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#par_46-odst_2 -/
+theorem fault_ref_1997_13_d990883 :
     MissingProvision a1997_13 (path% "norma/cast_10/§ 46/(2)")
       a1997_13 (path% "§ 8/(3)") :=
   missingProvision_of_check a1997_13.wellFormed kernel_true
@@ -832,7 +814,7 @@ theorem fault_ref_1997_13_ebbdd76 :
 /-- 13/1997 Sb., § 43 odst. 2 Zákon o pozemních komunikacích.
 „(2) Přestupky podle tohoto zákona projednává v přenesené působnosti obecní úřad obce s rozšířenou působností nebo Ministerstvo dopravy podle působnosti stanovené v § 40 odst. 2 písm. i) anebo celní úřad podle působnosti stanovené v § 40 odst. 9. Přestupky podle § 42a odst. 2 a 3 může projednat příkazem na místě Policie České republiky nebo celní úřad. Přestupky podle § 42a odst. 4 může projednat příkazem na místě Policie České republiky nebo Inspekce silniční dopravy. Přestupky podle § 42a odst. 1 písm. a), b), g), h), i), j) a k) může projednat příkazem na místě obecní policie nebo Policie České republiky.“
 -> 13/1997 Sb. par_40/odst_2/pism_i
-https://e-sbirka.gov.cz/sb/1997/13/2026-11-01#par_41b-par_43-odst_2 -/
+https://e-sbirka.gov.cz/sb/1997/13/2027-01-01#par_41b-par_43-odst_2 -/
 theorem fault_ref_1997_13_f7d0f3f :
     MissingProvision a1997_13 (path% "norma/cast_9/§ 41b/§ 43/(2)")
       a1997_13 (path% "§ 40/(2)/i)") :=
@@ -946,64 +928,10 @@ theorem fault_ref_2000_130_cb4edcd :
       "sb/1982/135" 20000701 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 130/2002 Sb., § 19 odst. 1 písm. a) Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„a) údaje o programu podle § 17 odst. 2 písm. a) až e) a g) nebo skupině grantových projektů,“
--> 130/2002 Sb. par_17/odst_2/pism_g
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_19-odst_1-pism_a -/
-theorem fault_ref_2002_130_183e138 :
-    MissingProvision a2002_130 (path% "norma/cast_1/hlava_5/§ 19/(1)/a)")
-      a2002_130 (path% "§ 17/(2)/g)") :=
-  missingProvision_of_check a2002_130.wellFormed kernel_true
-
-/-- 130/2002 Sb., pozn. pod čarou č. 35 Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„35) Nařízení vlády č. 564/2006 Sb., o platových poměrech zaměstnanců ve veřejných službách a správě, ve znění pozdějších předpisů.“
--> 564/2006 Sb.
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#ppc_35 -/
-theorem fault_ref_2002_130_3fde00a :
-    RepealedAct catalogue a2002_130 (path% "poznamkypodcarou/ppc_35")
-      "sb/2006/564" 20180101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 130/2002 Sb., pozn. pod čarou č. 16 Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„16) § 10 a 11 zákona č. 59/2000 Sb.“
--> 59/2000 Sb.
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#ppc_16 -/
-theorem fault_ref_2002_130_5cbcb82 :
-    RepealedAct catalogue a2002_130 (path% "poznamkypodcarou/ppc_16")
-      "sb/2000/59" 20040501 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 130/2002 Sb., § 14 odst. 2 Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„(2) Při porušení podmínek rozhodnutí o povolení výjimky ze zákazu veřejné podpory se postupuje podle zákona o veřejné podpoře. [pozn. 16]“
--> 59/2000 Sb.
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_14-odst_2 -/
-theorem fault_ref_2002_130_b16ceda :
-    RepealedAct catalogue a2002_130 (path% "norma/cast_1/hlava_1/§ 14/(2)")
-      "sb/2000/59" 20040501 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 130/2002 Sb., § 21 odst. 2 Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„(2) Komise pro přijímání návrhů projektů vyhodnotí splnění podmínek veřejné soutěže ve výzkumu, vývoji a inovacích podle § 17 odst. 2 písm. b), d) a f) a podmínek veřejné soutěže ve výzkumu, vývoji a inovacích pro přijetí návrhů projektů podle § 17 odst. 5 a zpracuje protokol, který obsahuje zejména seznam doručených návrhů projektů, údaje o doručení v soutěžní lhůtě, o úplnosti návrhů projektů a o návrzích projektů nevyhovujících těmto podmínkám s uvedením důvodů pro jejich vyřazení. Protokol musí obsahovat i údaje o návrzích doručených po uplynutí soutěžní lhůty, včetně doby jejich doručení.“
--> 130/2002 Sb. par_17/odst_2/pism_f
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#par_21-odst_2 -/
-theorem fault_ref_2002_130_cade94d :
-    MissingProvision a2002_130 (path% "norma/cast_1/hlava_5/§ 21/(2)")
-      a2002_130 (path% "§ 17/(2)/f)") :=
-  missingProvision_of_check a2002_130.wellFormed kernel_true
-
-/-- 130/2002 Sb., pozn. pod čarou č. 29 Zákon o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací).
-„29) Zákon č. 71/1967 Sb., o správním řízení (správní řád), ve znění pozdějších předpisů.“
--> 71/1967 Sb.
-https://e-sbirka.gov.cz/sb/2002/130/2026-11-01#ppc_29 -/
-theorem fault_ref_2002_130_e1292fb :
-    RepealedAct catalogue a2002_130 (path% "poznamkypodcarou/ppc_29")
-      "sb/1967/71" 20060101 :=
-  repealedAct_of_check catalogue_ordered kernel_true
-
 /-- 131/2000 Sb., pozn. pod čarou č. 6 Zákon o hlavním městě Praze.
 „6) § 121 odst. 1 zákona č. 40/1964 Sb., občanský zákoník, ve znění pozdějších předpisů.“
 -> 40/1964 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_6 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_6 -/
 theorem fault_ref_2000_131_013dc39 :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_6")
       "sb/1964/40" 20140101 :=
@@ -1012,16 +940,25 @@ theorem fault_ref_2000_131_013dc39 :
 /-- 131/2000 Sb., pozn. pod čarou č. 2 Zákon o hlavním městě Praze.
 „2) Například zákon č. 101/2000 Sb., o ochraně osobních údajů a o změně některých zákonů.“
 -> 101/2000 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_2 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_2 -/
 theorem fault_ref_2000_131_015c51c :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_2")
       "sb/2000/101" 20190424 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 131/2000 Sb., pozn. pod čarou č. 22a Zákon o hlavním městě Praze.
+„22a) § 23 odst. 8 zákona č. 491/2001 Sb., o volbách do zastupitelstev obcí a o změně některých zákonů.“
+-> 491/2001 Sb. par_23/odst_8
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_22a -/
+theorem fault_ref_2000_131_07f74ca :
+    MissingProvision a2000_131 (path% "poznamkypodcarou/ppc_22a")
+      a2001_491 (path% "§ 23/(8)") :=
+  missingProvision_of_check a2001_491.wellFormed kernel_true
+
 /-- 131/2000 Sb., pozn. pod čarou č. 7 Zákon o hlavním městě Praze.
 „7) § 108 odst. 2 zákona č. 50/1976 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 83/1998 Sb.“
 -> 50/1976 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_7 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_7 -/
 theorem fault_ref_2000_131_254b1cd :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_7")
       "sb/1976/50" 20070101 :=
@@ -1030,7 +967,7 @@ theorem fault_ref_2000_131_254b1cd :
 /-- 131/2000 Sb., pozn. pod čarou č. 11 Zákon o hlavním městě Praze.
 „11) Například zákon č. 40/1964 Sb., zákon č. 513/1991 Sb.“
 -> 513/1991 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_11 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_11 -/
 theorem fault_ref_2000_131_372a32d :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_11")
       "sb/1991/513" 20140101 :=
@@ -1039,7 +976,7 @@ theorem fault_ref_2000_131_372a32d :
 /-- 131/2000 Sb., pozn. pod čarou č. 13 Zákon o hlavním městě Praze.
 „13) § 3 odst. 3 vyhlášky č. 190/1996 Sb., kterou se provádí zákon č. 265/1992 Sb., o zápisech vlastnických a jiných věcných práv k nemovitostem, ve znění pozdějších předpisů, a zákon č. 344/1992 Sb., o katastru nemovitostí České republiky, ve znění zákona č. 89/1996 Sb.“
 -> 190/1996 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_13 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_13 -/
 theorem fault_ref_2000_131_564d4bf :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_13")
       "sb/1996/190" 20070301 :=
@@ -1048,7 +985,7 @@ theorem fault_ref_2000_131_564d4bf :
 /-- 131/2000 Sb., pozn. pod čarou č. 6a Zákon o hlavním městě Praze.
 „6a) § 121 odst. 2 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění zákona č. 227/2009 Sb.“
 -> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_6a -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_6a -/
 theorem fault_ref_2000_131_713df1a :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_6a")
       "sb/2006/183" 20240101 :=
@@ -1057,20 +994,11 @@ theorem fault_ref_2000_131_713df1a :
 /-- 131/2000 Sb., pozn. pod čarou č. 4 Zákon o hlavním městě Praze.
 „4) Zákon č. 298/1992 Sb., o místním referendu, ve znění zákona č. 152/1994 Sb.“
 -> 298/1992 Sb.
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_4 -/
+https://e-sbirka.gov.cz/sb/2000/131/2027-01-01#ppc_4 -/
 theorem fault_ref_2000_131_996f015 :
     RepealedAct catalogue a2000_131 (path% "poznamkypodcarou/ppc_4")
       "sb/1992/298" 20040201 :=
   repealedAct_of_check catalogue_ordered kernel_true
-
-/-- 131/2000 Sb., pozn. pod čarou č. 22a Zákon o hlavním městě Praze.
-„22a) § 23 odst. 8 zákona č. 491/2001 Sb., o volbách do zastupitelstev obcí a o změně některých zákonů.“
--> 491/2001 Sb. par_23/odst_8
-https://e-sbirka.gov.cz/sb/2000/131/2026-11-01#ppc_22a -/
-theorem fault_ref_2000_131_d51d20a :
-    MissingProvision a2000_131 (path% "poznamkypodcarou/ppc_22a")
-      a2001_491 (path% "§ 23/(8)") :=
-  missingProvision_of_check a2001_491.wellFormed kernel_true
 
 /-- 132/2006 Sb., pozn. pod čarou č. 1 Zákon o kronikách obcí.
 „1) § 5 odst. 1 vyhlášky č. 646/2004 Sb., o podrobnostech výkonu spisové služby.“
@@ -1102,7 +1030,7 @@ theorem fault_ref_2014_132_61257bd :
 /-- 133/1985 Sb., pozn. pod čarou č. 3b Zákon České národní rady o požární ochraně.
 „3b) § 17 odst. 1 nařízení vlády č. 108/1994 Sb., kterým se provádí zákoník práce a některé další zákony.“
 -> 108/1994 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_3b -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_3b -/
 theorem fault_ref_1985_133_2567cc4 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_3b")
       "sb/1994/108" 20070101 :=
@@ -1111,7 +1039,7 @@ theorem fault_ref_1985_133_2567cc4 :
 /-- 133/1985 Sb., pozn. pod čarou č. 1l Zákon České národní rady o požární ochraně.
 „1l) Například vyhláška č. 50/1978 Sb., o odborné způsobilosti v elektrotechnice, ve znění vyhlášky č. 98/1982 Sb.“
 -> 50/1978 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1l -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1l -/
 theorem fault_ref_1985_133_27d7331 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1l")
       "sb/1978/50" 20220701 :=
@@ -1120,7 +1048,7 @@ theorem fault_ref_1985_133_27d7331 :
 /-- 133/1985 Sb., pozn. pod čarou č. 1n Zákon České národní rady o požární ochraně.
 „1n) Zákon č. 65/1965 Sb., zákoník práce, ve znění pozdějších předpisů.“
 -> 65/1965 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1n -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1n -/
 theorem fault_ref_1985_133_3364e1b :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1n")
       "sb/1965/65" 20070101 :=
@@ -1129,7 +1057,7 @@ theorem fault_ref_1985_133_3364e1b :
 /-- 133/1985 Sb., pozn. pod čarou č. 1k Zákon České národní rady o požární ochraně.
 „1k) Například zákon č. 23/1962 Sb., o myslivosti, ve znění pozdějších předpisů, zákon č. 289/1995 Sb., o lesích a o změně a doplnění některých zákonů (lesní zákon), ve znění pozdějších předpisů, zákon č. 125/1997 Sb., o odpadech, ve znění pozdějších předpisů, zákon č. 309/1991 Sb., o ochraně ovzduší před znečišťujícími látkami (zákon o ovzduší), ve znění pozdějších předpisů.“
 -> 23/1962 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1k -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1k -/
 theorem fault_ref_1985_133_6194e45 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1k")
       "sb/1962/23" 20020701 :=
@@ -1138,7 +1066,7 @@ theorem fault_ref_1985_133_6194e45 :
 /-- 133/1985 Sb., pozn. pod čarou č. 1h Zákon České národní rady o požární ochraně.
 „1h) § 2 písm. b) vyhlášky č. 174/1994 Sb., kterou se stanoví obecné technické požadavky zabezpečující užívání staveb osobami s omezenou schopností pohybu a orientace.“
 -> 174/1994 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1h -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1h -/
 theorem fault_ref_1985_133_6b7d4e8 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1h")
       "sb/1994/174" 20011215 :=
@@ -1147,7 +1075,7 @@ theorem fault_ref_1985_133_6b7d4e8 :
 /-- 133/1985 Sb., pozn. pod čarou č. 8 Zákon České národní rady o požární ochraně.
 „8) Zákon ČNR č. 200/1990 Sb., o přestupcích, ve znění pozdějších předpisů. Zákon č. 71/1967 Sb., o správním řízení (správní řád).“
 -> 200/1990 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_8 -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_8 -/
 theorem fault_ref_1985_133_b3e70a5 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_8")
       "sb/1990/200" 20170701 :=
@@ -1156,7 +1084,7 @@ theorem fault_ref_1985_133_b3e70a5 :
 /-- 133/1985 Sb., pozn. pod čarou č. 4b Zákon České národní rady o požární ochraně.
 „4b) Vyhláška č. 254/1999 Sb., o technických podmínkách požární techniky.“
 -> 254/1999 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_4b -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_4b -/
 theorem fault_ref_1985_133_ba2b7e0 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_4b")
       "sb/1999/254" 20030228 :=
@@ -1165,7 +1093,7 @@ theorem fault_ref_1985_133_ba2b7e0 :
 /-- 133/1985 Sb., pozn. pod čarou č. 3c Zákon České národní rady o požární ochraně.
 „3c) § 32 odst. 1 a 3 vyhlášky č. 21/1996 Sb., kterou se provádějí některá ustanovení zákona České národní rady o požární ochraně.“
 -> 21/1996 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_3c -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_3c -/
 theorem fault_ref_1985_133_bd8e613 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_3c")
       "sb/1996/21" 20010723 :=
@@ -1174,7 +1102,7 @@ theorem fault_ref_1985_133_bd8e613 :
 /-- 133/1985 Sb., pozn. pod čarou č. 1j Zákon České národní rady o požární ochraně.
 „1j) Zákon č. 238/2000 Sb., o Hasičském záchranném sboru České republiky a o změně některých zákonů.“
 -> 238/2000 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1j -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1j -/
 theorem fault_ref_1985_133_cfc59a5 :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1j")
       "sb/2000/238" 20160101 :=
@@ -1183,7 +1111,7 @@ theorem fault_ref_1985_133_cfc59a5 :
 /-- 133/1985 Sb., pozn. pod čarou č. 1a Zákon České národní rady o požární ochraně.
 „1a) § 17 odst. 2 vyhlášky č. 137/1998 Sb., o obecných technických požadavcích na výstavbu.“
 -> 137/1998 Sb.
-https://e-sbirka.gov.cz/sb/1985/133/2025-08-30#ppc_1a -/
+https://e-sbirka.gov.cz/sb/1985/133/2027-01-01#ppc_1a -/
 theorem fault_ref_1985_133_e31a40f :
     RepealedAct catalogue a1985_133 (path% "poznamkypodcarou/ppc_1a")
       "sb/1998/137" 20090826 :=
@@ -1261,6 +1189,15 @@ theorem fault_ref_2000_133_947db0d :
       "sb/1993/40" 20140101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
+/-- 133/2000 Sb., pozn. pod čarou č. 12a Zákon o evidenci obyvatel a rodných číslech a o změně některých zákonů (zákon o evidenci obyvatel).
+„12a) § 3 odst. 5 zákona č. 301/2000 Sb., ve znění pozdějších předpisů.“
+-> 301/2000 Sb. par_3/odst_5
+https://e-sbirka.gov.cz/sb/2000/133/2025-01-01#ppc_12a -/
+theorem fault_ref_2000_133_a1ddd11 :
+    MissingProvision a2000_133 (path% "poznamkypodcarou/ppc_12a")
+      a2000_301 (path% "§ 3/(5)") :=
+  missingProvision_of_check a2000_301.wellFormed kernel_true
+
 /-- 133/2000 Sb., pozn. pod čarou č. 6 Zákon o evidenci obyvatel a rodných číslech a o změně některých zákonů (zákon o evidenci obyvatel).
 „6) Například zákon č. 283/1991 Sb., o Policii České republiky, ve znění pozdějších předpisů, zákon č. 13/1993 Sb., celní zákon, ve znění pozdějších předpisů, zákon č. 153/1994 Sb., o zpravodajských službách České republiky, ve znění pozdějších předpisů, zákon č. 154/1994 Sb., o Bezpečnostní informační službě, ve znění pozdějších předpisů.“
 -> 283/1991 Sb.
@@ -1300,19 +1237,19 @@ theorem fault_ref_2004_133_c58c4a4 :
 /-- 134/2016 Sb., pozn. pod čarou č. 19 Zákon o zadávání veřejných zakázek.
 „19) Zákon č. 36/1967 Sb., o znalcích a tlumočnících, ve znění pozdějších předpisů. Vyhláška č. 37/1967 Sb., k provedení zákona o znalcích a tlumočnících, ve znění pozdějších předpisů.“
 -> 36/1967 Sb.
-https://e-sbirka.gov.cz/sb/2016/134/2025-04-03#ppc_19 -/
+https://e-sbirka.gov.cz/sb/2016/134/2027-01-01#ppc_19 -/
 theorem fault_ref_2016_134_943f655 :
     RepealedAct catalogue a2016_134 (path% "poznamkypodcarou/ppc_19")
       "sb/1967/36" 20210101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
-/-- 134/2016 Sb., pozn. pod čarou č. 32 Zákon o zadávání veřejných zakázek.
-„32) § 157 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), ve znění pozdějších předpisů.“
--> 183/2006 Sb.
-https://e-sbirka.gov.cz/sb/2016/134/2025-04-03#ppc_32 -/
-theorem fault_ref_2016_134_d58f8c8 :
-    RepealedAct catalogue a2016_134 (path% "poznamkypodcarou/ppc_32")
-      "sb/2006/183" 20240101 :=
+/-- 134/2016 Sb., pozn. pod čarou č. 44 Zákon o zadávání veřejných zakázek.
+„44) Zákon č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu a vývoje), ve znění pozdějších předpisů.“
+-> 130/2002 Sb.
+https://e-sbirka.gov.cz/sb/2016/134/2027-01-01#ppc_44 -/
+theorem fault_ref_2016_134_aa86eb7 :
+    RepealedAct catalogue a2016_134 (path% "poznamkypodcarou/ppc_44")
+      "sb/2002/130" 20270101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 /-- 136/2004 Sb., § 91 odst. 2 písm. a) Vyhláška, kterou se stanoví podrobnosti označování zvířat a jejich evidence a evidence hospodářství a osob stanovených plemenářským zákonem.
@@ -1844,6 +1781,69 @@ https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_4 -/
 theorem fault_ref_2003_148_6a66e08 :
     RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_4")
       "sb/1992/368" 20050116 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2003 Sb., pozn. pod čarou č. 6 Zákon o konzervaci a využívání genetických zdrojů rostlin a mikroorganismů významných pro výživu a zemědělství a o změně zákona č. 368/1992 Sb., o správních poplatcích, ve znění pozdějších předpisů, (zákon o genetických zdrojích rostlin a mikroorganismů).
+„6) § 17 zákona č. 513/1991 Sb., obchodní zákoník, ve znění pozdějších předpisů.“
+-> 513/1991 Sb.
+https://e-sbirka.gov.cz/sb/2003/148/2017-07-01#ppc_6 -/
+theorem fault_ref_2003_148_6ff1751 :
+    RepealedAct catalogue a2003_148 (path% "poznamkypodcarou/ppc_6")
+      "sb/1991/513" 20140101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2014 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Doupňák a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon).“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/148/2014-08-01#ppc_2 -/
+theorem fault_ref_2014_148_d32794a :
+    RepealedAct catalogue a2014_148 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 148/2014 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Doupňák a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/148/2014-08-01#ppc_1 -/
+theorem fault_ref_2014_148_f8aa888 :
+    RepealedAct catalogue a2014_148 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 149/2003 Sb., pozn. pod čarou č. 1 Zákon o uvádění do oběhu reprodukčního materiálu lesních dřevin lesnicky významných druhů a umělých kříženců, určeného k obnově lesa a k zalesňování, a o změně některých souvisejících zákonů (zákon o obchodu s reprodukčním materiálem lesních dřevin).
+„1) § 2 písm. d) zákona č. 153/2000 Sb., o nakládání s geneticky modifikovanými organismy a produkty a o změně některých souvisejících zákonů.“
+-> 153/2000 Sb.
+https://e-sbirka.gov.cz/sb/2003/149/2026-01-01#ppc_1 -/
+theorem fault_ref_2003_149_6ae18a9 :
+    RepealedAct catalogue a2003_149 (path% "poznamkypodcarou/ppc_1")
+      "sb/2000/153" 20040225 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 149/2003 Sb., pozn. pod čarou č. 8 Zákon o uvádění do oběhu reprodukčního materiálu lesních dřevin lesnicky významných druhů a umělých kříženců, určeného k obnově lesa a k zalesňování, a o změně některých souvisejících zákonů (zákon o obchodu s reprodukčním materiálem lesních dřevin).
+„8) Zákon č. 147/1996 Sb., o rostlinolékařské péči a změnách některých souvisejících zákonů, ve znění pozdějších předpisů.“
+-> 147/1996 Sb.
+https://e-sbirka.gov.cz/sb/2003/149/2026-01-01#ppc_8 -/
+theorem fault_ref_2003_149_9bf4e8a :
+    RepealedAct catalogue a2003_149 (path% "poznamkypodcarou/ppc_8")
+      "sb/1996/147" 20040531 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 149/2014 Sb., pozn. pod čarou č. 1 Vyhláška o vyhlášení Národní přírodní památky Luční a stanovení jejích bližších ochranných podmínek.
+„1) Nařízení vlády č. 430/2006 Sb., o stanovení geodetických referenčních systémů a státních mapových děl závazných na území státu a zásadách jejich používání, ve znění nařízení vlády č. 81/2011 Sb.“
+-> 430/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/149/2014-08-01#ppc_1 -/
+theorem fault_ref_2014_149_a571a7d :
+    RepealedAct catalogue a2014_149 (path% "poznamkypodcarou/ppc_1")
+      "sb/2006/430" 20230701 :=
+  repealedAct_of_check catalogue_ordered kernel_true
+
+/-- 149/2014 Sb., pozn. pod čarou č. 2 Vyhláška o vyhlášení Národní přírodní památky Luční a stanovení jejích bližších ochranných podmínek.
+„2) Například § 80 odst. 1 zákona č. 183/2006 Sb., o územním plánování a stavebním řádu (stavební zákon), a § 3 odst. 2 a § 31 zákona č. 256/2013 Sb., o katastru nemovitostí (katastrální zákon).“
+-> 183/2006 Sb.
+https://e-sbirka.gov.cz/sb/2014/149/2014-08-01#ppc_2 -/
+theorem fault_ref_2014_149_b5014d0 :
+    RepealedAct catalogue a2014_149 (path% "poznamkypodcarou/ppc_2")
+      "sb/2006/183" 20240101 :=
   repealedAct_of_check catalogue_ordered kernel_true
 
 end Faults

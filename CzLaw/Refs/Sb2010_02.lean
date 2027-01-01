@@ -12,7 +12,6 @@ import CzLaw.Data.Sb1991_01
 import CzLaw.Data.Sb1991_02
 import CzLaw.Data.Sb1992_01
 import CzLaw.Data.Sb1992_02
-import CzLaw.Data.Sb1992_03
 import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1993_02

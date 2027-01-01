@@ -121,6 +121,58 @@ prilohy 78403
  cl_12 78541
 "#
 
+czech_act a1933_25 r#"
+eli sb/1933/25
+citation 25/1933 Sb.
+title Vyhláška ministra zahraničních věcí, kterou se uveřejňuje prováděcí předpis k madridské dohodě o mezinárodním zápisu továrních nebo obchodních známek, revidované v Bruselu dne 14. prosince 1900, ve Washingtone dne 2. června 1911 a v Haagu dne 6. listopadu 1925.
+kind vyhlaska
+status in_force
+from 1933-03-03
+version 0000-00-00
+body
+norma 1256037297
+ cl_1 1256037305
+ cl_2 1256037309
+  A. 1256037313
+   1. 1256037315
+   2. 1256037317
+   3. 1256037319
+   4. 1256037321
+   5. 1256037323
+   6. 1256037325
+  B. 1256037327
+  C. 1256037331
+  D. 1256037333
+ cl_2b 1256037345
+  1. 1256037351
+  2. 1256037353
+  3. 1256037355
+ cl_3 1256037361
+  1. 1256037365
+  2. 1256037367
+  3. 1256037369
+  4. 1256037371
+  5. 1256037373
+  6. 1256037375
+  7. 1256037377
+  8. 1256037379
+  9. 1256037381
+  10. 1256037383
+ cl_4 1256037385
+ cl_5 1256037391
+ cl_6 1256037397
+ cl_7 1256037405
+ cl_8 1256037415
+  A. 1256037419
+  B. 1256037421
+  C. 1256037423
+  D. 1256037425
+ cl_9 1256037427
+ cl_10 1256037431
+ cl_11 1256037435
+ cl_12 1256037439
+"#
+
 czech_act a1933_41 r#"
 eli sb/1933/41
 citation 41/1933 Sb.

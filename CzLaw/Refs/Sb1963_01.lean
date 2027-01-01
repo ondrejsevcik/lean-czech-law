@@ -17,7 +17,7 @@ import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1993_01
 import CzLaw.Data.Sb1994_02
 import CzLaw.Data.Sb1995_01
-import CzLaw.Data.Sb1995_02
+import CzLaw.Data.Sb1995_03
 import CzLaw.Data.Sb1996_01
 import CzLaw.Data.Sb1996_02
 import CzLaw.Data.Sb1997_02
@@ -2332,7 +2332,6 @@ czech_refs a1963_99 r#"
 > . § 336e/(2)
 > . § 336h
 > . § 336i/(4)
-> . § 336i/(5)
 § 336n/(1)
 > . § 336m/(2)
 § 336n/(2)

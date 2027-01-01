@@ -11,7 +11,7 @@ title Zákon o zvláštních řízeních soudních
 kind zakon
 status in_force
 from 2014-01-01
-version 2026-11-01
+version 2027-01-01
 body
 norma 8295851
  cast_1 8295853
@@ -121,7 +121,7 @@ norma 8295851
    (4) 8300799
   § 21 8296081
   § 22 8296087
-  § 22a 8300931
+  § 22a 1075661359
   § 23 8296093
   § 24 8296099
   § 25 8296105

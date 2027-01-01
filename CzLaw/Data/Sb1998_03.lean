@@ -4,6 +4,73 @@ import CzLaw.Data.Catalogue
 
 namespace CzLaw
 
+czech_act a1998_290 r#"
+eli sb/1998/290
+citation 290/1998 Sb.
+title Vyhláška Ministerstva zdravotnictví, kterou se prohlašují další zdroje přirozeně se vyskytujících minerálních vod za přírodní léčivé zdroje nebo přírodní minerální vody stolní a zrušuje se prohlášení některých zdrojů za přírodní léčivé zdroje
+kind vyhlaska
+status in_force
+from 1998-12-10
+version 2026-07-01
+body
+norma 3989293
+ § 1 3989297
+  a) 3989301
+  b) 3989303
+  c) 1380950
+  d) 1380952
+  e) 1380954
+  f) 1380956
+  g) 1380958
+  h) 1380960
+  i) 1380962
+  j) 1380964
+  k) 1380966
+  l) 1380968
+  m) 1380970
+  n) 1380972
+  o) 1380974
+  p) 1380976
+ § 2 3989335
+  a) 1380944
+  b) 1380946
+  c) 1380908
+  d) 1380910
+  e) 1380912
+  f) 1380916
+  g) 1380918
+  h) 1380920
+  i) 1380922
+  j) 1380924
+  k) 1380926
+  l) 1380928
+  m) 1380930
+  n) 1380932
+  o) 1380934
+  p) 1380936
+  q) 1380938
+  r) 1380940
+  s) 1380942
+ § 3 3989389
+  a) 3989395
+  b) 3989397
+  c) 3989399
+  d) 3989401
+ § 4 3989403
+"#
+
+czech_act a1998_293 r#"
+eli sb/1998/293
+citation 293/1998 Sb.
+title Nález Ústavního soudu ze dne 24. listopadu 1998 ve věci návrhu na zrušení obecně závazné vyhlášky města Sokolova o veřejném pořádku a čistotě ve městě ze dne 26. června 1997
+kind nalez
+status in_force
+from 1998-12-14
+version 0000-00-00
+body
+norma 3989851
+"#
+
 czech_act a1998_296 r#"
 eli sb/1998/296
 citation 296/1998 Sb.

@@ -820,7 +820,7 @@ title Zákon o Celní správě České republiky
 kind zakon
 status in_force
 from 2013-01-01
-version 2026-01-01
+version 2027-01-01
 body
 norma 7946313
  cast_1 7946315
@@ -837,9 +837,7 @@ norma 7946313
     (2) 7946347
    § 3 7946349
     (1) 7946353
-    (2) 7946355
-     a) 7946357
-     b) 7946359
+    (2) 1075619915
     (3) 7946361
     (4) 7946363
    § 4 7946365
@@ -884,6 +882,7 @@ norma 7946313
      c) 7947927
      d) 7947929
    § 5 7946445
+   § 5a 1075619917
   hlava_3 7946451
    § 6 7948505
     (1) 7948509
@@ -989,7 +988,8 @@ norma 7946313
      c) 1075603691
      d) 1075603693
      e) 1075603695
-     f) 1075603697
+     f) 1249405091
+     g) 1249405093
     (2) 1075603699
     (3) 1075603701
     (4) 1075603703
@@ -1282,7 +1282,7 @@ norma 7946313
   hlava_5 7947047
    § 38 7947051
     (1) 1075603911
-    (2) 1075603913
+    (2) 1249405095
    § 39 7947057
    § 40 7947063
     (1) 7947067
@@ -3236,20 +3236,6 @@ novela 7958491
  cl_1 7958493
  cl_2 7958503
  cl_3 7958513
-"#
-
-czech_act a2012_62 r#"
-eli sb/2012/62
-citation 62/2012 Sb.
-title Vyhláška, kterou se mění vyhláška č. 76/2005 Sb., o stanovení způsobu výpočtu rozdílu mezi příjmy pojistného na důchodové pojištění a výdaji na dávky důchodového pojištění, ve znění vyhlášky č. 56/2010 Sb.
-kind vyhlaska
-status in_force
-from 2012-02-29
-version 2012-02-29
-body
-novela 7958549
- cl_1 7958551
- cl_2 7958557
 "#
 
 czech_act a2012_63 r#"

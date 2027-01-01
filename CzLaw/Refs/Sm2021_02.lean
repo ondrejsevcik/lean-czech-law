@@ -3,7 +3,7 @@ import CzLaw.Data.Sb1968_01
 import CzLaw.Data.Sb1985_01
 import CzLaw.Data.Sb1988_01
 import CzLaw.Data.Sb1991_01
-import CzLaw.Data.Sb1992_03
+import CzLaw.Data.Sb1992_04
 import CzLaw.Data.Sb1996_02
 import CzLaw.Data.Sm2000_01
 import CzLaw.Data.Sm2005_02

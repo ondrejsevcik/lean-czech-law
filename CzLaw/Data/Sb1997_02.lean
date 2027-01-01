@@ -5391,17 +5391,6 @@ poznamkypodcarou 3438769
  ppc_9 3438767
 "#
 
-czech_act a1997_229 r#"
-eli sb/1997/229
-citation 229/1997 Sb.
-title Sdělení Ministerstva zahraničních věcí o ukončení platnosti Úmluvy o naturalizaci mezi Československem a Spojenými státy americkými vyhlášené pod č. 169/1929 Sb.
-kind sdeleni
-status in_force
-from 1997-08-20
-version 0000-00-00
-body
-"#
-
 czech_act a1997_234 r#"
 eli sb/1997/234
 citation 234/1997 Sb.

@@ -8198,23 +8198,6 @@ novela 8970303
  cl_4 8970951
 "#
 
-czech_act a2017_146 r#"
-eli sb/2017/146
-citation 146/2017 Sb.
-title Zákon, kterým se mění zákon č. 130/2002 Sb., o podpoře výzkumu, experimentálního vývoje a inovací z veřejných prostředků a o změně některých souvisejících zákonů (zákon o podpoře výzkumu, experimentálního vývoje a inovací), ve znění pozdějších předpisů
-kind zakon
-status in_force
-from 2017-06-06
-version 2017-06-06
-body
-novela 8968013
- cl_1 8968015
-  1. 8968019
-  2. 8968021
-  3. 8968037
- cl_2 8968041
-"#
-
 czech_act a2017_147 r#"
 eli sb/2017/147
 citation 147/2017 Sb.
@@ -9086,32 +9069,6 @@ from 2017-05-29
 version 0000-00-00
 body
 norma 8971527
-"#
-
-czech_act a2017_160 r#"
-eli sb/2017/160
-citation 160/2017 Sb.
-title Nařízení vlády o sbírce listin seznamu výzkumných organizací a způsobu vykazování příjmů z transferu znalostí
-kind narizvla
-status in_force
-from 2017-07-01
-version 2017-07-01
-body
-norma 8971557
- § 1 8971559
- § 2 8971565
-  (1) 8971569
-  (2) 8971571
- § 3 8971573
-  (1) 8971577
-  (2) 8971579
- § 4 8971583
-prilohy 8971599
- frag_8971601 8971601
- priloha_0 8971603
-poznamkypodcarou 8971609
- ppc_1 8971611
- ppc_2 8971613
 "#
 
 czech_act a2017_161 r#"
@@ -10436,7 +10393,7 @@ title Zákon, kterým se mění některé zákony v souvislosti s přijetím zá
 kind zakon
 status in_force
 from 2017-07-01
-version 2026-01-01
+version 2027-01-01
 body
 novela 8976421
  cast_1 8976423
@@ -11670,8 +11627,6 @@ novela 8976421
   cl_122 8982383
    1. 8982387
    2. 8982389
- cast_121 8982415
-  cl_123 8982419
  cast_122 8982423
   cl_124 8982427
    1. 8982431

@@ -309,6 +309,66 @@ prilohy 83453
  2. 83445
 "#
 
+czech_act a1935_66 r#"
+eli sb/1935/66
+citation 66/1935 Sb.
+title Zákon, jímž se propůjčuje vnitrostátní účinnost III. části úmluvy mezi republikou Československou a královstvím Rumunským ze dne 22. prosince 1930 o vzájemné podpoře při celním řízení, při zamezování, stíhání, trestání přestupků celních předpisů a o vzájemné právní pomoci v celních trestních věcech (celní kartel).
+kind zakon
+status in_force
+from 1935-04-18
+version 1935-04-18
+body
+norma 1256037821
+ § 1 1256037823
+ § 2 1256037827
+"#
+
+czech_act a1935_72 r#"
+eli sb/1935/72
+citation 72/1935 Sb.
+title Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Rumunským ze dne 22. prosince 1930 o rozdělení majetků správních obvodů (žup, měst, obcí a okresů) rozdělených státní hranicí.
+kind zakon
+status in_force
+from 1936-02-26
+version 1936-02-26
+body
+norma 1256037855
+ § 1 1256037857
+ § 2 1256037861
+ § 3 1256037865
+"#
+
+czech_act a1935_74 r#"
+eli sb/1935/74
+citation 74/1935 Sb.
+title Zákon o provádění mezinárodních plavebních úmluv, týkajících se Dunaje a Labe.
+kind zakon
+status in_force
+from 1935-04-19
+version 1935-04-19
+body
+norma 1256037891
+ § 1 1256037893
+  (1) 1256037895
+  (2) 1256037901
+  (3) 1256037903
+ § 2 1256037905
+ § 3 1256037909
+  (1) 1256037911
+  (2) 1256037913
+ § 4 1256037915
+  (1) 1256037917
+  (2) 1256037919
+  (3) 1256037921
+ § 5 1256037923
+  (1) 1256037925
+  (2) 1256037927
+  (3) 1256037929
+  (4) 1256037931
+  (5) 1256037933
+ § 6 1256037935
+"#
+
 czech_act a1935_90 r#"
 eli sb/1935/90
 citation 90/1935 Sb.
@@ -334,6 +394,20 @@ from 1935-04-30
 version 0000-00-00
 body
 norma 83511
+"#
+
+czech_act a1935_99 r#"
+eli sb/1935/99
+citation 99/1935 Sb.
+title Zákon, kterým se provádí úmluva mezi republikou Československou a královstvím Rumunským ze dne 5. prosince 1930 o úpravě dluhů a pohledávek ve starých korunách rakousko-uherských mezi věřiteli nebo dlužníky československými a dlužníky nebo věřiteli rumunskými.
+kind zakon
+status in_force
+from 1936-02-26
+version 1936-02-26
+body
+norma 1256037973
+ § 1 1256037975
+ § 2 1256037979
 "#
 
 czech_act a1935_110 r#"

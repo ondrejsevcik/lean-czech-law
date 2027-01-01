@@ -1,0 +1,247 @@
+{
+ "old_date": "2026-12-23",
+ "new_date": "2027-01-01",
+ "acts": {
+  "began": 120,
+  "ended": 42,
+  "changed": 220
+ },
+ "faults_before": 5422,
+ "faults_now": 5427,
+ "rechecked": {
+  "fixed": 33,
+  "stands": 141,
+  "obsolete": 15,
+  "doubtful": 15
+ },
+ "new_from_reading": 80,
+ "fixed": [
+  {
+   "id": "rea-2001-100-2ccacb7",
+   "act": "100/2001 Sb.",
+   "label": "§ 22 písm. a)",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2001-100-66ccabf",
+   "act": "100/2001 Sb.",
+   "label": "§ 11 odst. 3",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2001-100-7bf6ffd",
+   "act": "100/2001 Sb.",
+   "label": "§ 4 odst. 4",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2001-100-94229a1",
+   "act": "100/2001 Sb.",
+   "label": "§ 16 odst. 2 poslední věta",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-1992-114-4ff9874",
+   "act": "114/1992 Sb.",
+   "label": "§ 79 odst. 5 písm. p)",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-1992-114-5fb8992",
+   "act": "114/1992 Sb.",
+   "label": "§ 79 odst. 4",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-1992-114-6cd57f9",
+   "act": "114/1992 Sb.",
+   "label": "§ 90 odst. 19 písm. b)",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-1992-114-bd734ab",
+   "act": "114/1992 Sb.",
+   "label": "§ 79 odst. 5 písm. d)",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2000-131-5fa88dc",
+   "act": "131/2000 Sb.",
+   "label": "§ 18 odst. 1 písm. h)",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2012-165-2f4ded0",
+   "act": "165/2012 Sb.",
+   "label": "§ 22d odst. 5",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2012-165-77ed102",
+   "act": "165/2012 Sb.",
+   "label": "§ 47f odst. 1, 3, 5, 6 a 8",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2012-165-98a0d39",
+   "act": "165/2012 Sb.",
+   "label": "§ 22b odst. 1",
+   "fixed_by": "čl. LXVI bod 1 zákona č. 215/2026 Sb.",
+   "severity": "high"
+  },
+  {
+   "id": "rea-2001-254-00a30e7",
+   "act": "254/2001 Sb.",
+   "label": "§ 115 odst. 14",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2001-254-1c7e554",
+   "act": "254/2001 Sb.",
+   "label": "§ 68 odst. 1",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2001-254-d969a0b",
+   "act": "254/2001 Sb.",
+   "label": "§ 20 odst. 3",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2000-258-20a6eba",
+   "act": "258/2000 Sb.",
+   "label": "§ 108 odst. 4",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2000-258-dfa163b",
+   "act": "258/2000 Sb.",
+   "label": "§ 77 odst. 6",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2021-283-4273581",
+   "act": "283/2021 Sb.",
+   "label": "§ 129",
+   "fixed_by": "čl. I body 48 a 102 zákona č. 215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2021-283-4c4459d",
+   "act": "283/2021 Sb.",
+   "label": "§ 333 odst. 1",
+   "fixed_by": "čl. I bod 630 zákona č. 215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2021-283-50c8e05",
+   "act": "283/2021 Sb.",
+   "label": "§ 309 odst. 2",
+   "fixed_by": "čl. I body 399 a 400 zákona č. 215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2021-283-739e6b6",
+   "act": "283/2021 Sb.",
+   "label": "§ 334b odst. 1 a 8",
+   "fixed_by": "čl. I body 633 a 638 zákona č. 215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2021-283-80e4388",
+   "act": "283/2021 Sb.",
+   "label": "§ 159 odst. 2 písm. a) a b), odst. 3",
+   "fixed_by": "čl. I body 360 až 364 zákona č. 215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2021-283-877978b",
+   "act": "283/2021 Sb.",
+   "label": "§ 252 odst. 1",
+   "fixed_by": "čl. I bod 544 zákona č. 215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2021-283-8874a12",
+   "act": "283/2021 Sb.",
+   "label": "§ 52 odst. 1 písm. a)",
+   "fixed_by": "čl. I bod 118 zákona č. 215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2021-283-b7b3d8a",
+   "act": "283/2021 Sb.",
+   "label": "§ 334b odst. 1 a 4",
+   "fixed_by": "čl. I bod 633 zákona č. 215/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2021-283-db6a6be",
+   "act": "283/2021 Sb.",
+   "label": "§ 221 odst. 2",
+   "fixed_by": "čl. I bod 482 zákona č. 215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2021-283-f497589",
+   "act": "283/2021 Sb.",
+   "label": "§ 264 odst. 8",
+   "fixed_by": "čl. I bod 260 zákona č. 215/2026 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2005-341-75138d1",
+   "act": "341/2005 Sb.",
+   "label": "§ 28 odst. 9",
+   "fixed_by": "329/2025 Sb.",
+   "severity": "medium"
+  },
+  {
+   "id": "rea-2011-372-5f437b8",
+   "act": "372/2011 Sb.",
+   "label": "§ 13 odst. 3",
+   "fixed_by": "270/2025 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-2004-563-9df6b8c",
+   "act": "563/2004 Sb.",
+   "label": "§ 29a odst. 2",
+   "fixed_by": "270/2025 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-1992-586-90f1fbe",
+   "act": "586/1992 Sb.",
+   "label": "§ 38k odst. 1 věta třetí",
+   "fixed_by": "180/2026 Sb.",
+   "severity": "low"
+  },
+  {
+   "id": "rea-1988-62-88bfd05",
+   "act": "62/1988 Sb.",
+   "label": "§ 13 odst. 3",
+   "fixed_by": "215/2026 Sb.",
+   "severity": "low"
+  }
+ ],
+ "new_serious": [
+  "rea-2001-254-2f07809"
+ ]
+}

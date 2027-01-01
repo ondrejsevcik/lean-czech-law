@@ -4,6 +4,36 @@ import CzLaw.Data.Catalogue
 
 namespace CzLaw
 
+czech_act a1927_3 r#"
+eli sb/1927/3
+citation 3/1927 Sb.
+title Protokol o poskytnutí možnosti přístupu k mezinárodní úmluvě o civilním řízení soudním, sjednané v Haagu dne 17. července 1905, dalším státům.
+kind narizvla
+status in_force
+from 1926-12-20
+version 0000-00-00
+body
+norma 1256035625
+"#
+
+czech_act a1927_8 r#"
+eli sb/1927/8
+citation 8/1927 Sb.
+title Vládne nariadenie, ktorým sa prevádza zákon o sriadení univerzity Komenského.
+kind narizvla
+status in_force
+from 1919-07-30
+version 1919-07-30
+body
+norma 1256035811
+ § 1 1256035813
+  (1) 1256035815
+  (2) 1256035817
+  (3) 1256035847
+ § 2 1256035849
+ § 3 1256035853
+"#
+
 czech_act a1927_37 r#"
 eli sb/1927/37
 citation 37/1927 Sb.

@@ -11,24 +11,24 @@ zákon zapomněl na částku. Strukturu a odkazy všech účinných předpisů S
 ## Výsledky
 
 <!-- numbers:begin -->
-Stav k 23. prosince 2026. Čísla doplňuje `tools/update_readme.py`.
+Stav k 1. ledna 2027. Čísla doplňuje `tools/update_readme.py`.
 
 | | |
 |---|---:|
-| Účinné předpisy | 8 351 |
-| Zkontrolované odkazy | 950 772 |
-| **Nálezy ve vlastním textu předpisů** | **2 352** |
+| Účinné předpisy | 8 419 |
+| Zkontrolované odkazy | 952 389 |
+| **Nálezy ve vlastním textu předpisů** | **2 368** |
 | z toho s vysokou závažností | 29 |
-| ve vlastním textu: dokázané / strojová kontrola / dvojí čtení AI | 373 / 257 / 1 722 |
-| Všechny nálezy, i v přílohách a poznámkách pod čarou | 5 422 |
-| Sporná místa, mezi nálezy je nepočítáme | 154 |
-| Správné nálezy v náhodném vzorku (bez dvojího čtení) | 204 / 215 (94,9 %, 95% interval 91,1 % – 97,1 %) |
+| ve vlastním textu: dokázané / strojová kontrola / dvojí čtení AI | 375 / 249 / 1 744 |
+| Všechny nálezy, i v přílohách a poznámkách pod čarou | 5 427 |
+| Sporná místa, mezi nálezy je nepočítáme | 162 |
+| Správné nálezy v náhodném vzorku (bez dvojího čtení) | 201 / 215 (93,5 %, 95% interval 89,4 % – 96,1 %) |
 | Přesnost nálezů z dvojího čtení AI | nezměřena, viz [metodika](docs/methodology.cs.md) |
-| Zákony přečtené umělou inteligencí | 814 / 815 (100,0 % textu) |
+| Zákony přečtené umělou inteligencí | 826 / 828 (100,0 % textu) |
 | Zákony se spustitelnými pravidly | 4 |
-| Věty ověřené jádrem Leanu | 59 673 |
+| Věty ověřené jádrem Leanu | 59 767 |
 
-Nepřečtený zákon č. 220/2026 Sb. nemá v e-Sbírce text. V 9 zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky.
+Nepřečtené zákony č. 220/2026 a 272/2026 Sb. zatím nemají v e-Sbírce text. V 9 zákonech zůstaly nepřečtené přílohy, které jsou v datech jen jako obrázky. Dalším omezením je zpoždění dat: 39 účinných předpisů z posledních týdnů (z toho 24 novel) e-Sbírka ještě nemá jako text, takže jejich změny tu chybí.
 <!-- numbers:end -->
 
 Poznámky pod čarou nejsou závazné a zastarávají hromadně, proto je počítáme zvlášť.
@@ -42,19 +42,19 @@ Poznámky pod čarou nejsou závazné a zastarávají hromadně, proto je počí
 
 Poplatek 90 Kč za pohotovost neplatí ten, kdo doloží dávku pomoci v hmotné nouzi. Příspěvek na živobytí a doplatek na bydlení ale od října 2025 postupně nahradila dávka státní sociální pomoci, která mezi dávky v hmotné nouzi nepatří. Doprovodný zákon to v jiné části zákona o zdravotním pojištění upravil, u poplatku ne. Podle slov zákona tak výjimka zůstala jen příjemcům jednorázové mimořádné okamžité pomoci; úřední výklad pro příjemce nové dávky jsme nenašli.
 
-**[§ 92 odst. 4 písm. e), 49/1997 Sb.](https://e-sbirka.gov.cz/sb/1997/49/2026-11-01#par_92-odst_4-pism_e)** (Odkaz na přečíslované ustanovení; Strojová kontrola)
+**[§ 92 odst. 4 písm. e), 49/1997 Sb.](https://e-sbirka.gov.cz/sb/1997/49/2027-01-01#par_92-odst_4-pism_e)** (Odkaz na přečíslované ustanovení; Strojová kontrola)
 
 > e) od 100 000 Kč do 5 000 000 Kč, jde-li o přestupek podle odstavce 1 písm. k) nebo m) nebo odstavce 3 písm. d).
 
 Nejpřísnější pokuta od 100 000 do 5 000 000 Kč se váže na písmena k) a m). Ta dříve znamenala neuposlechnutí příkazu ministerstva a provozování letecké dopravy nebo letiště bez povolení. Novela č. 152/2023 Sb. písmena od 1. července 2023 omylem posunula. Pod písmeny k) a m) je dnes řízení sportovního létajícího zařízení bez pilotního průkazu a neuposlechnutí provozovatele letiště, za které předtím hrozilo nejvýše 300 000 Kč.
 
-**[§ 25 odst. 5 písm. b) a c), 201/2012 Sb.](https://e-sbirka.gov.cz/sb/2012/201/2026-01-01#par_25-odst_5-pism_b)** (Mezera v pravidlech; dvojí čtení AI)
+**[§ 25 odst. 5 písm. b) a c), 201/2012 Sb.](https://e-sbirka.gov.cz/sb/2012/201/2027-01-01#par_25-odst_5-pism_b)** (Mezera v pravidlech; dvojí čtení AI)
 
 > podle odstavce 2 písm. c) nebo h)
 
 Zákon označuje za přestupek, když dovozce či dodavatel neoznačí barvu nebo lak a když firma pracuje bez povinné autorizace, například měří emise. Od 1. ledna 2026 ale tyto dva přestupky chybějí ve výčtu pokut. Předtím za ně hrozilo až 500 000 Kč a 2 000 000 Kč. Podle vládního srovnávacího znění k návrhu měly sazby zůstat; v textu novely č. 42/2025 Sb. jsou však jiná písmena. Zbývá obecná hranice 1 000 Kč.
 
-**[§ 91 odst. 17 písm. d), 458/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/458/2026-11-01#par_91-odst_17-pism_d)** (Odkaz na neexistující ustanovení; dokázáno)
+**[§ 91 odst. 17 písm. d), 458/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/458/2027-01-01#par_91-odst_17-pism_d)** (Odkaz na neexistující ustanovení; dokázáno)
 
 > d) 3 000 000 Kč, jde-li o přestupek uvedený v odstavci 3 písm. t), odstavci 4 písm. zc), odstavci 13 nebo 15.
 

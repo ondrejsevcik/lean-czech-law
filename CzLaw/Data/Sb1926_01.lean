@@ -1007,6 +1007,30 @@ body
 norma 31439
 "#
 
+czech_act a1926_64 r#"
+eli sb/1926/64
+citation 64/1926 Sb.
+title Vyhláška ministrů spravedlnosti a financí o soupisu pohledávek vůči sirotčím pokladnám v poměru k republice Rakouské.
+kind vyhlaska
+status in_force
+from 1926-05-15
+version 1926-05-15
+body
+norma 1256035441
+ § 1 1256035433
+ § 2 1256035437
+  a) 1256035443
+  b) 1256035445
+ § 3 1256035447
+ § 4 1256035451
+  (1) 1256035453
+  (2) 1256035455
+ § 5 1256035457
+ § 6 1256035461
+ § 7 1256035465
+ § 8 1256035469
+"#
+
 czech_act a1926_67 r#"
 eli sb/1926/67
 citation 67/1926 Sb.
@@ -1103,6 +1127,18 @@ version 0000-00-00
 body
 norma 31509
 prilohy 31519
+"#
+
+czech_act a1926_83 r#"
+eli sb/1926/83
+citation 83/1926 Sb.
+title Vyhláška ministra zahraničních věcí, kterou se doplňuje a částečně opravuje vyhláška téhož ministra ze dne 24. března 1926, č, 47 Sb. z. a n., o nejvyšších a těch vyšších úřadech správních Československé republiky, jichž listiny nepotřebují v Německé říši dalšího ověření, a týchž úřadech Německé říše a německých zemí, jichž listiny nepotřebují dalšího ověření v Československé republice.
+kind vyhlaska
+status in_force
+from 1926-07-09
+version 1926-07-09
+body
+norma 1256035493
 "#
 
 czech_act a1926_123 r#"
@@ -1533,6 +1569,41 @@ norma 32341
 prilohy 32347
  1. 32355
  2. 32363
+"#
+
+czech_act a1926_181 r#"
+eli sb/1926/181
+citation 181/1926 Sb.
+title Vládní nařízení, kterým se provádí úmluva mezi Československou republikou a republikou Rakouskou ze dne 18. června 1924 o úpravě závazků v rakousko-uherských korunách (č. 60/1926 Sb. z. a n.)
+kind narizvla
+status in_force
+from 1926-10-04
+version 1926-10-04
+body
+norma 1256035517
+ § 1 1256035519
+  1. 1256035523
+  2. 1256035531
+ § 2 1256035535
+  (1) 1256035537
+  (2) 1256035539
+ § 3 1256035541
+ § 4 1256035545
+  (1) 1256035547
+  (2) 1256035549
+  (3) 1256035551
+ § 5 1256035553
+  (1) 1256035555
+  (2) 1256035557
+  (3) 1256035559
+   a) 1256035561
+   b) 1256035565
+   c) 1256035567
+   d) 1256035569
+ § 6 1256035571
+ § 7 1256035575
+ § 8 1256035579
+ § 9 1256035583
 "#
 
 czech_act a1926_185 r#"

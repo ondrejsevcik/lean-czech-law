@@ -143,6 +143,22 @@ prilohy 62569
  cl_5 62635
 "#
 
+czech_act a1930_59 r#"
+eli sb/1930/59
+citation 59/1930 Sb.
+title Zákon, kterým se provádí úmluva mezi Rakouskem, Italií, Rumunskem, královstvím Srbů, Chorvatů a Slovinců a Československem ze dne 30. listopadu 1923 a dodatečná úmluva mezi Československem a Rakouskem ze dne 3. února 1929 o úpravě pensí zemských, obecních a okresních.
+kind zakon
+status in_force
+from 1930-05-08
+version 1930-05-08
+body
+norma 1256036583
+ § 1 1256036585
+  (1) 1256036587
+  (2) 1256036589
+ § 2 1256036591
+"#
+
 czech_act a1930_78 r#"
 eli sb/1930/78
 citation 78/1930 Sb.
@@ -199,6 +215,18 @@ from 1930-05-12
 version 0000-00-00
 body
 norma 61201
+"#
+
+czech_act a1930_84 r#"
+eli sb/1930/84
+citation 84/1930 Sb.
+title Vyhláška ministrů zahraničních věcí a spravedlnosti o přístupu Estonska, Lotyšska a Jugoslavie k mezinárodní úmluvě o civilním řízení soudním, sjednané v Haagu dne 17. července 1905.
+kind vyhlaska
+status in_force
+from 1930-01-22
+version 0000-00-00
+body
+norma 1256036665
 "#
 
 czech_act a1930_102 r#"
@@ -425,6 +453,30 @@ from 1930-07-24
 version 0000-00-00
 body
 norma 62423
+"#
+
+czech_act a1930_128 r#"
+eli sb/1930/128
+citation 128/1930 Sb.
+title Vládní nařízení, kterým se provádí úmluva mezi Československou republikou a královstvím Maďarským ze dne 26. května 1928, o úpravě dluhů a pohledávek ve starých korunách rakouských a uherských (č. 55/1930 Sb. z. a n.).
+kind narizvla
+status in_force
+from 1930-09-18
+version 1930-09-18
+body
+norma 1256036693
+ § 1 1256036695
+  1. 1256036699
+  2. 1256036707
+ § 2 1256036711
+ § 3 1256036715
+  (1) 1256036717
+  (2) 1256036719
+ § 4 1256036721
+ § 5 1256036725
+  (1) 1256036727
+  (2) 1256036729
+ § 6 1256036731
 "#
 
 czech_act a1930_137 r#"

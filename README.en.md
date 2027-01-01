@@ -11,24 +11,24 @@ the act forgot to set the fine. The structure and references of all acts of the 
 ## Results
 
 <!-- numbers:begin -->
-As of 23 December 2026. Filled in by `tools/update_readme.py`.
+As of 1 January 2027. Filled in by `tools/update_readme.py`.
 
 | | |
 |---|---:|
-| Acts in force | 8,351 |
-| References checked | 950,772 |
-| **Faults in operative text** | **2,352** |
+| Acts in force | 8,419 |
+| References checked | 952,389 |
+| **Faults in operative text** | **2,368** |
 | of them of high severity | 29 |
-| in operative text: proved / mechanical check / double AI reading | 373 / 257 / 1,722 |
-| All faults, with annexes and footnotes | 5,422 |
-| Doubtful places, not counted as faults | 154 |
-| Correct faults in a random sample (without double reading) | 204 / 215 (94.9%, 95% interval 91.1% – 97.1%) |
+| in operative text: proved / mechanical check / double AI reading | 375 / 249 / 1,744 |
+| All faults, with annexes and footnotes | 5,427 |
+| Doubtful places, not counted as faults | 162 |
+| Correct faults in a random sample (without double reading) | 201 / 215 (93.5%, 95% interval 89.4% – 96.1%) |
 | Precision of the double AI reading | not measured, see [methodology](docs/methodology.en.md) |
-| Statutes read by an AI | 814 / 815 (100.0% of the text) |
+| Statutes read by an AI | 826 / 828 (100.0% of the text) |
 | Codes with executable rules | 4 |
-| Theorems checked by the Lean kernel | 59,673 |
+| Theorems checked by the Lean kernel | 59,767 |
 
-The statute not read, No. 220/2026, has no text in e-Sbírka. In 9 statutes, annexes that the data hold only as images were not read.
+The statutes not read, Nos. 220/2026 and 272/2026, have no text in e-Sbírka yet. In 9 statutes, annexes that the data hold only as images were not read. The data also lag behind: for 39 acts in force from recent weeks (24 of them amendments) e-Sbírka has no text yet, so their changes are missing here.
 <!-- numbers:end -->
 
 Footnotes are not binding and go out of date in bulk, so we count them separately.
@@ -44,19 +44,19 @@ Quotations are in the Czech original.
 
 The CZK 90 fee for out-of-hours care is waived for people who prove a material-need benefit. From October 2025, however, the living allowance and the housing supplement were gradually replaced by state social assistance, which is not a material-need benefit. The accompanying act dealt with this elsewhere in the Health Insurance Act, but not for the fee. On the wording, the exemption is left only for recipients of one-off emergency assistance; we found no official guidance for recipients of the new benefit.
 
-**[§ 92 odst. 4 písm. e), 49/1997 Sb.](https://e-sbirka.gov.cz/sb/1997/49/2026-11-01#par_92-odst_4-pism_e)** (Reference to a renumbered provision; Mechanical check)
+**[§ 92 odst. 4 písm. e), 49/1997 Sb.](https://e-sbirka.gov.cz/sb/1997/49/2027-01-01#par_92-odst_4-pism_e)** (Reference to a renumbered provision; Mechanical check)
 
 > e) od 100 000 Kč do 5 000 000 Kč, jde-li o přestupek podle odstavce 1 písm. k) nebo m) nebo odstavce 3 písm. d).
 
 The heaviest fine, CZK 100,000 to 5,000,000, is tied to letters (k) and (m). These used to mean disobeying an order of the Ministry, and running air transport or an airport without a permit. Amendment No. 152/2023 Sb. shifted the letters by mistake from 1 July 2023. Letters (k) and (m) now mean flying a sport aircraft without a pilot licence and disobeying the airport operator, for which the maximum had been CZK 300,000.
 
-**[§ 25 odst. 5 písm. b) a c), 201/2012 Sb.](https://e-sbirka.gov.cz/sb/2012/201/2026-01-01#par_25-odst_5-pism_b)** (Gap in the rules; double AI reading)
+**[§ 25 odst. 5 písm. b) a c), 201/2012 Sb.](https://e-sbirka.gov.cz/sb/2012/201/2027-01-01#par_25-odst_5-pism_b)** (Gap in the rules; double AI reading)
 
 > podle odstavce 2 písm. c) nebo h)
 
 The act makes it an offence for an importer or supplier not to label a paint or varnish, and for a firm to work without a required authorisation, for example to measure emissions. But since 1 January 2026 these two offences are missing from the list of fines. Before that the maximum was CZK 500,000 and CZK 2,000,000. According to the government's comparative text attached to the bill, the brackets were meant to stay; the text of amendment No. 42/2025 Sb. has different letters. What remains is the general cap of CZK 1,000.
 
-**[§ 91 odst. 17 písm. d), 458/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/458/2026-11-01#par_91-odst_17-pism_d)** (Reference to a provision that does not exist; proved)
+**[§ 91 odst. 17 písm. d), 458/2000 Sb.](https://e-sbirka.gov.cz/sb/2000/458/2027-01-01#par_91-odst_17-pism_d)** (Reference to a provision that does not exist; proved)
 
 > d) 3 000 000 Kč, jde-li o přestupek uvedený v odstavci 3 písm. t), odstavci 4 písm. zc), odstavci 13 nebo 15.
 
