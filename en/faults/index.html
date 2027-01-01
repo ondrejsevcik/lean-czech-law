@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../" data-version="7d7d9ba9e9" data-repo="https://github.com/ondrejsevcik/lean-czech-law">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'">
+<title>Faults – Czech Law in Lean</title>
+<meta name="description" content="Faults in Czech law in force: references that lead nowhere, contradictions and gaps. Some are proved in Lean 4.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Czech Law in Lean"><meta property="og:title" content="Faults – Czech Law in Lean">
+<meta property="og:description" content="Faults in Czech law in force: references that lead nowhere, contradictions and gaps."><meta property="og:locale" content="en_GB">
+<meta name="color-scheme" content="light dark">
+
+<link rel="canonical" href="https://ondrejsevcik.github.io/lean-czech-law/en/faults/"><link rel="alternate" hreflang="cs" href="https://ondrejsevcik.github.io/lean-czech-law/nalezy/"><link rel="alternate" hreflang="en" href="https://ondrejsevcik.github.io/lean-czech-law/en/faults/"><link rel="alternate" hreflang="x-default" href="https://ondrejsevcik.github.io/lean-czech-law/nalezy/">
+<link rel="icon" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../assets/style.css?v=c2ab87f318">
+<script src="../../assets/theme.js?v=c2ab87f318"></script>
+<script src="../../assets/strings.en.js?v=c2ab87f318" defer></script>
+<script src="../../assets/app.js?v=c2ab87f318" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site"><div class="wrap">
+<p class="name"><a href="../../en/">Czech Law in Lean</a></p>
+<nav aria-label="Main navigation"><ul><li><a href="../../en/faults/" aria-current=page>Faults</a></li><li><a href="../../en/acts/">Acts</a></li><li><a href="../../en/rules/">Rules</a></li><li><a href="../../en/methodology/">Methodology</a></li></ul></nav>
+<p class="lang"><a href="../../nalezy/" hreflang="cs" lang="cs" data-lang-switch="../../nalezy/">Česky</a></p>
+</div></header>
+<main id="main" class="wrap" tabindex="-1" data-view="faults">
+
+<h1>Faults</h1>
+<nav class="parts" aria-label="Parts of the list"><ul><li><a href="../../en/faults/?part=grave" data-part="grave">Serious <span class="n">29</span></a></li><li><a href="../../en/faults/?part=text" data-part="text">In the text of acts <span class="n">2,368</span></a></li><li><a href="../../en/faults/?part=tidy" data-part="tidy">Minor <span class="n">3,059</span></a></li><li><a href="../../en/faults/?part=all" data-part="all">Everything <span class="n">5,427</span></a></li></ul></nav>
+<p class="intro">Places where even the second reader was not sure are not among the faults. <a href="../../en/doubtful/">Doubtful places (162)</a></p>
+<form class="search-form" role="search" action="">
+<div class="search"><label for="q">Search the faults</label>
+<div class="field"><input id="q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Czech word, § or act number"><button>Search</button></div></div>
+<div class="browse">
+<details class="filters"><summary>Filters <span class="active"></span></summary>
+<fieldset><legend><label for="f-act">Act</label></legend><input id="f-act" list="acts" autocomplete="off" placeholder="number or Czech title"><datalist id="acts"></datalist></fieldset>
+<fieldset><legend>Family</legend><label><input type="checkbox" name="family" value="logic"><span>Logic</span><span class="n" data-count="family-logic">437</span></label><label><input type="checkbox" name="family" value="reference"><span>References</span><span class="n" data-count="family-reference">4,057</span></label><label><input type="checkbox" name="family" value="numbering"><span>Numbering</span><span class="n" data-count="family-numbering">57</span></label><label><input type="checkbox" name="family" value="wording"><span>Wording</span><span class="n" data-count="family-wording">597</span></label><label><input type="checkbox" name="family" value="outdated"><span>Outdated</span><span class="n" data-count="family-outdated">279</span></label></fieldset><fieldset><legend>Basis</legend><label><input type="checkbox" name="basis" value="proved"><span class="basis"><i class="b-proved" aria-hidden="true"></i>Proved</span><span class="n" data-count="basis-proved">3,010</span></label><label><input type="checkbox" name="basis" value="mechanical"><span class="basis"><i class="b-mechanical" aria-hidden="true"></i>Mechanical check</span><span class="n" data-count="basis-mechanical">545</span></label><label><input type="checkbox" name="basis" value="reading"><span class="basis"><i class="b-reading" aria-hidden="true"></i>Double AI reading</span><span class="n" data-count="basis-reading">1,872</span></label></fieldset><fieldset><legend>Severity</legend><label><input type="checkbox" name="severity" value="high"><span>High</span><span class="n" data-count="severity-high">29</span></label><label><input type="checkbox" name="severity" value="medium"><span>Medium</span><span class="n" data-count="severity-medium">1,176</span></label><label><input type="checkbox" name="severity" value="low"><span>Low</span><span class="n" data-count="severity-low">4,222</span></label></fieldset><fieldset><legend>Where in the act</legend><label><input type="checkbox" name="context" value="operative"><span>Operative text</span><span class="n" data-count="context-operative">2,368</span></label><label><input type="checkbox" name="context" value="annex"><span>Annex</span><span class="n" data-count="context-annex">298</span></label><label><input type="checkbox" name="context" value="footnote"><span>Footnote</span><span class="n" data-count="context-footnote">2,736</span></label><label><input type="checkbox" name="context" value="transitional"><span>Transitional provision</span><span class="n" data-count="context-transitional">2</span></label><label><input type="checkbox" name="context" value="amending"><span>Amending point</span><span class="n" data-count="context-amending">14</span></label><label><input type="checkbox" name="context" value="historical"><span>Historical act</span><span class="n" data-count="context-historical">9</span></label></fieldset></details>
+<div class="results">
+<div class="bar"><p role="status" tabindex="-1" class="count">Loading…</p>
+<p class="sort"><label for="sort">Sort by</label> <select id="sort" name="sort"><option value="">severity</option><option value="recent">most recent cause</option><option value="act">act</option></select></p></div>
+<div class="chips"></div><p class="clear"><button type="button" class="reset" hidden>Clear search and filters</button></p>
+<noscript><p class="note">The list of faults needs JavaScript.</p></noscript>
+<h2 class="vh">List</h2><ol class="faults"></ol>
+<nav class="pager" aria-label="Pagination"></nav>
+</div></div></form>
+</main>
+<footer class="site"><div class="wrap">
+<p>Consolidated texts in e-⁠Sbírka are informative only; the binding wording is the one promulgated in the Collection of Laws. This site is not legal advice and does not speak for any authority.</p>
+<p>Law as of 1 January 2027. Source: e-⁠Sbírka open data, Ministry of the Interior of the Czech Republic.</p>
+<p><a href="https://github.com/ondrejsevcik/lean-czech-law" rel="noopener">Source code and data</a> (MIT, CC BY 4.0)</p>
+<p><button type="button" id="theme" hidden></button></p>
+</div></footer>
+</body>
+</html>
