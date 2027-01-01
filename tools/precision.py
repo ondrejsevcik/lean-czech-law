@@ -158,7 +158,7 @@ def score_readings():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("action", choices=["draw", "score", "readings"])
-    ap.add_argument("--round", default="fresh")
+    ap.add_argument("--round", default="2027")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--size", type=int, default=210)
     ap.add_argument("--out", default="")
@@ -173,14 +173,14 @@ def main():
             print(evidence(law, f) if f["id"] not in earlier else f"[{f['id']}] {f['kind']} {f['context']} {f['severity']} | {f['act']} {f['label']} | (judged before)")
         return
     r = score(args.round)
-    tuning = [(x, score(x)) for x in ("first", "second") if x != args.round]
+    tuning = [(x, score(x)) for x in ("first", "second", "fresh") if x != args.round]
     n, k = r["sampled"], r["correct"]
     out = dict(seed=r["seed"], sampled=n, correct=k, unclear=r["unclear"], interval=wilson(k, n), weighted_estimate=r["weighted"],
                judge="AI model (Claude), not a lawyer",
-               method_cs=f"Náhodný vzorek {n} nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno {r['seed']}). Vznikl až poté, co jsme pravidla opravili podle dvou předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli "
+               method_cs=f"Náhodný vzorek {n} nálezů, vrstvený podle druhu, podkladu a místa v předpise (semeno {r['seed']}). Vznikl na datech k 1. lednu 2027, poté co jsme pravidla opravili podle tří předchozích vzorků. Každý nález posoudil jazykový model (AI), nikoli "
                          "právník: přečetl odkazující text, cílový předpis a jeho historii. Nejasné případy počítáme jako chybné. Chyby, které posouzení a pozdější kontrola celého seznamu odhalily, jsme ze seznamu odstranili, číslo ale zůstává "
                          "takové, jaké vyšlo ve vzorku. Nálezy z dvojího čtení ve vzorku nejsou. Přesnost neříká nic o chybách, které program nenašel.",
-               method_en=f"A random sample of {n} findings, stratified by family, basis and place in the act (seed {r['seed']}), drawn after the rules had been corrected with the help of two earlier samples. Each finding was judged by a language model "
+               method_en=f"A random sample of {n} findings, stratified by family, basis and place in the act (seed {r['seed']}), drawn on the data of 1 January 2027, after the rules had been corrected with the help of three earlier samples. Each finding was judged by a language model "
                          "(AI), not a lawyer, who read the citing text, the target act and its history. Unclear cases count as wrong. Errors found by the judging and by a later check of the whole list were removed from the list, but the figure stays "
                          "as measured in the sample. Findings from the two readings are not in the sample. Precision says nothing about faults the program missed.",
                strata=r["rows"], by_kind=r["by_kind"])

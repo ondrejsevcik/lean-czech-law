@@ -55,11 +55,15 @@ def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
 
     def act(cit, title=""):
         return acts.setdefault(cit, dict(title=title, parts=[], candidates=0, waiting=0))
+    unread = collections.Counter()                          # characters of changed provisions nobody has read yet
     for b in batches:
         done = {_cit(x["act"]) for x in _lines(review / f"first/coverage.b{b['batch']}.jsonl") if x.get("read_fully") is True or x.get("unread_images_only") is True}
         for u in b["acts"]:
             m = re.match(r"§ (\w+)", u["range"])
             act(_cit(u["act"]), u.get("title", ""))["parts"].append([m[1] if m else None, _cit(u["act"]) in done])
+        for u in b.get("changed", ()):                      # acts read before whose wording changed with a later snapshot
+            if _cit(u["act"]) not in done:
+                unread[_cit(u["act"])] += u["chars"]
     planned = set(acts)
     for x in _lines(review / "first/coverage.jsonl"):       # the pilot acts are not in batches.json
         if _cit(x["act"]) not in planned:
@@ -76,19 +80,24 @@ def coverage(review=ROOT / "review", corpus=ROOT / "data/work/corpus.sqlite"):
         a["waiting"] += sum((first - second).values())
     db = sqlite3.connect(f"file:{corpus}?mode=ro", uri=True)
     total = collections.Counter()
+    in_force = {_cit(c) for c, in db.execute("SELECT citation FROM act WHERE status = 'in_force'")}
+    acts = {c: a for c, a in acts.items() if c in in_force}
     for cit, a in acts.items():
         parts = a.pop("parts")
         size = part_sizes(db, cit, [s for s, _ in parts if s])
         a["chars"] = sum(size.values())
         a["read_chars"] = a["chars"] if all(d for _, d in parts) else sum(size[s] for s, d in parts if d)
+        if unread[cit]:
+            a["read_chars"] = max(0, a["read_chars"] - unread[cit])
+            parts.append(["changed", False])
         a["state"] = "all" if all(d for _, d in parts) else "part" if any(d for _, d in parts) else "none"
         judged = a["state"] == "all" and not a["waiting"]
         a["judged"] = judged
         total.update(acts=1, chars=a["chars"], read_chars=a["read_chars"], candidates=a["candidates"], waiting=a["waiting"],
                      read=a["state"] == "all", part=a["state"] == "part", judged=judged, judged_chars=a["chars"] if judged else 0)
     db.close()
-    total["images"] = sum(x.get("unread_images_only") is True for p in (review / "first").glob("coverage*.jsonl") for x in _lines(p))
-    return dict(total=dict(total), acts=acts)
+    total["images"] = sum(x.get("unread_images_only") is True and _cit(x["act"]) in acts for p in (review / "first").glob("coverage*.jsonl") for x in _lines(p))
+    return dict(total=dict(total, unread=sorted(c for c, a in acts.items() if a["state"] != "all")), acts=acts)
 
 
 if __name__ == "__main__":

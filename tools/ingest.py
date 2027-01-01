@@ -332,10 +332,17 @@ def build_acts(workers, snapshot, log):
             else:
                 unlisted.append((doc, act, v))
     metadata = {m["metadata-id"]: m for m in esb.load("006")}
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "corrections.json"), encoding="utf-8") as fh:
+        corrections = json.load(fh)["repealed"]
     acts = []
     for a in esb.load("002"):
         eli = a["akt-iri"].removeprefix(IRI)
         status, version, m, gap = choose_versions(by_act[eli], metadata, snapshot)
+        wrong = corrections.get(a["akt-citace"])
+        wrong = wrong if wrong and status == "in_force" and wrong["from"] <= snapshot else None
+        if wrong:
+            log(f"correction: {a['akt-citace']} repealed on {wrong['from']} by {wrong['by']}")
+            status, version, gap = "repealed", None, None
         start, end = m["metadata-datum-účinnosti-od"], m["metadata-datum-účinnosti-do"]
         acts.append({
             "eli": eli, "citation": a["akt-citace"], "year": a["akt-rok-předpisu"], "number": a["akt-číslo-předpisu"],
@@ -345,7 +352,7 @@ def build_acts(workers, snapshot, log):
             "version_eli": version and version["eli"], "doc_id": version and version["doc"],
             "coll": a["akt-sbírka-kód"], "class": m["cis-esb-typ-právní-akt-položka"],
             "title_cit": m["metadata-název-citace"], "title_short": m["metadata-název-zkrácený"],
-            "repealed_on": m["metadata-datum-zrušení"],
+            "repealed_on": wrong["from"] if wrong else m["metadata-datum-zrušení"],
             "never_effective": int(any(v["never"] for v in by_act[eli])),
             "version_from": version and version["start"], "version_to": version and version["end"],
             "nature": next((v["nature"] for v in by_act[eli] if v["nature"]), None),

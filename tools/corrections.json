@@ -1,0 +1,7 @@
+{
+ "note": "Acts that the e-Sbírka metadata list as in force although a later act repealed them. Each entry names the repealing provision. Applied by tools/ingest.py from the given day on.",
+ "repealed": {
+  "130/2002 Sb.": {"from": "2027-01-01", "by": "328/2025 Sb.", "why": "§ 101 bod 1 zákona č. 328/2025 Sb.; the metadata of 23 December 2026 still gave the end on 31 December 2026, those of 31 December 2026 no longer do"},
+  "86/1937 Sb.": {"from": "1951-11-01", "by": "63/1951 Sb.", "why": "§ 53 zákona č. 97/1950 Sb. (with exceptions) and § 17 zákona č. 63/1951 Sb. (the rest)"}
+ }
+}

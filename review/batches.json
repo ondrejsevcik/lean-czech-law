@@ -5948,5 +5948,18 @@
     "chars": 1909
    }
   ]
+ },
+ {
+  "batch": 178,
+  "snapshot": "2027-01-01",
+  "chars": 0,
+  "acts": [
+   {
+    "act": "272/2026",
+    "title": "Zákon o některých povinnostech souvisejících s opravou výrobků",
+    "range": "all"
+   }
+  ],
+  "changed": []
  }
 ]
