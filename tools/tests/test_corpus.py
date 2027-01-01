@@ -56,7 +56,7 @@ class Corpus(unittest.TestCase):
             ("416/2009 Sb.", "in_force", "eli/cz/sb/2009/416/2027-01-01"),
             ("231/2025 Sb.", "in_force", "eli/cz/sb/2025/231/2027-01-01"),
             ("499/2006 Sb.", "repealed", None), ("331/2004 Sb.", "repealed", None),
-            ("218/2002 Sb.", "repealed", None), ("320/2001 Sb.", "repealed", None), ("300/2025 Sb.", "not_yet", None), ("63/2024 Sb.", "in_force", None),
+            ("218/2002 Sb.", "repealed", None), ("320/2001 Sb.", "repealed", None), ("300/2025 Sb.", "not_yet", None), ("63/2024 Sb.", "in_force", "eli/cz/sb/2024/63/2027-01-01"),
         ]:
             self.assertEqual(self.one("SELECT status, version_eli FROM act WHERE citation=?", citation),
                              (status, version), citation)
